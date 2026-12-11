@@ -124,6 +124,7 @@ html body.m3-cat #content-wrapper #filters .filter-count::before, html body.m3-c
 /* cena: posuvník Shoptetu (jQuery UI) ako dvojitý posuvník prototypu, hodnoty pod ním */
 html body.m3-cat #content-wrapper #filters .slider-content { order: 1; padding: 0 11px !important; margin: 6px 0 8px !important; }
 html body.m3-cat #content-wrapper #filters .slider-header { order: 2; display: flex !important; justify-content: space-between; margin: 0 !important; font: 700 14px/1.55 var(--font) !important; color: var(--ink) !important; }
+html body.m3-cat #content-wrapper #filters .slider-header :is(.from, .to) { position: static !important; transform: none !important; left: auto !important; right: auto !important; top: auto !important; margin: 0 !important; font: inherit !important; color: inherit !important; background: none !important; padding: 0 !important; }
 html body.m3-cat #content-wrapper #filters #slider { position: relative; height: 4px !important; margin: 10px 0 !important; border: 0 !important; border-radius: 4px !important; background: var(--line) !important; }
 html body.m3-cat #content-wrapper #filters #slider .ui-slider-range { position: absolute; top: 0; height: 4px !important; background: var(--ink) !important; border: 0 !important; border-radius: 4px; }
 html body.m3-cat #content-wrapper #filters #slider .ui-slider-handle {
