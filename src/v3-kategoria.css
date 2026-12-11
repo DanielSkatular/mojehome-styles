@@ -216,7 +216,7 @@ html body.m3-cat .pagination__link--next::after, html body.m3-cat .pagination__l
   html body.m3-cat.m3-filters-open main#content { order: 3; }
   html body.m3-cat #category-header { display: grid !important; grid-template-columns: auto minmax(0, auto); justify-content: space-between; row-gap: 10px; }
   html body.m3-cat #category-header .listSorting { display: none !important; }
-  html body.m3-cat #category-header .listItemsTotal { grid-column: 1 / -1; margin: 0 !important; }
+  html body.m3-cat #category-header .listItemsTotal { display: block !important; grid-column: 1 / -1; margin: 0 !important; }
   .m3-filter-toggle { display: inline-flex !important; align-items: center; height: 42px; padding: 0 18px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; color: var(--ink); font: 700 15px/1 var(--font); cursor: pointer; }
   body.m3-filters-open .m3-filter-toggle { background: var(--ink); color: #fff; }
   .m3-sort-sel { display: flex !important; align-items: center; gap: 8px; justify-self: end; min-width: 0; font: 400 14px/1.55 var(--font); color: var(--muted); margin: 0; }
