@@ -16,8 +16,10 @@
 
 /* ---------- 2. Tokeny ----------
    v3: hodnoty z prototypu (fintula/mojehome-web, migracia/style-cisty.css, :root).
-   Premenné --m-* z v2 ostávajú ako aliasy, aby sa nemuselo prepisovať všetko naraz. */
-:root {
+   Premenné --m-* z v2 ostávajú ako aliasy, aby sa nemuselo prepisovať všetko naraz.
+   html:root (nie :root): popisy produktov a značiek v Shoptete (.jj-brand) majú vlastné
+   :root { --ink; --muted; --line } a inak by tokeny prepísali. */
+html:root {
   /* prototyp */
   --plum: #81003b;
   --plum-dark: #5c002a;
@@ -73,7 +75,7 @@
   --m-container: 1488px; /* prototyp má --wrap 1280 px – mení sa po stránkach spolu s rozložením */
 }
 @media (max-width: 640px) {
-  :root { --gap-section: 56px; }
+  html:root { --gap-section: 56px; }
 }
 
 body { color: var(--m-ink); background: #fff; }
@@ -2247,15 +2249,15 @@ body button.btn.btn-primary:hover, body a.btn.btn-primary:hover, body input.btn.
   background: var(--plum-dark) !important; transform: none !important;
 }
 /* sekundárne = „ghost“: obrys 2 px, hover tmavý */
-:is(.btn.btn-secondary:not(.pagination__link), .btn.btn-default):not(.search-form .btn) {
+:is(.btn.btn-secondary:not(.pagination__link), .btn.btn-default):not(.search-form .btn, .loadMore__button) {
   background: #fff !important; color: var(--ink) !important; border: 2px solid var(--ink) !important;
 }
-:is(.btn.btn-secondary:not(.pagination__link), .btn.btn-default):not(.search-form .btn):is(:hover, :focus-visible) {
+:is(.btn.btn-secondary:not(.pagination__link), .btn.btn-default):not(.search-form .btn, .loadMore__button):is(:hover, :focus-visible) {
   background: var(--ink) !important; color: #fff !important; transform: none !important;
 }
 /* Načítať ďalšie: jemný obrys ako stránkovanie v prototype */
 .type-category .loadMore__button.btn {
-  border: 1.5px solid var(--field-line) !important;
+  background: #fff !important; color: var(--ink) !important; border: 1.5px solid var(--field-line) !important; transform: none !important;
 }
 .type-category .loadMore__button.btn:hover, .type-category .loadMore__button.btn:focus-visible {
   background: var(--hover-grey) !important; color: var(--ink) !important; border-color: var(--field-line) !important;
