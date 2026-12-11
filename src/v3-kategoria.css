@@ -84,52 +84,53 @@ html body.m3-cat .benefitBanner.position--benefitCategory { display: none !impor
 /* filtre ako karty */
 html body.m3-cat .sidebar .box-search, html body.m3-cat .m-filter-btn { display: none !important; }
 html body.m3-cat .sidebar .box-filters, html body.m3-cat .sidebar .filters-wrapper { margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
-html body.m3-cat #filters { display: flex !important; flex-direction: column; gap: 12px; margin: 0 !important; padding: 0 !important; }
-html body.m3-cat #filters .filter-sections, html body.m3-cat #filters #category-filter-hover { display: contents !important; }
-html body.m3-cat #filters :is(.slider-wrapper, .filter-section) {
+html body.m3-cat #content-wrapper #filters { display: flex !important; flex-direction: column; gap: 12px; margin: 0 !important; padding: 0 !important; }
+html body.m3-cat #content-wrapper #filters .filter-sections, html body.m3-cat #content-wrapper #filters #category-filter-hover { display: contents !important; }
+html body.m3-cat #content-wrapper #filters :is(.slider-wrapper, .filter-section:not(.filter-section-count)) {
   display: block !important; margin: 0 !important; padding: 18px !important; background: #fff !important;
   border: 1px solid var(--line) !important; border-radius: var(--r, 18px) !important; box-shadow: none !important;
 }
-html body.m3-cat #filters .filter-section-manufacturer { order: 1; }
-html body.m3-cat #filters .slider-wrapper { order: 2; display: flex !important; flex-direction: column; }
-html body.m3-cat #filters .filter-section-boolean { order: 3; }
-html body.m3-cat #filters .filter-section-parametric { order: 4; }
-html body.m3-cat #filters h4 {
+html body.m3-cat #content-wrapper #filters .filter-section-count { display: none !important; }
+html body.m3-cat #content-wrapper #filters .filter-section-manufacturer { order: 1; }
+html body.m3-cat #content-wrapper #filters .slider-wrapper { order: 2; display: flex !important; flex-direction: column; }
+html body.m3-cat #content-wrapper #filters .filter-section-boolean { order: 3; }
+html body.m3-cat #content-wrapper #filters .filter-section-parametric { order: 4; }
+html body.m3-cat #content-wrapper #filters h4 {
   display: flex !important; justify-content: space-between; align-items: center; margin: 0 0 12px !important; padding: 0 !important;
   font: 700 15px/1.15 var(--font) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--ink) !important; border: 0 !important; background: none !important; cursor: default;
 }
-html body.m3-cat #filters h4 :is(.m-count, .m-ftoggle) { display: none !important; }
-html body.m3-cat #filters h4::after, html body.m3-cat #filters h4::before { display: none !important; }
-html body.m3-cat #filters .m-closed :is(form, fieldset, .advanced-filters-wrapper) { display: block !important; }
-html body.m3-cat #filters :is(form, fieldset) { margin: 0 !important; padding: 0 !important; border: 0 !important; }
-html body.m3-cat #filters fieldset > div:not(.advanced-filters-wrapper) { display: flex !important; align-items: center; gap: 10px; padding: 5px 0 !important; margin: 0 !important; }
-html body.m3-cat #filters .param-filter-top form + form fieldset > div:first-child { padding-top: 5px !important; }
-html body.m3-cat #filters input[type=checkbox] {
+html body.m3-cat #content-wrapper #filters h4 :is(.m-count, .m-ftoggle) { display: none !important; }
+html body.m3-cat #content-wrapper #filters h4::after, html body.m3-cat #content-wrapper #filters h4::before { display: none !important; }
+html body.m3-cat #content-wrapper #filters .m-closed :is(form, fieldset, .advanced-filters-wrapper) { display: block !important; }
+html body.m3-cat #content-wrapper #filters :is(form, fieldset) { margin: 0 !important; padding: 0 !important; border: 0 !important; }
+html body.m3-cat #content-wrapper #filters fieldset > div:not(.advanced-filters-wrapper) { display: flex !important; align-items: center; gap: 10px; padding: 5px 0 !important; margin: 0 !important; }
+html body.m3-cat #content-wrapper #filters .param-filter-top form + form fieldset > div:first-child { padding-top: 5px !important; }
+html body.m3-cat #content-wrapper #filters input[type=checkbox] {
   -webkit-appearance: none; appearance: none; position: static !important; opacity: 1 !important; width: 20px !important; height: 20px !important; margin: 0 !important; flex: none;
   border: 1.5px solid #c9bcc3 !important; border-radius: 6px !important; background: #fff !important; display: grid !important; place-items: center; cursor: pointer;
 }
-html body.m3-cat #filters input[type=checkbox]:checked { background: var(--ink) !important; border-color: var(--ink) !important; }
-html body.m3-cat #filters input[type=checkbox]:checked::after { content: ""; width: 10px; height: 6px; border: 2px solid #fff; border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px, -1px); }
-html body.m3-cat #filters input[type=checkbox]:disabled { opacity: .45; cursor: default; }
-html body.m3-cat #filters .filter-label {
+html body.m3-cat #content-wrapper #filters input[type=checkbox]:checked { background: var(--ink) !important; border-color: var(--ink) !important; }
+html body.m3-cat #content-wrapper #filters input[type=checkbox]:checked::after { content: ""; width: 10px; height: 6px; border: 2px solid #fff; border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px, -1px); }
+html body.m3-cat #content-wrapper #filters input[type=checkbox]:disabled { opacity: .45; cursor: default; }
+html body.m3-cat #content-wrapper #filters .filter-label {
   display: flex !important; align-items: center; flex: 1; min-width: 0; gap: 6px; margin: 0 !important; padding: 0 !important;
   font: 400 15px/1.55 var(--font) !important; color: var(--ink) !important; cursor: pointer; text-transform: none !important;
 }
-html body.m3-cat #filters .filter-label::before, html body.m3-cat #filters .filter-label::after { display: none !important; }
-html body.m3-cat #filters .filter-label.disabled { color: var(--muted) !important; cursor: default; }
-html body.m3-cat #filters .filter-count { margin-left: auto !important; font: 400 12.5px/1.5 var(--font) !important; color: var(--muted) !important; background: none !important; padding: 0 !important; }
-html body.m3-cat #filters .filter-count::before, html body.m3-cat #filters .filter-count::after { content: none !important; }
+html body.m3-cat #content-wrapper #filters .filter-label::before, html body.m3-cat #content-wrapper #filters .filter-label::after { display: none !important; }
+html body.m3-cat #content-wrapper #filters .filter-label.disabled { color: var(--muted) !important; cursor: default; }
+html body.m3-cat #content-wrapper #filters .filter-count { margin-left: auto !important; font: 400 12.5px/1.5 var(--font) !important; color: var(--muted) !important; background: none !important; padding: 0 !important; }
+html body.m3-cat #content-wrapper #filters .filter-count::before, html body.m3-cat #content-wrapper #filters .filter-count::after { content: none !important; }
 /* cena: posuvník Shoptetu (jQuery UI) ako dvojitý posuvník prototypu, hodnoty pod ním */
-html body.m3-cat #filters .slider-content { order: 1; padding: 0 11px !important; margin: 6px 0 8px !important; }
-html body.m3-cat #filters .slider-header { order: 2; display: flex !important; justify-content: space-between; margin: 0 !important; font: 700 14px/1.55 var(--font) !important; color: var(--ink) !important; }
-html body.m3-cat #filters #slider { position: relative; height: 4px !important; margin: 10px 0 !important; border: 0 !important; border-radius: 4px !important; background: var(--line) !important; }
-html body.m3-cat #filters #slider .ui-slider-range { position: absolute; top: 0; height: 4px !important; background: var(--ink) !important; border: 0 !important; border-radius: 4px; }
-html body.m3-cat #filters #slider .ui-slider-handle {
+html body.m3-cat #content-wrapper #filters .slider-content { order: 1; padding: 0 11px !important; margin: 6px 0 8px !important; }
+html body.m3-cat #content-wrapper #filters .slider-header { order: 2; display: flex !important; justify-content: space-between; margin: 0 !important; font: 700 14px/1.55 var(--font) !important; color: var(--ink) !important; }
+html body.m3-cat #content-wrapper #filters #slider { position: relative; height: 4px !important; margin: 10px 0 !important; border: 0 !important; border-radius: 4px !important; background: var(--line) !important; }
+html body.m3-cat #content-wrapper #filters #slider .ui-slider-range { position: absolute; top: 0; height: 4px !important; background: var(--ink) !important; border: 0 !important; border-radius: 4px; }
+html body.m3-cat #content-wrapper #filters #slider .ui-slider-handle {
   position: absolute; top: -9px !important; width: 22px !important; height: 22px !important; margin-left: -11px !important; border-radius: 50% !important;
   background: #fff !important; border: 2px solid var(--ink) !important; box-shadow: none !important; cursor: pointer; outline: 0;
 }
-html body.m3-cat #filters #slider .ui-slider-handle::before, html body.m3-cat #filters #slider .ui-slider-handle::after { display: none !important; }
-html body.m3-cat #filters .slider-wrapper > h4 { order: 0; }
+html body.m3-cat #content-wrapper #filters #slider .ui-slider-handle::before, html body.m3-cat #content-wrapper #filters #slider .ui-slider-handle::after { display: none !important; }
+html body.m3-cat #content-wrapper #filters .slider-wrapper > h4 { order: 0; }
 
 /* radenie a počet */
 html body.m3-cat #category-header {
@@ -137,20 +138,21 @@ html body.m3-cat #category-header {
   margin: 0 0 18px !important; padding: 0 !important; background: none !important; border: 0 !important; min-height: 0 !important; box-shadow: none !important;
 }
 html body.m3-cat #category-header .listSorting { margin: 0 !important; padding: 0 !important; float: none !important; }
-html body.m3-cat .listSorting__controls, html body.m3-cat .listSorting__controls.m-sort {
-  position: static !important; display: flex !important; flex-wrap: wrap; gap: 6px; margin: 0 !important; padding: 0 !important;
+html body.m3-cat #category-header .listSorting::before, html body.m3-cat #category-header .listSorting__controls::before { content: none !important; display: none !important; }
+html body.m3-cat #category-header .listSorting__controls, html body.m3-cat #category-header .listSorting__controls.m-sort {
+  position: static !important; display: flex !important; flex-direction: row !important; flex-wrap: wrap !important; gap: 6px !important; margin: 0 !important; padding: 0 !important;
   background: none !important; border: 0 !important; box-shadow: none !important; height: auto !important; width: auto !important; overflow: visible !important;
 }
-html body.m3-cat .listSorting__controls > li { display: block !important; position: static !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; opacity: 1 !important; visibility: visible !important; transform: none !important; }
-html body.m3-cat .listSorting__control {
-  height: 38px !important; padding: 0 14px !important; border-radius: 999px !important; border: 0 !important; background: none !important; box-shadow: none !important;
+html body.m3-cat #category-header .listSorting__controls > li { display: block !important; order: 0 !important; position: static !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; opacity: 1 !important; visibility: visible !important; transform: none !important; line-height: normal !important; }
+html body.m3-cat #category-header .listSorting__controls > li > .listSorting__control {
+  height: 38px !important; min-width: 0 !important; padding: 0 14px !important; margin: 0 !important; border-radius: 999px !important; border: 0 !important; background: none !important; box-shadow: none !important;
   font: 700 14px/38px var(--font) !important; color: var(--muted) !important; white-space: nowrap; cursor: pointer; text-transform: none !important;
 }
-html body.m3-cat .listSorting__control::before, html body.m3-cat .listSorting__control::after { display: none !important; }
-html body.m3-cat .listSorting__control:hover { color: var(--ink) !important; }
-html body.m3-cat .listSorting__control--current { background: var(--ink) !important; color: #fff !important; }
-html body.m3-cat .listItemsTotal { margin: 0 0 0 auto !important; padding: 0 !important; font: 400 14px/1.55 var(--font) !important; color: var(--muted) !important; }
-html body.m3-cat .listItemsTotal strong { font-weight: 400 !important; color: inherit !important; }
+html body.m3-cat #category-header .listSorting__controls > li > .listSorting__control::before, html body.m3-cat #category-header .listSorting__controls > li > .listSorting__control::after { display: none !important; }
+html body.m3-cat #category-header .listSorting__controls > li > .listSorting__control:hover { color: var(--ink) !important; background: none !important; }
+html body.m3-cat #category-header .listSorting__controls > li > .listSorting__control--current, html body.m3-cat #category-header .listSorting__controls > li > .listSorting__control--current:hover { background: var(--ink) !important; color: #fff !important; }
+html body.m3-cat #category-header .listItemsTotal { margin: 0 0 0 auto !important; padding: 0 !important; font: 400 14px/1.55 var(--font) !important; color: var(--muted) !important; }
+html body.m3-cat #category-header .listItemsTotal strong { font-weight: 400 !important; color: inherit !important; }
 .m3-filter-toggle, .m3-sort-sel { display: none !important; }
 
 /* mriežka produktov */
@@ -207,7 +209,7 @@ html body.m3-cat .pagination__link--next::after, html body.m3-cat .pagination__l
   html body.m3-cat.m3-filters-open main#content { order: 3; }
   html body.m3-cat #category-header { display: grid !important; grid-template-columns: auto minmax(0, auto); justify-content: space-between; row-gap: 10px; }
   html body.m3-cat #category-header .listSorting { display: none !important; }
-  html body.m3-cat .listItemsTotal { grid-column: 1 / -1; margin: 0 !important; }
+  html body.m3-cat #category-header .listItemsTotal { grid-column: 1 / -1; margin: 0 !important; }
   .m3-filter-toggle { display: inline-flex !important; align-items: center; height: 42px; padding: 0 18px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; color: var(--ink); font: 700 15px/1 var(--font); cursor: pointer; }
   body.m3-filters-open .m3-filter-toggle { background: var(--ink); color: #fff; }
   .m3-sort-sel { display: flex !important; align-items: center; gap: 8px; justify-self: end; min-width: 0; font: 400 14px/1.55 var(--font); color: var(--muted); margin: 0; }
