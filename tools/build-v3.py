@@ -17,8 +17,8 @@ v2 = (ROOT / "dist/moje-v2.css").read_text(encoding="utf-8")
 tokeny = (ROOT / "src/v3-tokeny.css").read_text(encoding="utf-8")
 zaklad = (ROOT / "src/v3-zaklad.css").read_text(encoding="utf-8")
 # ďalšie vrstvy v poradí (po stránkach); pridávať sem
-VRSTVY_CSS = ["src/v3-hlavicka.css", "src/v3-mega.css", "src/v3-menu.css", "src/v3-mobil.css", "src/v3-paticka.css", "src/v3-uvod-proto.css", "src/v3-uvod-proto2.css", "src/v3-uvod.css"]
-VRSTVY_JS = ["src/v3-hlavicka.js", "src/v3-mega.js", "src/v3-menu.js", "src/v3-mobil.js", "src/v3-paticka.js", "src/v3-uvod.js"]
+VRSTVY_CSS = ["src/v3-hlavicka.css", "src/v3-mega.css", "src/v3-menu.css", "src/v3-mobil.css", "src/v3-paticka.css", "src/v3-uvod-proto.css", "src/v3-uvod-proto2.css", "src/v3-uvod.css", "src/v3-kategoria.css"]
+VRSTVY_JS = ["src/v3-hlavicka.js", "src/v3-mega.js", "src/v3-menu.js", "src/v3-mobil.js", "src/v3-paticka.js", "src/v3-uvod.js", "src/v3-karty.js", "src/v3-kategoria.js"]
 
 HLAVICKA = """/* =====================================================================
    MOJE – nový vzhľad podľa prototypu (fintula/mojehome-web), Shoptet šablóna Classic

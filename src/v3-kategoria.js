@@ -1,0 +1,97 @@
+
+/* =====================================================================
+   v3.6 – stránka kategórie podľa prototypu (kategoria.html)
+   Farebný pás pod hlavičkou: omrvinky, nadpis a popis kategórie (presunuté prvky Shoptetu)
+   a podkategórie ako štítky s obrázkom a počtom. Filtre, radenie a stránkovanie ostávajú
+   Shoptetu (AJAX), menia sa štýlom; karty produktov prekresľuje v3-karty.js.
+   ===================================================================== */
+(function () {
+  'use strict';
+  var A = 'https://cdn.jsdelivr.net/gh/DanielSkatular/mojehome-styles@1cc2d9a2fad7b45fc2144d8372ea98b8f80d5955/assets/p-';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var txt = function (n) { return n ? n.textContent.replace(/\s+/g, ' ').trim() : ''; };
+  var word = function (n) { return n === 1 ? 'produkt' : (n >= 2 && n <= 4 ? 'produkty' : 'produktov'); };
+
+  function band() {
+    if ($('.m3-cat-band')) return;
+    var h1 = $('#content .category-title, #content h1'); if (!h1) return;
+    var top = $('#content .category-top');
+    var crumbs = $$('.breadcrumbs [itemprop=itemListElement]').map(function (it, i, all) {
+      var a = $('a', it), name = txt($('[itemprop=name]', it)) || (i === 0 ? 'Domov' : '');
+      if (i === 0) name = 'Domov';
+      return i === all.length - 1 || !a ? '<span aria-current="page">' + esc(name || txt(h1)) + '</span>' : '<a href="' + esc(a.getAttribute('href')) + '">' + esc(name) + '</a>';
+    });
+    var subs = $$('#content ul.subcategories > li > a').map(function (a) {
+      var img = $('img', a), cnt = $('.m-sc-count', a), n = cnt ? parseInt(txt(cnt), 10) : NaN;
+      return '<a class="m3-subcat m3-subcat--text m3-subcat--img" href="' + esc(a.getAttribute('href')) + '">' +
+        (img ? '<img src="' + esc((img.getAttribute('data-src') || img.getAttribute('src') || '').trim()) + '" alt="">' : '') +
+        esc(txt($('.text', a)) || txt(a)) + (isNaN(n) ? '' : '<small>' + n + '</small>') + '</a>';
+    });
+    var b = document.createElement('div');
+    b.className = 'm3-cat-band';
+    b.innerHTML = '<span class="m3-loop m3-deco" style="--src:url(' + A + 'loops-swoosh.svg);--deco-c:#c4b4f1" aria-hidden="true"></span>' +
+      '<div class="m3-wrap"><nav class="m3-crumbs" aria-label="Omrvinky">' + crumbs.join('<span>/</span>') + '</nav><header class="m3-cat-hero"></header></div>';
+    var hero = $('.m3-cat-hero', b);
+    hero.appendChild(h1);
+    var perex = $('#content .category-perex'); if (perex) hero.appendChild(perex);
+    if (subs.length) hero.insertAdjacentHTML('beforeend', '<div class="m3-subcats">' + subs.join('') + '</div>');
+    var cw = $('#content-wrapper'); cw.parentNode.insertBefore(b, cw);
+    if (top) top.classList.add('m3-moved');
+    document.body.classList.add('m3-cat');
+    // počty v štítkoch dopĺňa v2 (m-sc-count) neskôr – prepísať, keď prídu
+    if ($$('#content ul.subcategories .m-sc-count').length < subs.length) {
+      var mo = new MutationObserver(function () {
+        $$('#content ul.subcategories > li > a').forEach(function (a, i) {
+          var c = $('.m-sc-count', a), s = $$('.m3-subcat', b)[i]; if (!c || !s || $('small', s)) return;
+          var n = parseInt(txt(c), 10); if (!isNaN(n)) s.insertAdjacentHTML('beforeend', '<small>' + n + '</small>');
+        });
+      });
+      if (top) mo.observe(top, { childList: true, subtree: true });
+    }
+  }
+
+  // hlavička vo farbe pásu, kým je pás pod ňou
+  function header() {
+    var hd = $('#header'), bd = $('.m3-cat-band'); if (!hd || !bd) return;
+    var on = function () { hd.classList.toggle('m3-solid', bd.getBoundingClientRect().bottom < hd.offsetHeight + 10); };
+    addEventListener('scroll', on, { passive: true }); on();
+  }
+
+  // filtre: nadpis „Dostupnosť“, tlačidlo Filtre a výber radenia (mobil), počet produktov
+  function tools() {
+    var bool = $('#filters .filter-section-boolean');
+    if (bool && !$('h4', bool)) bool.insertAdjacentHTML('afterbegin', '<h4><span>Dostupnosť</span></h4>');
+    var head = $('#category-header'); if (!head) return;
+    if (!$('.m3-filter-toggle', head) && $('#filters')) {
+      head.insertAdjacentHTML('afterbegin', '<button type="button" class="m3-filter-toggle">Filtre</button>');
+      $('.m3-filter-toggle', head).addEventListener('click', function () { document.body.classList.toggle('m3-filters-open'); });
+    }
+    var ul = $('.listSorting__controls', head);
+    if (ul) {
+      var sel = $('.m3-sort-sel select', head);
+      if (!sel) {
+        head.insertAdjacentHTML('beforeend', '<label class="m3-sort-sel"><span>Zoradiť</span><select aria-label="Zoradiť produkty"></select></label>');
+        sel = $('.m3-sort-sel select', head);
+        sel.addEventListener('change', function () { var b = $('.listSorting__control[data-sort="' + sel.value + '"]', head); if (b) b.click(); });
+      }
+      var opts = $$('.listSorting__control', ul).map(function (b) {
+        return '<option value="' + esc(b.getAttribute('data-sort')) + '"' + (b.classList.contains('listSorting__control--current') ? ' selected' : '') + '>' + esc(txt(b)) + '</option>';
+      }).join('');
+      if (sel.innerHTML !== opts) sel.innerHTML = opts;
+    }
+    var tot = $('.listItemsTotal', head), n = tot && parseInt(txt($('strong', tot)), 10);
+    if (tot && !isNaN(n)) { var s = n + ' ' + word(n); if (txt(tot) !== s) tot.textContent = s; }
+    var more = $('.loadMore__button');
+    if (more && txt(more) !== 'Zobraziť ďalšie produkty') more.textContent = 'Zobraziť ďalšie produkty';
+  }
+
+  function start() {
+    if (!document.body.classList.contains('type-category')) return;
+    band(); header(); tools();
+    var t;
+    new MutationObserver(function () { clearTimeout(t); t = setTimeout(tools, 50); }).observe($('#content') || document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(start, 0); }); else setTimeout(start, 0);
+})();
