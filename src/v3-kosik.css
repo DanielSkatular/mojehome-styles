@@ -15,7 +15,8 @@ html body.m3-cart .cart-header {
   margin: 40px 0 28px !important; padding: 0 !important; background: none !important; border: 0 !important; width: auto !important;
 }
 html body.m3-cart .cart-header .step { display: flex !important; align-items: center; gap: 10px; width: auto !important; flex: none !important; margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; counter-increment: m3step; }
-html body.m3-cart .cart-header .step::before, html body.m3-cart .cart-header .step::after { content: none !important; }
+html body.m3-cart .cart-header .step::before, html body.m3-cart .cart-header .step::after { content: none !important; display: none !important; }
+html body.m3-cart .cart-header .step :is(a, strong) > span::before, html body.m3-cart .cart-header .step :is(a, strong) > span::after { content: none !important; display: none !important; }
 html body.m3-cart .cart-header .step :is(a, strong) {
   display: flex !important; align-items: center; gap: 10px; margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important;
   font: 700 14px/1.2 var(--font) !important; color: var(--muted) !important; text-decoration: none !important; text-transform: none !important; height: auto !important;
@@ -48,12 +49,17 @@ html body.m3-cart .m3-cart-free {
   font: 400 15px/1.5 var(--font) !important; color: var(--ink) !important; text-align: left !important; width: auto !important; float: none !important;
 }
 html body.m3-cart .m3-cart-free strong { font-weight: 700 !important; color: var(--ink) !important; }
+html body.m3-cart .m3-cart-free::before, html body.m3-cart .m3-cart-free::after { content: none !important; display: none !important; }
+html body.m3-cart .m3-cart-free > span { display: inline-flex !important; align-items: center; gap: 10px; }
+html body.m3-cart .m3-cart-free > span::before { content: ""; width: 20px; height: 20px; flex: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23241820' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7h11v9H3zM14 10h4l3 3v3h-7'/%3E%3Ccircle cx='7.5' cy='18' r='1.6'/%3E%3Ccircle cx='17.5' cy='18' r='1.6'/%3E%3C/svg%3E") center / 20px no-repeat; }
 
 /* položky ako karty */
 html body.m3-cart .cart-table { display: block !important; width: auto !important; margin: 0 !important; border: 0 !important; border-collapse: separate !important; }
 html body.m3-cart .cart-table thead { display: none !important; }
 html body.m3-cart .cart-table tbody { display: block !important; }
-html body.m3-cart .cart-table tbody tr {
+html body.m3-cart .cart-table tbody tr:not(.removeable) { display: none !important; }
+html body.m3-cart .cart-table .show-related { display: none !important; }
+html body.m3-cart .cart-table tbody tr.removeable {
   display: grid !important; grid-template-columns: 104px minmax(0, 1fr) 126px 120px 84px; gap: 20px; align-items: center;
   margin: 0 !important; padding: 20px 0 !important; border: 0 !important; border-bottom: 1px solid var(--line) !important; background: none !important;
 }
