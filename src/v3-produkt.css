@@ -39,7 +39,7 @@ html body.m3-pd .p-image .flag-discount { background: var(--plum) !important; }
 html body.m3-pd .p-thumbnails-wrapper { margin: 12px 0 0 !important; padding: 0 !important; }
 html body.m3-pd .p-thumbnails { display: block !important; width: 100% !important; height: auto !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; }
 html body.m3-pd .p-thumbnails-inner { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; position: static !important; left: auto !important; width: 100% !important; }
-html body.m3-pd .p-thumbnails-inner > div { width: auto !important; margin: 0 !important; padding: 0 !important; float: none !important; }
+html body.m3-pd .p-thumbnails-inner > div { display: block !important; width: auto !important; margin: 0 !important; padding: 0 !important; float: none !important; }
 html body.m3-pd .p-thumbnail {
   display: grid !important; place-items: center; aspect-ratio: 1; width: 100% !important; height: auto !important; margin: 0 !important; padding: 6px !important;
   background: #fff !important; border: 1px solid var(--line) !important; border-radius: 12px !important; transition: border-color .2s;
@@ -92,12 +92,12 @@ html body.m3-pd .m3-buybox .quantity label { margin: 0 !important; order: 2; }
 html body.m3-pd .m3-buybox .quantity .decrease { order: 1; }
 html body.m3-pd .m3-buybox .quantity .increase { order: 3; }
 html body.m3-pd .m3-buybox .quantity :is(.increase, .decrease) {
-  width: 44px !important; height: 100% !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important;
+  flex: none !important; min-width: 0 !important; width: 44px !important; height: 100% !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important;
   font: 700 20px/1 var(--font) !important; color: var(--ink) !important; display: grid !important; place-items: center; position: static !important;
 }
 html body.m3-pd .m3-buybox .quantity :is(.increase, .decrease):hover { background: var(--hover-grey) !important; }
 html body.m3-pd .m3-buybox .quantity input.amount {
-  width: 42px !important; height: 100% !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; text-align: center;
+  flex: none !important; min-width: 0 !important; width: 42px !important; height: 100% !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; text-align: center;
   font: 700 16px/1 var(--font) !important; color: var(--ink) !important; -moz-appearance: textfield;
 }
 html body.m3-pd .m3-buybox .quantity input.amount::-webkit-outer-spin-button, html body.m3-pd .m3-buybox .quantity input.amount::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
@@ -108,6 +108,7 @@ html body.m3-pd .m3-buybox .add-to-cart-button {
 }
 html body.m3-pd .m3-buybox .add-to-cart-button:hover { background: var(--plum-dark) !important; }
 html body.m3-pd .m3-buybox .add-to-cart-button:active { transform: scale(.985); }
+html body.m3-pd .m3-buybox .add-to-cart-button::after { content: none !important; display: none !important; }
 html body.m3-pd .m3-buybox .add-to-cart-button::before {
   content: ""; width: 22px; height: 22px; flex: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6'/%3E%3Ccircle cx='9.5' cy='20' r='1.2'/%3E%3Ccircle cx='17.5' cy='20' r='1.2'/%3E%3C/svg%3E") center / 22px no-repeat;
