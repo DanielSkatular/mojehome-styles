@@ -1,0 +1,63 @@
+/* ---------- 2. Tokeny ----------
+   v3: hodnoty z prototypu (fintula/mojehome-web, migracia/style-cisty.css, :root).
+   Premenné --m-* z v2 ostávajú ako aliasy, aby sa nemuselo prepisovať všetko naraz.
+   html:root (nie :root): popisy produktov a značiek v Shoptete (.jj-brand) majú vlastné
+   :root { --ink; --muted; --line } a inak by tokeny prepísali. */
+html:root {
+  /* prototyp */
+  --plum: #81003b;
+  --plum-dark: #5c002a;
+  --plum-50: #f9edf2;
+  --ink: #241820;
+  --muted: #6e6168;
+  --line: #ece5e9;
+  --bg: #ffffff;
+  --cream: #faf6f1;
+  --lilac: #c4b4f1;
+  --lilac-50: #f2eefd;
+  --pink: #f6b6d3;
+  --pink-50: #fdf0f6;
+  --sky: #a3c3f5;
+  --sky-50: #edf3fe;
+  --lime: #d8f46b;
+  --lime-ink: #3d4a00;
+  --blue: #78aaff;
+  --blue-ink: #2f66c9;
+  --hover-grey: #ededed;
+  --field-line: #d9cfd4;
+  --check-line: #c9bcc3;
+  --error: #b3261e;
+  --font: "DokoSans", "DokoSans Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "neulis-cursive", "Neulis Cursive", "Neulis", "DokoSans", "DokoSans Fallback", sans-serif;
+  --r-sm: 10px;
+  --r: 18px;
+  --r-lg: 28px;
+  --shadow: 0 1px 2px rgba(36, 24, 32, .04), 0 8px 24px rgba(36, 24, 32, .06);
+  --shadow-lift: 0 2px 4px rgba(36, 24, 32, .05), 0 16px 36px rgba(36, 24, 32, .10);
+  --wrap: 1280px;
+  --gap-section: 88px;
+  --h2-section: clamp(28px, 3.2vw, 40px);
+  --h2-block: clamp(32px, 3.4vw, 46px);
+  --f-field: 16px;
+  --f-label: 15px;
+  --f-hint: 14px;
+
+  /* aliasy v2 → prototyp */
+  --m-lime: var(--lime);
+  --m-wine: var(--plum);
+  --m-wine-dark: var(--plum-dark);
+  --m-blue: var(--blue);
+  --m-cream: var(--cream);
+  --m-ink: var(--ink);
+  --m-muted: var(--muted);
+  --m-line: var(--ink);
+  --m-radius: 24px;
+  --m-radius-sm: 12px;
+  --m-border: 3px solid var(--m-line);
+  --m-font: var(--font);
+  --m-font-head: var(--font); /* nadpisy sú v prototype DokoSans Bold; Neulis Cursive len .display (hero, bannery, newsletter) */
+  --m-container: 1488px; /* prototyp má --wrap 1280 px – mení sa po stránkach spolu s rozložením */
+}
+@media (max-width: 640px) {
+  html:root { --gap-section: 56px; }
+}
