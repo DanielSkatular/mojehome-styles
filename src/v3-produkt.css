@@ -75,6 +75,7 @@ html body.m3-pd .p-short-description :is(h1, h2, h3, h4, strong span, span stron
 .m3-buybox { border-radius: var(--r-lg); background: var(--cream); padding: 24px; margin: 26px 0 18px; }
 html body.m3-pd .m3-buybox .p-final-price-wrapper { display: flex !important; align-items: baseline; flex-wrap: wrap; gap: 12px; margin: 0 !important; padding: 0 !important; }
 html body.m3-pd .m3-buybox .price-final { margin: 0 !important; padding: 0 !important; font: 900 34px/1 var(--font) !important; color: var(--ink) !important; background: none !important; }
+html body.m3-pd .m3-buybox .price-final :is(span, .price-final-holder) { font: inherit !important; color: inherit !important; }
 html body.m3-pd .m3-buybox .price-standard { order: -1; margin: 0 !important; padding: 0 !important; font: 400 17px/1 var(--font) !important; color: var(--muted) !important; text-decoration: line-through !important; }
 html body.m3-pd .m3-buybox .price-standard span { font: inherit !important; color: inherit !important; }
 html body.m3-pd .m3-buybox .price-save, html body.m3-pd .m3-buybox .price-measure { display: none !important; }
