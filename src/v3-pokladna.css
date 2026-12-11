@@ -33,6 +33,7 @@ html body.m3-co .radio-wrapper.active { border-color: var(--ink) !important; }
 html body.m3-co .radio-wrapper > input[type=radio] {
   -webkit-appearance: none; appearance: none; position: absolute !important; left: 20px; top: 50%; transform: translateY(-50%); margin: 0 !important;
   width: 22px !important; height: 22px !important; border: 2px solid var(--ink) !important; border-radius: 50% !important; background: #fff !important; cursor: pointer;
+  clip: auto !important; clip-path: none !important; opacity: 1 !important; visibility: visible !important; z-index: 1;
 }
 html body.m3-co .radio-wrapper > input[type=radio]::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--ink); opacity: 0; transition: opacity .15s; }
 html body.m3-co .radio-wrapper > input[type=radio]:checked::after { opacity: 1; }
