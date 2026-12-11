@@ -3438,3 +3438,232 @@ html body.m3-home #header { margin-bottom: 0 !important; }
 html body .m3-main :is(h1, h2, h3, h4) { font-family: var(--font); font-weight: 700; letter-spacing: -.01em; text-transform: none; }
 html body .m3-main .m3-display { font-family: var(--font-display); letter-spacing: 0; line-height: 1.02; }
 html body .m3-main :is(h1, h2, h3, h4):not(.m3-display) { line-height: 1.15; }
+
+/* =====================================================================
+   v3.6 – stránka kategórie podľa prototypu (kategoria.html)
+   1) pás kategórie: pravidlá z prototypu (predpona m3-), 2) prvky Shoptetu v štýle prototypu:
+   rozloženie 270 px + zoznam, filtre ako karty, radenie ako štítky, mriežka 4 kariet, stránkovanie.
+   ===================================================================== */
+.m3-crumbs { display: flex; flex-wrap: wrap; gap: 6px; font-size: 14px; color: var(--muted); padding: 20px 0; }
+.m3-crumbs a:hover { color: var(--plum); }
+.m3-crumbs span[aria-current] { color: var(--ink); font-weight: 700; }
+.m3-cat-hero { border-radius: var(--r-lg); background: var(--lilac-50); padding: 36px 40px; position: relative; overflow: hidden; isolation: isolate; margin-bottom: 28px; }
+.m3-cat-hero .m3-loop { position: absolute; right: -60px; top: -60px; width: 460px; height: 340px; z-index: -1; opacity: .7; }
+.m3-cat-hero h1 { font-size: clamp(32px, 4vw, 46px); }
+.m3-cat-hero p { color: var(--muted); max-width: 640px; margin: 10px 0 24px; }
+.m3-subcats { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.m3-subcats::-webkit-scrollbar { display: none; }
+.m3-subcat { flex: none; display: flex; align-items: center; gap: 10px; height: 60px; padding: 0 18px 0 6px; border-radius: 999px; background: #fff; font-weight: 700; font-size: 15px; border: 1px solid transparent; transition: border .2s; }
+.m3-subcat:hover, .m3-subcat.m3-is-active { border-color: var(--plum); }
+.m3-subcat img { width: 48px; height: 48px; border-radius: 50%; object-fit: contain; background: #fff; }
+@media (max-width: 640px) { .m3-cat-hero { padding: 24px 20px; } }
+.m3-cat-band { position: relative; overflow: hidden; isolation: isolate; background: var(--lilac-50); padding-bottom: 36px; margin-bottom: 32px; }
+.m3-cat-band > .m3-loop { position: absolute; right: -80px; top: -40px; left: auto; width: 620px; height: 440px; z-index: -1; opacity: .7; }
+.m3-cat-band .m3-cat-hero { background: none; border-radius: 0; padding: 8px 0 0; margin: 0; overflow: visible; }
+.m3-cat-band .m3-crumbs { padding: 20px 0 16px; }
+@media (max-width: 640px) { .m3-cat-band > .m3-loop { width: 380px; height: 280px; right: -120px; } }
+@media (max-width: 640px) { .m3-cat-band { padding-bottom: 24px; margin-bottom: 20px; } }
+.m3-deco { display: block; background: var(--deco-c, var(--plum)); -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; pointer-events: none; }
+.m3-cat-band > .m3-loop.m3-deco { position: absolute; right: -60px; top: -30px; left: auto; width: 520px; height: 300px; z-index: -1; opacity: .8; }
+@media (max-width: 560px) { .m3-cat-band > .m3-loop.m3-deco { width: 320px; height: 190px; right: -90px; } }
+.m3-cat-band > .m3-loop.m3-deco { right: -120px; top: -90px; width: 860px; height: 498px; }
+@media (max-width: 560px) { .m3-cat-band > .m3-loop.m3-deco { width: 520px; height: 300px; right: -170px; } }
+.m3-cat-band > .m3-loop.m3-deco { top: 10px; right: -40px; width: 620px; height: 560px; }
+@media (max-width: 640px) { .m3-cat-band > .m3-loop.m3-deco { top: 20px; width: 380px; height: 340px; right: -120px; } }
+.m3-cat-band > .m3-loop.m3-deco { right: 0; left: auto; top: 0; width: 330px; height: 585px; }
+@media (max-width: 640px) { .m3-cat-band > .m3-loop.m3-deco { width: 200px; height: 355px; right: 0; top: 30px; } }
+.m3-cat-band > .m3-loop.m3-deco { top: 14px; right: 0; width: 300px; height: 532px; }
+@media (max-width: 640px) { .m3-cat-band > .m3-loop.m3-deco { top: 14px; width: 180px; height: 319px; } }
+.m3-subcat:hover, .m3-subcat.m3-is-active { border-color: var(--ink); }
+.m3-deco { background: var(--deco-c, var(--lilac)); }
+.m3-subcats { flex-wrap: wrap; overflow: visible; }
+.m3-subcat { text-decoration: none; color: var(--ink); }
+.m3-subcats[hidden] { display: none; }
+@media (max-width: 760px) { .m3-subcats { flex-wrap: nowrap; overflow-x: auto; margin-right: -16px; padding-right: 16px; } }
+.m3-subcat--text { height: 48px; padding: 0 20px; }
+.m3-subcat--text small { margin-left: 8px; color: var(--muted); font-weight: 400; font-size: 13px; }
+.m3-subcat.m3-is-active { background: var(--ink); color: #fff; border-color: var(--ink); }
+.m3-subcat.m3-is-active small { color: rgba(255, 255, 255, .7); }
+.m3-subcat.m3-is-active { background: var(--ink); border-color: var(--ink); color: #fff; }
+.m3-subcat.m3-is-active small { color: rgba(255, 255, 255, .7); }
+.m3-cat-hero:has(#subcats[hidden]) #cat-desc { margin-bottom: 0; }
+.m3-subcat--text.m3-subcat--img { height: 56px; padding: 0 20px 0 6px; gap: 10px; }
+.m3-subcat--img img { width: 44px; height: 44px; border-radius: 50%; object-fit: contain; background: #fff; flex: none; }
+.m3-subcat--img.m3-is-active img { background: #fff; }
+@media (max-width: 760px) { .m3-subcat--text.m3-subcat--img { height: 52px; } }
+@media (max-width: 760px) { .m3-subcat--img img { width: 40px; height: 40px; } }
+.m3-subcat.m3-is-active { background: #fff; color: var(--ink); border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.m3-subcat.m3-is-active small { color: var(--muted); }
+
+/* pás: písmo nadpisu a popisu Shoptetu */
+html body .m3-cat-band .m3-wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+html body .m3-cat-hero h1.category-title, html body .m3-cat-hero h1 { margin: 0 !important; padding: 0 !important; font: 700 clamp(32px, 4vw, 46px)/1.15 var(--font) !important; letter-spacing: -.01em !important; color: var(--ink) !important; text-align: left !important; text-transform: none !important; }
+html body .m3-cat-hero .category-perex { margin: 10px 0 24px !important; padding: 0 !important; max-width: 640px; color: var(--muted) !important; font: 400 16px/1.55 var(--font) !important; background: none !important; border: 0 !important; }
+html body .m3-cat-hero .category-perex :is(p, div, span) { margin: 0 !important; color: inherit !important; font: inherit !important; }
+html body .m3-cat-hero .category-perex:has(+ .m3-subcats) { margin-bottom: 24px !important; }
+html body .m3-cat-hero:not(:has(.m3-subcats)) .category-perex { margin-bottom: 0 !important; }
+.m3-crumbs a { color: inherit; text-decoration: none; }
+.m3-subcat { font-family: var(--font); line-height: 1.2; }
+html body.m3-cat .breadcrumbs-wrapper, html body.m3-cat #content .category-top { display: none !important; }
+
+/* hlavička vo farbe pásu */
+html body.m3-cat #header:not(.m3-solid) { background: var(--lilac-50) !important; border-bottom-color: transparent !important; }
+html body.m3-cat #header:not(.m3-solid) .navigation-wrapper { background: transparent !important; }
+html body.m3-cat #header { margin-bottom: 0 !important; }
+
+/* rozloženie */
+html body.m3-cat #content-wrapper { max-width: var(--wrap) !important; width: auto !important; margin: 0 auto !important; padding: 0 24px !important; }
+html body.m3-cat #content-wrapper > .content-wrapper-in { display: grid !important; grid-template-columns: 270px minmax(0, 1fr); gap: 28px; align-items: start; margin: 0 !important; padding: 0 !important; width: auto !important; }
+html body.m3-cat #content-wrapper > .content-wrapper-in::before, html body.m3-cat #content-wrapper > .content-wrapper-in::after { display: none !important; }
+html body.m3-cat aside.sidebar { width: auto !important; max-width: none !important; float: none !important; margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; position: sticky; top: 104px; }
+html body.m3-cat aside.sidebar .sidebar-inner { padding: 0 !important; margin: 0 !important; background: none !important; border: 0 !important; }
+html body.m3-cat main#content { width: auto !important; max-width: none !important; float: none !important; margin: 0 !important; padding: 0 !important; min-width: 0; }
+html body.m3-cat .category-content-wrapper { margin: 0 !important; padding: 0 !important; }
+html body.m3-cat .benefitBanner.position--benefitCategory { display: none !important; }
+
+/* filtre ako karty */
+html body.m3-cat .sidebar .box-search, html body.m3-cat .m-filter-btn { display: none !important; }
+html body.m3-cat .sidebar .box-filters, html body.m3-cat .sidebar .filters-wrapper { margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+html body.m3-cat #content-wrapper #filters { display: flex !important; flex-direction: column; gap: 12px; margin: 0 !important; padding: 0 !important; }
+html body.m3-cat #content-wrapper #filters .filter-sections, html body.m3-cat #content-wrapper #filters #category-filter-hover { display: contents !important; }
+html body.m3-cat #content-wrapper #filters :is(.slider-wrapper, .filter-section:not(.filter-section-count)) {
+  display: block !important; margin: 0 !important; padding: 18px !important; background: #fff !important;
+  border: 1px solid var(--line) !important; border-radius: var(--r, 18px) !important; box-shadow: none !important;
+}
+html body.m3-cat #content-wrapper #filters .filter-section-count { display: none !important; }
+html body.m3-cat #content-wrapper #filters .filter-section-manufacturer { order: 1; }
+html body.m3-cat #content-wrapper #filters .slider-wrapper:not(.filter-section-count) { order: 2; display: flex !important; flex-direction: column; }
+html body.m3-cat #content-wrapper #filters > form { display: none !important; }
+html body.m3-cat #content-wrapper #filters .filter-section-boolean { order: 3; }
+html body.m3-cat #content-wrapper #filters .filter-section-parametric { order: 4; }
+html body.m3-cat #content-wrapper #filters h4 {
+  display: flex !important; justify-content: space-between; align-items: center; margin: 0 0 12px !important; padding: 0 !important;
+  font: 700 15px/1.15 var(--font) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--ink) !important; border: 0 !important; background: none !important; cursor: default;
+}
+html body.m3-cat #content-wrapper #filters h4 :is(.m-count, .m-ftoggle) { display: none !important; }
+html body.m3-cat #content-wrapper #filters h4::after, html body.m3-cat #content-wrapper #filters h4::before { display: none !important; }
+html body.m3-cat #content-wrapper #filters .m-closed :is(form, fieldset, .advanced-filters-wrapper) { display: block !important; }
+html body.m3-cat #content-wrapper #filters :is(form, fieldset) { margin: 0 !important; padding: 0 !important; border: 0 !important; }
+html body.m3-cat #content-wrapper #filters fieldset > div:not(.advanced-filters-wrapper) { display: flex !important; align-items: center; gap: 10px; padding: 5px 0 !important; margin: 0 !important; }
+html body.m3-cat #content-wrapper #filters .param-filter-top form + form fieldset > div:first-child { padding-top: 5px !important; }
+html body.m3-cat #content-wrapper #filters input[type=checkbox] {
+  -webkit-appearance: none; appearance: none; position: static !important; opacity: 1 !important; width: 20px !important; height: 20px !important; margin: 0 !important; flex: none;
+  border: 1.5px solid #c9bcc3 !important; border-radius: 6px !important; background: #fff !important; display: grid !important; place-items: center; cursor: pointer;
+}
+html body.m3-cat #content-wrapper #filters input[type=checkbox]:checked { background: var(--ink) !important; border-color: var(--ink) !important; }
+html body.m3-cat #content-wrapper #filters input[type=checkbox]:checked::after { content: ""; width: 10px; height: 6px; border: 2px solid #fff; border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px, -1px); }
+html body.m3-cat #content-wrapper #filters input[type=checkbox]:disabled { opacity: .45; cursor: default; }
+html body.m3-cat #content-wrapper #filters .filter-label {
+  display: flex !important; align-items: center; flex: 1; min-width: 0; gap: 6px; margin: 0 !important; padding: 0 !important;
+  font: 400 15px/1.55 var(--font) !important; color: var(--ink) !important; cursor: pointer; text-transform: none !important;
+}
+html body.m3-cat #content-wrapper #filters .filter-label::before, html body.m3-cat #content-wrapper #filters .filter-label::after { display: none !important; }
+html body.m3-cat #content-wrapper #filters .filter-label.disabled { color: var(--muted) !important; cursor: default; }
+html body.m3-cat #content-wrapper #filters .filter-count { margin-left: auto !important; font: 400 12.5px/1.5 var(--font) !important; color: var(--muted) !important; background: none !important; padding: 0 !important; }
+html body.m3-cat #content-wrapper #filters .filter-count::before, html body.m3-cat #content-wrapper #filters .filter-count::after { content: none !important; }
+/* cena: posuvník Shoptetu (jQuery UI) ako dvojitý posuvník prototypu, hodnoty pod ním */
+html body.m3-cat #content-wrapper #filters .slider-content { order: 1; padding: 0 11px !important; margin: 6px 0 8px !important; }
+html body.m3-cat #content-wrapper #filters .slider-header { order: 2; display: flex !important; justify-content: space-between; margin: 0 !important; font: 700 14px/1.55 var(--font) !important; color: var(--ink) !important; }
+html body.m3-cat #content-wrapper #filters .slider-header :is(.from, .to) { position: static !important; transform: none !important; left: auto !important; right: auto !important; top: auto !important; margin: 0 !important; font: inherit !important; color: inherit !important; background: none !important; padding: 0 !important; }
+html body.m3-cat #content-wrapper #filters #slider { position: relative; height: 4px !important; margin: 10px 0 !important; border: 0 !important; border-radius: 4px !important; background: var(--line) !important; }
+html body.m3-cat #content-wrapper #filters #slider .ui-slider-range { position: absolute; top: 0; height: 4px !important; background: var(--ink) !important; border: 0 !important; border-radius: 4px; }
+html body.m3-cat #content-wrapper #filters #slider .ui-slider-handle {
+  position: absolute; top: -9px !important; width: 22px !important; height: 22px !important; margin-left: -11px !important; border-radius: 50% !important;
+  background: #fff !important; border: 2px solid var(--ink) !important; box-shadow: none !important; cursor: pointer; outline: 0;
+}
+html body.m3-cat #content-wrapper #filters #slider .ui-slider-handle::before, html body.m3-cat #content-wrapper #filters #slider .ui-slider-handle::after { display: none !important; }
+html body.m3-cat #content-wrapper #filters .slider-wrapper > h4 { order: 0; }
+
+/* radenie a počet */
+html body.m3-cat #category-header {
+  display: flex !important; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  margin: 0 0 18px !important; padding: 0 !important; background: none !important; border: 0 !important; min-height: 0 !important; box-shadow: none !important;
+}
+html body.m3-cat #category-header .listSorting { margin: 0 !important; padding: 0 !important; float: none !important; }
+html body.m3-cat #category-header .listSorting::before, html body.m3-cat #category-header .listSorting__controls::before { content: none !important; display: none !important; }
+html body.m3-cat #category-header .listSorting__controls, html body.m3-cat #category-header .listSorting__controls.m-sort {
+  position: static !important; display: flex !important; flex-direction: row !important; flex-wrap: wrap !important; gap: 6px !important; margin: 0 !important; padding: 0 !important;
+  background: none !important; border: 0 !important; box-shadow: none !important; height: auto !important; width: auto !important; overflow: visible !important;
+}
+html body.m3-cat #category-header .listSorting__controls > li { display: block !important; order: 0 !important; position: static !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; opacity: 1 !important; visibility: visible !important; transform: none !important; line-height: normal !important; }
+html body.m3-cat #category-header .listSorting__controls > li > .listSorting__control {
+  height: 38px !important; min-width: 0 !important; padding: 0 14px !important; margin: 0 !important; border-radius: 999px !important; border: 0 !important; background: none !important; box-shadow: none !important;
+  font: 700 14px/38px var(--font) !important; color: var(--muted) !important; white-space: nowrap; cursor: pointer; text-transform: none !important;
+}
+html body.m3-cat #category-header .listSorting__controls > li > .listSorting__control::before, html body.m3-cat #category-header .listSorting__controls > li > .listSorting__control::after { display: none !important; }
+html body.m3-cat #category-header .listSorting__controls > li > .listSorting__control:hover { color: var(--ink) !important; background: none !important; }
+html body.m3-cat #category-header .listSorting__controls > li > .listSorting__control--current, html body.m3-cat #category-header .listSorting__controls > li > .listSorting__control--current:hover { background: var(--ink) !important; color: #fff !important; }
+html body.m3-cat #category-header .listItemsTotal { margin: 0 0 0 auto !important; padding: 0 !important; font: 400 14px/1.55 var(--font) !important; color: var(--muted) !important; }
+html body.m3-cat #category-header .listItemsTotal strong { font-weight: 400 !important; color: inherit !important; }
+.m3-filter-toggle, .m3-sort-sel { display: none !important; }
+
+/* mriežka produktov */
+html body.m3-cat #products.products-block {
+  display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0 !important; padding: 0 !important; border: 0 !important;
+}
+html body.m3-cat #products.products-block::before, html body.m3-cat #products.products-block::after { display: none !important; }
+html body .products-block .product.m3-product { display: flex !important; width: auto !important; max-width: none !important; float: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; }
+html body .products-block .product.m3-product > .p { display: none !important; }
+html body .products-block .product.m3-product > .m3-card { flex: 1; min-width: 0; }
+.m3-card .m3-stock[data-out] { color: var(--muted); }
+.m3-card .m3-stock[data-out]::before { background: var(--muted); }
+.m3-card a { color: inherit; text-decoration: none; }
+.m3-card :is(img) { max-width: 100%; display: block; }
+.m3-card button { font: inherit; cursor: pointer; border: 0; }
+.m3-card .m3-add svg { width: 21px; height: 21px; }
+.m3-product .m3-add { color: #fff !important; }
+
+/* stránkovanie */
+html body.m3-cat .listingControls { display: flex !important; flex-direction: column; align-items: center; gap: 18px; margin: 36px 0 0 !important; padding: 0 !important; border: 0 !important; }
+html body.m3-cat .listingControls :is(.itemsTotal, .goToTop) { display: none !important; }
+html body.m3-cat .loadMore { margin: 0 !important; padding: 0 !important; width: auto !important; }
+html body.m3-cat .loadMore__button {
+  display: inline-flex !important; align-items: center; justify-content: center; height: 52px !important; padding: 0 26px !important; width: auto !important; min-width: 0 !important;
+  border: 1.5px solid #d9cfd4 !important; border-radius: 999px !important; background: #fff !important; color: var(--ink) !important; box-shadow: none !important;
+  font: 700 16px/1 var(--font) !important; text-transform: none !important;
+}
+html body.m3-cat .loadMore__button:hover { background: var(--hover-grey) !important; }
+html body.m3-cat .loadMore__button::before, html body.m3-cat .loadMore__button::after { display: none !important; }
+html body.m3-cat .pagination { margin: 0 !important; padding: 0 !important; float: none !important; }
+html body.m3-cat .pagination__list { display: flex !important; align-items: center; gap: 6px; margin: 0 !important; padding: 0 !important; list-style: none; }
+html body.m3-cat .pagination__list > li { margin: 0 !important; padding: 0 !important; }
+html body.m3-cat .pagination__list :is(a, strong, span) {
+  min-width: 40px !important; width: auto !important; height: 40px !important; padding: 0 6px !important; border-radius: 999px !important; display: grid !important; place-items: center;
+  font: 700 15px/1 var(--font) !important; color: var(--ink) !important; border: 1px solid var(--line) !important; background: #fff !important; box-shadow: none !important; text-decoration: none !important;
+}
+html body.m3-cat .pagination__list a:hover { background: var(--hover-grey) !important; }
+html body.m3-cat .pagination__currentPage { background: var(--ink) !important; border-color: var(--ink) !important; color: #fff !important; }
+html body.m3-cat .pagination__link--next, html body.m3-cat .pagination__link--prev { width: 40px !important; padding: 0 !important; font-size: 0 !important; }
+html body.m3-cat .pagination__link--next::before, html body.m3-cat .pagination__link--prev::before {
+  content: "" !important; display: block !important; width: 20px; height: 20px; position: static !important; margin: 0 !important; transform: none !important;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23241820' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center / 20px no-repeat !important;
+}
+html body.m3-cat .pagination__link--prev::before { transform: scaleX(-1) !important; }
+html body.m3-cat .pagination__link--next::after, html body.m3-cat .pagination__link--prev::after { display: none !important; }
+
+/* tablet a mobil */
+@media (max-width: 1180px) and (min-width: 981px) { html body.m3-cat #products.products-block { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 980px) {
+  html body.m3-cat #content-wrapper > .content-wrapper-in { grid-template-columns: minmax(0, 1fr); }
+  html body.m3-cat aside.sidebar { display: none !important; position: static; order: 2; }
+  html body.m3-cat.m3-filters-open aside.sidebar { display: block !important; }
+  html body.m3-cat main#content { order: 1; }
+  html body.m3-cat.m3-filters-open main#content { order: 3; }
+  html body.m3-cat #category-header { display: grid !important; grid-template-columns: auto minmax(0, auto); justify-content: space-between; row-gap: 10px; }
+  html body.m3-cat #category-header .listSorting { display: none !important; }
+  html body.m3-cat #category-header .listItemsTotal { grid-column: 1 / -1; margin: 0 !important; }
+  .m3-filter-toggle { display: inline-flex !important; align-items: center; height: 42px; padding: 0 18px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; color: var(--ink); font: 700 15px/1 var(--font); cursor: pointer; }
+  body.m3-filters-open .m3-filter-toggle { background: var(--ink); color: #fff; }
+  .m3-sort-sel { display: flex !important; align-items: center; gap: 8px; justify-self: end; min-width: 0; font: 400 14px/1.55 var(--font); color: var(--muted); margin: 0; }
+  .m3-sort-sel select {
+    height: 44px; max-width: 100%; border: 1.5px solid var(--line); border-radius: 999px; padding: 0 40px 0 14px; font: 700 14px/1 var(--font); color: var(--ink); cursor: pointer;
+    -webkit-appearance: none; appearance: none;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23241820' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 14px center / 14px no-repeat;
+  }
+}
+@media (max-width: 920px) { html body.m3-cat #products.products-block { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 680px) { html body.m3-cat #products.products-block { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+@media (max-width: 640px) {
+  html body.m3-cat #content-wrapper, html body .m3-cat-band .m3-wrap { padding: 0 16px !important; }
+}
+@media (max-width: 340px) { .m3-sort-sel > span { display: none; } }

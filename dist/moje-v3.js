@@ -1450,7 +1450,7 @@
     var badge = p.isNew && (mode === 'new' || !p.old) ? '<span class="m3-ad-badge">' + I.star + ' Novinka</span>'
       : p.old ? '<span class="m3-ad-badge">Výpredaj <b>−' + disc(p) + ' %</b></span>'
       : p.isAction ? '<span class="m3-ad-badge">' + I.tag + ' Akcia</span>' : '';
-    return '<article class="m3-ad-card"><a href="' + esc(p.url) + '" class="m3-ad-media">' + badge + '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy"></a>' +
+    return '<article class="m3-ad-card"' + (p.isAction && !p.old ? ' data-m3old="' + esc(p.url) + '"' : '') + '><a href="' + esc(p.url) + '" class="m3-ad-media">' + badge + '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy"></a>' +
       '<div class="m3-ad-body"><a class="m3-ad-cat" href="' + esc(p.catUrl || '#') + '">' + esc(p.cat || '') + '</a>' +
       '<a href="' + esc(p.url) + '" class="m3-ad-name">' + esc(nb(p.name)) + (p.variant ? ' ' + esc(p.variant) : '') + '</a>' +
       '<div class="m3-ad-foot">' + (p.old ? '<s class="m3-foot-old">' + eur(p.old) + '</s>' + saleTag(p) : '<div class="m3-ad-price"><b>' + eur(p.price) + '</b></div>') +
@@ -1458,7 +1458,7 @@
   }
   // bežná karta (Akciová ponuka, Dopper)
   function card(p) {
-    return '<article class="m3-card"><a href="' + esc(p.url) + '" class="m3-card-media"><div class="m3-badges">' +
+    return '<article class="m3-card"' + (p.isAction && !p.old ? ' data-m3old="' + esc(p.url) + '"' : '') + '><a href="' + esc(p.url) + '" class="m3-card-media"><div class="m3-badges">' +
       (p.old ? '<span class="m3-badge m3-badge--sale">−' + disc(p) + ' %</span>' : '') + (p.isNew ? '<span class="m3-badge m3-badge--new">Novinka</span>' : '') +
       '</div><img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy"></a><div class="m3-card-body">' +
       '<a href="' + esc(p.url) + '" class="m3-card-name">' + esc(nb(p.name)) + '</a>' + (p.variant ? '<span class="m3-card-var">' + esc(p.variant) + '</span>' : '') +
@@ -1478,6 +1478,12 @@
       if (add) { add.classList.add('m3-is-done'); setTimeout(function () { add.classList.remove('m3-is-done'); }, 1600); }
     }
   });
+
+  // pôvodná cena produktov so štítkom Akcia (zoznamy Shoptetu ju neposielajú) – doplní v3-karty.js
+  function old(box, list) {
+    [].forEach.call(box.children, function (c, i) { if (list[i]) c._m3 = list[i]; });
+    if (window.M3K) M3K.watchOld(box); else setTimeout(function () { if (window.M3K) M3K.watchOld(box); }, 500);
+  }
 
   /* ---------- karusel (port initCarousels z app.js) ---------- */
   function carousels(root) {
@@ -1692,8 +1698,8 @@
     var catOf = {};
     var fill = function () {
       var label = function (p) { var c = catOf[p.url]; if (c) { p.cat = c.name; p.catUrl = c.url; } return p; };
-      var r = $('#m3-odporucame .m3-ad-grid', main); r.innerHTML = rec.slice(0, 10).map(label).map(function (p) { return adCard(p); }).join('');
-      var n = $('#m3-novinky .m3-ad-grid', main); n.innerHTML = nov.slice(0, 10).map(label).map(function (p) { return adCard(p, 'new'); }).join('');
+      var r = $('#m3-odporucame .m3-ad-grid', main); r.innerHTML = rec.slice(0, 10).map(label).map(function (p) { return adCard(p); }).join(''); old(r, rec.slice(0, 10));
+      var n = $('#m3-novinky .m3-ad-grid', main); n.innerHTML = nov.slice(0, 10).map(label).map(function (p) { return adCard(p, 'new'); }).join(''); old(n, nov.slice(0, 10));
       carousels(main);
     };
     fill();
@@ -1713,13 +1719,13 @@
       fill();
     });
     if (akcia) listing(akcia.url, akcia.name).then(function (l) {
-      var el = $('#m3-akcie .m3-products', main); if (el) el.innerHTML = l.slice(0, 10).map(card).join('');
+      var el = $('#m3-akcie .m3-products', main); if (el) { el.innerHTML = l.slice(0, 10).map(card).join(''); old(el, l.slice(0, 10)); }
       var img = $('img[data-cat="' + akcia.url + '"]', main); if (img && l[0]) img.src = l[0].img;
     });
     $$('img[data-cat]', main).forEach(function (img) {
       var u = img.getAttribute('data-cat'); if (/\/znacka\//.test(u)) img.src = A + 'figma-dopper-lifestyle-up.jpg';
     });
-    listing(BRAND_URL.Dopper, 'Dopper').then(function (l) { $('#m3-dopper', main).innerHTML = l.slice(0, 6).map(card).join(''); });
+    listing(BRAND_URL.Dopper, 'Dopper').then(function (l) { var dp = $('#m3-dopper', main); dp.innerHTML = l.slice(0, 6).map(card).join(''); old(dp, l.slice(0, 6)); });
 
     // blog: posledné 4 články zo Shoptetu (/blog/); bez nich stredné bannery úvodu
     getDoc('/blog/').then(function (d) {
@@ -1868,4 +1874,228 @@
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(build, 0); }); else setTimeout(build, 0);
+})();
+
+/* =====================================================================
+   v3.6 – karty produktov podľa prototypu (spoločné pre kategóriu, značky, vyhľadávanie)
+   Kartu zoznamu Shoptetu (.product) prekreslí na kartu prototypu (.m3-card, štýly v3-uvod-proto.css).
+   Pôvodný obsah karty Shoptetu (.p) ostáva v stránke skrytý.
+   Pôvodnú cenu zoznam Shoptetu neposiela: pri produktoch so štítkom Akcia sa načíta z detailu
+   (rovnako ako v2, rovnaká vyrovnávacia pamäť m2old: v localStorage) a karta sa doplní.
+   ===================================================================== */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var nb = function (t) { return String(t).replace(/(\d)\s+(?=(ml|l|cl|dl|cm|mm|g|kg|ks|×)(?![a-záäčďéíĺľňóôŕšťúýž]))/gi, '$1 ').replace(/×\s+(?=\d)/g, '× '); };
+  var txt = function (n) { return n ? n.textContent.replace(/\s+/g, ' ').trim() : ''; };
+  var num = function (s) { var m = String(s || '').replace(/\s/g, '').replace(',', '.').match(/-?\d+(\.\d+)?/); return m ? parseFloat(m[0]) : null; };
+  var eur = function (n) { return n.toFixed(2).replace('.', ',') + ' €'; };
+  var CART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6"/><circle cx="9.5" cy="20" r="1.2"/><circle cx="17.5" cy="20" r="1.2"/></svg>';
+
+  function fromCard(p) {
+    var a = $('a.name', p) || $('a.image', p); if (!a) return null;
+    var nm = $('[data-testid=productCardName]', p) || a, app = $('.product-appendix', nm);
+    var name = txt(nm), variant = app ? txt(app) : '';
+    if (variant && name.slice(-variant.length) === variant) name = name.slice(0, -variant.length).trim();
+    var img = $('a.image img', p), offer = $('[data-micro=offer]', p), av = $('.availability span, .availability', p);
+    var price = offer ? num(offer.getAttribute('data-micro-price')) : num(txt($('.price-final', p)));
+    var old = num(txt($('.price-standard', p) || $('.m-price-old', p)));
+    if (old && price && old <= price) old = null;
+    var pid = $('input[name=priceId]', p);
+    return {
+      url: a.getAttribute('href'), name: name, variant: variant,
+      img: img ? (img.getAttribute('data-src') || img.getAttribute('src') || '').trim() : '',
+      price: price, old: old, isNew: !!$('.flag-new', p), isAction: !!$('.flag-action, .flag-discount', p),
+      stock: txt(av), stockColor: av && av.style ? av.style.color : '', priceId: pid ? pid.value : null
+    };
+  }
+  var disc = function (p) { return p.old ? Math.round((1 - p.price / p.old) * 100) : 0; };
+  var addBtn = function (p) {
+    return p.priceId
+      ? '<button type="button" class="m3-add" data-add="' + p.priceId + '" aria-label="Do košíka">' + CART + '</button>'
+      : '<a class="m3-add" href="' + esc(p.url) + '" aria-label="Vybrať variant">' + CART + '</a>';
+  };
+  var saleTag = function (p) {
+    return '<button type="button" class="m3-ptag"' + (p.priceId ? ' data-add="' + p.priceId + '"' : ' data-href="' + esc(p.url) + '"') + ' aria-label="Pridať do košíka za ' + eur(p.price) + '"><b>' + eur(p.price) +
+      '</b><small><i class="m3-pt-w">Ušetríte </i><i class="m3-pt-m" aria-hidden="true">−</i>' + eur(p.old - p.price) + '</small></button>';
+  };
+  var foot = function (p) {
+    return (p.old ? '<s class="m3-foot-old">' + eur(p.old) + '</s>' + saleTag(p) : '<div><span class="m3-price">' + eur(p.price) + '</span></div>') + addBtn(p);
+  };
+  var badges = function (p) {
+    return (p.old ? '<span class="m3-badge m3-badge--sale">−' + disc(p) + ' %</span>' : '') + (p.isNew ? '<span class="m3-badge m3-badge--new">Novinka</span>' : '');
+  };
+  function card(p) {
+    return '<article class="m3-card"' + (p.isAction && !p.old ? ' data-m3old="' + esc(p.url) + '"' : '') + '><a href="' + esc(p.url) + '" class="m3-card-media"><div class="m3-badges">' + badges(p) +
+      '</div><img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy"></a><div class="m3-card-body">' +
+      '<a href="' + esc(p.url) + '" class="m3-card-name">' + esc(nb(p.name)) + '</a>' + (p.variant ? '<span class="m3-card-var">' + esc(p.variant) + '</span>' : '') +
+      (p.stock ? '<span class="m3-stock"' + (/skladom|na sklade/i.test(p.stock) ? '' : ' data-out') + '>' + esc(p.stock) + '</span>' : '') +
+      '<div class="m3-card-foot">' + foot(p) + '</div></div></article>';
+  }
+
+  /* ---------- pôvodná cena z detailu (len produkty so štítkom Akcia) ---------- */
+  var busy = {};
+  function oldPrice(url) {
+    try { var c = JSON.parse(localStorage.getItem('m2old:' + url) || 'null'); if (c && Date.now() - c.t < 432e5) return Promise.resolve(num(c.v)); } catch (e) {}
+    if (busy[url]) return busy[url];
+    busy[url] = fetch(url, { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (t) {
+      var m = t.match(/class="price-standard"[^>]*>\s*<span[^>]*>([^<]+)</), v = m ? m[1].replace(/\s+/g, ' ').trim() : '';
+      try { localStorage.setItem('m2old:' + url, JSON.stringify({ v: v, t: Date.now() })); } catch (e) {}
+      return num(v);
+    }).catch(function () { return null; });
+    return busy[url];
+  }
+  var io = window.IntersectionObserver ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); upgrade(e.target); } });
+  }, { rootMargin: '300px 0px' }) : null;
+  function upgrade(c) {
+    var url = c.getAttribute('data-m3old'); c.removeAttribute('data-m3old');
+    oldPrice(url).then(function (old) {
+      var d = c._m3; if (!d || !old || !(old > d.price)) return;
+      d.old = old;
+      var f = $('.m3-card-foot, .m3-ad-foot', c); if (f) f.innerHTML = foot(d);
+      var b = $('.m3-badges', c); if (b) b.innerHTML = badges(d);
+      var ab = $('.m3-ad-badge', c); if (ab && !d.isNew) ab.innerHTML = 'Výpredaj <b>−' + disc(d) + ' %</b>';
+    });
+  }
+  function watchOld(root, data) {
+    $$('[data-m3old]', root).forEach(function (c, i) {
+      if (data) c._m3 = data[i] || c._m3;
+      if (!c._m3) return;
+      if (io) io.observe(c); else upgrade(c);
+    });
+  }
+
+  /* ---------- prekreslenie kariet Shoptetu ---------- */
+  function render(root) {
+    $$('.products-block .product', root).forEach(function (pr) {
+      if (pr.querySelector(':scope > .m3-card')) return;
+      var p = $('.p[data-micro=product]', pr); if (!p) return;
+      var d = fromCard(p); if (!d || d.price == null) return;
+      pr.insertAdjacentHTML('afterbegin', card(d));
+      var c = pr.firstElementChild; c._m3 = d;
+      pr.classList.add('m3-product');
+      if (c.hasAttribute('data-m3old')) { if (io) io.observe(c); else upgrade(c); }
+    });
+  }
+  // do košíka cez Shoptet (karty mimo úvodu; úvod má vlastnú obsluhu v .m3-main)
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.m3-product [data-add], .m3-product [data-href]');
+    if (!b) return;
+    e.preventDefault();
+    if (b.hasAttribute('data-href')) { location.href = b.getAttribute('data-href'); return; }
+    if (window.shoptet && shoptet.cartShared && shoptet.cartShared.addToCart) {
+      shoptet.cartShared.addToCart({ priceId: b.getAttribute('data-add'), amount: 1 });
+      var add = b.classList.contains('m3-add') ? b : b.parentNode.querySelector('.m3-add');
+      if (add) { add.classList.add('m3-is-done'); setTimeout(function () { add.classList.remove('m3-is-done'); }, 1600); }
+    }
+  });
+  window.M3K = { fromCard: fromCard, card: card, eur: eur, nb: nb, esc: esc, txt: txt, num: num, watchOld: watchOld, render: render };
+
+  var t;
+  var run = function () { render(document); };
+  var start = function () {
+    run();
+    new MutationObserver(function () { clearTimeout(t); t = setTimeout(run, 40); }).observe(document.body, { childList: true, subtree: true });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(start, 0); }); else setTimeout(start, 0);
+})();
+
+/* =====================================================================
+   v3.6 – stránka kategórie podľa prototypu (kategoria.html)
+   Farebný pás pod hlavičkou: omrvinky, nadpis a popis kategórie (presunuté prvky Shoptetu)
+   a podkategórie ako štítky s obrázkom a počtom. Filtre, radenie a stránkovanie ostávajú
+   Shoptetu (AJAX), menia sa štýlom; karty produktov prekresľuje v3-karty.js.
+   ===================================================================== */
+(function () {
+  'use strict';
+  var A = 'https://cdn.jsdelivr.net/gh/DanielSkatular/mojehome-styles@1cc2d9a2fad7b45fc2144d8372ea98b8f80d5955/assets/p-';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var txt = function (n) { return n ? n.textContent.replace(/\s+/g, ' ').trim() : ''; };
+  var word = function (n) { return n === 1 ? 'produkt' : (n >= 2 && n <= 4 ? 'produkty' : 'produktov'); };
+
+  function band() {
+    if ($('.m3-cat-band')) return;
+    var h1 = $('#content .category-title, #content h1'); if (!h1) return;
+    var top = $('#content .category-top');
+    var crumbs = $$('.breadcrumbs [itemprop=itemListElement]').map(function (it, i, all) {
+      var a = $('a', it), name = txt($('[itemprop=name]', it)) || (i === 0 ? 'Domov' : '');
+      if (i === 0) name = 'Domov';
+      return i === all.length - 1 || !a ? '<span aria-current="page">' + esc(name || txt(h1)) + '</span>' : '<a href="' + esc(a.getAttribute('href')) + '">' + esc(name) + '</a>';
+    });
+    var subs = $$('#content ul.subcategories > li > a').map(function (a) {
+      var img = $('img', a), cnt = $('.m-sc-count', a), n = cnt ? parseInt(txt(cnt), 10) : NaN;
+      return '<a class="m3-subcat m3-subcat--text m3-subcat--img" href="' + esc(a.getAttribute('href')) + '">' +
+        (img ? '<img src="' + esc((img.getAttribute('data-src') || img.getAttribute('src') || '').trim()) + '" alt="">' : '') +
+        esc(txt($('.text', a)) || txt(a)) + (isNaN(n) ? '' : '<small>' + n + '</small>') + '</a>';
+    });
+    var b = document.createElement('div');
+    b.className = 'm3-cat-band';
+    b.innerHTML = '<span class="m3-loop m3-deco" style="--src:url(' + A + 'loops-swoosh.svg);--deco-c:#c4b4f1" aria-hidden="true"></span>' +
+      '<div class="m3-wrap"><nav class="m3-crumbs" aria-label="Omrvinky">' + crumbs.join('<span>/</span>') + '</nav><header class="m3-cat-hero"></header></div>';
+    var hero = $('.m3-cat-hero', b);
+    hero.appendChild(h1);
+    var perex = $('#content .category-perex'); if (perex) hero.appendChild(perex);
+    if (subs.length) hero.insertAdjacentHTML('beforeend', '<div class="m3-subcats">' + subs.join('') + '</div>');
+    var cw = $('#content-wrapper'); cw.parentNode.insertBefore(b, cw);
+    if (top) top.classList.add('m3-moved');
+    document.body.classList.add('m3-cat');
+    // počty v štítkoch dopĺňa v2 (m-sc-count) neskôr – prepísať, keď prídu
+    if ($$('#content ul.subcategories .m-sc-count').length < subs.length) {
+      var mo = new MutationObserver(function () {
+        $$('#content ul.subcategories > li > a').forEach(function (a, i) {
+          var c = $('.m-sc-count', a), s = $$('.m3-subcat', b)[i]; if (!c || !s || $('small', s)) return;
+          var n = parseInt(txt(c), 10); if (!isNaN(n)) s.insertAdjacentHTML('beforeend', '<small>' + n + '</small>');
+        });
+      });
+      if (top) mo.observe(top, { childList: true, subtree: true });
+    }
+  }
+
+  // hlavička vo farbe pásu, kým je pás pod ňou
+  function header() {
+    var hd = $('#header'), bd = $('.m3-cat-band'); if (!hd || !bd) return;
+    var on = function () { hd.classList.toggle('m3-solid', bd.getBoundingClientRect().bottom < hd.offsetHeight + 10); };
+    addEventListener('scroll', on, { passive: true }); on();
+  }
+
+  // filtre: nadpis „Dostupnosť“, tlačidlo Filtre a výber radenia (mobil), počet produktov
+  function tools() {
+    var bool = $('#filters .filter-section-boolean');
+    if (bool && !$('h4', bool)) bool.insertAdjacentHTML('afterbegin', '<h4><span>Dostupnosť</span></h4>');
+    var head = $('#category-header'); if (!head) return;
+    if (!$('.m3-filter-toggle', head) && $('#filters')) {
+      head.insertAdjacentHTML('afterbegin', '<button type="button" class="m3-filter-toggle">Filtre</button>');
+      $('.m3-filter-toggle', head).addEventListener('click', function () { document.body.classList.toggle('m3-filters-open'); });
+    }
+    var ul = $('.listSorting__controls', head);
+    if (ul) {
+      var sel = $('.m3-sort-sel select', head);
+      if (!sel) {
+        head.insertAdjacentHTML('beforeend', '<label class="m3-sort-sel"><span>Zoradiť</span><select aria-label="Zoradiť produkty"></select></label>');
+        sel = $('.m3-sort-sel select', head);
+        sel.addEventListener('change', function () { var b = $('.listSorting__control[data-sort="' + sel.value + '"]', head); if (b) b.click(); });
+      }
+      var opts = $$('.listSorting__control', ul).map(function (b) {
+        return '<option value="' + esc(b.getAttribute('data-sort')) + '"' + (b.classList.contains('listSorting__control--current') ? ' selected' : '') + '>' + esc(txt(b)) + '</option>';
+      }).join('');
+      if (sel.innerHTML !== opts) sel.innerHTML = opts;
+    }
+    var tot = $('.listItemsTotal', head), n = tot && parseInt(txt($('strong', tot)), 10);
+    if (tot && !isNaN(n)) { var s = n + ' ' + word(n); if (txt(tot) !== s) tot.textContent = s; }
+    var more = $('.loadMore__button');
+    if (more && txt(more) !== 'Zobraziť ďalšie produkty') more.textContent = 'Zobraziť ďalšie produkty';
+  }
+
+  function start() {
+    if (!document.body.classList.contains('type-category')) return;
+    band(); header(); tools();
+    var t;
+    new MutationObserver(function () { clearTimeout(t); t = setTimeout(tools, 50); }).observe($('#content') || document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(start, 0); }); else setTimeout(start, 0);
 })();

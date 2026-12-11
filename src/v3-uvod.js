@@ -112,7 +112,7 @@
     var badge = p.isNew && (mode === 'new' || !p.old) ? '<span class="m3-ad-badge">' + I.star + ' Novinka</span>'
       : p.old ? '<span class="m3-ad-badge">Výpredaj <b>−' + disc(p) + ' %</b></span>'
       : p.isAction ? '<span class="m3-ad-badge">' + I.tag + ' Akcia</span>' : '';
-    return '<article class="m3-ad-card"><a href="' + esc(p.url) + '" class="m3-ad-media">' + badge + '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy"></a>' +
+    return '<article class="m3-ad-card"' + (p.isAction && !p.old ? ' data-m3old="' + esc(p.url) + '"' : '') + '><a href="' + esc(p.url) + '" class="m3-ad-media">' + badge + '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy"></a>' +
       '<div class="m3-ad-body"><a class="m3-ad-cat" href="' + esc(p.catUrl || '#') + '">' + esc(p.cat || '') + '</a>' +
       '<a href="' + esc(p.url) + '" class="m3-ad-name">' + esc(nb(p.name)) + (p.variant ? ' ' + esc(p.variant) : '') + '</a>' +
       '<div class="m3-ad-foot">' + (p.old ? '<s class="m3-foot-old">' + eur(p.old) + '</s>' + saleTag(p) : '<div class="m3-ad-price"><b>' + eur(p.price) + '</b></div>') +
@@ -120,7 +120,7 @@
   }
   // bežná karta (Akciová ponuka, Dopper)
   function card(p) {
-    return '<article class="m3-card"><a href="' + esc(p.url) + '" class="m3-card-media"><div class="m3-badges">' +
+    return '<article class="m3-card"' + (p.isAction && !p.old ? ' data-m3old="' + esc(p.url) + '"' : '') + '><a href="' + esc(p.url) + '" class="m3-card-media"><div class="m3-badges">' +
       (p.old ? '<span class="m3-badge m3-badge--sale">−' + disc(p) + ' %</span>' : '') + (p.isNew ? '<span class="m3-badge m3-badge--new">Novinka</span>' : '') +
       '</div><img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy"></a><div class="m3-card-body">' +
       '<a href="' + esc(p.url) + '" class="m3-card-name">' + esc(nb(p.name)) + '</a>' + (p.variant ? '<span class="m3-card-var">' + esc(p.variant) + '</span>' : '') +
@@ -140,6 +140,12 @@
       if (add) { add.classList.add('m3-is-done'); setTimeout(function () { add.classList.remove('m3-is-done'); }, 1600); }
     }
   });
+
+  // pôvodná cena produktov so štítkom Akcia (zoznamy Shoptetu ju neposielajú) – doplní v3-karty.js
+  function old(box, list) {
+    [].forEach.call(box.children, function (c, i) { if (list[i]) c._m3 = list[i]; });
+    if (window.M3K) M3K.watchOld(box); else setTimeout(function () { if (window.M3K) M3K.watchOld(box); }, 500);
+  }
 
   /* ---------- karusel (port initCarousels z app.js) ---------- */
   function carousels(root) {
@@ -354,8 +360,8 @@
     var catOf = {};
     var fill = function () {
       var label = function (p) { var c = catOf[p.url]; if (c) { p.cat = c.name; p.catUrl = c.url; } return p; };
-      var r = $('#m3-odporucame .m3-ad-grid', main); r.innerHTML = rec.slice(0, 10).map(label).map(function (p) { return adCard(p); }).join('');
-      var n = $('#m3-novinky .m3-ad-grid', main); n.innerHTML = nov.slice(0, 10).map(label).map(function (p) { return adCard(p, 'new'); }).join('');
+      var r = $('#m3-odporucame .m3-ad-grid', main); r.innerHTML = rec.slice(0, 10).map(label).map(function (p) { return adCard(p); }).join(''); old(r, rec.slice(0, 10));
+      var n = $('#m3-novinky .m3-ad-grid', main); n.innerHTML = nov.slice(0, 10).map(label).map(function (p) { return adCard(p, 'new'); }).join(''); old(n, nov.slice(0, 10));
       carousels(main);
     };
     fill();
@@ -375,13 +381,13 @@
       fill();
     });
     if (akcia) listing(akcia.url, akcia.name).then(function (l) {
-      var el = $('#m3-akcie .m3-products', main); if (el) el.innerHTML = l.slice(0, 10).map(card).join('');
+      var el = $('#m3-akcie .m3-products', main); if (el) { el.innerHTML = l.slice(0, 10).map(card).join(''); old(el, l.slice(0, 10)); }
       var img = $('img[data-cat="' + akcia.url + '"]', main); if (img && l[0]) img.src = l[0].img;
     });
     $$('img[data-cat]', main).forEach(function (img) {
       var u = img.getAttribute('data-cat'); if (/\/znacka\//.test(u)) img.src = A + 'figma-dopper-lifestyle-up.jpg';
     });
-    listing(BRAND_URL.Dopper, 'Dopper').then(function (l) { $('#m3-dopper', main).innerHTML = l.slice(0, 6).map(card).join(''); });
+    listing(BRAND_URL.Dopper, 'Dopper').then(function (l) { var dp = $('#m3-dopper', main); dp.innerHTML = l.slice(0, 6).map(card).join(''); old(dp, l.slice(0, 6)); });
 
     // blog: posledné 4 články zo Shoptetu (/blog/); bez nich stredné bannery úvodu
     getDoc('/blog/').then(function (d) {
