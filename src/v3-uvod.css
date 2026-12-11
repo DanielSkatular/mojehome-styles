@@ -1,0 +1,27 @@
+
+/* =====================================================================
+   v3.5 – úvodná stránka: napojenie pravidiel z prototypu (v3-uvod-proto*.css) na Shoptet
+   Obsah úvodu Shoptetu sa skryje a namiesto neho sa vloží .m3-main (src/v3-uvod.js).
+   ===================================================================== */
+@keyframes heroFloat { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-14px) rotate(-1.5deg); } }
+@keyframes loopOrbit { 0% { translate: 0; } 20% { translate: 46px 18px; } 40% { translate: 38px 70px; } 60% { translate: -10px 84px; } 80% { translate: -38px 40px; } 100% { translate: 0; } }
+
+body.m3-home .m3-main > section { margin: 0; }
+body.m3-home .m3-main > section + section { margin-top: var(--gap-section); }
+body.m3-home .m3-main > section.m3-ad-section:last-child { margin-bottom: 0; }
+.m3-main { display: block; overflow-x: clip; }
+.m3-main p { margin-top: 0; }
+.m3-main ul { margin-top: 0; }
+
+/* pôvodný obsah úvodu Shoptetu skryť (dáta sa z neho čítajú) */
+body.m3-home .overall-wrapper > .content-wrapper { display: none !important; }
+
+/* hlavička nad hero: farba hero, kým je hero pod ňou */
+html body.m3-home #header:not(.m3-solid) { background: var(--hero-bg) !important; border-bottom-color: transparent !important; transition: background-color .9s var(--hero-ease); }
+html body.m3-home #header.m3-solid { transition: background-color .3s; }
+
+/* karty: tlačidlo do košíka bez varianty = odkaz na detail */
+.m3-main .m3-add svg { width: 20px; height: 20px; }
+.m3-main a.m3-add { display: grid; place-items: center; }
+.m3-main .m3-ad-cat:empty { display: none; }
+.m3-main .m3-is-loading { opacity: .5; }
