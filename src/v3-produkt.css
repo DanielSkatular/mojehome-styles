@@ -16,6 +16,7 @@ html body.m3-pd .navigation-bullet { color: var(--muted) !important; }
 
 /* dva stĺpce: galéria a informácie */
 html body.m3-pd .p-detail-inner, html body.m3-pd #product-detail-form { margin: 0 !important; padding: 0 !important; }
+html body.m3-pd main#content { padding: 0 !important; margin: 0 !important; width: auto !important; max-width: none !important; float: none !important; }
 html body.m3-pd .product-top { display: grid !important; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: start; margin: 0 !important; }
 html body.m3-pd .product-top::before, html body.m3-pd .product-top::after { display: none !important; }
 html body.m3-pd .product-top > .col-xs-12:not(.p-image-wrapper):not(.p-info-wrapper) { grid-column: 1 / -1; }
@@ -53,7 +54,7 @@ html body.m3-pd :is(.p-thumbnails-button, .thumbnail-prev, .thumbnail-next) { di
 html body.m3-pd .m-pdp-head { margin: 0 !important; }
 html body.m3-pd .m-pdp-brand { display: inline-block; margin: 0 0 8px !important; font: 700 12px/1.2 var(--font) !important; letter-spacing: .08em !important; text-transform: uppercase !important; color: var(--muted) !important; text-decoration: none !important; }
 html body.m3-pd .m-pdp-brand:hover { color: var(--plum) !important; }
-html body.m3-pd .p-detail h1 { margin: 0 0 10px !important; padding: 0 !important; font: 700 clamp(28px, 3vw, 38px)/1.15 var(--font) !important; letter-spacing: -.01em !important; color: var(--ink) !important; text-align: left !important; text-transform: none !important; }
+html body.m3-pd .p-detail-inner .m-pdp-head h1, html body.m3-pd .p-detail h1 { margin: 0 0 10px !important; padding: 0 !important; font: 700 clamp(28px, 3vw, 38px)/1.15 var(--font) !important; letter-spacing: -.01em !important; color: var(--ink) !important; text-align: left !important; text-transform: none !important; }
 html body.m3-pd .p-detail h1 .product-appendix { display: block; margin-top: 6px; font: 400 16px/1.55 var(--font) !important; color: var(--muted) !important; }
 html body.m3-pd .p-short-description { max-width: none !important; margin: 26px 0 0 !important; padding: 0 !important; font: 400 16px/1.7 var(--font) !important; color: #4a3d44 !important; }
 html body.m3-pd .p-short-description > div { max-width: none !important; margin: 0 !important; }
@@ -186,6 +187,9 @@ html body.m3-pd .browse-p .btn:hover { background: var(--hover-grey) !important;
 /* tablet a mobil */
 @media (max-width: 1080px) {
   html body.m3-pd .products-related { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 991px) {
+  html body.m3-pd .p-detail-inner .m-pdp-head h1, html body.m3-pd .p-detail h1 { font-size: clamp(26px, 5vw, 32px) !important; line-height: 1.15 !important; }
 }
 @media (max-width: 920px) {
   html body.m3-pd .product-top { grid-template-columns: minmax(0, 1fr); gap: 24px; }
