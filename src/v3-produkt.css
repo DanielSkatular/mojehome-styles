@@ -110,7 +110,7 @@ html body.m3-pd .m3-buybox .add-to-cart-button:hover { background: var(--plum-da
 html body.m3-pd .m3-buybox .add-to-cart-button:active { transform: scale(.985); }
 html body.m3-pd .m3-buybox .add-to-cart-button::after { content: none !important; display: none !important; }
 html body.m3-pd .m3-buybox .add-to-cart-button::before {
-  content: ""; width: 22px; height: 22px; flex: none;
+  content: "" !important; display: block !important; width: 22px !important; height: 22px !important; flex: none; position: static !important; margin: 0 !important;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6'/%3E%3Ccircle cx='9.5' cy='20' r='1.2'/%3E%3Ccircle cx='17.5' cy='20' r='1.2'/%3E%3C/svg%3E") center / 22px no-repeat;
 }
 
