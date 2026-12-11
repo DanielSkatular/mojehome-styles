@@ -17,8 +17,8 @@ v2 = (ROOT / "dist/moje-v2.css").read_text(encoding="utf-8")
 tokeny = (ROOT / "src/v3-tokeny.css").read_text(encoding="utf-8")
 zaklad = (ROOT / "src/v3-zaklad.css").read_text(encoding="utf-8")
 # ďalšie vrstvy v poradí (po stránkach); pridávať sem
-VRSTVY_CSS = ["src/v3-hlavicka.css"]
-VRSTVY_JS = ["src/v3-hlavicka.js"]
+VRSTVY_CSS = ["src/v3-hlavicka.css", "src/v3-mega.css"]
+VRSTVY_JS = ["src/v3-hlavicka.js", "src/v3-mega.js"]
 
 HLAVICKA = """/* =====================================================================
    MOJE – nový vzhľad podľa prototypu (fintula/mojehome-web), Shoptet šablóna Classic
