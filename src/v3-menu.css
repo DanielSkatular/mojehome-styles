@@ -5,7 +5,7 @@
    Menu účtu: biela karta 340 px pod ikonou účtu, zaoblená dole 18 px.
    ===================================================================== */
 @media (min-width: 992px) {
-  html body #header .menu-level-1 > li.m3-has-brands > ul.menu-level-2 { display: none !important; }
+  html body #header #navigation .menu-level-1 > li.m3-has-brands > ul.menu-level-2 { display: none !important; }
 }
 #m3-brands, #m3-acc {
   position: absolute; top: 100%; z-index: 45; background: #fff; color: var(--ink);
@@ -28,7 +28,7 @@
 }
 #m3-brands .m3b-list a:hover { border-color: var(--plum); background: var(--hover-grey); }
 #m3-brands .mb-logo { height: 46px; display: flex; align-items: center; }
-#m3-brands .mb-logo img { max-height: 100%; max-width: 140px; width: auto; height: auto; object-fit: contain; object-position: left center; filter: brightness(0); opacity: .78; }
+#m3-brands .mb-logo img { max-height: 100%; max-width: 140px; width: auto; height: auto; object-fit: contain; object-position: left center; filter: grayscale(1) contrast(8); mix-blend-mode: multiply; opacity: .85; } /* logá zo Shoptetu sú PNG s pozadím – brightness(0) z prototypu by ich začiernilo */
 #m3-brands .mb-logo b { font: 900 22px/1.55 var(--font); color: rgba(36, 24, 32, .78); letter-spacing: -.01em; }
 #m3-brands .m3b-list small { display: block; font: 400 13.5px/1.4 var(--font); color: var(--muted); }
 #m3-brands .m3m-promo { position: relative; display: block; width: 320px; min-height: 260px; height: 260px; border-radius: 18px; overflow: hidden; color: #fff; background: var(--sky); }

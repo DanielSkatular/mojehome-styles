@@ -47,7 +47,7 @@
       var img = a.querySelector('img');
       var name = a.textContent.replace(/\s+/g, ' ').trim().replace(/^(.+)\1$/, '$1');
       return { name: name, key: name.toLowerCase(), href: a.getAttribute('href'), logo: img ? img.getAttribute('src') : '' };
-    });
+    }).filter(function (b) { return !/\/znacka\/?$/.test(b.href); });
     if (!list.length) return;
     list.sort(function (a, b) {
       var ia = PORADIE.indexOf(a.key), ib = PORADIE.indexOf(b.key);

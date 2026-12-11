@@ -52,7 +52,7 @@
       var name = (a.getAttribute('title') || a.textContent).replace(/\s+/g, ' ').trim();
       name = name.replace(/^(.+)\1$/, '$1');
       return { name: name, href: a.getAttribute('href'), logo: img ? img.getAttribute('src') : '' };
-    });
+    }).filter(function (b) { return !/\/znacka\/?$/.test(b.href); });
 
     var h = '<div class="m3m-in"><ul class="m3m-cats">';
     cats.forEach(function (c, i) {

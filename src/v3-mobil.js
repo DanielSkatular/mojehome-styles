@@ -33,7 +33,7 @@
     d.brands = [].map.call(document.querySelectorAll('#navigation li.nav-manufacturers ul > li > a'), function (a) {
       var img = a.querySelector('img');
       return { name: txt(a).replace(/^(.+)\1$/, '$1'), href: a.getAttribute('href'), logo: img ? img.getAttribute('src') : '' };
-    });
+    }).filter(function (b) { return !/\/znacka\/?$/.test(b.href); });
     return d;
   }
 
