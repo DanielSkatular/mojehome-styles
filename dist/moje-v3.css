@@ -2427,8 +2427,8 @@ html body #header .navigation-buttons .btn.cart-count i {
    Panel stavia JS z menu Shoptetu (#m3-mega); pôvodné podmenu Kompletná ponuka je skryté.
    ===================================================================== */
 @media (min-width: 992px) {
-  html body #header .menu-level-1 > li.m3-has-mega > ul.menu-level-2,
-  html body #header .menu-level-1 > li.m3-has-mega > div > ul.menu-level-2 { display: none !important; }
+  html body #header #navigation .menu-level-1 > li.m3-has-mega > ul.menu-level-2,
+  html body #header #navigation .menu-level-1 > li.m3-has-mega > div > ul.menu-level-2 { display: none !important; }
 }
 #m3-mega {
   position: absolute; left: 0; right: 0; top: 100%; z-index: 45;
@@ -2480,7 +2480,7 @@ html body #header .navigation-buttons .btn.cart-count i {
 }
 #m3-mega .m3m-brands a.has-logo { padding: 6px 14px; background: #fff; }
 #m3-mega .m3m-brands a:hover { background: var(--hover-grey); }
-#m3-mega .m3m-brands img { height: 22px; width: auto; max-width: 82.5px; object-fit: contain; filter: grayscale(1) brightness(.45); }
+#m3-mega .m3m-brands img { height: 22px; width: auto; max-width: 82.5px; object-fit: contain; filter: grayscale(1) contrast(8); mix-blend-mode: multiply; opacity: .85; }
 /* vpravo: propagačná dlaždica */
 #m3-mega .m3m-promo { position: relative; display: block; width: 300px; height: 300px; border-radius: 18px; overflow: hidden; color: #fff; background: var(--lilac); }
 #m3-mega .m3m-promo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
@@ -2493,3 +2493,166 @@ html body #header .navigation-buttons .btn.cart-count i {
 #m3-mega .m3m-promo b { font: 700 26px/1.05 var(--font-display); }
 #m3-mega .m3m-promo em { font: 700 14px/1.55 var(--font); font-style: normal; }
 @media (max-width: 991px) { #m3-mega { display: none !important; } }
+
+/* =====================================================================
+   v3.3 – menu Značky (#mega-brands v prototype) a menu účtu (#mega-account)
+   Panel Značky: dlaždice s logom a krátkym popisom (4 v rade) + dlaždica „Značka mesiaca“.
+   Menu účtu: biela karta 340 px pod ikonou účtu, zaoblená dole 18 px.
+   ===================================================================== */
+@media (min-width: 992px) {
+  html body #header #navigation .menu-level-1 > li.m3-has-brands > ul.menu-level-2 { display: none !important; }
+}
+#m3-brands, #m3-acc {
+  position: absolute; top: 100%; z-index: 45; background: #fff; color: var(--ink);
+  box-shadow: 0 24px 48px rgba(36, 24, 32, .12); font-family: var(--font); text-align: left;
+}
+#m3-brands[hidden], #m3-acc[hidden] { display: none !important; }
+#m3-brands *, #m3-acc * { box-sizing: border-box; }
+#m3-brands ul, #m3-acc ul { list-style: none; margin: 0; padding: 0; }
+#m3-brands a, #m3-acc a { text-decoration: none !important; }
+#m3-brands { left: 0; right: 0; border-top: 1px solid var(--line); }
+#m3-brands .m3b-in {
+  display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; align-items: start;
+  max-width: var(--wrap); margin: 0 auto; padding: 28px 24px 32px;
+}
+#m3-brands .m3m-h { margin: 4px 0 12px; font: 700 12px/1.55 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+#m3-brands .m3b-list ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+#m3-brands .m3b-list a {
+  display: grid; gap: 10px; align-content: start; height: 100%; padding: 18px 16px 16px;
+  border: 1px solid var(--line); border-radius: 14px; color: var(--ink); transition: border-color .2s, background .2s;
+}
+#m3-brands .m3b-list a:hover { border-color: var(--plum); background: var(--hover-grey); }
+#m3-brands .mb-logo { height: 46px; display: flex; align-items: center; }
+#m3-brands .mb-logo img { max-height: 100%; max-width: 140px; width: auto; height: auto; object-fit: contain; object-position: left center; filter: grayscale(1) contrast(8); mix-blend-mode: multiply; opacity: .85; } /* logá zo Shoptetu sú PNG s pozadím – brightness(0) z prototypu by ich začiernilo */
+#m3-brands .mb-logo b { font: 900 22px/1.55 var(--font); color: rgba(36, 24, 32, .78); letter-spacing: -.01em; }
+#m3-brands .m3b-list small { display: block; font: 400 13.5px/1.4 var(--font); color: var(--muted); }
+#m3-brands .m3m-promo { position: relative; display: block; width: 320px; min-height: 260px; height: 260px; border-radius: 18px; overflow: hidden; color: #fff; background: var(--sky); }
+#m3-brands .m3m-promo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+#m3-brands .m3m-promo:hover img { transform: scale(1.04); }
+#m3-brands .m3m-promo span {
+  position: absolute; left: 0; right: 0; bottom: 0; display: grid; gap: 6px; padding: 60px 20px 20px;
+  background: linear-gradient(180deg, rgba(36, 24, 32, 0), rgba(36, 24, 32, .72));
+}
+#m3-brands .m3m-promo small { font: 700 12px/1.55 var(--font); letter-spacing: .08em; text-transform: uppercase; }
+#m3-brands .m3m-promo b { font: 700 26px/1.05 var(--font-display); }
+#m3-brands .m3m-promo em { font: 700 14px/1.55 var(--font); font-style: normal; }
+
+/* menu účtu */
+#m3-acc { right: max(24px, calc((100% - var(--wrap)) / 2 + 24px)); width: 340px; border: 1px solid var(--line); border-radius: 0 0 18px 18px; }
+#m3-acc .acc-in { display: grid; gap: 10px; padding: 24px; }
+#m3-acc .acc-h { margin: 0; font: 900 20px/1.55 var(--font); color: var(--ink); }
+#m3-acc .acc-p { margin: 0 0 6px; font: 400 14.5px/1.5 var(--font); color: var(--muted); }
+#m3-acc .acc-btn {
+  display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 52px; padding: 0 26px;
+  border-radius: 999px; background: var(--plum); color: #fff !important; font: 700 16px/1.55 var(--font); transition: background .2s;
+}
+#m3-acc .acc-btn:hover { background: var(--plum-dark); }
+#m3-acc .acc-reg { margin: 2px 0 6px; text-align: center; font: 400 14.5px/1.55 var(--font); color: var(--muted); }
+#m3-acc .acc-reg a { color: var(--plum); font-weight: 700; }
+#m3-acc .acc-links { display: grid; padding-top: 10px; border-top: 1px solid var(--line); }
+#m3-acc .acc-links a { display: flex; align-items: center; min-height: 40px; font: 600 15px/1.55 var(--font); color: var(--ink); }
+#m3-acc .acc-links a:hover { color: var(--plum); }
+html body #header .m3-acc.is-open { color: var(--plum) !important; }
+html body #header .m3-acc .m3-chev svg { transition: transform .2s; }
+html body #header .m3-acc.is-open .m3-chev svg { transform: rotate(180deg); }
+@media (max-width: 991px) { #m3-brands, #m3-acc { display: none !important; } }
+
+/* =====================================================================
+   v3.3 – mobilná hlavička a menu podľa prototypu (do 991 px)
+   Hlavička 68 px: logo 50 px vľavo; vpravo účet, lupa, košík, menu (☰).
+   Lupa otvorí pole vyhľadávania pod hlavičkou. Menu je panel sprava (#m3-menu)
+   s vysúvacími úrovňami: Produkty › kategória › podkategórie, Značky, Môj účet.
+   Shoptetova mobilná lišta (.top-navigation-bar) a jeho bočné menu sú skryté.
+   ===================================================================== */
+.m3-mob, html body #header .m3-mob { display: none !important; }
+@media (max-width: 991px) {
+  html body .top-navigation-bar { display: none !important; }
+  html body #header {
+    position: sticky !important; top: 0 !important; z-index: 40; transform: none !important;
+    background: rgba(255, 255, 255, .96) !important; border: 0 !important; border-bottom: 1px solid var(--line) !important;
+  }
+  html.scrolled-down body #header { transform: none !important; }
+  html body #header .navigation-wrapper {
+    display: flex !important; flex-wrap: wrap; align-items: center !important; justify-content: space-between; column-gap: 12px;
+    min-height: 68px; height: auto !important; max-width: none !important; width: 100% !important; margin: 0 !important; padding: 0 16px !important;
+    background: transparent !important;
+  }
+  html body #header .header-top { display: contents !important; }
+  html body #header .site-name-wrapper { order: 1; flex: none !important; width: auto !important; margin: 0 !important; padding: 0 !important; }
+  html body #header .site-name, html body #header .site-name a { display: block; line-height: 0; margin: 0 !important; padding: 0 !important; }
+  html body #header .site-name img { width: 50px !important; height: 50px !important; max-height: none !important; object-fit: contain; transform: none !important; }
+  html body #header nav#navigation, html body #header .menu-helper { display: none !important; }
+  html body #header .navigation-buttons {
+    order: 2; display: flex !important; align-items: center; gap: 14px !important; height: 68px;
+    width: auto !important; margin: 0 0 0 auto !important; padding: 0 !important; flex: none !important; position: static !important;
+  }
+  html body #header .m3-ico.m3-mob { display: inline-flex !important; }
+  html body #header .m3-ico, html body #header .navigation-buttons .btn.cart-count { height: 44px !important; }
+  html body #header .m3-burger { width: 40px !important; padding: 1px 6px !important; }
+  /* pole vyhľadávania pod hlavičkou po ťuknutí na lupu */
+  html body #header .search { display: none !important; }
+  html body #header.m3-search-open .search { display: block !important; order: 3; flex: 0 0 100% !important; width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 0 12px !important; }
+  html body #header.m3-search-open .m3-stoggle { color: var(--plum) !important; }
+  html body .top-info-bar { padding: 0 16px !important; }
+  /* Shoptet na mobile posúva obsah pod svoju pevnú lištu a logo/košík do nej (absolute, záporné top/right) */
+  html body .overall-wrapper { padding-top: 0 !important; }
+  html body #header .site-name { position: static !important; top: auto !important; left: auto !important; transform: none !important; }
+  html body #header .navigation-buttons .btn.cart-count, html body #header .m3-ico { top: 0 !important; left: auto !important; right: auto !important; }
+  html body #header .navigation-wrapper::before, html body #header .navigation-wrapper::after,
+  html body #header .header-top::before, html body #header .header-top::after { display: none !important; content: none !important; }
+}
+
+/* bočné menu */
+#m3-menu-bg { position: fixed; inset: 0; z-index: 1080; background: rgba(36, 24, 32, .4); opacity: 0; pointer-events: none; transition: opacity .25s; }
+#m3-menu-bg.is-open { opacity: 1; pointer-events: auto; }
+#m3-menu {
+  position: fixed; top: 0; bottom: 0; right: 0; z-index: 1090; width: min(420px, 92vw); display: flex; flex-direction: column;
+  background: #fff; color: var(--ink); font-family: var(--font); text-align: left;
+  transform: translateX(100%); transition: transform .3s cubic-bezier(.2, .8, .2, 1); visibility: hidden;
+}
+#m3-menu.is-open { transform: none; visibility: visible; }
+#m3-menu * { box-sizing: border-box; }
+#m3-menu a { text-decoration: none !important; color: inherit; }
+#m3-menu ul { list-style: none; margin: 0; padding: 0; }
+#m3-menu button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+#m3-menu .m3d-head { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+#m3-menu .m3d-head img { width: 46px; height: 46px; object-fit: contain; display: block; }
+#m3-menu .m3d-close { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; }
+#m3-menu .m3d-close:hover { background: var(--hover-grey); }
+#m3-menu .m3d-body { flex: 1; overflow: auto; padding: 8px 20px; }
+#m3-menu .mp { display: none; }
+#m3-menu .mp.is-on { display: block; animation: m3mpIn .28s cubic-bezier(.2, .8, .2, 1); }
+@keyframes m3mpIn { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { #m3-menu .mp.is-on { animation: none; } #m3-menu, #m3-menu-bg { transition: none; } }
+#m3-menu .mp-back { display: inline-flex; align-items: center; gap: 4px; min-height: 48px; padding: 0 4px; margin-top: 4px; font-weight: 700; font-size: 15px; color: var(--ink); }
+#m3-menu .mp-back svg { width: 18px; height: 18px; transform: rotate(180deg); }
+#m3-menu .mp-title { margin: 2px 4px 8px; font: 900 24px/1.3 var(--font); color: var(--ink); }
+#m3-menu .mp-list a {
+  display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 4px;
+  border-bottom: 1px solid var(--line); font: 700 18px/1.3 var(--font); color: var(--ink);
+}
+#m3-menu .mp-list a svg { width: 20px; height: 20px; color: var(--muted); flex: none; }
+#m3-menu .mp-list a.mp-all { color: var(--plum); font-size: 16px; }
+#m3-menu .mp-list a.mp-sale { margin: 12px 0 0; padding-left: 12px; border-bottom: 0; border-radius: 10px; background: #e4eeff; color: var(--blue-ink); }
+#m3-menu .mp-small { display: grid; gap: 2px; margin: 18px 0 0; padding: 0 4px; }
+#m3-menu .mp-small a { display: flex; align-items: center; min-height: 40px; font: 600 15px/1.3 var(--font); color: var(--muted); }
+#m3-menu .mp-promo { position: relative; display: block; margin: 18px 0 20px; min-height: 200px; border-radius: 18px; overflow: hidden; color: #fff; background: var(--lilac); }
+#m3-menu .mp-promo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#m3-menu .mp-promo span { position: absolute; left: 0; right: 0; bottom: 0; display: grid; gap: 6px; padding: 60px 20px 20px; background: linear-gradient(180deg, rgba(36, 24, 32, 0), rgba(36, 24, 32, .72)); }
+#m3-menu .mp-promo small { font: 700 12px/1.55 var(--font); letter-spacing: .08em; text-transform: uppercase; }
+#m3-menu .mp-promo b { font: 700 22px/1.05 var(--font-display); }
+#m3-menu .mp-promo em { font: 700 14px/1.55 var(--font); font-style: normal; }
+#m3-menu .mp-brands { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 6px 0 20px; }
+#m3-menu .mp-brands a { display: flex; align-items: center; justify-content: center; height: 84px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; }
+#m3-menu .mp-brands img { max-width: 100%; max-height: 40px; object-fit: contain; filter: grayscale(1) contrast(8); mix-blend-mode: multiply; opacity: .85; }
+#m3-menu .mp-brands b { font: 900 18px/1.3 var(--font); color: rgba(36, 24, 32, .78); }
+#m3-menu .acc-in { display: grid; gap: 10px; padding: 4px 4px 20px; }
+#m3-menu .acc-h { margin: 0; font: 900 20px/1.55 var(--font); }
+#m3-menu .acc-p { margin: 0 0 6px; font: 400 14.5px/1.5 var(--font); color: var(--muted); }
+#m3-menu .acc-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 20px; border-radius: 999px; background: var(--plum); color: #fff !important; font: 700 16px/1.3 var(--font); }
+#m3-menu .acc-reg { margin: 2px 0 6px; text-align: center; font: 400 14.5px/1.55 var(--font); color: var(--muted); }
+#m3-menu .acc-reg a { color: var(--plum); font-weight: 700; }
+#m3-menu .acc-links { display: grid; padding-top: 10px; border-top: 1px solid var(--line); }
+#m3-menu .acc-links a { display: flex; align-items: center; min-height: 48px; font: 600 16px/1.3 var(--font); color: var(--ink); }
+html.m3-menu-open, html.m3-menu-open body { overflow: hidden; }
+@media (min-width: 992px) { #m3-menu, #m3-menu-bg { display: none !important; } }
