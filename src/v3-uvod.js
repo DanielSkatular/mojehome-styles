@@ -78,6 +78,7 @@
       var h = $('h1', d), app = h && $('.product-appendix', h), crumbs = $$('.breadcrumbs a, #navigation-in .breadcrumbs a, .breadcrumbs-wrapper a', d);
       var old = num(txt($('.p-final-price-wrapper .price-standard, .price-standard', d))), price = offer ? num(offer.getAttribute('data-micro-price')) : null;
       var img = $('.p-image img, .p-main-image img', d);
+      var cc = crumbs.filter(function (x, k) { return k > 0 && !/\/e-shop\/$/.test(x.getAttribute('href') || ''); })[0];
       var nameT = txt(h), variant = app ? txt(app) : '';
       if (variant && nameT.slice(-variant.length) === variant) nameT = nameT.slice(0, -variant.length).trim();
       return {
@@ -85,7 +86,7 @@
         name: nameT, variant: variant, img: img ? img.getAttribute('src') : '', price: price,
         old: old && price && old > price ? old : null, isNew: !!$('.p-detail .flag-new, .p-image-wrapper .flag-new', d),
         isAction: !!$('.p-image-wrapper .flag-action', d), stock: txt($('.availability-label, .availability-value', d)),
-        priceId: pid ? pid.value : null, cat: crumbs[1] ? txt(crumbs[1]) : null, catUrl: crumbs[1] ? crumbs[1].getAttribute('href') : null
+        priceId: pid ? pid.value : null, cat: cc ? txt(cc) : null, catUrl: cc ? cc.getAttribute('href') : null
       };
     };
     return getDoc(path).then(function (d) {
@@ -272,6 +273,10 @@
   ];
 
   /* ---------- zostavenie stránky ---------- */
+  function post(b) {
+    var d = b.d.length > 120 ? b.d.slice(0, 117).replace(/\s+\S*$/, '') + '…' : b.d;
+    return '<a class="m3-post" href="' + esc(b.url) + '"><div class="m3-post-img"><img src="' + esc(b.img) + '" alt="" loading="lazy"></div><span class="m3-eyebrow">Blog</span><h3>' + esc(b.t) + '</h3>' + (d ? '<p>' + esc(d) + '</p>' : '') + '<span class="m3-link-arrow">Čítať viac →</span></a>';
+  }
   function navCats() {
     return $$('#navigation .menu-level-1 > li:not(.ext) > a').map(function (a) { return { name: txt(a), url: a.getAttribute('href') }; })
       .filter(function (c) { return c.name; });
@@ -332,9 +337,9 @@
       '<a class="m3-btn m3-btn--primary" href="' + BRAND_URL.Dopper + '">Celá ponuka Dopper <span aria-hidden="true">→</span></a><img class="m3-brand-photo" src="' + A + 'figma-dopper-lifestyle-up.jpg" alt="Dopper fľaša v ruke" loading="lazy"></div>' +
       '<div class="m3-products m3-products--3" id="m3-dopper"></div></div></div></section>' +
       '<section class="m3-ad-section" id="m3-novinky">' + deco('m3-ad-deco m3-ad-deco--slash', 'zigzag') + '<div class="m3-wrap"><h2 class="m3-ad-title">Novinky</h2><div class="m3-ad-grid" data-carousel></div></div></section>' +
-      (blog.length ? '<section class="m3-section"><div class="m3-wrap"><div class="m3-section-head"><div><h2 class="m3-h-section">Tipy, príbehy a inšpirácie</h2></div><a class="m3-link-arrow" href="/blog/">Celý blog ' + I.arrow + '</a></div><div class="m3-posts">' +
-        blog.map(function (b) { return '<a class="m3-post" href="' + esc(b.url) + '"><div class="m3-post-img"><img src="' + esc(b.img) + '" alt="" loading="lazy"></div><span class="m3-eyebrow">Blog</span><h3>' + esc(b.t) + '</h3>' + (b.d ? '<p>' + esc(b.d) + '</p>' : '') + '<span class="m3-link-arrow">Čítať viac →</span></a>'; }).join('') +
-        '</div></div></section>' : '');
+      ('<section class="m3-section"><div class="m3-wrap"><div class="m3-section-head"><div><h2 class="m3-h-section">Tipy, príbehy a inšpirácie</h2></div><a class="m3-link-arrow" href="/blog/">Celý blog ' + I.arrow + '</a></div><div class="m3-posts">' +
+        blog.map(post).join('') +
+        '</div></div></section>');
 
     var main = document.createElement('main'); main.className = 'm3-main'; main.innerHTML = h;
     host.parentNode.insertBefore(main, host);
@@ -354,9 +359,9 @@
     };
     fill();
     // kategórie produktov kariet a obrázky dlaždíc kategórií (1. strana zoznamu každej kategórie)
-    Promise.all(mainCats.map(function (c) {
+    Promise.all(mainCats.concat([{ name: '', url: '/e-shop/' }]).map(function (c) {
       return listing(c.url, c.name).then(function (list) {
-        list.forEach(function (p) { if (!catOf[p.url]) catOf[p.url] = c; });
+        if (c.name) list.forEach(function (p) { if (!catOf[p.url]) catOf[p.url] = c; });
         var img = $('img[data-cat="' + c.url + '"]', main); if (img && list[0]) img.src = list[0].img;
         return list;
       });
@@ -368,12 +373,24 @@
       ['#m3-odporucame', '#m3-novinky'].forEach(function (s) { var g = $(s + ' [data-carousel]', main), w = g && g.closest('.m3-carousel'); if (w) { w.parentNode.insertBefore(g, w); w.parentNode.removeChild(w); g.removeAttribute('data-ready'); g.style.transform = ''; } });
       fill();
     });
-    if (akcia) listing(akcia.url, akcia.name).then(function (l) { var el = $('#m3-akcie .m3-products', main); if (el) el.innerHTML = l.slice(0, 10).map(card).join(''); });
+    if (akcia) listing(akcia.url, akcia.name).then(function (l) {
+      var el = $('#m3-akcie .m3-products', main); if (el) el.innerHTML = l.slice(0, 10).map(card).join('');
+      var img = $('img[data-cat="' + akcia.url + '"]', main); if (img && l[0]) img.src = l[0].img;
+    });
     $$('img[data-cat]', main).forEach(function (img) {
       var u = img.getAttribute('data-cat'); if (/\/znacka\//.test(u)) img.src = A + 'figma-dopper-lifestyle-up.jpg';
     });
     listing(BRAND_URL.Dopper, 'Dopper').then(function (l) { $('#m3-dopper', main).innerHTML = l.slice(0, 6).map(card).join(''); });
 
+    // blog: posledné 4 články zo Shoptetu (/blog/); bez nich stredné bannery úvodu
+    getDoc('/blog/').then(function (d) {
+      var posts = $$('.news-item', d).slice(0, 4).map(function (it) {
+        var a = $('a.title', it), img = $('.image img', it);
+        return a ? { url: a.getAttribute('href'), img: img ? img.getAttribute('src') : '', t: txt(a), d: txt($('.description', it)) } : null;
+      }).filter(Boolean);
+      var box = $('.m3-posts', main); if (!posts.length || !box) return;
+      box.innerHTML = posts.map(post).join('');
+    });
     rituals(main);
     hero(main);
     headerOnHero();

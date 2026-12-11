@@ -10,8 +10,7 @@ body.m3-home .m3-main > section { margin: 0; }
 body.m3-home .m3-main > section + section { margin-top: var(--gap-section); }
 body.m3-home .m3-main > section.m3-ad-section:last-child { margin-bottom: 0; }
 .m3-main { display: block; overflow-x: clip; }
-.m3-main p { margin-top: 0; }
-.m3-main ul { margin-top: 0; }
+:where(.m3-main) :where(p, ul) { margin-top: 0; }
 
 /* pôvodný obsah úvodu Shoptetu skryť (dáta sa z neho čítajú) */
 body.m3-home .overall-wrapper > .content-wrapper { display: none !important; }
@@ -19,9 +18,16 @@ body.m3-home .overall-wrapper > .content-wrapper { display: none !important; }
 /* hlavička nad hero: farba hero, kým je hero pod ňou */
 html body.m3-home #header:not(.m3-solid) { background: var(--hero-bg) !important; border-bottom-color: transparent !important; transition: background-color .9s var(--hero-ease); }
 html body.m3-home #header.m3-solid { transition: background-color .3s; }
+html body.m3-home #header:not(.m3-solid) .navigation-wrapper { background: transparent !important; }
+html body.m3-home #header { margin-bottom: 0 !important; }
 
 /* karty: tlačidlo do košíka bez varianty = odkaz na detail */
 .m3-main .m3-add svg { width: 20px; height: 20px; }
 .m3-main a.m3-add { display: grid; place-items: center; }
 .m3-main .m3-ad-cat:empty { display: none; }
 .m3-main .m3-is-loading { opacity: .5; }
+
+/* nadpisy: Shoptet má vlastné písmo a váhu nadpisov – v .m3-main platí typografia prototypu */
+html body .m3-main :is(h1, h2, h3, h4) { font-family: var(--font); font-weight: 700; letter-spacing: -.01em; text-transform: none; }
+html body .m3-main .m3-display { font-family: var(--font-display); letter-spacing: 0; line-height: 1.02; }
+html body .m3-main :is(h1, h2, h3, h4):not(.m3-display) { line-height: 1.15; }

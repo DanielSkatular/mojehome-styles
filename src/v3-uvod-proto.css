@@ -6,11 +6,11 @@
    ===================================================================== */
 html:root { --shadow-lift: 0 2px 4px rgba(36, 24, 32, .05), 0 16px 36px rgba(36, 24, 32, .10); --r: 18px; --lilac-50: #f2eefd; --r-lg: 28px; --sky-50: #edf3fe; --hero-bg: #c4b4f1; --hero-ease: cubic-bezier(.65, 0, .25, 1); --hero-loop: #f6b6d3; --pink-50: #fdf0f6; --lilac: #c4b4f1; --pink: #f6b6d3; --plum-50: #f9edf2; --ctrl-line: var(--ink); --sky: #a3c3f5; }
 .m3-main { font-family: var(--font); font-size: 16px; line-height: 1.55; color: var(--ink); -webkit-font-smoothing: antialiased; }
-.m3-main *, .m3-main ::before, .m3-main ::after { box-sizing: border-box; }
-.m3-main img { max-width: 100%; display: block; }
-.m3-main a { color: inherit; text-decoration: none; }
-.m3-main button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
-.m3-main :is(h1, h2, h3, h4) { margin: 0; font-weight: 700; line-height: 1.15; letter-spacing: -.01em; }
+:where(.m3-main) *, :where(.m3-main) ::before, :where(.m3-main) ::after { box-sizing: border-box; }
+:where(.m3-main) img { max-width: 100%; display: block; }
+:where(.m3-main) a { color: inherit; text-decoration: none; }
+:where(.m3-main) button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+:where(.m3-main) :where(h1, h2, h3, h4) { margin: 0; font-weight: 700; line-height: 1.15; letter-spacing: -.01em; }
 @keyframes m3-heroFill { 100% { transform: scaleX(1); } }
 .m3-wrap { max-width: var(--wrap); margin: 0px auto; padding: 0px 24px; }
 @media (max-width: 640px) { .m3-wrap { padding: 0px 16px; } }
