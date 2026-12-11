@@ -3699,7 +3699,8 @@ html body.m3-pd .p-image-wrapper { position: sticky; top: 104px; }
 html body.m3-pd .p-detail-inner-header { margin: 0 !important; padding: 0 !important; }
 
 /* galéria */
-html body.m3-pd .p-image {
+html body.m3-pd .p-image-wrapper .p-image img { border-radius: 0 !important; }
+html body.m3-pd .p-image-wrapper .p-image, html body.m3-pd .p-image {
   position: relative; aspect-ratio: 1; width: 100% !important; height: auto !important; max-width: none !important; margin: 0 !important; padding: 28px !important;
   display: grid !important; place-items: center; background: #fff !important; border: 1px solid var(--line) !important; border-radius: var(--r-lg) !important; box-shadow: none !important; overflow: hidden;
 }
