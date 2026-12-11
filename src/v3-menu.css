@@ -1,0 +1,63 @@
+
+/* =====================================================================
+   v3.3 – menu Značky (#mega-brands v prototype) a menu účtu (#mega-account)
+   Panel Značky: dlaždice s logom a krátkym popisom (4 v rade) + dlaždica „Značka mesiaca“.
+   Menu účtu: biela karta 340 px pod ikonou účtu, zaoblená dole 18 px.
+   ===================================================================== */
+@media (min-width: 992px) {
+  html body #header .menu-level-1 > li.m3-has-brands > ul.menu-level-2 { display: none !important; }
+}
+#m3-brands, #m3-acc {
+  position: absolute; top: 100%; z-index: 45; background: #fff; color: var(--ink);
+  box-shadow: 0 24px 48px rgba(36, 24, 32, .12); font-family: var(--font); text-align: left;
+}
+#m3-brands[hidden], #m3-acc[hidden] { display: none !important; }
+#m3-brands *, #m3-acc * { box-sizing: border-box; }
+#m3-brands ul, #m3-acc ul { list-style: none; margin: 0; padding: 0; }
+#m3-brands a, #m3-acc a { text-decoration: none !important; }
+#m3-brands { left: 0; right: 0; border-top: 1px solid var(--line); }
+#m3-brands .m3b-in {
+  display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; align-items: start;
+  max-width: var(--wrap); margin: 0 auto; padding: 28px 24px 32px;
+}
+#m3-brands .m3m-h { margin: 4px 0 12px; font: 700 12px/1.55 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+#m3-brands .m3b-list ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+#m3-brands .m3b-list a {
+  display: grid; gap: 10px; align-content: start; height: 100%; padding: 18px 16px 16px;
+  border: 1px solid var(--line); border-radius: 14px; color: var(--ink); transition: border-color .2s, background .2s;
+}
+#m3-brands .m3b-list a:hover { border-color: var(--plum); background: var(--hover-grey); }
+#m3-brands .mb-logo { height: 46px; display: flex; align-items: center; }
+#m3-brands .mb-logo img { max-height: 100%; max-width: 140px; width: auto; height: auto; object-fit: contain; object-position: left center; filter: brightness(0); opacity: .78; }
+#m3-brands .mb-logo b { font: 900 22px/1.55 var(--font); color: rgba(36, 24, 32, .78); letter-spacing: -.01em; }
+#m3-brands .m3b-list small { display: block; font: 400 13.5px/1.4 var(--font); color: var(--muted); }
+#m3-brands .m3m-promo { position: relative; display: block; width: 320px; min-height: 260px; height: 260px; border-radius: 18px; overflow: hidden; color: #fff; background: var(--sky); }
+#m3-brands .m3m-promo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+#m3-brands .m3m-promo:hover img { transform: scale(1.04); }
+#m3-brands .m3m-promo span {
+  position: absolute; left: 0; right: 0; bottom: 0; display: grid; gap: 6px; padding: 60px 20px 20px;
+  background: linear-gradient(180deg, rgba(36, 24, 32, 0), rgba(36, 24, 32, .72));
+}
+#m3-brands .m3m-promo small { font: 700 12px/1.55 var(--font); letter-spacing: .08em; text-transform: uppercase; }
+#m3-brands .m3m-promo b { font: 700 26px/1.05 var(--font-display); }
+#m3-brands .m3m-promo em { font: 700 14px/1.55 var(--font); font-style: normal; }
+
+/* menu účtu */
+#m3-acc { right: max(24px, calc((100% - var(--wrap)) / 2 + 24px)); width: 340px; border: 1px solid var(--line); border-radius: 0 0 18px 18px; }
+#m3-acc .acc-in { display: grid; gap: 10px; padding: 24px; }
+#m3-acc .acc-h { margin: 0; font: 900 20px/1.55 var(--font); color: var(--ink); }
+#m3-acc .acc-p { margin: 0 0 6px; font: 400 14.5px/1.5 var(--font); color: var(--muted); }
+#m3-acc .acc-btn {
+  display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 52px; padding: 0 26px;
+  border-radius: 999px; background: var(--plum); color: #fff !important; font: 700 16px/1.55 var(--font); transition: background .2s;
+}
+#m3-acc .acc-btn:hover { background: var(--plum-dark); }
+#m3-acc .acc-reg { margin: 2px 0 6px; text-align: center; font: 400 14.5px/1.55 var(--font); color: var(--muted); }
+#m3-acc .acc-reg a { color: var(--plum); font-weight: 700; }
+#m3-acc .acc-links { display: grid; padding-top: 10px; border-top: 1px solid var(--line); }
+#m3-acc .acc-links a { display: flex; align-items: center; min-height: 40px; font: 600 15px/1.55 var(--font); color: var(--ink); }
+#m3-acc .acc-links a:hover { color: var(--plum); }
+html body #header .m3-acc.is-open { color: var(--plum) !important; }
+html body #header .m3-acc .m3-chev svg { transition: transform .2s; }
+html body #header .m3-acc.is-open .m3-chev svg { transform: rotate(180deg); }
+@media (max-width: 991px) { #m3-brands, #m3-acc { display: none !important; } }
