@@ -1349,7 +1349,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  if (!document.body.classList.contains('in-index')) return;
+  // trieda in-index sa číta až v build(): Záhlavie Shoptetu beží skôr, než má <body> svoje triedy
   var A = 'https://cdn.jsdelivr.net/gh/DanielSkatular/mojehome-styles@1cc2d9a2fad7b45fc2144d8372ea98b8f80d5955/assets/p-';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
@@ -1634,6 +1634,7 @@
       '<div class="m3-wrap m3-hero-values"><div class="m3-values m3-values--hero">' + vals.map(function (v) { return '<span>' + I.check + v + '</span>'; }).join('') + '</div></div></section>';
   }
   function build() {
+    if (!document.body.classList.contains('in-index')) return;
     var host = $('.overall-wrapper > .content-wrapper'); if (!host || $('.m3-main')) return;
     var cats = navCats();
     var akcia = cats.filter(function (c) { return /akci|výpred|zľav/i.test(c.name); })[0];
