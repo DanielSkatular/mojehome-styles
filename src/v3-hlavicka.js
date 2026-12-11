@@ -1,0 +1,68 @@
+
+/* =====================================================================
+   v3.1 – horná lišta a hlavička podľa prototypu (fintula/mojehome-web)
+   Texty hornej lišty ostávajú v administrácii Shoptetu (.top-info-bar);
+   skript len odstráni emoji, doplní ikony prototypu a odkazy na stránky, ktoré existujú.
+   ===================================================================== */
+(function () {
+  'use strict';
+  var SVG = {
+    truck: '<svg class="m3-ti-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h4l4 4v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>',
+    back: '<svg class="m3-ti-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5"/><path d="M4 4v4.5h4.5"/></svg>',
+    eu: '<svg class="m3-ti-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="20" cy="12" r="1.25"/><circle cx="18.93" cy="16" r="1.25"/><circle cx="16" cy="18.93" r="1.25"/><circle cx="12" cy="20" r="1.25"/><circle cx="8" cy="18.93" r="1.25"/><circle cx="5.07" cy="16" r="1.25"/><circle cx="4" cy="12" r="1.25"/><circle cx="5.07" cy="8" r="1.25"/><circle cx="8" cy="5.07" r="1.25"/><circle cx="12" cy="4" r="1.25"/><circle cx="16" cy="5.07" r="1.25"/><circle cx="18.93" cy="8" r="1.25"/></svg>',
+    check: '<svg class="m3-ti-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>',
+    user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+    chev: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+    cart: '<svg class="m3-ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6"/><circle cx="9.5" cy="20" r="1.2"/><circle cx="17.5" cy="20" r="1.2"/></svg>'
+  };
+
+  function findHref(re) {
+    var links = document.querySelectorAll('footer a[href], .top-navigation-bar a[href], #footer a[href]');
+    for (var i = 0; i < links.length; i++) if (re.test(links[i].textContent)) return links[i].getAttribute('href');
+    return null;
+  }
+
+  function topBar() {
+    var bar = document.querySelector('.top-info-bar');
+    if (!bar || bar.getAttribute('data-m3')) return;
+    bar.setAttribute('data-m3', '1');
+    var items = [].slice.call(bar.children);
+    items.forEach(function (el) {
+      var text = el.textContent.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{1F1E6}-\u{1F1FF}️‍]/gu, '').replace(/\s+/g, ' ').trim();
+      if (!text) return;
+      var ico = /doprav/i.test(text) ? SVG.truck : /vráten|vraten|vrátenie/i.test(text) ? SVG.back : /európ|europ|\bEU\b/i.test(text) ? SVG.eu : SVG.check;
+      var href = el.tagName === 'A' ? el.getAttribute('href')
+        : /doprav/i.test(text) ? findHref(/doprava/i)
+        : /vráten/i.test(text) ? findHref(/vrátenie|vrátenie tovaru/i) : null;
+      var node = document.createElement(href ? 'a' : 'span');
+      if (href) node.href = href;
+      node.innerHTML = ico;
+      node.appendChild(document.createTextNode(' ' + text));
+      bar.replaceChild(node, el);
+    });
+  }
+
+  function headerTools() {
+    var box = document.querySelector('#header .navigation-buttons');
+    if (!box) return;
+    var cart = box.querySelector('a.cart-count');
+    if (!box.querySelector('.m3-acc')) {
+      var acc = document.createElement('a');
+      acc.className = 'm3-ico m3-acc';
+      acc.href = document.body.classList.contains('logged-in') ? '/klient/' : '/login/';
+      acc.setAttribute('aria-label', 'Účet');
+      acc.title = 'Účet';
+      acc.innerHTML = SVG.user + '<span class="m3-chev">' + SVG.chev + '</span>';
+      box.insertBefore(acc, cart || null);
+    }
+    if (cart && !cart.querySelector('.m3-ico-svg')) cart.insertAdjacentHTML('afterbegin', SVG.cart);
+  }
+
+  function run() {
+    topBar(); headerTools();
+    var box = document.querySelector('#header .navigation-buttons');
+    // Shoptet po zmene košíka prekreslí odkaz košíka – ikonu a účet doplniť znova
+    if (box && window.MutationObserver) new MutationObserver(headerTools).observe(box, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();

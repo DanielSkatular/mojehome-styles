@@ -1,0 +1,111 @@
+
+/* =====================================================================
+   v3.1 – horná lišta a hlavička 1:1 podľa prototypu (desktop)
+   Hodnoty z mojehome.vercel.app pri 1 280 px: lišta 40 px modrá, hlavička 84 px,
+   logo 62 px, menu 15/14,5 px tučné s bordovým podčiarknutím, podčiarknuté vyhľadávanie,
+   ikony 22 px bez pozadia. Prefix „html body“ kvôli prebitiu pravidiel v2.
+   ===================================================================== */
+
+/* horná lišta (Shoptet .top-info-bar; texty sa menia v administrácii, JS doplní ikony a odkazy) */
+html body .top-info-bar {
+  background: var(--blue) !important; color: #fff !important;
+  min-height: 40px !important; height: 40px; padding: 0 24px !important; gap: 36px !important;
+  display: flex !important; justify-content: center !important; align-items: center !important;
+  font: 700 14px/1.55 var(--font) !important;
+}
+html body .top-info-bar > span, html body .top-info-bar > a {
+  display: inline-flex !important; align-items: center; gap: 8px; white-space: nowrap; color: #fff !important; text-decoration: none !important;
+}
+html body .top-info-bar > a:hover { text-decoration: underline !important; text-underline-offset: 3px; }
+html body .top-info-bar .m3-ti-ico { width: 19px; height: 19px; color: var(--lime); flex: none; }
+@media (max-width: 760px) {
+  html body .top-info-bar > :not(:first-child) { display: none !important; }
+}
+
+/* hlavička: biela, sticky, 84 px */
+html body #header, html body #header .navigation-wrapper, html body #header .header-top {
+  background: rgba(255, 255, 255, .96) !important;
+}
+html body #header { position: sticky !important; top: 0; z-index: 40; border: 0 !important; border-bottom: 1px solid transparent !important; backdrop-filter: blur(10px); }
+@media (min-width: 992px) {
+  html body #header .navigation-wrapper {
+    display: flex !important; align-items: center !important; gap: 28px !important; column-gap: 28px !important;
+    max-width: var(--wrap) !important; width: 100% !important; margin: 0 auto !important; padding: 0 24px !important;
+    height: 84px !important; min-height: 84px !important; grid-template-columns: none !important; grid-template-areas: none !important;
+    container-type: normal !important;
+  }
+  html body #header .site-name-wrapper { order: 1; flex: none !important; margin: 0 !important; padding: 0 !important; }
+  html body #header .site-name a { display: block; line-height: 0; }
+  html body #header .site-name img { width: 62px !important; height: 62px !important; max-height: none !important; object-fit: contain; transform: none !important; }
+  html body #header nav#navigation { order: 2; flex: 1 1 0% !important; min-width: 0; margin: 0 !important; padding: 0 !important; }
+  html body #header .menu-level-1 { display: flex !important; gap: 26px !important; flex-wrap: nowrap; margin: 0 !important; padding: 0 !important; }
+  html body #header .menu-level-1 > li { margin: 0 !important; padding: 0 !important; }
+  html body #header .menu-level-1 > li > a, html body #header .menu-level-1 > li > a b {
+    font: 700 15px/1.55 var(--font) !important; color: var(--ink) !important; letter-spacing: 0 !important; text-transform: none !important;
+  }
+  html body #header .menu-level-1 > li > a {
+    display: inline-flex !important; align-items: center; gap: 4px; padding: 12px 0 !important; position: relative;
+    background: none !important; border: 0 !important; white-space: nowrap; text-decoration: none !important;
+  }
+  html body #header .menu-level-1 > li > a::after {
+    content: "" !important; position: absolute !important; left: 0 !important; right: 0 !important; bottom: 4px !important; top: auto !important;
+    width: auto !important; height: 2px !important; border-radius: 0 !important; border: 0 !important;
+    background: var(--plum) !important; transform: scaleX(0); transform-origin: left; transition: transform .25s cubic-bezier(.65, 0, .25, 1) !important;
+  }
+  html body #header .menu-level-1 > li > a:hover, html body #header .menu-level-1 > li > a:hover b,
+  html body #header .menu-level-1 > li.active > a, html body #header .menu-level-1 > li.active > a b,
+  html body #header .menu-level-1 > li.exp > a, html body #header .menu-level-1 > li.exp > a b { color: var(--plum) !important; }
+  html body #header .menu-level-1 > li > a:hover::after, html body #header .menu-level-1 > li.active > a::after { transform: scaleX(1); }
+  /* šípka pri Produkty a Značky */
+  html body #header .menu-level-1 > li.ext > a .submenu-arrow {
+    display: inline-block !important; position: static !important; width: 14px !important; height: 14px !important; margin: 0 !important; border: 0 !important; transform: none !important;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23241820' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / 14px no-repeat !important;
+  }
+  html body #header .menu-level-1 > li.ext > a .submenu-arrow::before, html body #header .menu-level-1 > li.ext > a .submenu-arrow::after { display: none !important; }
+  html body #header .menu-level-1 li.nav-manufacturers { display: block !important; }
+  html body #header .menu-helper { display: flex !important; }
+  @media (max-width: 1320px) {
+    html body #header .menu-level-1 { gap: 18px !important; }
+    html body #header .menu-level-1 > li > a, html body #header .menu-level-1 > li > a b { font-size: 14.5px !important; }
+  }
+
+  /* nástroje vpravo: vyhľadávanie, účet, košík (14 px medzery) */
+  html body #header .search { order: 3; flex: 0 1 200px !important; width: auto !important; max-width: 200px; margin: 0 !important; padding: 0 !important; }
+  html body #header .navigation-buttons { order: 4; display: flex !important; align-items: center; gap: 14px !important; margin: 0 !important; width: auto !important; }
+}
+
+/* vyhľadávanie: podčiarknuté pole 40 px, lupa vpravo */
+html body #header .search-form fieldset {
+  display: flex !important; align-items: center; gap: 8px; height: 40px; padding: 0 2px !important; margin: 0 !important;
+  background: none !important; border: 0 !important; border-bottom: 1.5px solid var(--ink) !important; border-radius: 0 !important; box-shadow: none !important;
+}
+html body #header .search-form fieldset:focus-within { border-bottom-color: var(--plum) !important; }
+html body #header .search-form input.query-input {
+  flex: 1; min-width: 0; height: auto !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important;
+  font: 400 15px/1.55 var(--font) !important; color: var(--ink) !important;
+}
+html body #header .search-form input.query-input::placeholder { color: var(--ink) !important; opacity: .85 !important; }
+html body #header .search-form fieldset button {
+  flex: none; width: 20px !important; min-width: 20px !important; height: 20px !important; padding: 0 !important; border: 0 !important; transform: none !important;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23241820' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") center / 20px no-repeat !important;
+}
+
+/* ikony 22 px bez pozadia, hover bordová */
+html body #header .m3-ico, html body #header .navigation-buttons .btn.cart-count {
+  position: relative; display: inline-flex !important; align-items: center; height: 40px !important; width: auto !important; min-width: 0 !important;
+  padding: 1px 6px !important; margin: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important;
+  color: var(--ink) !important; text-decoration: none !important; transform: none !important;
+}
+html body #header .m3-ico.m3-acc { padding: 0 !important; }
+html body #header .m3-ico svg, html body #header .navigation-buttons .btn.cart-count svg.m3-ico-svg { width: 22px; height: 22px; display: block; }
+html body #header .m3-ico .m3-chev { display: inline-flex; margin-left: 2px; }
+html body #header .m3-ico .m3-chev svg { width: 14px; height: 14px; }
+html body #header .m3-ico:hover, html body #header .navigation-buttons .btn.cart-count:hover { color: var(--plum) !important; }
+html body #header .navigation-buttons .btn.cart-count::before { display: none !important; }
+html body #header .navigation-buttons .cart-price { display: none !important; }
+html body #header .navigation-buttons .btn.cart-count i {
+  position: absolute !important; top: -2px !important; right: -10px !important; left: auto !important;
+  min-width: 20px !important; height: 20px !important; padding: 0 5px 1.5px !important; border: 0 !important; border-radius: 999px !important;
+  display: grid !important; place-items: center; background: var(--plum) !important; color: #fff !important;
+  font: 700 11px/1 var(--font) !important; font-variant-numeric: lining-nums;
+}
