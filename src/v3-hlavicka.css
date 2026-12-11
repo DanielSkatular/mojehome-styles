@@ -71,7 +71,11 @@ html body #header { position: sticky !important; top: 0; z-index: 40; border: 0 
 
   /* nástroje vpravo: vyhľadávanie, účet, košík (14 px medzery) */
   html body #header .search { order: 3; flex: 0 1 200px !important; width: auto !important; max-width: 200px; margin: 0 !important; padding: 0 !important; }
-  html body #header .navigation-buttons { order: 4; display: flex !important; align-items: center; gap: 14px !important; margin: 0 !important; width: auto !important; }
+  html body #header .navigation-buttons { order: 4; display: flex !important; align-items: center; gap: 14px !important; margin: 0 !important; padding: 0 !important; width: auto !important; flex: none !important; }
+  /* „Viac“ (Shoptet meria jeho polohu) hneď za položkami menu; clearfix pseudoprvky by v flexe pridali medzery */
+  html body #header .menu-helper { order: 2 !important; }
+  html body #header .navigation-wrapper::before, html body #header .navigation-wrapper::after,
+  html body #header .header-top::before, html body #header .header-top::after { display: none !important; content: none !important; }
 }
 
 /* vyhľadávanie: podčiarknuté pole 40 px, lupa vpravo */
@@ -88,7 +92,9 @@ html body #header .search-form input.query-input::placeholder { color: var(--ink
 html body #header .search-form fieldset button {
   flex: none; width: 20px !important; min-width: 20px !important; height: 20px !important; padding: 0 !important; border: 0 !important; transform: none !important;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23241820' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") center / 20px no-repeat !important;
+  font-size: 0 !important; color: transparent !important;
 }
+html body #header .search-form fieldset button::before, html body #header .search-form fieldset button::after { display: none !important; content: none !important; }
 
 /* ikony 22 px bez pozadia, hover bordová */
 html body #header .m3-ico, html body #header .navigation-buttons .btn.cart-count {
@@ -98,7 +104,8 @@ html body #header .m3-ico, html body #header .navigation-buttons .btn.cart-count
 }
 html body #header .m3-ico.m3-acc { padding: 0 !important; }
 html body #header .m3-ico svg, html body #header .navigation-buttons .btn.cart-count svg.m3-ico-svg { width: 22px; height: 22px; display: block; }
-html body #header .m3-ico .m3-chev { display: inline-flex; margin-left: 2px; }
+html body #header .m3-ico::before, html body #header .m3-ico::after { display: none !important; content: none !important; }
+html body #header .m3-ico .m3-chev { display: inline-flex; justify-content: center; width: 22px; margin-left: 2px; }
 html body #header .m3-ico .m3-chev svg { width: 14px; height: 14px; }
 html body #header .m3-ico:hover, html body #header .navigation-buttons .btn.cart-count:hover { color: var(--plum) !important; }
 html body #header .navigation-buttons .btn.cart-count::before { display: none !important; }
