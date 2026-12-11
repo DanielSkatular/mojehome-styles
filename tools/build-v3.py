@@ -7,6 +7,7 @@ v3 = v2 (rozloženie stránok pre Shoptet, šablóna Classic)
 
 Spustenie: python3 tools/build-v3.py
 Minifikovanú verziu robí jsDelivr sám: .../dist/moje-v3.min.css
+JS: dist/moje-v3.js = dist/moje-v2.js + src/v3-*.js (VRSTVY_JS)
 """
 import re
 from pathlib import Path
@@ -15,6 +16,9 @@ ROOT = Path(__file__).resolve().parent.parent
 v2 = (ROOT / "dist/moje-v2.css").read_text(encoding="utf-8")
 tokeny = (ROOT / "src/v3-tokeny.css").read_text(encoding="utf-8")
 zaklad = (ROOT / "src/v3-zaklad.css").read_text(encoding="utf-8")
+# ďalšie vrstvy v poradí (po stránkach); pridávať sem
+VRSTVY_CSS = ["src/v3-hlavicka.css"]
+VRSTVY_JS = ["src/v3-hlavicka.js"]
 
 HLAVICKA = """/* =====================================================================
    MOJE – nový vzhľad podľa prototypu (fintula/mojehome-web), Shoptet šablóna Classic
@@ -32,6 +36,8 @@ def build(v2, tokeny, zaklad):
     css = re.sub(r"#(?:e3ddc8|e4e4e4)\b", "var(--line)", css, flags=re.I)
     return HLAVICKA + css + zaklad
 
-out = build(v2, tokeny, zaklad)
+out = build(v2, tokeny, zaklad) + "".join((ROOT / f).read_text(encoding="utf-8") for f in VRSTVY_CSS)
 (ROOT / "dist/moje-v3.css").write_text(out, encoding="utf-8")
-print(len(out), "znakov")
+js = (ROOT / "dist/moje-v2.js").read_text(encoding="utf-8") + "".join((ROOT / f).read_text(encoding="utf-8") for f in VRSTVY_JS)
+(ROOT / "dist/moje-v3.js").write_text(js, encoding="utf-8")
+print(len(out), "znakov CSS,", len(js), "znakov JS")
