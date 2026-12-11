@@ -58,6 +58,14 @@
     if (cart && !cart.querySelector('.m3-ico-svg')) cart.insertAdjacentHTML('afterbegin', SVG.cart);
   }
 
+  // marketingové písmo Neulis Alt Bold (data URI CSS v Správcovi súborov, nie vo verejnom repozitári – licencia)
+  (function () {
+    if (document.getElementById('m3-neulis-alt')) return;
+    var l = document.createElement('link');
+    l.id = 'm3-neulis-alt'; l.rel = 'stylesheet'; l.href = '/user/documents/upload/Fonts/moje-neulis-alt.css';
+    (document.head || document.documentElement).appendChild(l);
+  })();
+
   function run() {
     topBar(); headerTools();
     var box = document.querySelector('#header .navigation-buttons');
