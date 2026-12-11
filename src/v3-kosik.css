@@ -105,7 +105,7 @@ html body.m3-cart .p-total .price-final { font: 900 19px/1.3 var(--font) !import
 html body.m3-cart .m3-acts { justify-self: end; }
 html body.m3-cart .m3-acts .remove-item, html body.m3-cart .m3-acts button {
   display: grid !important; place-items: center; width: 40px !important; height: 40px !important; padding: 0 !important; margin: 0 !important;
-  border: 0 !important; border-radius: 50% !important; background: none !important; color: var(--ink) !important; font-size: 0 !important; transition: background-color .2s;
+  border: 0 !important; border-radius: 50% !important; background: none !important; color: var(--ink) !important; font-size: 0 !important; opacity: 1 !important; visibility: visible !important; transition: background-color .2s;
 }
 html body.m3-cart .m3-acts :is(.remove-item, button):hover { background: var(--hover-grey) !important; }
 html body.m3-cart .m3-acts :is(.remove-item, button)::before {
