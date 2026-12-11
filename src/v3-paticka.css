@@ -44,7 +44,7 @@ html body .m-newsletter.is-active fieldset.box { border: 0 !important; border-ra
 /* pätička */
 html body #footer, html body #footer .footer-rows, html body #footer .footer-bottom { background: var(--cream) !important; color: var(--ink) !important; }
 html body #footer { position: relative; overflow: hidden; margin-top: var(--gap-section) !important; padding: 64px 0 56px !important; border: 0 !important; }
-html body #footer .footer-rows { max-width: var(--wrap) !important; margin: 0 auto !important; padding: 0 24px !important; position: relative; z-index: 1; }
+html body #footer .footer-rows { width: auto !important; max-width: var(--wrap) !important; margin: 0 auto !important; padding: 0 24px !important; position: relative; z-index: 1; }
 html body #footer .m-footer { display: none !important; }
 html body #footer .m-footer__secure { display: none !important; }
 html body #footer .m3-fgrid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr) 1.2fr; gap: 32px; }
@@ -67,7 +67,7 @@ html body #footer .m3-pay svg { width: 100%; height: 100%; }
 html body #footer .m3-fpay p { margin: 14px 0 0 !important; font: 400 15px/1.55 var(--font) !important; color: var(--ink) !important; }
 html body #footer .footer-bottom {
   position: relative; z-index: 1; display: flex !important; justify-content: center; align-items: center; flex-wrap: wrap; gap: 16px;
-  max-width: var(--wrap); margin: 22px auto 0 !important; padding: 0 24px !important; border: 0 !important;
+  width: auto !important; max-width: var(--wrap) !important; margin: 22px auto 0 !important; padding: 0 24px !important; border: 0 !important;
   font: 400 13px/1.55 var(--font) !important; color: var(--muted) !important; text-align: center;
 }
 html body #footer .footer-bottom > :not(.copyright) { display: none !important; }
