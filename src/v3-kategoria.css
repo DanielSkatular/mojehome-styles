@@ -92,7 +92,8 @@ html body.m3-cat #content-wrapper #filters :is(.slider-wrapper, .filter-section:
 }
 html body.m3-cat #content-wrapper #filters .filter-section-count { display: none !important; }
 html body.m3-cat #content-wrapper #filters .filter-section-manufacturer { order: 1; }
-html body.m3-cat #content-wrapper #filters .slider-wrapper { order: 2; display: flex !important; flex-direction: column; }
+html body.m3-cat #content-wrapper #filters .slider-wrapper:not(.filter-section-count) { order: 2; display: flex !important; flex-direction: column; }
+html body.m3-cat #content-wrapper #filters > form { display: none !important; }
 html body.m3-cat #content-wrapper #filters .filter-section-boolean { order: 3; }
 html body.m3-cat #content-wrapper #filters .filter-section-parametric { order: 4; }
 html body.m3-cat #content-wrapper #filters h4 {
