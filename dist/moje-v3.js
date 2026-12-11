@@ -2299,7 +2299,18 @@
     if (cta) box.appendChild(el('p', 'm3-sh-note', 'Cenu dopravy vyberiete v ďalšom kroku. Ceny sú s DPH.'));
   }
 
+  // pokladňa (kroky 2 a 3): rovnaké kroky nákupu a nadpis podľa aktívneho kroku
+  function checkout() {
+    document.body.classList.add('m3-cart', 'm3-co');
+    var steps = $('.cart-header'); if (!steps || $('.m3-sh-head')) return;
+    var act = $('.step.active span, .step.active strong');
+    var form = $('#order-form') || $('#checkoutContent form') || steps.nextElementSibling;
+    if (!form) return;
+    form.parentNode.insertBefore(el('header', 'm3-sh-head', '<h1>' + (txt(act) || 'Objednávka') + '</h1>'), form);
+  }
+
   function start() {
+    if (document.body.classList.contains('ordering-process') && !$('#cart-wrapper')) { checkout(); return; }
     if (!$('#cart-wrapper')) return;
     document.body.classList.add('m3-cart');
     rows(); head(); under(); summary();

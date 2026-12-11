@@ -10,7 +10,7 @@ html body.m3-co .breadcrumbs-wrapper { display: none !important; }
 html body.m3-co .cart-row { display: grid !important; grid-template-columns: minmax(0, 812fr) 380fr; gap: 40px; align-items: start; margin: 0 !important; }
 html body.m3-co .cart-row::before, html body.m3-co .cart-row::after { display: none !important; }
 html body.m3-co .cart-row > div { width: auto !important; max-width: none !important; float: none !important; margin: 0 !important; padding: 0 !important; }
-html body.m3-co #cart-wrapper .cart-content, html body.m3-co .cart-content { margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+html body.m3-co.ordering-process .cart-row > div > .cart-content, html body.m3-co #cart-wrapper .cart-content, html body.m3-co .cart-content { margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
 html body.m3-co #checkoutSidebar { position: sticky; top: 104px; }
 
 /* sekcie dopravy a platby */
@@ -25,7 +25,7 @@ html body.m3-co .shipping-billing-table { display: grid !important; gap: 10px; m
 
 /* možnosť dopravy a platby ako karta s prepínačom */
 html body.m3-co .radio-wrapper {
-  display: block !important; margin: 0 !important; padding: 0 !important; background: #fff !important;
+  position: relative; display: block !important; margin: 0 !important; padding: 0 !important; background: #fff !important;
   border: 1.5px solid var(--line) !important; border-radius: 18px !important; box-shadow: none !important; transition: border-color .2s;
 }
 html body.m3-co .radio-wrapper:hover { border-color: #9a9a9a !important; }
