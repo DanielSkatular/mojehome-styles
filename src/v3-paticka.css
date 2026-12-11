@@ -1,0 +1,87 @@
+
+/* =====================================================================
+   v3.4 – newsletter pred pätičkou a pätička 1:1 podľa prototypu
+   Newsletter: modrá pilulka (mriežka text | obálka | pole), nadpis Neulis, pole biela pilulka.
+   Pätička: krémová, 5 stĺpcov (o nás + siete, Nákup, Kategórie, O nás, Kontakt),
+   platobné metódy, copyright na stred, veľké bordové logo vpravo dole.
+   ===================================================================== */
+/* newsletter */
+html body .m-newsletter-wrap { padding: calc(var(--gap-section) + 38px) 24px 0 !important; background: transparent !important; }
+html body .m-newsletter {
+  display: grid !important; grid-template-columns: auto minmax(150px, 1fr) minmax(0, 320px); align-items: center; gap: 12px;
+  max-width: calc(var(--wrap) - 48px); min-height: 150px; margin: 0 auto; padding: 34px 40px 34px 56px !important;
+  background: var(--blue) !important; color: #fff; border: 0 !important; border-radius: 999px !important; flex-wrap: nowrap;
+}
+html body .m-newsletter__title { font: 700 var(--h2-block)/1.02 var(--font-display) !important; color: #fff !important; margin: 0 !important; letter-spacing: 0 !important; }
+html body .m-newsletter__text { margin: 8px 0 0 !important; font: 400 14px/1.55 var(--font) !important; color: #fff !important; opacity: .85; }
+html body .m-newsletter__text a { color: #fff !important; text-decoration: underline; }
+html body .m-newsletter .m3-env { width: 140px; height: auto; margin-top: -90px; justify-self: center; filter: drop-shadow(0 14px 16px rgba(0, 0, 0, .25)); pointer-events: none; }
+html body .m-newsletter form { min-width: 0 !important; width: 100%; max-width: 320px; justify-self: end; }
+html body .m-newsletter .m-newsletter__field { background: #fff !important; border: 0 !important; border-radius: 999px !important; padding: 5px 5px 5px 20px !important; gap: 8px; }
+html body .m-newsletter input[type=email] { height: 40px !important; padding: 0 !important; font: 400 15px/1.55 var(--font) !important; color: var(--ink) !important; }
+html body .m-newsletter input[type=email]::placeholder { color: var(--ink); opacity: 1; }
+html body .m-newsletter .m-newsletter__field button[type=submit],
+html body .m-newsletter .m-newsletter__field button.btn.btn-primary {
+  width: 40px !important; height: 40px !important; min-width: 40px !important; min-height: 40px !important; padding: 0 !important; border-radius: 50% !important;
+  border: 2px solid var(--ink) !important; transition: transform .2s, background-color .2s !important;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23241820' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 6l6 6-6 6'/%3E%3C/svg%3E") center / 18px no-repeat !important;
+}
+html body .m-newsletter .m-newsletter__field button[type=submit]:hover,
+html body .m-newsletter .m-newsletter__field button.btn.btn-primary:hover { background-color: var(--hover-grey) !important; transform: scale(1.08) !important; }
+html body .m-newsletter.is-active fieldset.box { border: 0 !important; border-radius: 22px !important; }
+@media (max-width: 1080px) {
+  html body .m-newsletter { grid-template-columns: minmax(0, 1fr) 150px; padding: 32px 40px !important; border-radius: 48px !important; }
+  html body .m-newsletter .m3-env { width: 120px; }
+  html body .m-newsletter form { grid-column: 1 / -1; max-width: none; justify-self: stretch; }
+}
+@media (max-width: 640px) {
+  html body .m-newsletter-wrap { padding: calc(var(--gap-section) + 60px) 16px 0 !important; }
+  html body .m-newsletter { grid-template-columns: 1fr; gap: 18px; padding: 72px 22px 26px !important; border-radius: 32px !important; }
+  html body .m-newsletter .m3-env { position: absolute; right: 16px; top: -60px; width: 96px; margin: 0; }
+  html body .m-newsletter__title { font-size: 28px !important; }
+}
+
+/* pätička */
+html body #footer, html body #footer .footer-rows, html body #footer .footer-bottom { background: var(--cream) !important; color: var(--ink) !important; }
+html body #footer { position: relative; overflow: hidden; margin-top: var(--gap-section) !important; padding: 64px 0 56px !important; border: 0 !important; }
+html body #footer .footer-rows { max-width: var(--wrap) !important; margin: 0 auto !important; padding: 0 24px !important; position: relative; z-index: 1; }
+html body #footer .m-footer { display: none !important; }
+html body #footer .m-footer__secure { display: none !important; }
+html body #footer .m3-fgrid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr) 1.2fr; gap: 32px; }
+html body #footer .m3-fgrid h4 {
+  margin: 0 0 14px !important; font: 700 14px/1.15 var(--font) !important; letter-spacing: .06em !important; text-transform: uppercase !important; color: var(--ink) !important;
+}
+html body #footer .m3-fgrid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+html body #footer .m3-fgrid li, html body #footer .m3-fgrid a { font: 400 16px/1.55 var(--font) !important; color: var(--ink) !important; text-decoration: none !important; }
+html body #footer .m3-fgrid li.m3-hours { font-size: 14px !important; color: var(--muted) !important; }
+html body #footer .m3-fgrid a:hover { color: var(--plum) !important; }
+html body #footer .m3-about { max-width: 280px; margin: 0 0 15px !important; font: 400 15px/1.55 var(--font) !important; color: var(--muted) !important; }
+html body #footer .m3-socials { display: flex; gap: 8px; margin-top: 14px; }
+html body #footer .m3-socials a { display: grid !important; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #fff; color: var(--ink) !important; }
+html body #footer .m3-socials a:hover { color: var(--plum) !important; }
+html body #footer .m3-socials svg { width: 18px; height: 18px; }
+html body #footer .m3-fpay { margin-top: 48px; text-align: center; }
+html body #footer .m3-pay { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 14px; }
+html body #footer .m3-pay li { width: 64px; height: 40px; padding: 6px 9px; display: grid; place-items: center; background: #fff; border-radius: 6px; box-shadow: 0 1px 2px rgba(36, 24, 32, .06); }
+html body #footer .m3-pay svg { width: 100%; height: 100%; }
+html body #footer .m3-fpay p { margin: 14px 0 0 !important; font: 400 15px/1.55 var(--font) !important; color: var(--ink) !important; }
+html body #footer .footer-bottom {
+  position: relative; z-index: 1; display: flex !important; justify-content: center; align-items: center; flex-wrap: wrap; gap: 16px;
+  max-width: var(--wrap); margin: 22px auto 0 !important; padding: 0 24px !important; border: 0 !important;
+  font: 400 13px/1.55 var(--font) !important; color: var(--muted) !important; text-align: center;
+}
+html body #footer .footer-bottom > :not(.copyright) { display: none !important; }
+html body #footer .footer-bottom .copyright, html body #footer .footer-bottom .copyright * { font: 400 13px/1.55 var(--font) !important; color: var(--muted) !important; }
+html body #footer .m-footer-mark { position: absolute; right: -28px !important; bottom: -32px !important; width: 240px !important; height: 240px !important; z-index: 0; pointer-events: none; }
+@media (max-width: 1020px) {
+  html body #footer .m3-fgrid { grid-template-columns: 1fr 1fr; }
+  html body #footer .m3-fgrid > :first-child { grid-column: 1 / -1; }
+  html body #footer .m-footer-mark { width: 260px !important; height: 260px !important; right: -28px !important; bottom: -36px !important; }
+}
+@media (max-width: 640px) {
+  html body #footer { padding-bottom: 170px !important; }
+  html body #footer .footer-rows { padding: 0 16px !important; }
+  html body #footer .m3-pay { gap: 10px; }
+  html body #footer .m3-pay li { width: 56px; height: 36px; }
+  html body #footer .m-footer-mark { width: 170px !important; height: 170px !important; right: -18px !important; bottom: -22px !important; }
+}
