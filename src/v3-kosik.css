@@ -40,7 +40,7 @@ html body.m3-cart .cart-header .step a:hover { color: var(--ink) !important; }
 html body.m3-cart .cart-row { display: grid !important; grid-template-columns: minmax(0, 812fr) 380fr; gap: 40px; align-items: start; margin: 0 !important; }
 html body.m3-cart .cart-row::before, html body.m3-cart .cart-row::after { display: none !important; }
 html body.m3-cart .cart-row > div { width: auto !important; max-width: none !important; float: none !important; margin: 0 !important; padding: 0 !important; }
-html body.m3-cart .cart-content { margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; }
+html body.m3-cart #cart-wrapper .cart-content, html body.m3-cart .cart-content { margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
 html body.m3-cart .sidebar-in-cart { display: grid; gap: 18px; position: sticky; top: 104px; }
 
 /* doprava zdarma */
