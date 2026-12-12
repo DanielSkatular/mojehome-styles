@@ -21,7 +21,7 @@ html body.m3-bl .news-item a.title {
   order: 0; margin: 6px 0 !important; font: 700 19px/1.3 var(--font) !important; color: var(--ink) !important; text-decoration: none !important; text-transform: none !important;
 }
 html body.m3-bl .news-item:hover a.title { color: var(--plum) !important; }
-html body.m3-bl .news-item .description { order: 1; }
+html body.m3-bl .news-item .description { order: 1; display: block !important; }
 html body.m3-bl .news-item .description p {
   margin: 0 0 10px !important; font: 400 15px/1.6 var(--font) !important; color: var(--muted) !important;
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
