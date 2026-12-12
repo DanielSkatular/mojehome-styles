@@ -8,6 +8,7 @@
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var txt = function (n) { return n ? n.textContent.replace(/\s+/g, ' ').trim() : ''; };
   var el = function (tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  var GO = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 
   // zoznam objednávok: z tabuľky karty, ako v prototype
   function orders() {
@@ -108,10 +109,72 @@
     });
   }
 
+  // prehľad účtu (/klient/) podľa prototypu: pozdrav, posledná objednávka, dlaždice, zoznam
+  function overview() {
+    var inner = $('.content-inner'); if (!inner || $('.m3-ac-tiles')) return;
+    var tab = $('table.table', inner); if (!tab || !$('a[href*="code="]', tab)) return;
+    var h1 = $('h1', inner);
+    var name = txt($('.client-center-box li:first-child strong'));
+    if (h1 && name) h1.textContent = 'Dobr\u00fd de\u0148, ' + name;
+    if (h1 && !$('.m3-lead', inner)) h1.insertAdjacentElement('afterend', el('p', 'm3-lead', 'Tu n\u00e1jdete svoje objedn\u00e1vky, doklady a osobn\u00e9 \u00fadaje.'));
+
+    var rows = $$('tbody tr', tab).map(function (tr) {
+      var a = $('a[href*="code="]', tr), tds = $$('td', tr);
+      if (!a) return null;
+      return {
+        code: txt(a), href: a.getAttribute('href'), date: txt(tds[1]).replace(/^D\u00e1tum\s*/i, ''),
+        total: txt($('strong', tds[3])), st: $('.status', tr)
+      };
+    }).filter(Boolean);
+
+    // posledná objednávka
+    if (rows[0]) {
+      var o = rows[0];
+      var box = el('section', 'm3-ac-box m3-ac-last',
+        '<div class="m3-ac-box-h"><h2>Objedn\u00e1vka ' + o.code + '</h2></div>');
+      if (o.st) $('.m3-ac-box-h', box).appendChild(o.st.cloneNode(true));
+      box.appendChild(timeline(o.st ? txt(o.st) : ''));
+      var foot = el('div', 'm3-ac-last-foot',
+        '<span class="m3-ac-last-txt">Vytvoren\u00e1 ' + o.date + '<br><small>Spolu ' + o.total + '</small></span>');
+      var btn = el('a', 'm3-btn m3-btn--p', 'Detail objedn\u00e1vky'); btn.href = o.href;
+      foot.appendChild(btn);
+      box.appendChild(foot);
+      tab.parentNode.insertBefore(box, tab);
+    }
+
+    // dlaždice z bočného menu
+    var tiles = el('div', 'm3-ac-tiles');
+    $$('.client-center-box li').forEach(function (li) {
+      if (tiles.children.length >= 4) return;
+      if (li.classList.contains('logout') || $('strong', li)) return;
+      var a = $('a', li); if (!a) return;
+      var t = txt(a), m = t.match(/^(.*?)\s*\((\d+)\)\s*$/);
+      var tile = el('a', 'm3-ac-tile', '<b>' + (m ? m[1] : t) + '</b><small>' + (m ? m[2] + ' ks' : 'Zobrazi\u0165') + '</small><span class="m3-ac-go">' + GO + '</span>');
+      tile.href = a.getAttribute('href');
+      tiles.appendChild(tile);
+    });
+    if (tiles.children.length) tab.parentNode.insertBefore(tiles, tab);
+
+    // posledné objednávky
+    var list = el('section', 'm3-ac-box',
+      '<div class="m3-ac-box-h"><h2>Posledn\u00e9 objedn\u00e1vky</h2><a class="m3-ac-all" href="/klient/objednavky/">V\u0161etky objedn\u00e1vky ' + GO + '</a></div>');
+    rows.slice(0, 3).forEach(function (o) {
+      var r = el('a', 'm3-ac-orow', '<span><b>' + o.code + '</b><small>' + o.date + '</small></span>');
+      r.href = o.href;
+      if (o.st) r.appendChild(o.st.cloneNode(true));
+      r.appendChild(el('b', 'm3-ac-sum', o.total));
+      $('.m3-ac-box-h', list).insertAdjacentElement('afterend', r);
+    });
+    tab.parentNode.insertBefore(list, tab);
+    var h2 = [].slice.call(inner.querySelectorAll('h2')).filter(function (h) { return /posledn/i.test(txt(h)) && !h.closest('.m3-ac-box'); })[0];
+    if (h2) h2.classList.add('m3-hid2');
+    tab.classList.add('m3-hid2');
+  }
+
   function start() {
     if (!$('.client-center-box a[href*="logout"]') && !$('table.customer-orders') && !$('.table-order-details')) return;
     document.body.classList.add('m3-ac');
-    orders(); detail();
+    orders(); detail(); overview();
   }
   var t2;
   function boot() {
