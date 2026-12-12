@@ -4589,7 +4589,7 @@ html body.m3-ac .m3-ac-tl { grid-template-columns: repeat(4, minmax(0, 1fr)) !im
   html body.m3-ac .client-center-box ul::-webkit-scrollbar { display: none; }
   html body.m3-ac .client-center-box li:first-child { display: none; }
   html body.m3-ac .client-center-box li a { white-space: nowrap; }
-  html body.m3-ac .client-center-box li.logout { margin: 0 !important; }
+  html body.m3-ac .client-center-box li.logout { margin: 0 !important; order: 99; }
   html body.m3-ac .client-center-box li.logout a { height: 40px; }
 }
 /* =====================================================================
