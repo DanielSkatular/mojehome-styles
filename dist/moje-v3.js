@@ -3148,7 +3148,7 @@
         '<span class="m3-nf-foot"><span><b>' + esc(d.name) + '</b>' + (d.sub ? '<small>' + esc(d.sub) + '</small>' : '') + '</span><span class="m3-nf-go">' + GO + '</span></span>');
       a.href = d.href;
       nav.appendChild(a);
-      if (d.cat) photo(d.href, $('img', a));
+      photo(d.href, $('img', a));
     });
     inner.appendChild(nav);
 
