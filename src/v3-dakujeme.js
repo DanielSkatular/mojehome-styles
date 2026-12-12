@@ -1,0 +1,90 @@
+/* =====================================================================
+   v3.13 – ďakovacia stránka podľa prototypu (potvrdenie.html).
+   Čísla, platobné údaje a položky sú Shoptetu, mení sa len usporiadanie.
+   ===================================================================== */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  var txt = function (n) { return n ? n.textContent.replace(/\s+/g, ' ').trim() : ''; };
+  var el = function (tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  var ks = function (n) { return n === 1 ? 'kus' : (n >= 2 && n <= 4 ? 'kusy' : 'kusov'); };
+  var num = function (s) { var m = String(s || '').replace(/\s|&nbsp;/g, '').match(/-?[\d.,]+/); return m ? parseFloat(m[0].replace(/\.(?=\d{3}\b)/g, '').replace(',', '.')) : 0; };
+  var eur = function (n) { return n.toFixed(2).replace('.', ',') + ' €'; };
+  var CHECK = '<svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+
+  function start() {
+    if (!/\/objednavka\/dakujeme/.test(location.pathname)) return;
+    var inner = $('.content-inner'); if (!inner || $('.m3-ty-hero')) return;
+    document.body.classList.add('m3-ty');
+
+    var no = txt($('[data-testid="orderNumber"]'));
+    var ship = txt($('[data-testid="recapDeliveryMethod"]'));
+    var pay = txt($('[data-testid="recapPaymentMethod"]'));
+    var total = txt($('[data-testid="orderTotalPrice"]'));
+
+    // hlavička s poďakovaním
+    var hero = el('section', 'm3-ty-hero',
+      '<div class="m3-ty-in"><span class="m3-ty-check">' + CHECK + '</span>' +
+      '<h1>Ďakujeme, objednávku máme!</h1>' +
+      '<p class="m3-ty-lead">Potvrdenie sme poslali na váš e-mail. Ak ho nevidíte, pozrite sa aj do priečinka Reklama alebo Spam.</p>' +
+      (no ? '<p class="m3-ty-no">Číslo objednávky <b>' + no + '</b></p>' : '') + '</div>');
+    inner.parentNode.insertBefore(hero, inner);
+    var h1 = $('.order-summary-heading'); if (h1) h1.classList.add('m3-hid3');
+    var rn = $('.reca-number'); if (rn) rn.classList.add('m3-hid3');
+
+    // čo bude nasledovať
+    var waiting = /prevod|účet|banko/i.test(pay);
+    var s3h = /osobn|odber/i.test(ship) ? 'Osobný odber' : /zásielkov|packeta|box|výdajn/i.test(ship) ? 'Vyzdvihnutie' : 'Doručenie';
+    var s3 = /osobn|odber/i.test(ship) ? 'Keď bude objednávka pripravená, ozveme sa vám e-mailom.'
+      : /zásielkov|packeta|box|výdajn/i.test(ship) ? 'Keď bude balík na výdajnom mieste, dáme vám vedieť.'
+        : 'Dopravca vás pred doručením kontaktuje.';
+    var next = el('ol', 'm3-ty-next',
+      '<li class="is-done"><i>1</i><b>Objednávka prijatá</b><span>Potvrdenie nájdete vo svojom e-maile.</span></li>' +
+      '<li><i>2</i><b>Balíme</b><span>' + (waiting ? 'Objednávku začneme baliť, keď platba príde na účet.' : 'Keď balík odide, pošleme vám e-mail.') + '</span></li>' +
+      '<li><i>3</i><b>' + s3h + '</b><span>' + s3 + '</span></li>');
+    inner.insertBefore(next, inner.firstChild);
+
+    // položky a súhrn vedľa seba
+    var items = $('.co-order'); var payBox = $('.co-payment-method');
+    if (payBox) { var ph = $('h4', payBox); if (ph) ph.textContent = 'Platba a doručenie'; }
+    if (items) {
+      var ih = $('h4', items); if (ih) ih.textContent = 'Čo ste si objednali';
+      var grid = el('div', 'm3-ty-grid');
+      items.parentNode.insertBefore(grid, items);
+      grid.appendChild(items);
+      var sub = 0, n = 0;
+      $$('.co-order .cart-table tbody tr').forEach(function (tr) {
+        var q = parseInt(txt($('.p-quantity', tr)), 10) || 1;
+        n += q; sub += num(txt($('[data-testid="recapItemPrice"]', tr)));
+      });
+      var t = num(total);
+      var dl = el('dl', 'm3-sum');
+      var row = function (dt, dd, cls) { var d = el('div', cls || ''); d.appendChild(el('dt', '', dt)); d.appendChild(el('dd', '', dd)); dl.appendChild(d); };
+      if (n) row('Medzisúčet (' + n + ' ' + ks(n) + ')', eur(sub));
+      if (t && Math.abs(t - sub) > 0.004) row('Doprava a platba', eur(t - sub));
+      if (total) row('Spolu s DPH', total, 'm3-total');
+      var side = el('aside', 'm3-ty-side');
+      var box = el('div', 'm3-ty-box', '<h2>Súhrn platby</h2>');
+      box.appendChild(dl);
+      side.appendChild(box);
+      grid.appendChild(side);
+      if (payBox) side.appendChild(payBox);
+    }
+
+    // odkazy dole
+    var links = $('.order-complete-links');
+    if (links) {
+      var a = $('a.btn-primary', links);
+      if (a) { a.classList.add('m3-ty-btn'); a.textContent = 'Moje objednávky'; }
+      var back = el('p', 'm3-ty-help', 'Otázka k objednávke? Napíšte nám a uveďte číslo objednávky.'.replace('Napí', 'Napí'));
+      links.insertBefore(back, links.firstChild);
+    }
+  }
+  var t2;
+  function boot() {
+    start();
+    new MutationObserver(function () { clearTimeout(t2); t2 = setTimeout(start, 80); }).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 0); }); else setTimeout(boot, 0);
+})();
