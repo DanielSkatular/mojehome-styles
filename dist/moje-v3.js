@@ -2285,7 +2285,7 @@
     var table = $('.cart-table'); if (!table || $('.m3-sh-head')) return;
     var n = 0;
     $$('.cart-table tbody tr.removeable').forEach(function (tr) { n += +(($('input.amount', tr) || {}).value || 1); });
-    var total = txt($('.summary-wrapper .price.price-primary'));
+    var total = txt($('.summary-wrapper [data-testid="recapFullPrice"]')) || txt($('.m3-sum .m3-total dd'));
     var h = el('header', 'm3-sh-head', '<h1>Košík</h1><p class="m3-sh-sub">' + n + ' ' + word(n) + (total ? ' · spolu ' + total : '') + '</p>');
     table.parentNode.insertBefore(h, table);
     // doprava zdarma nad zoznamom
