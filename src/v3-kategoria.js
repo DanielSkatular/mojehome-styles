@@ -88,8 +88,34 @@
     });
   }
 
+  // vo filtri ukáž najviac päť skupín, zvyšok pod tlačidlom
+  function limitGroups() {
+    var wrap = $('#filters'); if (!wrap || wrap.getAttribute('data-m3g')) return;
+    var secs = $$('.filter-section', wrap).filter(function (x) { return $('input', x); });
+    var price = $('.slider-wrapper', wrap);
+    var keep = price ? 4 : 5;
+    wrap.setAttribute('data-m3g', '1');
+    if (secs.length <= keep) return;
+    var rest = secs.slice(keep);
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'm3-fgroups';
+    var set = function (open) {
+      rest.forEach(function (x) { x.classList.toggle('m3-fhide', !open || !!$('input:checked', x) && false); });
+      btn.textContent = open ? 'Menej filtrov' : '\u010eal\u0161ie filtre (' + rest.length + ')';
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    // skupinu s aktívnym filtrom nechaj vždy hore
+    var active = rest.filter(function (x) { return $('input:checked', x); });
+    if (active.length) { rest = rest.filter(function (x) { return active.indexOf(x) < 0; }); }
+    set(false);
+    btn.addEventListener('click', function () { set(btn.getAttribute('aria-expanded') !== 'true'); });
+    var last = secs[secs.length - 1];
+    last.parentNode.insertBefore(btn, last.nextSibling);
+  }
+
   function tools() {
-    limitFilters();
+    limitFilters(); limitGroups();
     var bool = $('#filters .filter-section-boolean');
     if (bool && !$('h4', bool)) bool.insertAdjacentHTML('afterbegin', '<h4><span>Dostupnosť</span></h4>');
     var head = $('#category-header'); if (!head) return;
