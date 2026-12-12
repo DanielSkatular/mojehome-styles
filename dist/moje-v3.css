@@ -4077,6 +4077,29 @@ html body.m3-cart .contact-box :is(strong, li, a, span) { font-family: var(--fon
   html body.m3-cart #content-wrapper { padding: 0 16px !important; }
 }
 
+/* ---- v3.11: zhrnutie podľa prototypu (sh-sum, sh-trust), úspory v riadkoch ---- */
+html body.m3-cart .m3-line-unit s { margin-left: 6px; color: var(--muted) !important; font-weight: 400 !important; text-decoration: line-through; }
+html body.m3-cart .p-total { display: grid !important; gap: 2px; }
+html body.m3-cart .m3-line-save { display: block; font: 700 13px/1.4 var(--font) !important; color: var(--blue-ink) !important; }
+html body.m3-cart .summary-wrapper .price-wrapper[data-m3] { display: block !important; border: 0 !important; padding: 0 !important; margin: 0 0 20px !important; }
+.m3-sum { margin: 0 !important; display: grid; gap: 10px; }
+.m3-sum > div { display: flex; justify-content: space-between; gap: 12px; }
+.m3-sum dt { margin: 0 !important; font: 400 15px/1.5 var(--font) !important; color: var(--ink) !important; }
+.m3-sum dd { margin: 0 !important; font: 700 15px/1.5 var(--font) !important; color: var(--ink) !important; white-space: nowrap; }
+.m3-sum .m3-save :is(dt, dd) { color: var(--blue-ink) !important; font-weight: 700 !important; }
+.m3-sum .m3-total { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 4px; }
+.m3-sum .m3-total dt { font-weight: 700 !important; font-size: 18px !important; }
+.m3-sum .m3-total dd { font: 900 24px/1.2 var(--font) !important; }
+.m3-trust { list-style: none; margin: 16px 0 0 !important; padding: 4px 8px !important; display: grid; gap: 12px; }
+.m3-trust li { display: flex; gap: 12px; align-items: center; font: 400 14px/1.45 var(--font); color: var(--muted); }
+.m3-trust li::before { content: none !important; }
+.m3-trust b { color: var(--ink); font-weight: 700; }
+.m3-trust svg { width: 22px; height: 22px; flex: none; color: var(--ink); }
+html body.m3-cart .delivery-time { display: none !important; }
+.m3-sh-clear { padding: 0; border: 0; background: none; font: 400 14px/1.4 var(--font); color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.m3-sh-clear:hover { color: var(--ink); }
+.m3-sh-clear[disabled] { opacity: .5; cursor: default; }
+
 /* =====================================================================
    v3.9 – pokladňa podľa prototypu (pokladna.html), kroky Doprava a platba / Údaje o vás
    Spôsoby dopravy a platby Shoptetu dostávajú vzhľad kariet s prepínačom,
