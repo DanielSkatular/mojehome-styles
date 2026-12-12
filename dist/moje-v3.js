@@ -2166,7 +2166,11 @@
     if (!b.contains('type-category') && !b.contains('type-manufacturer-detail')) return;
     band(); header(); tools();
     var t;
-    new MutationObserver(function () { clearTimeout(t); t = setTimeout(tools, 50); }).observe($('#content') || document.body, { childList: true, subtree: true });
+    var mo = new MutationObserver(function () { clearTimeout(t); t = setTimeout(tools, 50); });
+    mo.observe($('#content') || document.body, { childList: true, subtree: true });
+    // filtre Shoptet prekresľuje mimo #content
+    var fw = $('#filters-wrapper') || $('aside.sidebar');
+    if (fw) mo.observe(fw, { childList: true, subtree: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(start, 0); }); else setTimeout(start, 0);
 })();
