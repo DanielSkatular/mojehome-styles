@@ -214,3 +214,8 @@ html body.m3-cart .delivery-time { display: none !important; }
 .m3-sh-clear { padding: 0; border: 0; background: none; font: 400 14px/1.4 var(--font); color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .m3-sh-clear:hover { color: var(--ink); }
 .m3-sh-clear[disabled] { opacity: .5; cursor: default; }
+
+/* kroky nákupu nie sú na mobile fixované (ako v prototype) */
+@media (max-width: 991px) {
+  html body.m3-cart .cart-header { position: static !important; top: auto !important; margin: 0 0 8px !important; z-index: auto !important; }
+}

@@ -4104,6 +4104,11 @@ html body.m3-cart .delivery-time { display: none !important; }
 .m3-sh-clear:hover { color: var(--ink); }
 .m3-sh-clear[disabled] { opacity: .5; cursor: default; }
 
+/* kroky nákupu nie sú na mobile fixované (ako v prototype) */
+@media (max-width: 991px) {
+  html body.m3-cart .cart-header { position: static !important; top: auto !important; margin: 0 0 8px !important; z-index: auto !important; }
+}
+
 /* =====================================================================
    v3.9 – pokladňa podľa prototypu (pokladna.html), kroky Doprava a platba / Údaje o vás
    Spôsoby dopravy a platby Shoptetu dostávajú vzhľad kariet s prepínačom,
