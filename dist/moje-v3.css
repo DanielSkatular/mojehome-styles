@@ -4235,6 +4235,17 @@ html body.m3-co .m3-mini-img { display: block; width: 48px; height: 48px; border
 html body.m3-co .m3-mini-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
 html body.m3-co .m3-pay-note { order: 3; margin: 0 !important; font: 400 14px/1.5 var(--font) !important; color: var(--muted) !important; text-align: center; }
 html body.m3-co .next-step { gap: 16px !important; margin-top: 24px !important; }
+html body.m3-co .radio-wrapper > label:has(.payment-logo) { grid-template-columns: 22px 52px minmax(0, 1fr) auto; }
+html body.m3-co .radio-wrapper > label > .payment-logo { grid-column: 2; display: grid !important; place-items: center; width: 52px; }
+html body.m3-co .radio-wrapper > label:has(.payment-logo) > :is(.payment-info, .shipping-info) { grid-column: 3; }
+html body.m3-co .payment-logo img { max-width: 52px; max-height: 30px; width: auto; height: auto; }
+html body.m3-co .cart-item .m3-hid { display: none !important; }
+html body.m3-co .m3-mini-q { display: block; margin-top: 2px; font: 400 13px/1.4 var(--font) !important; color: var(--muted) !important; }
+html body.m3-co .cart-item { grid-template-columns: 48px minmax(0, 1fr) auto; }
+html body.m3-co .m3-co-free { margin: 0 0 20px !important; padding: 16px 20px !important; background: var(--cream) !important; border: 0 !important; border-radius: var(--r) !important; font: 400 15px/1.5 var(--font) !important; color: var(--ink) !important; }
+html body.m3-co .m3-co-free strong { font-weight: 700 !important; }
+html body.m3-co .m3-sh-head { margin: 0 0 20px !important; }
+html body.m3-co .m3-sh-head h1 { margin: 0 !important; font: 800 40px/1.12 var(--font) !important; color: var(--ink) !important; letter-spacing: -.01em; }
 
 /* =====================================================================
    v3.10 – prihlásenie, zabudnuté heslo a registrácia podľa prototypu

@@ -34,11 +34,44 @@
     }).catch(function () {});
   }
 
+  // nadpisy sekcií a spätný odkaz podľa prototypu
+  function heads() {
+    $$('#order-form h2, .co-box h2').forEach(function (h) {
+      var t = txt(h);
+      if (t === 'Zvo\u013ete sp\u00f4sob dopravy') h.textContent = 'Sp\u00f4sob dopravy';
+      if (t === 'Zvo\u013ete sp\u00f4sob platby') h.textContent = 'Sp\u00f4sob platby';
+    });
+    var b = $('.next-step-back');
+    if (b && txt(b) === 'Sp\u00e4\u0165') {
+      var k2 = document.body.className.indexOf('in-krok-2') > -1;
+      b.innerHTML = '<span>' + (k2 ? 'Sp\u00e4\u0165 na dopravu' : 'Sp\u00e4\u0165 do ko\u0161\u00edka') + '</span>';
+    }
+  }
+
+  // pás „doprava zdarma“ – text si prenesieme z košíka, Shoptet ho v pokladni nemá
+  function freeBar() {
+    var h = $('.m3-sh-head'); if (!h || $('.m3-co-free')) return;
+    var t2 = ''; try { t2 = sessionStorage.getItem('m3-free') || ''; } catch (e) {}
+    if (!t2) return;
+    h.parentNode.insertBefore(el('div', 'm3-co-free extra delivery', '<span><strong>' + t2 + '</strong></span>'), h.nextSibling);
+  }
+
   // súhrn: medzisúčet, doprava a platba, spolu s DPH
   function recap() {
     var box = $('#summary-box, .order-summary-inner'); if (!box) return;
     var h = $('h2', box); if (h && txt(h) !== 'Vaša objednávka') h.textContent = 'Vaša objednávka';
     $$('.cart-item .cart-item-name a', box).forEach(img);
+    $$('.cart-item', box).forEach(function (it) {
+      if (it.getAttribute('data-m3')) return;
+      var am = $('.cart-item-amount', it), pr = $('.cart-item-price', it), nm = $('.cart-item-name', it);
+      if (!am || !pr || !nm) return;
+      it.setAttribute('data-m3', '1');
+      var n = parseInt(txt(am), 10) || 1;
+      var sum = parseFloat(txt(pr).replace(/[^\d,.]/g, '').replace(/\.(?=\d{3}\b)/g, '').replace(',', '.')) || 0;
+      var unit = n ? (sum / n).toFixed(2).replace('.', ',') + ' \u20ac' : '';
+      nm.appendChild(el('span', 'm3-mini-q', n + ' ks \u00d7 ' + unit));
+      am.classList.add('m3-hid');
+    });
     var price = $('.order-summary-item.price', box); if (!price || price.getAttribute('data-m3')) return;
     var total = txt($('[data-testid="recapFullPrice"]', price)); if (!total) return;
     price.setAttribute('data-m3', '1');
@@ -49,6 +82,13 @@
     var goods = txt($('[data-testid="recapItemTotalPrice"]', box));
     if (goods) row('Medzisúčet (' + qty + ' ' + ks(qty) + ')', goods);
     // riadky dopravy a platby, ktoré Shoptet pridá po výbere
+    $$('.recapitulation-single').forEach(function (r) {
+      var info = $('.recapitulation-shipping-billing-info', r); if (!info) return;
+      var pr = $('[data-testid="recapItemPrice"]', info), dd = txt(pr);
+      var name = txt(info); if (pr) name = name.replace(dd, '').trim();
+      if (name && dd) row(name, /zadarmo|zdarma/i.test(dd) ? 'zdarma' : dd);
+    });
+    var rec = $('.order-recapitulation'); if (rec) rec.classList.add('m3-hid');
     $$('.order-summary-item', box).forEach(function (r) {
       if (r.classList.contains('price') || r.classList.contains('helper')) return;
       var c = r.children, dt = txt(c[0]).replace(/:$/, ''), dd = txt(c[1]);
@@ -56,6 +96,8 @@
     });
     var helper = $('.order-summary-item.helper', box); if (helper) helper.classList.add('m3-hid');
     row('Spolu s DPH', total, 'm3-total');
+    var sv = ''; try { sv = sessionStorage.getItem('m3-saved') || ''; } catch (e) {}
+    if (sv) row('U\u0161etrili ste na akci\u00e1ch', sv, 'm3-save');
     var pw = $('.price-wrapper', price);
     if (pw) { pw.innerHTML = ''; pw.appendChild(dl); } else { price.innerHTML = ''; price.appendChild(dl); }
   }
@@ -87,7 +129,7 @@
   function start() {
     if (!document.body.classList.contains('ordering-process')) return;
     if ($('#cart-wrapper')) return;
-    recap(); payNote(); trust();
+    heads(); freeBar(); recap(); payNote(); trust();
   }
   var t;
   function boot() {

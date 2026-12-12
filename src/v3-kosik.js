@@ -142,6 +142,10 @@
     row('Doprava', free ? 'zdarma' : 'vypo\u010d\u00edtame v \u010fal\u0161om kroku');
     row('Spolu s DPH', total, 'm3-total');
     if (saved > 0) row('U\u0161etrili ste na akci\u00e1ch', eur(saved), 'm3-save');
+    try {
+      sessionStorage.setItem('m3-free', txt($('.m3-cart-free')));
+      sessionStorage.setItem('m3-saved', saved > 0 ? eur(saved) : '');
+    } catch (e) {}
     pw.innerHTML = '';
     pw.appendChild(dl);
   }
@@ -168,7 +172,7 @@
   }
 
   function start() {
-    if (document.body.classList.contains('ordering-process') && !$('#cart-wrapper')) { checkout(); steps(); return; }
+    if (document.body.classList.contains('ordering-process') && !$('#cart-wrapper')) { steps(); checkout(); return; }
     if (!$('#cart-wrapper')) return;
     document.body.classList.add('m3-cart');
     rows(); head(); under(); summary(); sums(); trust(); steps();
