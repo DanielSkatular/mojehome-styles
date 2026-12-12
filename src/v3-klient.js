@@ -37,6 +37,26 @@
     t.style.display = 'none';
   }
 
+  // priebeh objednávky – 4 kroky ako v prototype
+  var STEPS = ['Prijat\u00e1', 'Bal\u00edme', 'Odoslan\u00e1', 'Doru\u010den\u00e1'];
+  function stepOf(s) {
+    if (/storn|zru\u0161/i.test(s)) return -1;
+    if (/doru\u010d|vybaven|dokon\u010den|uzavret/i.test(s)) return 3;
+    if (/expedov|odoslan|odosiel|na ceste|preprav|vyzdvih/i.test(s)) return 2;
+    if (/bal\u00edm|pripravuj|vybavuje|sprac|rezerv/i.test(s)) return 1;
+    return 0;
+  }
+  function timeline(stat) {
+    var n = stepOf(stat);
+    if (n < 0) return el('p', 'm3-ac-cancel', 'Objedn\u00e1vka bola stornovan\u00e1. Ak to nesed\u00ed, nap\u00ed\u0161te n\u00e1m.');
+    var ol = el('ol', 'm3-ty-next m3-ac-tl');
+    STEPS.forEach(function (s, i) {
+      var cls = i < n ? 'is-done' : (i === n ? 'is-on' : '');
+      ol.appendChild(el('li', cls, '<i>' + (i + 1) + '</i><b>' + s + '</b><span></span>'));
+    });
+    return ol;
+  }
+
   // detail objednávky: hlavička so stavom, údaje do kariet, položky bez stĺpcov navyše
   function detail() {
     var tab = $('.table-order-details'); if (!tab) return;
@@ -57,6 +77,7 @@
           (stat ? '<span class="m3-st">' + stat + '</span>' : ''));
         h2.parentNode.insertBefore(head, h2);
         h2.remove();
+        head.insertAdjacentElement('afterend', timeline(stat));
       }
     }
     // údaje o zákazníkovi do kariet

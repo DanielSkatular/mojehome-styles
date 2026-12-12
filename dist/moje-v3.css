@@ -4573,6 +4573,11 @@ html body.m3-ac .content-inner .btn-conversion, html body.m3-ac .content-inner b
   font: 700 17px/1 var(--font) !important; text-transform: none !important; box-shadow: none !important;
 }
 html body.m3-ac .content-inner .btn-conversion:hover, html body.m3-ac .content-inner button[type=submit]:hover { background: var(--plum-dark) !important; }
+
+/* priebeh objednávky */
+html body.m3-ac .m3-ac-tl { margin: 8px 0 28px !important; padding: 0 !important; }
+html body.m3-ac .m3-ac-cancel { margin: 0 0 24px !important; padding: 16px 20px; background: var(--cream); border-radius: var(--r); font: 400 16px/1.5 var(--font) !important; color: var(--ink) !important; }
+html body.m3-ac .m3-track { color: var(--plum) !important; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 /* =====================================================================
    v3.13 – ďakovacia stránka podľa prototypu (potvrdenie.html)
    ===================================================================== */
@@ -4653,8 +4658,8 @@ html body.m3-ty .m3-ty-btn:hover { background: var(--plum-dark) !important; }
 }
 html body.m3-ty .m3-ty-box h2 { text-transform: none !important; letter-spacing: 0 !important; }
 html body.m3-ty :is(.co-order, .co-payment-method) h4::before { content: none !important; display: none !important; }
-html body.m3-ty .m3-ty-next .is-done i { font-size: 0; }
-html body.m3-ty .m3-ty-next .is-done i::after {
+html body:is(.m3-ty, .m3-ac) .m3-ty-next .is-done i { font-size: 0; }
+html body:is(.m3-ty, .m3-ac) .m3-ty-next .is-done i::after {
   content: ""; position: absolute; inset: 0; margin: auto; width: 15px; height: 15px; background: #fff;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
@@ -4902,3 +4907,37 @@ html body.m3-sr .m3-sr-none li { margin: 0 0 6px !important; font: 400 16px/1.6 
   .m3-sr-go { width: 100%; }
 }
 @media (max-width: 640px) { html body.m3-sr main#content { padding: 0 16px !important; } }
+/* =====================================================================
+   v3.17 – stránka 404 podľa prototypu (404.html)
+   ===================================================================== */
+html body.m3-nf-page .m3-hid5 { display: none !important; }
+html body.m3-nf-page .breadcrumbs-wrapper { display: none !important; }
+html body.m3-nf-page main#content { max-width: none !important; width: auto !important; margin: 0 !important; padding: 0 !important; }
+.m3-nf { position: relative; overflow: hidden; isolation: isolate; padding: 56px 24px 72px; text-align: center; }
+.m3-nf-in { display: grid; justify-items: center; gap: 14px; max-width: var(--wrap); margin: 0 auto; }
+html body.m3-nf-page .m3-nf-code { margin: 0 !important; font: 800 clamp(96px, 16vw, 190px)/.9 var(--font) !important; color: var(--plum) !important; letter-spacing: -.02em; }
+html body.m3-nf-page .m3-nf h1 { margin: 0 !important; max-width: 720px; font: 800 clamp(28px, 3.4vw, 44px)/1.12 var(--font) !important; color: var(--plum) !important; letter-spacing: -.01em; }
+html body.m3-nf-page .m3-nf-lead { margin: 0 !important; max-width: 560px; font: 400 17px/1.6 var(--font) !important; color: var(--muted) !important; }
+.m3-nf-search { width: 100%; max-width: 680px; margin: 22px auto 10px !important; }
+.m3-nf-dest { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; width: 100%; text-align: left; }
+.m3-nf-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; text-decoration: none; transition: border-color .25s; }
+.m3-nf-card:hover { border-color: var(--plum); }
+.m3-nf-media { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--cream); }
+.m3-nf-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.m3-nf-media img.m3-nf-ph { object-fit: contain; opacity: 0; }
+.m3-nf-card:hover .m3-nf-media img { transform: scale(1.06); }
+.m3-nf-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 16px 18px 18px; }
+.m3-nf-foot b { display: block; font: 700 19px/1.3 var(--font); color: var(--ink); }
+.m3-nf-foot small { display: block; margin-top: 2px; font: 400 13.5px/1.4 var(--font); color: var(--muted); }
+.m3-nf-go { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--plum); color: #fff; transition: transform .2s, background .2s; }
+.m3-nf-card:hover .m3-nf-go { background: var(--plum-dark); transform: scale(1.08); }
+html body.m3-nf-page .m3-nf-help { margin: 24px 0 0 !important; font: 400 16px/1.6 var(--font) !important; color: var(--muted) !important; }
+html body.m3-nf-page .m3-nf-help a { color: var(--plum) !important; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 900px) { .m3-nf-dest { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .m3-nf { padding: 32px 16px 48px; }
+  .m3-nf-dest { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .m3-nf-card { flex-direction: row; align-items: center; }
+  .m3-nf-media { width: 108px; flex: none; aspect-ratio: 1; }
+  .m3-nf-foot { flex: 1; min-width: 0; padding: 14px 16px; }
+}
