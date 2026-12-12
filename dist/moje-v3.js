@@ -2425,6 +2425,39 @@
     box: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>'
   };
 
+  // logo alebo ikonka pri každej možnosti (keď logo chýba alebo sa nenačíta)
+  var SVG = function (d, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 1.8) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
+  var PIC = {
+    truck: SVG('<path d="M2 6h11v10H2zM13 9h4l4 4v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>'),
+    home: SVG('<path d="M3 10 12 4l9 6v10H3z"/><path d="M9 20v-6h6v6"/>'),
+    card: SVG('<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/>'),
+    bank: SVG('<path d="M3 9 12 4l9 5M4 9v9M20 9v9M9 9v9M15 9v9M3 20h18"/>'),
+    cash: SVG('<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/>')
+  };
+  function icon(name, pay) {
+    if (/dobierk/i.test(name)) return PIC.cash;
+    if (/prevod|\u00fa\u010det|ucet|banko|faktur/i.test(name)) return PIC.bank;
+    if (/kart|online|google|apple|pay|br\u00e1n/i.test(name)) return PIC.card;
+    if (/osobn|odber|predajn|vyzdvi/i.test(name)) return PIC.home;
+    return pay ? PIC.card : PIC.truck;
+  }
+  function logos() {
+    $$('.radio-wrapper').forEach(function (w) {
+      var lab = $('label', w); if (!lab) return;
+      var name = txt($('.shipping-billing-name', w));
+      var pay = !!$('input[name=billingId]', w);
+      var box = $('.payment-logo, .shipping-billing-logo', lab);
+      var im = box && $('img', box);
+      var bad = !im || (im.complete && !im.naturalWidth);
+      if (im && !im.complete) { im.addEventListener('error', function () { logos(); }); return; }
+      if (!bad) return;
+      if (!box) { box = el('span', 'payment-logo'); lab.insertBefore(box, lab.firstChild); }
+      if (box.getAttribute('data-m3')) return;
+      box.setAttribute('data-m3', '1');
+      box.innerHTML = '<span class="m3-ico">' + icon(name, pay) + '</span>';
+    });
+  }
+
   // náhľady produktov do súhrnu – Shoptet ich v rekapitulácii nemá
   function img(a) {
     var key = 'm3img:' + a.pathname, c;
@@ -2464,7 +2497,7 @@
     var h = $('.m3-sh-head'); if (!h || $('.m3-co-free')) return;
     var t2 = ''; try { t2 = sessionStorage.getItem('m3-free') || ''; } catch (e) {}
     if (!t2) return;
-    h.parentNode.insertBefore(el('div', 'm3-co-free extra delivery', '<span><strong>' + t2 + '</strong></span>'), h.nextSibling);
+    h.parentNode.insertBefore(el('div', 'm3-co-free', '<strong>' + t2 + '</strong>'), h.nextSibling);
   }
 
   // súhrn: medzisúčet, doprava a platba, spolu s DPH
@@ -2540,7 +2573,7 @@
   function start() {
     if (!document.body.classList.contains('ordering-process')) return;
     if ($('#cart-wrapper')) return;
-    heads(); freeBar(); recap(); payNote(); trust();
+    heads(); logos(); freeBar(); recap(); payNote(); trust();
   }
   var t;
   function boot() {

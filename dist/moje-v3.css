@@ -4246,6 +4246,9 @@ html body.m3-co .m3-co-free { margin: 0 0 20px !important; padding: 16px 20px !i
 html body.m3-co .m3-co-free strong { font-weight: 700 !important; }
 html body.m3-co .m3-sh-head { margin: 0 0 20px !important; }
 html body.m3-co .m3-sh-head h1 { margin: 0 !important; font: 800 40px/1.12 var(--font) !important; color: var(--ink) !important; letter-spacing: -.01em; }
+html body.m3-co .m3-hid { display: none !important; }
+html body.m3-co .payment-logo .m3-ico { display: grid; place-items: center; width: 34px; height: 34px; color: var(--ink); }
+html body.m3-co .payment-logo .m3-ico svg { width: 24px; height: 24px; }
 
 /* =====================================================================
    v3.10 – prihlásenie, zabudnuté heslo a registrácia podľa prototypu
