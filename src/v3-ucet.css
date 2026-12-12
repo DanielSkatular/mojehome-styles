@@ -5,6 +5,8 @@
    Značky stavia src/v3-ucet.js, obsah formulárov ostáva Shoptetu.
    ===================================================================== */
 html body.m3-au #content-wrapper { max-width: var(--wrap) !important; width: auto !important; margin: 0 auto !important; padding: 0 24px 40px !important; }
+html body.m3-au aside.sidebar, html body.m3-au .sidebar-left, html body.m3-au .sidebar-right { display: none !important; }
+html body.m3-au #content-wrapper .content-wrapper-in { display: block !important; }
 html body.m3-au :is(#content-wrapper .content-inner, main#content) { width: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; float: none !important; }
 html body.m3-au .breadcrumbs-wrapper { max-width: var(--wrap) !important; width: auto !important; margin: 0 auto !important; padding: 0 24px !important; }
 html body.m3-au .breadcrumbs { display: flex !important; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 !important; padding: 20px 0 !important; font: 400 14px/1.55 var(--font) !important; color: var(--muted) !important; background: none !important; border: 0 !important; }
