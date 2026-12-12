@@ -87,7 +87,7 @@
   }
 
   function start() {
-    if (!$('.client-center-box')) return;
+    if (!$('.client-center-box a[href*="logout"]')) return;
     document.body.classList.add('m3-ac');
     orders(); detail();
   }
