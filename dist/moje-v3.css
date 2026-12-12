@@ -4438,7 +4438,8 @@ html body.m3-reg label.whole-width strong { font-weight: 700 !important; }
    mení sa rozloženie a vzhľad.
    ===================================================================== */
 html body.m3-ac #content-wrapper { max-width: var(--wrap) !important; width: auto !important; margin: 0 auto !important; padding: 0 24px !important; }
-html body.m3-ac .content-wrapper-in { display: grid !important; grid-template-columns: 280px minmax(0, 1fr); gap: 48px; align-items: start; }
+html body.m3-ac .content-wrapper-in { display: grid !important; grid-template-columns: minmax(0, 1fr); gap: 48px; align-items: start; }
+html body.m3-ac .content-wrapper-in:has(> aside.sidebar) { grid-template-columns: 280px minmax(0, 1fr); }
 html body.m3-ac .content-wrapper-in > * { min-width: 0; float: none !important; width: auto !important; }
 html body.m3-ac main#content { margin: 0 !important; padding: 0 !important; width: auto !important; max-width: none !important; }
 html body.m3-ac .content-inner { margin: 0 !important; padding: 0 !important; }
