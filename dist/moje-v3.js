@@ -2349,6 +2349,8 @@
     var h1 = $('h1', inner); if (h1) box.appendChild(h1);
     box.appendChild(form);
     $$('.alternative-links, .login-info', inner).forEach(function (n) { if (!box.contains(n)) box.appendChild(n); });
+    // odkazy pod formulárom na jeden riadok (šablóna ich robí blokovými)
+    $$('.alternative-links a', box).forEach(function (a) { a.style.setProperty('display', 'inline', 'important'); });
     grid.appendChild(el('aside', 'm3-au-side',
       '<h2>Výhody účtu Moje</h2><ul class="m3-au-perks">' + PERKS.map(function (p) { return '<li>' + p + '</li>'; }).join('') +
       '</ul><p class="m3-au-note">Nakupovať môžete aj bez registrácie.</p>'));
