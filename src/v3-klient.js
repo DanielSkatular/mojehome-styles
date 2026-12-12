@@ -63,7 +63,7 @@
     var row = $('.content-inner .row');
     if (row && !row.classList.contains('m3-rc')) {
       row.classList.add('m3-rc');
-      $$('> div', row).forEach(function (col) {
+      [].slice.call(row.children).forEach(function (col) {
         var h4 = $('h4', col);
         if (h4) { var lab = el('span', 'm3-rc-l', txt(h4)); h4.parentNode.replaceChild(lab, h4); }
         if (!$('p', col)) {
