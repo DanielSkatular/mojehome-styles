@@ -4456,7 +4456,7 @@ html body.m3-ac .client-center-box li a {
   font: 400 15px/1.35 var(--font) !important; color: var(--ink) !important; text-decoration: none;
 }
 html body.m3-ac .client-center-box li a:hover { background: #fff; }
-html body.m3-ac .client-center-box li.active > a { background: var(--ink) !important; color: #fff !important; font-weight: 700 !important; }
+html body.m3-ac .client-center-box li.active:not(:first-child) > a { background: var(--ink) !important; color: #fff !important; font-weight: 700 !important; }
 html body.m3-ac .client-center-box li:first-child a strong { font: 800 20px/1.2 var(--font) !important; color: var(--ink) !important; }
 html body.m3-ac .client-center-box li:first-child a { padding: 0 12px 10px !important; }
 html body.m3-ac .client-center-box li:first-child a:hover { background: none; }
@@ -4491,13 +4491,13 @@ html body.m3-ac .m3-olist { display: grid; gap: 16px; }
 .m3-ocard-info { text-align: right; }
 .m3-ocard-info b { font: 900 20px/1.2 var(--font); color: var(--ink); }
 .m3-ocard footer { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 0 24px 20px; }
-html body.m3-ac .m3-ocard .m3-btn {
+html body.m3-ac .m3-btn {
   display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 20px;
   border-radius: 999px; font: 700 15px/1 var(--font); text-decoration: none; border: 2px solid var(--ink); background: #fff; color: var(--ink);
 }
-html body.m3-ac .m3-ocard .m3-btn--p { background: var(--plum); border-color: var(--plum); color: #fff; }
-html body.m3-ac .m3-ocard .m3-btn--p:hover { background: var(--plum-dark); border-color: var(--plum-dark); }
-html body.m3-ac .m3-ocard .m3-btn:hover { background: var(--ink); color: #fff; }
+html body.m3-ac .m3-btn--p { background: var(--plum); border-color: var(--plum); color: #fff; }
+html body.m3-ac .m3-btn--p:hover { background: var(--plum-dark); border-color: var(--plum-dark); }
+html body.m3-ac .m3-btn:hover { background: var(--ink); color: #fff; }
 
 /* detail objednávky */
 html body.m3-ac .m3-od-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin: 0 0 24px; }
