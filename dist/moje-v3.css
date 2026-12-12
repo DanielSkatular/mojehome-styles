@@ -4249,6 +4249,7 @@ html body.m3-co .m3-sh-head h1 { margin: 0 !important; font: 800 40px/1.12 var(-
 html body.m3-co .m3-hid { display: none !important; }
 html body.m3-co .payment-logo .m3-ico { display: grid; place-items: center; width: 34px; height: 34px; color: var(--ink); }
 html body.m3-co .payment-logo .m3-ico svg { width: 24px; height: 24px; }
+html body.m3-co .radio-wrapper > label:has(.payment-logo) .payment-shipping-price { grid-column: 4; }
 
 /* =====================================================================
    v3.10 – prihlásenie, zabudnuté heslo a registrácia podľa prototypu
