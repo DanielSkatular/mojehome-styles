@@ -2700,3 +2700,103 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(start, 0); }); else setTimeout(start, 0);
 })();
+/* =====================================================================
+   v3.12 – klientske centrum: zoznam objednávok ako karty, detail objednávky
+   podľa prototypu (objednavky.html, objednavka.html). Dáta sú Shoptetu.
+   ===================================================================== */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  var txt = function (n) { return n ? n.textContent.replace(/\s+/g, ' ').trim() : ''; };
+  var el = function (tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+
+  // zoznam objednávok: z tabuľky karty, ako v prototype
+  function orders() {
+    var t = $('table.customer-orders'); if (!t || $('.m3-olist')) return;
+    var list = el('div', 'm3-olist');
+    $$('tbody tr', t).forEach(function (tr) {
+      var tds = $$('td', tr);
+      var link = $('a[href*="code="]', tr); if (!link) return;
+      var code = txt(link), date = txt($('[data-testid="dateTime"]', tr));
+      var st = $('.status', tr);
+      var total = txt(tds[3] ? $('strong', tds[3]) : null);
+      var track = tds[6] ? txt(tds[6]).replace(/^Sledovanie zásielky\s*/i, '') : '';
+      var c = el('article', 'm3-ocard');
+      var head = el('header', '', '<span><b>Objednávka ' + code + '</b><small>' + date + '</small></span>');
+      if (st) head.appendChild(st.cloneNode(true));
+      c.appendChild(head);
+      c.appendChild(el('div', 'm3-ocard-body',
+        '<span><small>Sledovanie zásielky</small>' + (track || '—') + '</span>' +
+        '<span class="m3-ocard-info"><small>Cena s DPH</small><b>' + total + '</b></span>'));
+      c.appendChild(el('footer', '',
+        '<a class="m3-btn m3-btn--p" href="' + link.getAttribute('href') + '">Detail objednávky</a>' +
+        '<a class="m3-btn" href="/action/Cart/addItemsFromOrderForLoggedCustomer/?code=' + code + '">Kúpiť znova</a>'));
+      list.appendChild(c);
+    });
+    if (!list.children.length) return;
+    t.parentNode.insertBefore(list, t);
+    t.style.display = 'none';
+  }
+
+  // detail objednávky: hlavička so stavom, údaje do kariet, položky bez stĺpcov navyše
+  function detail() {
+    var tab = $('.table-order-details'); if (!tab) return;
+    if (!$('.m3-od-head')) {
+      var hs = $$('.content-inner h2').filter(function (h) { return /Objednávka č\./i.test(txt(h)); });
+      var h2 = hs[0];
+      if (h2) {
+        var info = h2.nextElementSibling;
+        var p = info && $('p', info);
+        var date = '', stat = '';
+        if (p) {
+          var m = txt(p).match(/Dátum objednávky:\s*([^S]+?)\s*Stav nákupu:\s*(.+)$/);
+          if (m) { date = m[1].trim(); stat = m[2].trim(); }
+          p.classList.add('m3-hid2');
+        }
+        var head = el('div', 'm3-od-head',
+          '<div><h2>' + txt(h2) + '</h2>' + (date ? '<small>Vytvorená ' + date + '</small>' : '') + '</div>' +
+          (stat ? '<span class="m3-st">' + stat + '</span>' : ''));
+        h2.parentNode.insertBefore(head, h2);
+        h2.remove();
+      }
+    }
+    // údaje o zákazníkovi do kariet
+    var row = $('.content-inner .row');
+    if (row && !row.classList.contains('m3-rc')) {
+      row.classList.add('m3-rc');
+      $$('> div', row).forEach(function (col) {
+        var h4 = $('h4', col);
+        if (h4) { var lab = el('span', 'm3-rc-l', txt(h4)); h4.parentNode.replaceChild(lab, h4); }
+        if (!$('p', col)) {
+          var pp = el('p');
+          while (col.firstChild && col.firstChild !== col.querySelector('.m3-rc-l')) break;
+          var nodes = [].slice.call(col.childNodes).filter(function (n) { return !(n.nodeType === 1 && n.classList && n.classList.contains('m3-rc-l')); });
+          nodes.forEach(function (n) { pp.appendChild(n); });
+          col.appendChild(pp);
+        }
+      });
+    }
+    // položky: nechaj názov, množstvo a cenu s DPH
+    $$('.table-order-details tbody tr').forEach(function (tr) {
+      if (tr.getAttribute('data-m3') || tr.classList.contains('row-summary')) return;
+      tr.setAttribute('data-m3', '1');
+      var tds = $$('td', tr);
+      if (tds[1] && txt(tds[1])) { tds[1].classList.add('m3-keep', 'm3-qty'); tds[1].innerHTML = txt(tds[1]).replace(/^Množstvo\s*/i, ''); }
+      var last = tds[tds.length - 1];
+      if (last) { last.classList.add('m3-keep', 'm3-price'); last.innerHTML = txt(last).replace(/^Celková cena\s*/i, ''); }
+    });
+  }
+
+  function start() {
+    if (!document.body.classList.contains('customer-page')) return;
+    document.body.classList.add('m3-ac');
+    orders(); detail();
+  }
+  var t2;
+  function boot() {
+    start();
+    new MutationObserver(function () { clearTimeout(t2); t2 = setTimeout(start, 80); }).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 0); }); else setTimeout(boot, 0);
+})();

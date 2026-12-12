@@ -1,0 +1,125 @@
+/* =====================================================================
+   v3.12 – klientske centrum podľa prototypu (ucet.html, objednavky.html,
+   objednavka.html, adresy.html). Obsah aj odkazy ostávajú Shoptetu,
+   mení sa rozloženie a vzhľad.
+   ===================================================================== */
+html body.m3-ac #content-wrapper { max-width: var(--wrap) !important; width: auto !important; margin: 0 auto !important; padding: 0 24px !important; }
+html body.m3-ac .content-wrapper-in { display: grid !important; grid-template-columns: 280px minmax(0, 1fr); gap: 48px; align-items: start; }
+html body.m3-ac .content-wrapper-in > * { min-width: 0; float: none !important; width: auto !important; }
+html body.m3-ac main#content { margin: 0 !important; padding: 0 !important; width: auto !important; max-width: none !important; }
+html body.m3-ac .content-inner { margin: 0 !important; padding: 0 !important; }
+html body.m3-ac .breadcrumbs-wrapper { grid-column: 1 / -1; }
+
+/* bočné menu účtu */
+html body.m3-ac aside.sidebar { position: sticky; top: 100px; margin: 0 !important; padding: 22px !important; background: var(--cream) !important; border: 0 !important; border-radius: var(--r-lg) !important; }
+html body.m3-ac aside.sidebar .box { margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; }
+html body.m3-ac .client-center-box ul { list-style: none; display: grid; gap: 2px; margin: 0 !important; padding: 0 !important; }
+html body.m3-ac .client-center-box li { margin: 0 !important; padding: 0 !important; }
+html body.m3-ac .client-center-box li::before { content: none !important; }
+html body.m3-ac .client-center-box li a {
+  display: flex; align-items: center; gap: 12px; padding: 11px 12px !important; border-radius: 12px;
+  font: 400 15px/1.35 var(--font) !important; color: var(--ink) !important; text-decoration: none;
+}
+html body.m3-ac .client-center-box li a:hover { background: #fff; }
+html body.m3-ac .client-center-box li.active > a { background: var(--ink) !important; color: #fff !important; font-weight: 700 !important; }
+html body.m3-ac .client-center-box li:first-child a strong { font: 800 20px/1.2 var(--font) !important; color: var(--ink) !important; }
+html body.m3-ac .client-center-box li:first-child a { padding: 0 12px 10px !important; }
+html body.m3-ac .client-center-box li:first-child a:hover { background: none; }
+html body.m3-ac .client-center-box li.logout { margin: 10px 0 14px !important; }
+html body.m3-ac .client-center-box li.logout a {
+  justify-content: center; height: 44px; padding: 0 18px !important; border: 2px solid var(--ink) !important; border-radius: 999px !important;
+  background: #fff !important; color: var(--ink) !important; font: 700 15px/1 var(--font) !important; text-transform: none !important;
+}
+html body.m3-ac .client-center-box li.logout a:hover { background: var(--ink) !important; color: #fff !important; }
+
+/* nadpisy */
+html body.m3-ac .content-inner > h1 { margin: 0 0 24px !important; font: 800 clamp(32px, 4vw, 46px)/1.1 var(--font) !important; color: var(--ink) !important; letter-spacing: -.01em; }
+html body.m3-ac .content-inner h2 { margin: 32px 0 14px !important; font: 700 22px/1.25 var(--font) !important; color: var(--ink) !important; text-transform: none !important; }
+html body.m3-ac .content-inner h4 { margin: 0 0 8px !important; font: 700 16px/1.3 var(--font) !important; color: var(--ink) !important; }
+html body.m3-ac .m3-lead { margin: -16px 0 24px !important; font: 400 17px/1.6 var(--font) !important; color: var(--muted) !important; }
+
+/* stav objednávky */
+html body.m3-ac .status, html body.m3-ac .m3-st {
+  display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 999px;
+  font: 700 13px/1 var(--font) !important; white-space: nowrap; background: var(--blue) !important; color: #fff !important;
+}
+html body.m3-ac :is(.status-5, .status-6, .m3-st--done) { background: #eef5e8 !important; color: #3f7a1f !important; }
+
+/* zoznam objednávok ako karty */
+html body.m3-ac .m3-olist { display: grid; gap: 16px; }
+.m3-ocard { border: 1px solid var(--line); border-radius: var(--r-lg); background: #fff; overflow: hidden; }
+.m3-ocard header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 24px; background: var(--cream); }
+.m3-ocard header b { display: block; font: 700 17px/1.3 var(--font); color: var(--ink); }
+.m3-ocard header small { display: block; font: 400 14px/1.4 var(--font); color: var(--muted); }
+.m3-ocard-body { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px 24px; flex-wrap: wrap; }
+.m3-ocard-body small { display: block; font: 400 14px/1.4 var(--font); color: var(--muted); }
+.m3-ocard-info { text-align: right; }
+.m3-ocard-info b { font: 900 20px/1.2 var(--font); color: var(--ink); }
+.m3-ocard footer { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 0 24px 20px; }
+html body.m3-ac .m3-ocard .m3-btn {
+  display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 20px;
+  border-radius: 999px; font: 700 15px/1 var(--font); text-decoration: none; border: 2px solid var(--ink); background: #fff; color: var(--ink);
+}
+html body.m3-ac .m3-ocard .m3-btn--p { background: var(--plum); border-color: var(--plum); color: #fff; }
+html body.m3-ac .m3-ocard .m3-btn--p:hover { background: var(--plum-dark); border-color: var(--plum-dark); }
+html body.m3-ac .m3-ocard .m3-btn:hover { background: var(--ink); color: #fff; }
+
+/* detail objednávky */
+html body.m3-ac .m3-od-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin: 0 0 24px; }
+html body.m3-ac .m3-od-head h2 { margin: 0 !important; font: 800 clamp(26px, 3vw, 34px)/1.15 var(--font) !important; }
+html body.m3-ac .m3-od-head small { display: block; margin-top: 6px; font: 400 15px/1.5 var(--font); color: var(--muted); }
+html body.m3-ac .m3-rc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0 0 8px; }
+html body.m3-ac .m3-rc > div { border: 1.5px solid var(--line); border-radius: var(--r); padding: 16px 18px; }
+html body.m3-ac .m3-rc span.m3-rc-l { display: block; margin-bottom: 6px; font: 700 12px/1.3 var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+html body.m3-ac .m3-rc p { margin: 0 !important; font: 400 15px/1.55 var(--font) !important; color: var(--ink) !important; }
+html body.m3-ac .table-order-details { width: 100% !important; margin: 0 !important; border: 0 !important; }
+html body.m3-ac .table-order-details thead { display: none !important; }
+html body.m3-ac .table-order-details tbody tr { display: grid !important; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px 18px; align-items: center; padding: 16px 0 !important; border: 0 !important; border-bottom: 1px solid var(--line) !important; }
+html body.m3-ac .table-order-details td { display: block !important; padding: 0 !important; border: 0 !important; background: none !important; font: 400 15px/1.45 var(--font) !important; color: var(--ink) !important; }
+html body.m3-ac .table-order-details .client-table-heading { display: none !important; }
+html body.m3-ac .table-order-details td:not(.p-name):not(.m3-keep) { display: none !important; }
+html body.m3-ac .table-order-details .p-name { grid-column: 1; }
+html body.m3-ac .table-order-details .p-name a, html body.m3-ac .table-order-details .p-name__itemName { font: 700 17px/1.3 var(--font) !important; color: var(--ink) !important; }
+html body.m3-ac .table-order-details .p-name a:hover { color: var(--plum) !important; }
+html body.m3-ac .table-order-details .p-name__codeLabel, html body.m3-ac .table-order-details .p-name__code { font: 400 14px/1.5 var(--font) !important; color: var(--muted) !important; font-style: normal !important; }
+html body.m3-ac .table-order-details td.m3-qty { grid-column: 2; color: var(--muted) !important; white-space: nowrap; }
+html body.m3-ac .table-order-details td.m3-price { grid-column: 3; justify-self: end; font: 900 19px/1.3 var(--font) !important; }
+html body.m3-ac .table-order-details tr.row-summary { display: block !important; padding: 20px 0 0 !important; border: 0 !important; }
+html body.m3-ac .table-order-details tr.row-summary td { display: block !important; }
+html body.m3-ac .list-summary { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 16px; max-width: 380px; margin: 0 0 0 auto !important; padding: 20px 24px !important; background: var(--cream) !important; border-radius: var(--r) !important; }
+html body.m3-ac .list-summary dt { margin: 0 !important; padding: 0 !important; float: none !important; width: auto !important; font: 400 15px/1.5 var(--font) !important; color: var(--ink) !important; clear: none !important; }
+html body.m3-ac .list-summary dd { margin: 0 !important; padding: 0 !important; float: none !important; width: auto !important; text-align: right; font: 700 15px/1.5 var(--font) !important; color: var(--ink) !important; }
+html body.m3-ac .list-summary dt:first-of-type { font-weight: 700 !important; font-size: 17px !important; }
+html body.m3-ac .list-summary dd:first-of-type strong { font: 900 24px/1.2 var(--font) !important; }
+
+/* tlačidlá a stránkovanie */
+html body.m3-ac .content-inner .btn-primary, html body.m3-ac .content-inner .btn.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; height: 48px !important; padding: 0 24px !important;
+  border: 0 !important; border-radius: 999px !important; background: var(--plum) !important; color: #fff !important;
+  font: 700 16px/1 var(--font) !important; text-transform: none !important; box-shadow: none !important;
+}
+html body.m3-ac .content-inner .btn-primary:hover { background: var(--plum-dark) !important; }
+html body.m3-ac .pagination-wrapper { margin: 24px 0 0 !important; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+html body.m3-ac .pagination-total { margin: 0 !important; font: 400 14px/1.5 var(--font) !important; color: var(--muted) !important; }
+html body.m3-ac .pagination strong.current { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--ink); color: #fff; font: 700 15px/1 var(--font); }
+
+/* formuláre v účte */
+html body.m3-ac .content-inner form .form-group { display: block !important; margin: 0 0 16px !important; }
+html body.m3-ac .content-inner form label { display: block; margin: 0 0 6px !important; font: 400 14px/1.5 var(--font) !important; color: var(--muted) !important; }
+html body.m3-ac .content-inner form .form-control:not([type=checkbox]):not([type=radio]) {
+  width: 100% !important; max-width: 520px; height: 50px !important; padding: 0 16px !important; border: 1.5px solid var(--field-line, #d9cfd4) !important;
+  border-radius: 12px !important; background: #fff !important; font: 400 16px/1 var(--font) !important; color: var(--ink) !important; box-shadow: none !important;
+}
+html body.m3-ac .content-inner form .form-control:focus { border-color: var(--ink) !important; outline: 0 !important; }
+
+@media (max-width: 960px) {
+  html body.m3-ac .content-wrapper-in { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  html body.m3-ac aside.sidebar { position: static; }
+  html body.m3-ac .m3-rc { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  html body.m3-ac #content-wrapper { padding: 0 16px !important; }
+  html body.m3-ac .m3-ocard header, html body.m3-ac .m3-ocard-body { padding-left: 16px; padding-right: 16px; }
+  html body.m3-ac .m3-ocard footer { padding: 0 16px 16px; }
+  html body.m3-ac .list-summary { max-width: none; }
+}
