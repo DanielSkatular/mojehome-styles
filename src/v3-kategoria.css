@@ -241,7 +241,7 @@ html body:is(.m3-cat, .m3-bd) .m3-fmore {
 }
 html body:is(.m3-cat, .m3-bd) .m3-fmore:hover { color: var(--plum-dark); }
 html body:is(.m3-cat, .m3-bd) .m3-fgroups {
-  display: inline-flex; align-items: center; justify-content: center; height: 48px; margin: 4px 0 0; padding: 0 20px;
+  order: 9; display: inline-flex; align-items: center; justify-content: center; height: 48px; margin: 4px 0 0; padding: 0 20px;
   border: 1.5px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink);
   font: 700 15px/1 var(--font); cursor: pointer;
 }

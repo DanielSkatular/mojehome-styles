@@ -90,28 +90,43 @@
 
   // vo filtri ukáž najviac päť skupín, zvyšok pod tlačidlom
   function limitGroups() {
-    var wrap = $('#filters'); if (!wrap || wrap.getAttribute('data-m3g')) return;
-    var secs = $$('.filter-section', wrap).filter(function (x) { return $('input', x); });
-    var price = $('.slider-wrapper', wrap);
-    var keep = price ? 4 : 5;
-    wrap.setAttribute('data-m3g', '1');
-    if (secs.length <= keep) return;
-    var rest = secs.slice(keep);
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'm3-fgroups';
-    var set = function (open) {
-      rest.forEach(function (x) { x.classList.toggle('m3-fhide', !open); });
-      btn.textContent = open ? 'Menej filtrov' : '\u010eal\u0161ie filtre (' + rest.length + ')';
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    };
-    // skupinu s aktívnym filtrom nechaj vždy hore
-    var active = rest.filter(function (x) { return $('input:checked', x); });
-    if (active.length) { rest = rest.filter(function (x) { return active.indexOf(x) < 0; }); }
-    set(false);
-    btn.addEventListener('click', function () { set(btn.getAttribute('aria-expanded') !== 'true'); });
-    var last = secs[secs.length - 1];
-    last.parentNode.insertBefore(btn, last.nextSibling);
+    var wrap = $('#filters'); if (!wrap) return;
+    var all = $$('.filter-section', wrap).filter(function (x) { return $('input', x); });
+    var keep = $('.slider-wrapper', wrap) ? 4 : 5;
+    var btn = $('.m3-fgroups', wrap);
+    if (all.length <= keep) {
+      all.forEach(function (x) { x.classList.remove('m3-fhide'); });
+      if (btn) btn.remove();
+      return;
+    }
+    // poradie na obrazovke (sekcie majú rôzne CSS order)
+    var pos = {};
+    all.forEach(function (x, i) { pos[i] = i; x.setAttribute('data-m3i', i); });
+    var sorted = all.slice().sort(function (a, b) {
+      var oa = parseFloat(getComputedStyle(a).order) || 0, ob = parseFloat(getComputedStyle(b).order) || 0;
+      if (oa !== ob) return oa - ob;
+      return (+a.getAttribute('data-m3i')) - (+b.getAttribute('data-m3i'));
+    });
+    var rest = sorted.slice(keep).filter(function (x) { return !$('input:checked', x); });
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'm3-fgroups';
+      btn.setAttribute('aria-expanded', 'false');
+      btn.addEventListener('click', function () {
+        var open = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        limitGroups();
+      });
+      wrap.appendChild(btn);
+    } else if (btn.parentNode !== wrap) {
+      wrap.appendChild(btn);
+    }
+    var open = btn.getAttribute('aria-expanded') === 'true';
+    sorted.forEach(function (x) { x.classList.remove('m3-fhide'); });
+    if (!open) rest.forEach(function (x) { x.classList.add('m3-fhide'); });
+    var t2 = open ? 'Menej filtrov' : '\u010eal\u0161ie filtre (' + rest.length + ')';
+    if (btn.textContent !== t2) btn.textContent = t2;
   }
 
   function tools() {
