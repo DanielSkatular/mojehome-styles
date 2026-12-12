@@ -41,7 +41,8 @@
   var STEPS = ['Prijat\u00e1', 'Bal\u00edme', 'Odoslan\u00e1', 'Doru\u010den\u00e1'];
   function stepOf(s) {
     if (/storn|zru\u0161/i.test(s)) return -1;
-    if (/doru\u010d|vybaven|dokon\u010den|uzavret/i.test(s)) return 3;
+    if (/neprijat|nevybaven|nov\u00e1|prijat|\u010dak/i.test(s)) return 0;
+    if (/doru\u010den|vybaven|dokon\u010den|uzavret/i.test(s)) return 3;
     if (/expedov|odoslan|odosiel|na ceste|preprav|vyzdvih/i.test(s)) return 2;
     if (/bal\u00edm|pripravuj|vybavuje|sprac|rezerv/i.test(s)) return 1;
     return 0;

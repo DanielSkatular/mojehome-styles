@@ -144,3 +144,5 @@ html body.m3-ac .content-inner .btn-conversion:hover, html body.m3-ac .content-i
 html body.m3-ac .m3-ac-tl { margin: 8px 0 28px !important; padding: 0 !important; }
 html body.m3-ac .m3-ac-cancel { margin: 0 0 24px !important; padding: 16px 20px; background: var(--cream); border-radius: var(--r); font: 400 16px/1.5 var(--font) !important; color: var(--ink) !important; }
 html body.m3-ac .m3-track { color: var(--plum) !important; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+html body.m3-ac .m3-ac-tl { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+@media (max-width: 760px) { html body.m3-ac .m3-ac-tl { grid-template-columns: minmax(0, 1fr) !important; } }
