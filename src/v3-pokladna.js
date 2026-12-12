@@ -47,6 +47,26 @@
     });
   }
 
+  // firemné údaje schované pod prepínačom „Nakupujem na firmu“
+  function company() {
+    var ids = ['companyId', 'vatId', 'billCompany'], gs = [];
+    ids.forEach(function (id) { var f = $('#' + id); if (f) { var g = f.closest('.form-group'); if (g) gs.push([f, g]); } });
+    if (gs.length < 2 || $('.m3-firm')) return;
+    var host = gs[0][1].parentNode;
+    var box = el('div', 'm3-firm');
+    var filled = gs.some(function (x) { return (x[0].value || '').trim(); });
+    gs.forEach(function (x) { box.appendChild(x[1]); });
+    // za adresu (pred prepínač doručovacej adresy alebo na koniec sekcie)
+    host.appendChild(box);
+    var wrap = el('div', 'form-group m3-firm-switch');
+    var cb = document.createElement('input'); cb.type = 'checkbox'; cb.id = 'm3-firm-cb'; cb.checked = filled;
+    var lb = document.createElement('label'); lb.className = 'whole-width'; lb.htmlFor = 'm3-firm-cb'; lb.textContent = 'Nakupujem na firmu';
+    wrap.appendChild(cb); wrap.appendChild(lb);
+    host.insertBefore(wrap, box);
+    box.hidden = !filled;
+    cb.addEventListener('change', function () { box.hidden = !cb.checked; });
+  }
+
   // mesto a PSČ vedľa seba, ako v prototype
   function pairs() {
     [['billCity', 'billZip'], ['deliveryCity', 'deliveryZip']].forEach(function (p2) {
@@ -157,6 +177,10 @@
     var btn = $('.next-step-forward, #submit-order', box); if (!btn) return;
     var on = $$('.radio-wrapper').filter(function (w) { var i = $('input[name=billingId]', w); return i && i.checked; })[0];
     var name = on ? txt($('.shipping-billing-name', on)) : '';
+    if (!name) {
+      var rp = $('[data-testid="recapPaymentMethod"]');
+      if (rp) { var pr2 = $('[data-testid="recapItemPrice"]', rp); name = txt(rp); if (pr2) name = name.replace(txt(pr2), '').trim(); }
+    }
     var note = /dobierk/i.test(name) ? 'Zaplatíte až pri prevzatí balíka.'
       : /prevod|účet|ucet|banko/i.test(name) ? 'Objednávku odošleme, keď platba príde na účet.'
         : /kart|online|google|apple|pay/i.test(name) ? 'Platbu spracuje zabezpečená platobná brána.' : '';
@@ -178,7 +202,7 @@
   function start() {
     if (!document.body.classList.contains('ordering-process')) return;
     if ($('#cart-wrapper')) return;
-    heads(); logos(); pairs(); freeBar(); recap(); payNote(); trust();
+    heads(); logos(); pairs(); company(); freeBar(); recap(); payNote(); trust();
   }
   var t;
   function boot() {

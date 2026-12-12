@@ -196,3 +196,10 @@ html body.m3-co .next-step-finish {
 }
 html body.m3-co .next-step-finish:hover { background: var(--plum-dark) !important; }
 html body.m3-co .order-button-suffix { font-weight: 400 !important; }
+html body.m3-co .js-location--hidden { display: none !important; }
+html body.m3-co .form-group p.label.js-location { display: block; margin: 0 0 6px !important; font: 400 14px/1.5 var(--font) !important; color: var(--muted) !important; }
+html body.m3-co .form-control-wrapper--with-note strong { font: 400 16px/1.5 var(--font) !important; color: var(--ink) !important; }
+html body.m3-co .next-step-finish :is(span, .order-button-text, .order-button-suffix) { text-transform: none !important; font-family: var(--font) !important; }
+html body.m3-co .next-step-finish .order-button-text { font-weight: 700 !important; }
+html body.m3-co .m3-firm { margin: 0 0 8px !important; }
+html body.m3-co .m3-firm-switch { margin: 24px 0 16px !important; }
