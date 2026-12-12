@@ -1,0 +1,59 @@
+/* =====================================================================
+   v3.16 – výsledky vyhľadávania podľa prototypu (hladat.html)
+   ===================================================================== */
+html body.m3-sr .m3-hid4 { display: none !important; }
+html body.m3-sr main#content { max-width: var(--wrap) !important; margin: 0 auto !important; padding: 0 24px !important; }
+.m3-sr-form { display: flex; gap: 12px; align-items: center; margin: 24px 0 24px; }
+.m3-sr-field { position: relative; flex: 1; min-width: 0; display: flex; align-items: center; }
+.m3-sr-field svg { position: absolute; left: 20px; width: 22px; height: 22px; color: var(--muted); pointer-events: none; }
+.m3-sr-field input {
+  width: 100%; height: 60px; padding: 0 20px 0 52px; border: 1.5px solid var(--line); border-radius: 999px;
+  background: #fff; font: 400 17px/1 var(--font); color: var(--ink);
+}
+.m3-sr-field input:focus { border-color: var(--ink); outline: 0; }
+.m3-sr-go {
+  flex: none; height: 60px; padding: 0 28px; border: 0; border-radius: 999px; background: var(--plum); color: #fff;
+  font: 700 16px/1 var(--font); cursor: pointer;
+}
+.m3-sr-go:hover { background: var(--plum-dark); }
+.m3-sr-head { margin: 0 0 24px; }
+html body.m3-sr .m3-sr-head h1 { margin: 0 !important; font: 800 clamp(32px, 4vw, 48px)/1.1 var(--font) !important; color: var(--ink) !important; letter-spacing: -.01em; }
+.m3-sr-sub { margin: 8px 0 0 !important; font: 400 17px/1.6 var(--font) !important; color: var(--muted) !important; }
+
+/* návrhy */
+html body.m3-sr .m3-sr-also { margin: 0 0 24px !important; display: grid; gap: 14px; }
+html body.m3-sr .search-results-group { margin: 0 !important; }
+html body.m3-sr .search-results-group h4 { margin: 0 0 8px !important; font: 700 12px/1.4 var(--font) !important; letter-spacing: .08em; text-transform: uppercase; color: var(--muted) !important; }
+html body.m3-sr .search-results-group ul { display: flex !important; flex-wrap: wrap; gap: 10px; margin: 0 !important; padding: 0 !important; list-style: none; }
+html body.m3-sr .search-results-group li { margin: 0 !important; padding: 0 !important; }
+html body.m3-sr .search-results-group li::before { content: none !important; }
+html body.m3-sr .search-results-group a {
+  display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border: 1.5px solid var(--line); border-radius: 999px;
+  background: #fff; font: 700 15px/1 var(--font) !important; color: var(--ink) !important; text-decoration: none !important;
+}
+html body.m3-sr .search-results-group a:hover { background: var(--hover-grey); }
+
+/* mriežka produktov */
+html body.m3-sr .search-products-heading { margin: 0 0 14px !important; font: 700 12px/1.4 var(--font) !important; letter-spacing: .08em; text-transform: uppercase; color: var(--muted) !important; }
+html body.m3-sr #products.products-block {
+  display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0 !important; padding: 0 !important; border: 0 !important;
+}
+html body.m3-sr #products.products-block::before, html body.m3-sr #products.products-block::after { display: none !important; }
+
+/* nič sme nenašli */
+.m3-sr-none { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 20px; align-items: start; max-width: 680px; margin: 8px 0 48px; }
+.m3-sr-ico { width: 64px; height: 64px; border-radius: 50%; background: var(--cream); display: grid; place-items: center; color: var(--ink); }
+.m3-sr-ico svg { width: 30px; height: 30px; }
+html body.m3-sr .m3-sr-none h2 { margin: 0 0 10px !important; font: 700 24px/1.25 var(--font) !important; color: var(--ink) !important; }
+html body.m3-sr .m3-sr-none ul { margin: 0 !important; padding-left: 20px !important; }
+html body.m3-sr .m3-sr-none li { margin: 0 0 6px !important; font: 400 16px/1.6 var(--font) !important; color: var(--muted) !important; }
+
+@media (max-width: 1180px) and (min-width: 981px) { html body.m3-sr #products.products-block { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 920px) { html body.m3-sr #products.products-block { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 680px) {
+  html body.m3-sr #products.products-block { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .m3-sr-form { flex-wrap: wrap; }
+  .m3-sr-field { flex-basis: 100%; }
+  .m3-sr-go { width: 100%; }
+}
+@media (max-width: 640px) { html body.m3-sr main#content { padding: 0 16px !important; } }
