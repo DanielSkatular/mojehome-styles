@@ -2554,7 +2554,7 @@
       var pr = $('[data-testid="recapItemPrice"]', info), dd = txt(pr);
       var name = txt(info); if (pr) name = name.replace(dd, '').trim();
       var zero = !parseFloat(dd.replace(/[^\d,.]/g, '').replace(',', '.'));
-      if (name && dd) row(name, (/zadarmo|zdarma/i.test(dd) || zero) ? 'zdarma' : dd);
+      if (name && dd) { row(name, (/zadarmo|zdarma/i.test(dd) || zero) ? 'zdarma' : dd); r.classList.add('m3-hid'); }
     });
     var rec = $('.order-recapitulation'); if (rec) rec.classList.add('m3-hid');
     $$('.order-summary-item', box).forEach(function (r) {
