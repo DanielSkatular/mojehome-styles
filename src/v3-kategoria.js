@@ -60,7 +60,36 @@
   }
 
   // filtre: nadpis „Dostupnosť“, tlačidlo Filtre a výber radenia (mobil), počet produktov
+  // vo filtri ukáž najviac päť možností, zvyšok pod tlačidlom
+  function limitFilters() {
+    $$('#filters .filter-section').forEach(function (sec) {
+      if (sec.getAttribute('data-m3f')) return;
+      var fs = $('fieldset', sec); if (!fs) return;
+      var items = [].slice.call(fs.children).filter(function (n) { return n.nodeType === 1 && $('input', n); });
+      sec.setAttribute('data-m3f', '1');
+      if (items.length <= 5) return;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'm3-fmore';
+      var set = function (open) {
+        var shown = 0;
+        items.forEach(function (d) {
+          var i = $('input', d), on = i && i.checked;
+          var vis = open || on || shown < 5;
+          if (vis && !open) shown++;
+          d.classList.toggle('m3-fhide', !vis);
+        });
+        btn.textContent = open ? 'Zobrazi\u0165 menej' : 'Zobrazi\u0165 v\u0161etko (' + items.length + ')';
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      };
+      set(false);
+      btn.addEventListener('click', function () { set(btn.getAttribute('aria-expanded') !== 'true'); });
+      fs.parentNode.insertBefore(btn, fs.nextSibling);
+    });
+  }
+
   function tools() {
+    limitFilters();
     var bool = $('#filters .filter-section-boolean');
     if (bool && !$('h4', bool)) bool.insertAdjacentHTML('afterbegin', '<h4><span>Dostupnosť</span></h4>');
     var head = $('#category-header'); if (!head) return;
