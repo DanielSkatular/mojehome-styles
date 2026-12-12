@@ -53,7 +53,7 @@ html body.m3-au .alternative-links {
   display: flex !important; flex-wrap: wrap; justify-content: center; gap: 6px 20px; margin: 22px 0 0 !important; padding: 0 !important;
   font: 400 15px/1.5 var(--font) !important; color: var(--muted) !important; text-align: center !important; border: 0 !important;
 }
-html body.m3-au .alternative-links a { font: 700 15px/1.5 var(--font) !important; color: var(--ink) !important; text-decoration: underline !important; text-underline-offset: 3px; }
+html body.m3-au .alternative-links a { display: inline !important; width: auto !important; flex: none !important; font: 700 15px/1.5 var(--font) !important; color: var(--ink) !important; text-decoration: underline !important; text-underline-offset: 3px; }
 html body.m3-au .alternative-links a:hover { color: var(--plum) !important; }
 
 /* registrácia: sekcie ako karty */
