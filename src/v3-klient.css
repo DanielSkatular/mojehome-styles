@@ -149,3 +149,12 @@ html body.m3-ac .m3-ac-tl { grid-template-columns: repeat(4, minmax(0, 1fr)) !im
 @media (max-width: 960px) {
   html body.m3-ac .content-wrapper-in, html body.m3-ac .content-wrapper-in:has(> aside.sidebar) { grid-template-columns: minmax(0, 1fr) !important; }
 }
+@media (max-width: 960px) {
+  html body.m3-ac aside.sidebar { padding: 14px !important; }
+  html body.m3-ac .client-center-box ul { grid-auto-flow: column; grid-auto-columns: max-content; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px !important; }
+  html body.m3-ac .client-center-box ul::-webkit-scrollbar { display: none; }
+  html body.m3-ac .client-center-box li:first-child { display: none; }
+  html body.m3-ac .client-center-box li a { white-space: nowrap; }
+  html body.m3-ac .client-center-box li.logout { margin: 0 !important; }
+  html body.m3-ac .client-center-box li.logout a { height: 40px; }
+}
