@@ -4108,6 +4108,8 @@ html body.m3-cart .delivery-time { display: none !important; }
 @media (max-width: 991px) {
   html body.m3-cart .cart-header { position: static !important; top: auto !important; margin: 0 0 8px !important; z-index: auto !important; }
 }
+/* prototyp má v pravom stĺpci iba zhrnutie */
+html body.m3-cart .checkout-box-wrapper, html body.m3-cart .contact-box-wrapper, html body.m3-co .contact-box-wrapper { display: none !important; }
 
 /* =====================================================================
    v3.9 – pokladňa podľa prototypu (pokladna.html), kroky Doprava a platba / Údaje o vás
