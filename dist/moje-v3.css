@@ -4064,11 +4064,15 @@ html body.m3-cart .contact-box :is(strong, li, a, span) { font-family: var(--fon
   html body.m3-cart .sidebar-in-cart { position: static; }
 }
 @media (max-width: 760px) {
-  html body.m3-cart .cart-table tbody tr { grid-template-columns: 80px minmax(0, 1fr) 44px; gap: 12px; row-gap: 14px; padding: 16px 0 !important; }
-  html body.m3-cart .cart-p-image, html body.m3-cart .cart-p-image img { width: 80px !important; height: 80px !important; }
-  html body.m3-cart .cart-table .p-quantity { grid-column: 2; }
-  html body.m3-cart .cart-table .p-total { grid-column: 3 / -1; justify-self: end; align-self: center; }
-  html body.m3-cart .m3-acts { grid-row: 1; grid-column: 3; }
+  html body.m3-cart .cart-table tbody tr.removeable {
+    grid-template-columns: 84px minmax(0, 1fr) auto; grid-template-areas: "img info acts" "img qty price"; gap: 10px 14px; padding: 16px 0 !important;
+  }
+  html body.m3-cart .cart-p-image { grid-area: img; align-self: start; }
+  html body.m3-cart .cart-p-image, html body.m3-cart .cart-p-image img { width: 84px !important; height: 84px !important; }
+  html body.m3-cart .cart-table .p-name { grid-area: info; }
+  html body.m3-cart .cart-table .p-quantity { grid-area: qty; align-self: center; }
+  html body.m3-cart .cart-table .p-total { grid-area: price; justify-self: end; align-self: center; text-align: right !important; }
+  html body.m3-cart .m3-acts { grid-area: acts; align-self: start; }
   html body.m3-cart .cart-header { gap: 12px; }
   html body.m3-cart .cart-header .step span { display: none !important; }
   html body.m3-cart .cart-header .step.active span { display: inline !important; }
