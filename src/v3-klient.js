@@ -87,7 +87,7 @@
   }
 
   function start() {
-    if (!document.body.classList.contains('customer-page')) return;
+    if (!$('.client-center-box')) return;
     document.body.classList.add('m3-ac');
     orders(); detail();
   }

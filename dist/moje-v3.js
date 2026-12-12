@@ -2680,7 +2680,7 @@
 
   function registration() {
     // v klientskom centre je rovnaký formulár na úpravu údajov – ten patrí do účtu
-    if (document.body.classList.contains('customer-page')) return false;
+    if (document.querySelector('.client-center-box')) return false;
     var form = $('#register-form'); if (!form) return false;
     document.body.classList.add('m3-au', 'm3-reg');
     var inner = $('.content-inner');
@@ -2791,7 +2791,7 @@
   }
 
   function start() {
-    if (!document.body.classList.contains('customer-page')) return;
+    if (!$('.client-center-box')) return;
     document.body.classList.add('m3-ac');
     orders(); detail();
   }
