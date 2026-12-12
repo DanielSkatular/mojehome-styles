@@ -15,7 +15,7 @@
 
   function card() {
     var inner = $('.content-inner'); if (!inner || $('.m3-au-card')) return false;
-    var form = $('#formLogin', inner) || $('form.login-form', inner) || $('form[action*="heslo"], form.password-recovery-form, form#passwordRecovery', inner);
+    var form = $('#formLogin, form.login-form, #formForgottenPassword, form.forgotten-password-form, form.password-recovery-form, form.new-password-form, form.reset-password-form', inner);
     if (!form) return false;
     document.body.classList.add('m3-au');
     var grid = el('div', 'm3-au-grid');
