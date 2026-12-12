@@ -4824,6 +4824,25 @@ html body.m3-pg .contact-box :is(h2, h3, h4) { margin-top: 0 !important; }
   .m3-toc { position: static; max-height: none; padding: 16px 18px; background: var(--cream); border-radius: var(--r); }
 }
 @media print { .m3-toc { display: none !important; } .m3-lg-grid { display: block; } }
+
+/* kontaktný formulár */
+html body.m3-pg .contact-form { max-width: 620px; margin: 8px 0 0 !important; }
+html body.m3-pg .contact-form .form-group { display: block !important; margin: 0 0 16px !important; }
+html body.m3-pg .contact-form label { display: block; margin: 0 0 6px !important; font: 400 14px/1.5 var(--font) !important; color: var(--muted) !important; }
+html body.m3-pg .contact-form :is(input.form-control, textarea.form-control) {
+  width: 100% !important; max-width: none !important; padding: 0 16px !important; border: 1.5px solid var(--field-line, #d9cfd4) !important;
+  border-radius: 12px !important; background: #fff !important; font: 400 16px/1 var(--font) !important; color: var(--ink) !important; box-shadow: none !important;
+}
+html body.m3-pg .contact-form input.form-control { height: 50px !important; }
+html body.m3-pg .contact-form textarea.form-control { min-height: 140px; padding: 14px 16px !important; line-height: 1.6 !important; }
+html body.m3-pg .contact-form :is(input, textarea).form-control:focus { border-color: var(--ink) !important; outline: 0 !important; }
+html body.m3-pg .contact-form button[type=submit] {
+  display: inline-flex; align-items: center; justify-content: center; height: 56px !important; padding: 0 28px !important;
+  border: 0 !important; border-radius: 999px !important; background: var(--plum) !important; color: #fff !important;
+  font: 700 17px/1 var(--font) !important; text-transform: none !important; box-shadow: none !important;
+}
+html body.m3-pg .contact-form button[type=submit]:hover { background: var(--plum-dark) !important; }
+html body.m3-pg .contact-form .consents p, html body.m3-pg .contact-form .label { font: 400 14px/1.5 var(--font) !important; color: var(--muted) !important; }
 /* =====================================================================
    v3.16 – výsledky vyhľadávania podľa prototypu (hladat.html)
    ===================================================================== */
