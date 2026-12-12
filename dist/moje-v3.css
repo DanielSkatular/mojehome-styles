@@ -4316,6 +4316,15 @@ html body.m3-co .next-step-finish .order-button-text { font-weight: 700 !importa
 html body.m3-co .m3-firm { margin: 0 0 8px !important; }
 html body.m3-co .m3-firm-switch { margin: 24px 0 16px !important; }
 html body.m3-co .m3-hint { display: block; margin: 6px 0 0; font: 400 13px/1.5 var(--font) !important; color: var(--muted) !important; }
+@media (max-width: 560px) {
+  html body.m3-co .radio-wrapper > label:has(.payment-logo) { grid-template-columns: 22px 34px minmax(0, 1fr) auto; column-gap: 10px; row-gap: 4px; align-items: center; padding: 14px 16px !important; }
+  html body.m3-co .radio-wrapper > label > .payment-logo { width: 34px; }
+  html body.m3-co .payment-logo .m3-ico { width: 28px; height: 28px; }
+  html body.m3-co .payment-logo .m3-ico svg { width: 20px; height: 20px; }
+  html body.m3-co .payment-logo img { max-width: 34px; max-height: 24px; }
+  html body.m3-co .radio-wrapper > label:has(.payment-logo) .payment-shipping-price { grid-column: 4; justify-self: end; }
+  html body.m3-co .shipping-billing-name { font-size: 15px !important; }
+}
 
 /* =====================================================================
    v3.10 – prihlásenie, zabudnuté heslo a registrácia podľa prototypu
