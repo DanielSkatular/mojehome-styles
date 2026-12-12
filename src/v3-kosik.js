@@ -116,6 +116,12 @@
     return b;
   }
 
+  // kroky nákupu nad celú šírku, ako v prototype
+  function stepsTop() {
+    var st = $('.cart-header'), row = $('.cart-row');
+    if (st && row && st.parentNode !== row.parentNode) row.parentNode.insertBefore(st, row);
+  }
+
   // názvy krokov podľa prototypu
   function steps() {
     var map = { 'N\u00e1kupn\u00fd ko\u0161\u00edk': 'Ko\u0161\u00edk', 'Doprava & platba': 'Doprava a platba', 'Inform\u00e1cie o V\u00e1s': '\u00dadaje o v\u00e1s' };
@@ -164,18 +170,20 @@
   // pokladňa (kroky 2 a 3): rovnaké kroky nákupu a nadpis podľa aktívneho kroku
   function checkout() {
     document.body.classList.add('m3-cart', 'm3-co');
-    var steps = $('.cart-header'); if (!steps || $('.m3-sh-head')) return;
+    var st = $('.cart-header'); if (!st) return;
+    stepsTop();
+    if ($('.m3-sh-head')) return;
     var act = $('.step.active span, .step.active strong');
-    var form = $('#order-form') || $('#checkoutContent form') || steps.nextElementSibling;
-    if (!form) return;
-    form.parentNode.insertBefore(el('header', 'm3-sh-head', '<h1>' + (txt(act) || 'Objednávka') + '</h1>'), form);
+    var host = $('#checkoutContent .cart-content') || $('#checkoutContent');
+    if (!host) return;
+    host.insertBefore(el('header', 'm3-sh-head', '<h1>' + (txt(act) || 'Objedn\u00e1vka') + '</h1>'), host.firstChild);
   }
 
   function start() {
     if (document.body.classList.contains('ordering-process') && !$('#cart-wrapper')) { steps(); checkout(); return; }
     if (!$('#cart-wrapper')) return;
     document.body.classList.add('m3-cart');
-    rows(); head(); under(); summary(); sums(); trust(); steps();
+    rows(); head(); under(); summary(); sums(); trust(); steps(); stepsTop();
   }
   var t;
   function boot() {

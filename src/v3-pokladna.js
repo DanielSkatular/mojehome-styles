@@ -47,6 +47,20 @@
     });
   }
 
+  // mesto a PSČ vedľa seba, ako v prototype
+  function pairs() {
+    [['billCity', 'billZip'], ['deliveryCity', 'deliveryZip']].forEach(function (p2) {
+      var a = $('#' + p2[0]), b = $('#' + p2[1]);
+      if (!a || !b) return;
+      var ga = a.closest('.form-group'), gb = b.closest('.form-group');
+      if (!ga || !gb || ga.parentNode !== gb.parentNode || ga.parentNode.classList.contains('m3-pair')) return;
+      if (ga.nextElementSibling !== gb) return;
+      var w = el('div', 'm3-pair');
+      ga.parentNode.insertBefore(w, ga);
+      w.appendChild(ga); w.appendChild(gb);
+    });
+  }
+
   // náhľady produktov do súhrnu – Shoptet ich v rekapitulácii nemá
   function img(a) {
     var key = 'm3img:' + a.pathname, c;
@@ -73,6 +87,7 @@
       var t = txt(h);
       if (t === 'Zvo\u013ete sp\u00f4sob dopravy') h.textContent = 'Sp\u00f4sob dopravy';
       if (t === 'Zvo\u013ete sp\u00f4sob platby') h.textContent = 'Sp\u00f4sob platby';
+      if (t === 'Osobn\u00e9 \u00fadaje') h.textContent = 'Kontakt';
     });
     var b = $('.next-step-back');
     if (b && txt(b) === 'Sp\u00e4\u0165') {
@@ -116,10 +131,11 @@
     if (goods) row('Medzisúčet (' + qty + ' ' + ks(qty) + ')', goods);
     // riadky dopravy a platby, ktoré Shoptet pridá po výbere
     $$('.recapitulation-single').forEach(function (r) {
-      var info = $('.recapitulation-shipping-billing-info', r); if (!info) return;
+      var info = $('.recapitulation-shipping-billing-info', r) || $('strong', r); if (!info) return;
       var pr = $('[data-testid="recapItemPrice"]', info), dd = txt(pr);
       var name = txt(info); if (pr) name = name.replace(dd, '').trim();
-      if (name && dd) row(name, /zadarmo|zdarma/i.test(dd) ? 'zdarma' : dd);
+      var zero = !parseFloat(dd.replace(/[^\d,.]/g, '').replace(',', '.'));
+      if (name && dd) row(name, (/zadarmo|zdarma/i.test(dd) || zero) ? 'zdarma' : dd);
     });
     var rec = $('.order-recapitulation'); if (rec) rec.classList.add('m3-hid');
     $$('.order-summary-item', box).forEach(function (r) {
@@ -162,7 +178,7 @@
   function start() {
     if (!document.body.classList.contains('ordering-process')) return;
     if ($('#cart-wrapper')) return;
-    heads(); logos(); freeBar(); recap(); payNote(); trust();
+    heads(); logos(); pairs(); freeBar(); recap(); payNote(); trust();
   }
   var t;
   function boot() {

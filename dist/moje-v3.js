@@ -2341,6 +2341,12 @@
     return b;
   }
 
+  // kroky nákupu nad celú šírku, ako v prototype
+  function stepsTop() {
+    var st = $('.cart-header'), row = $('.cart-row');
+    if (st && row && st.parentNode !== row.parentNode) row.parentNode.insertBefore(st, row);
+  }
+
   // názvy krokov podľa prototypu
   function steps() {
     var map = { 'N\u00e1kupn\u00fd ko\u0161\u00edk': 'Ko\u0161\u00edk', 'Doprava & platba': 'Doprava a platba', 'Inform\u00e1cie o V\u00e1s': '\u00dadaje o v\u00e1s' };
@@ -2389,18 +2395,20 @@
   // pokladňa (kroky 2 a 3): rovnaké kroky nákupu a nadpis podľa aktívneho kroku
   function checkout() {
     document.body.classList.add('m3-cart', 'm3-co');
-    var steps = $('.cart-header'); if (!steps || $('.m3-sh-head')) return;
+    var st = $('.cart-header'); if (!st) return;
+    stepsTop();
+    if ($('.m3-sh-head')) return;
     var act = $('.step.active span, .step.active strong');
-    var form = $('#order-form') || $('#checkoutContent form') || steps.nextElementSibling;
-    if (!form) return;
-    form.parentNode.insertBefore(el('header', 'm3-sh-head', '<h1>' + (txt(act) || 'Objednávka') + '</h1>'), form);
+    var host = $('#checkoutContent .cart-content') || $('#checkoutContent');
+    if (!host) return;
+    host.insertBefore(el('header', 'm3-sh-head', '<h1>' + (txt(act) || 'Objedn\u00e1vka') + '</h1>'), host.firstChild);
   }
 
   function start() {
     if (document.body.classList.contains('ordering-process') && !$('#cart-wrapper')) { steps(); checkout(); return; }
     if (!$('#cart-wrapper')) return;
     document.body.classList.add('m3-cart');
-    rows(); head(); under(); summary(); sums(); trust(); steps();
+    rows(); head(); under(); summary(); sums(); trust(); steps(); stepsTop();
   }
   var t;
   function boot() {
@@ -2458,6 +2466,20 @@
     });
   }
 
+  // mesto a PSČ vedľa seba, ako v prototype
+  function pairs() {
+    [['billCity', 'billZip'], ['deliveryCity', 'deliveryZip']].forEach(function (p2) {
+      var a = $('#' + p2[0]), b = $('#' + p2[1]);
+      if (!a || !b) return;
+      var ga = a.closest('.form-group'), gb = b.closest('.form-group');
+      if (!ga || !gb || ga.parentNode !== gb.parentNode || ga.parentNode.classList.contains('m3-pair')) return;
+      if (ga.nextElementSibling !== gb) return;
+      var w = el('div', 'm3-pair');
+      ga.parentNode.insertBefore(w, ga);
+      w.appendChild(ga); w.appendChild(gb);
+    });
+  }
+
   // náhľady produktov do súhrnu – Shoptet ich v rekapitulácii nemá
   function img(a) {
     var key = 'm3img:' + a.pathname, c;
@@ -2484,6 +2506,7 @@
       var t = txt(h);
       if (t === 'Zvo\u013ete sp\u00f4sob dopravy') h.textContent = 'Sp\u00f4sob dopravy';
       if (t === 'Zvo\u013ete sp\u00f4sob platby') h.textContent = 'Sp\u00f4sob platby';
+      if (t === 'Osobn\u00e9 \u00fadaje') h.textContent = 'Kontakt';
     });
     var b = $('.next-step-back');
     if (b && txt(b) === 'Sp\u00e4\u0165') {
@@ -2527,10 +2550,11 @@
     if (goods) row('Medzisúčet (' + qty + ' ' + ks(qty) + ')', goods);
     // riadky dopravy a platby, ktoré Shoptet pridá po výbere
     $$('.recapitulation-single').forEach(function (r) {
-      var info = $('.recapitulation-shipping-billing-info', r); if (!info) return;
+      var info = $('.recapitulation-shipping-billing-info', r) || $('strong', r); if (!info) return;
       var pr = $('[data-testid="recapItemPrice"]', info), dd = txt(pr);
       var name = txt(info); if (pr) name = name.replace(dd, '').trim();
-      if (name && dd) row(name, /zadarmo|zdarma/i.test(dd) ? 'zdarma' : dd);
+      var zero = !parseFloat(dd.replace(/[^\d,.]/g, '').replace(',', '.'));
+      if (name && dd) row(name, (/zadarmo|zdarma/i.test(dd) || zero) ? 'zdarma' : dd);
     });
     var rec = $('.order-recapitulation'); if (rec) rec.classList.add('m3-hid');
     $$('.order-summary-item', box).forEach(function (r) {
@@ -2573,7 +2597,7 @@
   function start() {
     if (!document.body.classList.contains('ordering-process')) return;
     if ($('#cart-wrapper')) return;
-    heads(); logos(); freeBar(); recap(); payNote(); trust();
+    heads(); logos(); pairs(); freeBar(); recap(); payNote(); trust();
   }
   var t;
   function boot() {
