@@ -4545,3 +4545,7 @@ html body.m3-ac .content-inner form .form-control:focus { border-color: var(--in
   html body.m3-ac .m3-ocard footer { padding: 0 16px 16px; }
   html body.m3-ac .list-summary { max-width: none; }
 }
+html body.m3-ac .m3-hid2 { display: none !important; }
+html body.m3-ac .m3-rc > div { float: none !important; width: auto !important; max-width: none !important; margin: 0 !important; }
+html body.m3-ac .m3-rc::before, html body.m3-ac .m3-rc::after { content: none !important; display: none !important; }
+html body.m3-ac .content-inner > div > p > a.btn-primary { margin-top: 8px; }
