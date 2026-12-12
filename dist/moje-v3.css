@@ -3674,7 +3674,9 @@ html body:is(.m3-cat, .m3-sr) .pagination__link--next::after, html body:is(.m3-c
 @media (max-width: 340px) { .m3-sort-sel > span { display: none; } }
 
 /* vo filtri najviac päť možností */
-html body:is(.m3-cat, .m3-bd) .m3-fhide { display: none !important; }
+html body:is(.m3-cat, .m3-bd) .m3-fhide,
+html body #filters .filter-section.m3-fhide,
+html body #filters fieldset > .m3-fhide { display: none !important; }
 html body:is(.m3-cat, .m3-bd) .m3-fmore {
   display: inline-flex; align-items: center; margin: 10px 0 0; padding: 0; border: 0; background: none;
   font: 700 14px/1.4 var(--font); color: var(--plum); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
