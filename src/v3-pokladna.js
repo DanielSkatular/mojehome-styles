@@ -67,6 +67,19 @@
     cb.addEventListener('change', function () { box.hidden = !cb.checked; });
   }
 
+  // vysvetlivky pod poľami, ako v prototype
+  var HINT = {
+    email: 'Sem po\u0161leme potvrdenie objedn\u00e1vky.',
+    phone: 'Kuri\u00e9r v\u00e1m zavol\u00e1 alebo po\u0161le SMS pred doru\u010den\u00edm.'
+  };
+  function hints() {
+    Object.keys(HINT).forEach(function (id) {
+      var f = $('#' + id); if (!f) return;
+      var g = f.closest('.form-group'); if (!g || $('.m3-hint', g)) return;
+      g.appendChild(el('small', 'm3-hint', HINT[id]));
+    });
+  }
+
   // mesto a PSČ vedľa seba, ako v prototype
   function pairs() {
     [['billCity', 'billZip'], ['deliveryCity', 'deliveryZip']].forEach(function (p2) {
@@ -202,7 +215,7 @@
   function start() {
     if (!document.body.classList.contains('ordering-process')) return;
     if ($('#cart-wrapper')) return;
-    heads(); logos(); pairs(); company(); freeBar(); recap(); payNote(); trust();
+    heads(); logos(); pairs(); company(); hints(); freeBar(); recap(); payNote(); trust();
   }
   var t;
   function boot() {

@@ -203,3 +203,4 @@ html body.m3-co .next-step-finish :is(span, .order-button-text, .order-button-su
 html body.m3-co .next-step-finish .order-button-text { font-weight: 700 !important; }
 html body.m3-co .m3-firm { margin: 0 0 8px !important; }
 html body.m3-co .m3-firm-switch { margin: 24px 0 16px !important; }
+html body.m3-co .m3-hint { display: block; margin: 6px 0 0; font: 400 13px/1.5 var(--font) !important; color: var(--muted) !important; }
