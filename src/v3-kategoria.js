@@ -101,7 +101,7 @@
     btn.type = 'button';
     btn.className = 'm3-fgroups';
     var set = function (open) {
-      rest.forEach(function (x) { x.classList.toggle('m3-fhide', !open || !!$('input:checked', x) && false); });
+      rest.forEach(function (x) { x.classList.toggle('m3-fhide', !open); });
       btn.textContent = open ? 'Menej filtrov' : '\u010eal\u0161ie filtre (' + rest.length + ')';
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     };
