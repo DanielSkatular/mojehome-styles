@@ -88,7 +88,8 @@
   }
 
   function start() {
-    if (!document.body.classList.contains('type-category')) return;
+    var b = document.body.classList;
+    if (!b.contains('type-category') && !b.contains('type-manufacturer-detail')) return;
     band(); header(); tools();
     var t;
     new MutationObserver(function () { clearTimeout(t); t = setTimeout(tools, 50); }).observe($('#content') || document.body, { childList: true, subtree: true });
