@@ -76,3 +76,11 @@ html body.m3-ty .m3-ty-btn:hover { background: var(--plum-dark) !important; }
   html body.m3-ty .content-inner { padding: 0 16px !important; }
   .m3-ty-hero { padding: 40px 16px 32px; }
 }
+html body.m3-ty .m3-ty-box h2 { text-transform: none !important; letter-spacing: 0 !important; }
+html body.m3-ty :is(.co-order, .co-payment-method) h4::before { content: none !important; display: none !important; }
+html body.m3-ty .m3-ty-next .is-done i { font-size: 0; }
+html body.m3-ty .m3-ty-next .is-done i::after {
+  content: ""; position: absolute; inset: 0; margin: auto; width: 15px; height: 15px; background: #fff;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
