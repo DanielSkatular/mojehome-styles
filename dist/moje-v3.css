@@ -4549,6 +4549,17 @@ html body.m3-ac .m3-hid2 { display: none !important; }
 html body.m3-ac .m3-rc > div { float: none !important; width: auto !important; max-width: none !important; margin: 0 !important; }
 html body.m3-ac .m3-rc::before, html body.m3-ac .m3-rc::after { content: none !important; display: none !important; }
 html body.m3-ac .content-inner > div > p > a.btn-primary { margin-top: 8px; }
+html body.m3-ac .content-inner > form, html body.m3-ac .shipping-addresses { max-width: 760px; }
+html body.m3-ac .content-inner fieldset.box, html body.m3-ac .content-inner .box {
+  margin: 0 0 24px !important; padding: 24px !important; background: #fff !important; border: 1px solid var(--line) !important; border-radius: var(--r-lg) !important; box-shadow: none !important;
+}
+html body.m3-ac .content-inner legend, html body.m3-ac .content-inner fieldset h2 { margin: 0 0 14px !important; padding: 0 !important; font: 700 22px/1.25 var(--font) !important; color: var(--ink) !important; }
+html body.m3-ac .content-inner .btn-conversion, html body.m3-ac .content-inner button[type=submit] {
+  display: inline-flex; align-items: center; justify-content: center; height: 56px !important; padding: 0 28px !important;
+  border: 0 !important; border-radius: 999px !important; background: var(--plum) !important; color: #fff !important;
+  font: 700 17px/1 var(--font) !important; text-transform: none !important; box-shadow: none !important;
+}
+html body.m3-ac .content-inner .btn-conversion:hover, html body.m3-ac .content-inner button[type=submit]:hover { background: var(--plum-dark) !important; }
 /* =====================================================================
    v3.13 – ďakovacia stránka podľa prototypu (potvrdenie.html)
    ===================================================================== */
