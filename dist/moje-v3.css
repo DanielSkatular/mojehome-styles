@@ -4495,9 +4495,9 @@ html body.m3-ac .m3-btn {
   display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 20px;
   border-radius: 999px; font: 700 15px/1 var(--font); text-decoration: none; border: 2px solid var(--ink); background: #fff; color: var(--ink);
 }
-html body.m3-ac .m3-btn--p { background: var(--plum); border-color: var(--plum); color: #fff; }
-html body.m3-ac .m3-btn--p:hover { background: var(--plum-dark); border-color: var(--plum-dark); }
 html body.m3-ac .m3-btn:hover { background: var(--ink); color: #fff; }
+html body.m3-ac .m3-btn--p { background: var(--plum); border-color: var(--plum); color: #fff; }
+html body.m3-ac .m3-btn--p:hover { background: var(--plum-dark); border-color: var(--plum-dark); color: #fff; }
 
 /* detail objednávky */
 html body.m3-ac .m3-od-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin: 0 0 24px; }
