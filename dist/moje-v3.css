@@ -4580,6 +4580,9 @@ html body.m3-ac .m3-ac-cancel { margin: 0 0 24px !important; padding: 16px 20px;
 html body.m3-ac .m3-track { color: var(--plum) !important; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 html body.m3-ac .m3-ac-tl { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
 @media (max-width: 760px) { html body.m3-ac .m3-ac-tl { grid-template-columns: minmax(0, 1fr) !important; } }
+@media (max-width: 960px) {
+  html body.m3-ac .content-wrapper-in, html body.m3-ac .content-wrapper-in:has(> aside.sidebar) { grid-template-columns: minmax(0, 1fr) !important; }
+}
 /* =====================================================================
    v3.13 – ďakovacia stránka podľa prototypu (potvrdenie.html)
    ===================================================================== */
