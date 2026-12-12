@@ -213,3 +213,4 @@ html body.m3-co .m3-hint { display: block; margin: 6px 0 0; font: 400 13px/1.5 v
   html body.m3-co .radio-wrapper > label:has(.payment-logo) .payment-shipping-price { grid-column: 4; justify-self: end; }
   html body.m3-co .shipping-billing-name { font-size: 15px !important; }
 }
+html body.m3-co .radio-wrapper > label:has(.payment-logo) > :is(.payment-info, .shipping-info, .payment-logo, .payment-shipping-price) { grid-row: 1; align-self: center; }
