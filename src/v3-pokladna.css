@@ -125,3 +125,12 @@ html body.m3-co .form-control:focus { border-color: var(--ink) !important; outli
 @media (max-width: 640px) {
   html body.m3-co #content-wrapper { padding: 0 16px !important; }
 }
+
+/* ---- v3.11: súhrn objednávky podľa prototypu ---- */
+html body.m3-co .order-summary-item.m3-hid { display: none !important; }
+html body.m3-co .order-summary-item.price[data-m3] { margin: 0 !important; padding: 16px 0 0 !important; }
+html body.m3-co .cart-item { grid-template-columns: 48px minmax(0, 1fr) auto auto; gap: 12px; }
+html body.m3-co .m3-mini-img { display: block; width: 48px; height: 48px; border-radius: 10px; overflow: hidden; background: #fff; }
+html body.m3-co .m3-mini-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+html body.m3-co .m3-pay-note { order: 3; margin: 0 !important; font: 400 14px/1.5 var(--font) !important; color: var(--muted) !important; text-align: center; }
+html body.m3-co .next-step { gap: 16px !important; margin-top: 24px !important; }
