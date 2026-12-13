@@ -5912,3 +5912,30 @@ html body.m3-rdp .m3-rd-grid { display: grid !important; grid-template-columns: 
 @media (max-width: 640px) { html body.m3-rdp .m3-rd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
 html body.m3-rdp .m3-rd-back { display: inline-flex; align-items: center; gap: 8px; margin-top: 48px; font: 700 15px/1.4 var(--font) !important; color: var(--ink) !important; text-decoration: none !important; }
 html body.m3-rdp .m3-rd-back:hover { color: var(--plum) !important; }
+/* =====================================================================
+   v3.50 – Katalógy na stiahnutie
+   ===================================================================== */
+html body .m3-kat { margin: 32px 0 8px; }
+html body h2.m3-kat-h { margin: 0 0 20px !important; font-size: 30px !important; color: var(--ink) !important; }
+html body .m3-kat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+html body a.m3-kat-card {
+  display: flex; flex-direction: column; gap: 12px;
+  text-decoration: none; color: var(--ink) !important;
+}
+html body a.m3-kat-card .m3-kat-cover {
+  display: block; aspect-ratio: 3 / 4; overflow: hidden;
+  border: 1px solid var(--line); border-radius: var(--r, 20px); background: var(--cream);
+}
+html body a.m3-kat-card .m3-kat-cover img {
+  width: 100% !important; height: 100% !important; object-fit: cover; display: block;
+  transition: transform .25s;
+}
+html body a.m3-kat-card:hover .m3-kat-cover img { transform: scale(1.03); }
+html body a.m3-kat-card:hover .m3-kat-cover { border-color: var(--plum); }
+html body a.m3-kat-card .m3-kat-info { display: flex; flex-direction: column; gap: 4px; }
+html body a.m3-kat-card .m3-kat-info small { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #6c5f67; }
+html body a.m3-kat-card .m3-kat-info b { font-size: 18px; line-height: 1.25; }
+html body a.m3-kat-card .m3-kat-dl { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; font-weight: 700; color: var(--plum); }
+html body a.m3-kat-card:hover .m3-kat-dl { text-decoration: underline; }
+@media (max-width: 1100px) { html body .m3-kat-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 820px) { html body .m3-kat-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; } html body h2.m3-kat-h { font-size: 24px !important; } }
