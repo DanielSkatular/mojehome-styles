@@ -32,15 +32,25 @@
       .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'cast';
   }
 
-  // krátky odstavec s tučným textom je v skutočnosti nadpis
+  // krátky odstavec, ktorý uvádza ďalší text, je v skutočnosti nadpis
   function promote(body) {
     $$('p', body).forEach(function (p) {
       if (p.getAttribute('data-m3h')) return;
       var t = txt(p);
       if (!t || t.length > 90) return;
+      if (p.querySelector('a, img, br')) return;
       var b = $('strong, b', p);
-      if (!b || txt(b) !== t) return;
-      if (p.querySelector('a, img')) return;
+      var bold = b && txt(b) === t;
+      if (!bold) {
+        // bez tučného: krátky riadok bez koncovej interpunkcie, po ktorom nasleduje text
+        if (t.length > 60 || /[.,:;!?]$/.test(t)) return;
+        if (!/^[A-ZÁÄČĎÉÍĹĽŇÓÔŔŠŤÚÝŽ]/.test(t)) return;
+        var n = p.nextElementSibling;
+        if (!n || !/^(P|UL|OL)$/.test(n.tagName)) return;
+        var w = parseInt(getComputedStyle(p).fontWeight, 10) || 400;
+        var prev = p.previousElementSibling;
+        if (w < 600 && prev && /^(P|UL|OL)$/.test(prev.tagName) === false) return;
+      }
       var h = el('h2', 'm3-pg-h2', esc(t));
       h.setAttribute('data-m3h', '1');
       p.parentNode.replaceChild(h, p);
