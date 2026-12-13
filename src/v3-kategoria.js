@@ -211,6 +211,8 @@
     // filtre Shoptet prekresľuje mimo #content
     var fw = $('#filters-wrapper') || $('aside.sidebar');
     if (fw) mo.observe(fw, { childList: true, subtree: true });
+    // posuvník ceny stavia Shoptet neskôr, preto sa ešte pár ráz vrátime
+    [300, 900, 2000, 4000].forEach(function (ms) { setTimeout(tools, ms); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(start, 0); }); else setTimeout(start, 0);
 })();

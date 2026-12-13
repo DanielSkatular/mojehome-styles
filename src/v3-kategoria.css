@@ -280,7 +280,7 @@ html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .slider-header :is(.from
   margin: 0 !important; padding: 0 !important; white-space: nowrap;
   font: inherit !important; color: inherit !important; background: none !important; border: 0 !important;
 }
-html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .ui-slider-handle :is(.from, .to) { display: none; }
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .slider-wrapper:has(.slider-header .from) .ui-slider-handle :is(.from, .to) { display: none; }
 
 /* farby ako krúžky */
 html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .m3-fcolors .param-filter-top { display: flex !important; flex-wrap: wrap; gap: 10px; }
