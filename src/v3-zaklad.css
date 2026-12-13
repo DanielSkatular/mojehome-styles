@@ -88,3 +88,23 @@ input[type=checkbox], input[type=radio] { accent-color: var(--ink); }
   font: 700 12px/26px var(--font) !important; background: var(--blue) !important; color: #fff !important;
 }
 .flags .flag .price-save { font: 700 12px/26px var(--font) !important; }
+
+/* omrvinky: menšie písmo, lomka namiesto šípky, aktívna položka tmavá */
+html body .breadcrumbs {
+  display: flex !important; flex-wrap: wrap; align-items: center; gap: 6px;
+  padding: 20px 0 !important; margin: 0 !important;
+  font: 400 14px/1.55 var(--font) !important; color: var(--muted) !important;
+  background: none !important; border: 0 !important;
+}
+html body .breadcrumbs :is(a, span, meta + span) {
+  font: inherit !important; color: inherit !important; text-decoration: none !important;
+  background: none !important; border: 0 !important;
+}
+html body .breadcrumbs a:hover { color: var(--plum) !important; text-decoration: none !important; }
+html body .breadcrumbs .navigation-bullet {
+  width: auto !important; height: auto !important; min-width: 0 !important;
+  margin: 0 !important; padding: 0 !important; background: none !important;
+  font-size: 14px !important; line-height: 1.55 !important; color: var(--muted) !important;
+}
+html body .breadcrumbs [data-testid=breadcrumbsLastLevel] { color: var(--ink) !important; font-weight: 700 !important; }
+html body .breadcrumbs .navigation-home-icon { display: inline !important; width: auto !important; height: auto !important; }

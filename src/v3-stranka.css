@@ -2,7 +2,7 @@
    v3.15 – obsahové stránky (type-page) podľa prototypu
    ===================================================================== */
 html body.m3-pg .content-inner { max-width: var(--wrap) !important; margin: 0 auto !important; }
-html body.m3-pg .pageArticleDetail { margin: 0 !important; padding: 0 0 64px !important; }
+html body.m3-pg .pageArticleDetail { max-width: none !important; width: auto !important; margin: 0 !important; padding: 0 0 64px !important; }
 html body.m3-pg .m3-pg-head { margin: 24px 0 24px !important; padding: 0 !important; border: 0 !important; }
 html body.m3-pg .m3-pg-head h1 { margin: 0 !important; font: 800 clamp(32px, 4vw, 48px)/1.1 var(--font) !important; color: var(--ink) !important; letter-spacing: -.01em; }
 
@@ -30,10 +30,14 @@ html body.m3-pg .m3-pg-body iframe { max-width: 100%; border: 0; border-radius: 
 .m3-lg-grid > * { min-width: 0; }
 .m3-toc { position: sticky; top: 100px; display: grid; gap: 2px; max-height: calc(100vh - 120px); overflow: auto; padding-right: 8px; }
 .m3-toc b { margin-bottom: 8px; font: 700 13px/1.4 var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.m3-toc a { display: flex; gap: 10px; margin-left: -2px; padding: 7px 0 7px 12px; border-left: 2px solid transparent; font: 400 14px/1.35 var(--font); color: var(--ink); text-decoration: none; }
-.m3-toc a span { flex: none; width: 22px; color: var(--muted); font-weight: 700; }
-.m3-toc a:hover { color: var(--plum); }
-.m3-toc a.is-on { border-left-color: var(--ink); font-weight: 700; }
+html body.m3-pg .m3-toc a {
+  display: flex; gap: 10px; margin-left: -2px; padding: 7px 0 7px 12px;
+  border-left: 2px solid transparent; background: none !important;
+  font: 400 14px/1.35 var(--font) !important; color: var(--ink) !important; text-decoration: none !important;
+}
+html body.m3-pg .m3-toc a span { flex: none; width: 22px; color: var(--muted) !important; font-weight: 700 !important; }
+html body.m3-pg .m3-toc a:hover { color: var(--plum) !important; }
+html body.m3-pg .m3-toc a.is-on { border-left-color: var(--ink); background: none !important; color: var(--ink) !important; font-weight: 700 !important; }
 
 /* kontaktný box na obsahovej stránke */
 html body.m3-pg .contact-box { margin: 0 0 24px !important; padding: 24px !important; border: 1px solid var(--line) !important; border-radius: var(--r-lg) !important; background: #fff !important; }
