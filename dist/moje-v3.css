@@ -4792,33 +4792,45 @@ html body.m3-au .alternative-links {
 html body.m3-au .alternative-links a { display: inline !important; width: auto !important; flex: none !important; font: 700 15px/1.5 var(--font) !important; color: var(--ink) !important; text-decoration: underline !important; text-underline-offset: 3px; }
 html body.m3-au .alternative-links a:hover { color: var(--plum) !important; }
 
-/* registrácia: rovnaký layout ako prihlásenie, sekcie bez vlastných rámčekov */
+/* registrácia: rovnaký layout ako prihlásenie, sekcie bez vlastných rámčekov
+   (v2 vrstva má pre in-registracia vlastný dizajn – tu ho prepisujeme) */
 html body.m3-reg .m3-au-card h1 { margin: 0 0 6px !important; }
 .m3-au-lead { margin: 0 0 24px !important; font: 400 16px/1.55 var(--font) !important; color: var(--muted) !important; }
-html body.m3-reg form#register-form { max-width: none !important; width: auto !important; margin: 0 !important; padding: 0 !important; }
-html body.m3-reg #register-form :is(fieldset, .co-box, .co-box > fieldset) {
-  margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+html body.m3-reg form#register-form {
+  max-width: none !important; width: auto !important; margin: 0 !important; padding: 0 !important;
+  background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
 }
+html body.m3-reg #register-form :is(fieldset, .co-box, .co-box > fieldset) {
+  display: block !important; margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+}
+html body.m3-reg #register-form :is(h2, .form-legend, .form-group, #company-info) { grid-column: 1 / -1 !important; width: auto !important; float: none !important; }
 html body.m3-reg #register-form > :is(fieldset, .co-box) + :is(fieldset, .co-box), html body.m3-reg #register-form > h2 {
   margin-top: 26px !important; padding-top: 26px !important; border-top: 1px solid var(--line) !important;
 }
 html body.m3-reg #register-form h2 {
-  margin: 0 0 16px !important; padding: 0 !important; font: 700 19px/1.25 var(--font) !important; color: var(--ink) !important;
+  margin: 0 0 14px !important; padding: 0 !important; font: 700 19px/1.25 var(--font) !important; color: var(--ink) !important;
   text-transform: none !important; background: none !important; border: 0 !important;
 }
 html body.m3-reg #register-form > h2 + fieldset { margin-top: 0 !important; padding-top: 0 !important; border-top: 0 !important; }
-/* v karte je jeden stĺpec, šablóna inak skladá polia do dvoch */
-html body.m3-reg #register-form :is(fieldset, .co-box, .co-box > fieldset) { display: block !important; }
-html body.m3-reg #register-form :is(h2, .form-legend, .form-group, #company-info) { grid-column: 1 / -1 !important; width: auto !important; float: none !important; }
-html body.m3-reg .form-legend { margin: -10px 0 14px !important; font: 400 13px/1.5 var(--font) !important; color: var(--muted) !important; }
-/* výber typu zákazníka: prepínače ako karty pod sebou */
+html body.m3-reg #register-form .form-legend { margin: -6px 0 16px !important; font: 400 13px/1.5 var(--font) !important; color: var(--muted) !important; text-align: left !important; }
+html body.m3-reg #register-form .form-group { margin: 0 0 18px !important; }
+
+/* výber typu zákazníka: prepínače pod sebou */
+html body.m3-reg #register-form > fieldset:first-of-type { display: block !important; }
 html body.m3-reg #register-form .form-group:has(> input[type=radio]) {
-  padding: 14px 16px !important; margin: 0 0 10px !important; border: 1.5px solid var(--line) !important; border-radius: 16px !important; background: #fff !important; transition: border-color .2s;
+  display: flex !important; align-items: center; gap: 12px; margin: 0 0 10px !important;
+  padding: 13px 16px !important; border: 1.5px solid var(--line) !important; border-radius: 14px !important; background: #fff !important; transition: border-color .2s;
 }
-html body.m3-reg #register-form .form-group:has(> input[type=radio]:checked) { border-color: var(--ink) !important; }
-html body.m3-reg #register-form label.whole-width::before, html body.m3-reg #register-form label.whole-width::after { content: none !important; display: none !important; }
-html body.m3-reg #register-form label.whole-width { padding: 0 !important; border: 0 !important; background: none !important; }
-html body.m3-reg .form-group.radio, html body.m3-reg .form-group:has(> input[type=radio]) { display: flex !important; align-items: center; gap: 12px; }
+html body.m3-reg #register-form .form-group:has(> input[type=radio]:checked) { border-color: var(--ink) !important; background: #fff !important; }
+html body.m3-reg #register-form .form-group:has(> input[type=radio]):hover { border-color: var(--ink) !important; }
+html body.m3-reg #register-form label.whole-width.whole-width {
+  display: block !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important;
+  font: 400 15px/1.5 var(--font) !important; color: var(--ink) !important; cursor: pointer;
+}
+html body.m3-reg #register-form label.whole-width.whole-width strong { font: 700 15px/1.5 var(--font) !important; color: var(--ink) !important; }
+html body.m3-reg #register-form label.whole-width.whole-width::before, html body.m3-reg #register-form label.whole-width.whole-width::after { content: none !important; display: none !important; }
+
+/* prepínače a zaškrtávacie polia */
 html body.m3-au :is(input[type=radio], input[type=checkbox]).radio, html body.m3-au .form-group > input[type=radio] {
   -webkit-appearance: none; appearance: none; position: static !important; clip: auto !important; opacity: 1 !important;
   width: 22px !important; height: 22px !important; margin: 0 !important; flex: none; border: 2px solid var(--ink) !important; border-radius: 50% !important; background: #fff !important; cursor: pointer;
@@ -4831,11 +4843,14 @@ html body.m3-au .form-group > input[type=checkbox] {
 }
 html body.m3-au .form-group > input[type=checkbox]:checked { background: var(--ink) !important; border-color: var(--ink) !important; }
 html body.m3-au .form-group > input[type=checkbox]:checked::after { content: ""; width: 10px; height: 6px; border: 2px solid #fff; border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px, -1px); }
-html body.m3-reg .form-group:has(> input[type=checkbox]) { display: flex !important; align-items: flex-start; gap: 12px; }
-html body.m3-reg .form-group:has(> input[type=checkbox]) > input[type=checkbox] { margin-top: 2px !important; }
-html body.m3-reg label.whole-width, html body.m3-reg .consents p.label { margin: 0 !important; font: 400 15px/1.5 var(--font) !important; color: var(--ink) !important; }
-html body.m3-reg .consents p.label a { color: var(--ink) !important; text-decoration: underline !important; text-underline-offset: 3px; }
-html body.m3-reg label.whole-width strong { font-weight: 700 !important; }
+html body.m3-reg #register-form .form-group:has(> input[type=checkbox]) { display: flex !important; align-items: flex-start; gap: 12px; }
+html body.m3-reg #register-form .form-group:has(> input[type=checkbox]) > input[type=checkbox] { margin-top: 1px !important; }
+html body.m3-reg #register-form .consents :is(p.label, p) {
+  margin: 0 !important; font: 400 14px/1.55 var(--font) !important; color: var(--muted) !important;
+}
+html body.m3-reg #register-form .consents a { color: var(--ink) !important; text-decoration: underline !important; text-underline-offset: 3px; }
+html body.m3-reg #register-form :is(.stay-in-touch, .company-shopping) label { font: 400 15px/1.5 var(--font) !important; color: var(--ink) !important; }
+html body.m3-reg #register-form .submit-wrapper { margin: 22px 0 0 !important; }
 html body.m3-reg .m3-au-switch { margin: 18px 0 0 !important; font: 400 15px/1.55 var(--font) !important; color: var(--muted) !important; text-align: center !important; }
 html body.m3-reg .m3-au-switch a { font-weight: 700 !important; color: var(--ink) !important; text-decoration: underline !important; text-underline-offset: 3px; }
 html body.m3-reg .m3-au-switch a:hover { color: var(--plum) !important; }
