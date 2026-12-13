@@ -71,6 +71,7 @@ html body #footer .footer-bottom {
   font: 400 13px/1.55 var(--font) !important; color: var(--muted) !important; text-align: center;
 }
 html body #footer .footer-bottom > :not(.copyright) { display: none !important; }
+html body #footer .footer-bottom #signature { display: none !important; }
 html body #footer .footer-bottom .copyright, html body #footer .footer-bottom .copyright * { font: 400 13px/1.55 var(--font) !important; color: var(--muted) !important; }
 html body #footer .m-footer-mark { position: absolute; right: -28px !important; bottom: -32px !important; width: 240px !important; height: 240px !important; z-index: 0; pointer-events: none; }
 @media (max-width: 1020px) {

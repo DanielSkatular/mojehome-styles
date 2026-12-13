@@ -36,7 +36,11 @@ html body #header { position: sticky !important; top: 0; z-index: 40; border: 0 
   }
   html body #header .site-name-wrapper { order: 1; flex: none !important; margin: 0 !important; padding: 0 !important; }
   html body #header .site-name a { display: block; line-height: 0; }
-  html body #header .site-name img { width: 62px !important; height: 62px !important; max-height: none !important; object-fit: contain; transform: none !important; }
+  html body #header .site-name a {
+    display: block; width: 62px; height: 62px; background: var(--plum);
+    -webkit-mask: url(https://cdn.jsdelivr.net/gh/DanielSkatular/mojehome-styles@LOGOHASH/assets/p-logo.png) center / contain no-repeat; mask: url(https://cdn.jsdelivr.net/gh/DanielSkatular/mojehome-styles@LOGOHASH/assets/p-logo.png) center / contain no-repeat;
+  }
+  html body #header .site-name img { width: 62px !important; height: 62px !important; max-height: none !important; opacity: 0 !important; }
   html body #header nav#navigation { order: 2; flex: 1 1 0% !important; min-width: 0; margin: 0 !important; padding: 0 !important; }
   html body #header .menu-level-1 { display: flex !important; gap: 26px !important; flex-wrap: nowrap; margin: 0 !important; padding: 0 !important; }
   html body #header .menu-level-1 > li { margin: 0 !important; padding: 0 !important; }

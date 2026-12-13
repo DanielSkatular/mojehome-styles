@@ -69,6 +69,9 @@ html:root { --shadow-lift: 0 2px 4px rgba(36, 24, 32, .05), 0 16px 36px rgba(36,
 .m3-price { font-weight: 900; font-size: 20px; line-height: 1; }
 .m3-add { width: 46px; height: 46px; border-radius: 50%; background: var(--plum); color: rgb(255, 255, 255); display: grid; place-items: center; flex: 0 0 auto; transition: background 0.2s, transform 0.2s; }
 .m3-add:hover { background: var(--plum-dark); transform: scale(1.06); }
+/* šablóna Shoptetu prefarbuje odkazy pri prejdení myšou a vypredaný tovar má miesto tlačidla odkaz */
+html body :is(a, button).m3-add, html body :is(a, button).m3-add:hover, html body :is(a, button).m3-add:focus { color: #fff !important; }
+html body a.m3-go, html body a.m3-go:hover { color: #fff !important; }
 .m3-add svg { width: 21px; height: 21px; }
 .m3-add.m3-is-done { background: rgb(63, 122, 31); }
 @media (max-width: 680px) { .m3-card-body { padding: 2px 12px 12px; } }
