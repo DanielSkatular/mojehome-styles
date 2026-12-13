@@ -4495,6 +4495,40 @@ html body.m3-co .radio-wrapper > label:has(.payment-logo) > :is(.payment-info, .
 html body.m3-co, html body.m3-co .content-wrapper, html body.m3-co #content-wrapper,
 html body.m3-co .content-wrapper-in, html body.m3-co main#content { background: #fff !important; }
 
+/* ---- v3.26: krok 2 podľa prototypu ---- */
+/* hotový krok má fajku namiesto čísla */
+html body.m3-cart .cart-header .step.completed :is(a, strong)::before {
+  content: "" !important; color: transparent !important;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23241820' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 15px no-repeat !important;
+  border-color: var(--ink) !important;
+}
+html body.m3-cart .cart-header .step.completed :is(a, strong) { color: var(--ink) !important; }
+
+/* pás dopravy zdarma s ukazovateľom */
+html body.m3-co .m3-co-bar { height: 8px; margin-top: 8px; border-radius: 999px; background: #fff; overflow: hidden; }
+html body.m3-co .m3-co-bar i { display: block; height: 100%; border-radius: 999px; background: var(--blue); transition: width .4s; }
+
+/* v pravom stĺpci je len súhrn a istoty */
+html body.m3-co .checkout-box:has(.contact-box), html body.m3-co .contact-box { display: none !important; }
+
+/* hlavné tlačidlo v boxe so súhrnom */
+html body.m3-co #summary-box .next-step, html body.m3-co .order-summary-inner .next-step {
+  display: block !important; margin: 20px 0 0 !important; padding: 0 !important;
+  background: none !important; border: 0 !important; text-align: left !important;
+}
+html body.m3-co .next-step :is(.next-step-forward, #orderFormButton) { width: 100% !important; }
+html body.m3-co .next-step-forward, html body.m3-co .next-step-forward :is(span, .order-button-text) {
+  text-transform: none !important; letter-spacing: normal !important; font-size: 17px !important;
+}
+/* späť do košíka pod možnosťami vľavo */
+html body.m3-co .co-nav { display: flex; align-items: center; margin: 28px 0 0; }
+html body.m3-co .co-nav .next-step-back {
+  display: inline-flex !important; align-items: center; gap: 8px; width: auto !important; height: auto !important;
+  margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important;
+  font: 700 15px/1.2 var(--font) !important; color: var(--ink) !important; text-transform: none !important;
+}
+html body.m3-co .co-nav .next-step-back:hover { color: var(--plum) !important; }
+
 /* =====================================================================
    v3.10 – prihlásenie, zabudnuté heslo a registrácia podľa prototypu
    Karta s formulárom vľavo, panel s výhodami účtu vpravo; polia podľa prototypu.

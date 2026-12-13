@@ -168,6 +168,8 @@
     if (saved > 0) row('U\u0161etrili ste na akci\u00e1ch', eur(saved), 'm3-save');
     try {
       sessionStorage.setItem('m3-free', txt($('.m3-cart-free')));
+      var pb = $('.m3-cart-free .price-range > div');
+      sessionStorage.setItem('m3-free-pct', pb ? (pb.style.width || '') : '');
       sessionStorage.setItem('m3-saved', saved > 0 ? eur(saved) : '');
     } catch (e) {}
     pw.innerHTML = '';

@@ -2468,6 +2468,8 @@
     if (saved > 0) row('U\u0161etrili ste na akci\u00e1ch', eur(saved), 'm3-save');
     try {
       sessionStorage.setItem('m3-free', txt($('.m3-cart-free')));
+      var pb = $('.m3-cart-free .price-range > div');
+      sessionStorage.setItem('m3-free-pct', pb ? (pb.style.width || '') : '');
       sessionStorage.setItem('m3-saved', saved > 0 ? eur(saved) : '');
     } catch (e) {}
     pw.innerHTML = '';
@@ -2689,7 +2691,9 @@
     var h = $('.m3-sh-head'); if (!h || $('.m3-co-free')) return;
     var t2 = ''; try { t2 = sessionStorage.getItem('m3-free') || ''; } catch (e) {}
     if (!t2) return;
-    h.parentNode.insertBefore(el('div', 'm3-co-free', '<strong>' + t2 + '</strong>'), h.nextSibling);
+    var pct = ''; try { pct = sessionStorage.getItem('m3-free-pct') || ''; } catch (e) {}
+    var bar = pct ? '<div class="m3-co-bar"><i style="width:' + pct + '"></i></div>' : '';
+    h.parentNode.insertBefore(el('div', 'm3-co-free', '<strong>' + t2 + '</strong>' + bar), h.nextSibling);
   }
 
   // súhrn: medzisúčet, doprava a platba, spolu s DPH
@@ -2758,6 +2762,36 @@
     if (txt(p) !== note) p.textContent = note;
   }
 
+  // hlavné tlačidlo patrí do boxu so súhrnom, späť do košíka pod možnosti vľavo
+  function ctaInBox() {
+    var box = $('#summary-box, .order-summary-inner'); if (!box) return;
+    var step = $('.next-step'); if (!step) return;
+    var btn = $('.next-step-forward, #submit-order, #orderFormButton', step);
+    if (btn) {
+      var k2 = /krok-2|krok-3/.test(location.pathname) || document.body.classList.contains('in-krok-2');
+      var lab = $('.order-button-text', btn) || btn;
+      var want = k2 ? txt(lab) : 'Pokra\u010dova\u0165 na \u00fadaje o v\u00e1s';
+      if (!k2 && txt(lab) !== want) lab.textContent = want;
+    }
+    var back = $('.next-step-back', step);
+    if (back) {
+      var left = $('.cart-content .co-nav') || null;
+      if (!left) {
+        var host = $('#checkoutContent .cart-content') || $('#checkoutContent');
+        if (host) { left = el('div', 'co-nav'); host.appendChild(left); }
+      }
+      if (left && back.parentNode !== left) left.appendChild(back);
+    }
+    if (step.parentNode !== box) box.appendChild(step);
+  }
+
+  // „ZADARMO“ píšeme ako v prototype
+  function zeroText() {
+    $$('.payment-shipping-price.for-free, .shipping-price.for-free, .payment-price.for-free').forEach(function (e) {
+      if (/^\s*zadarmo\s*$/i.test(e.textContent)) e.textContent = 'zdarma';
+    });
+  }
+
   function trust() {
     var box = $('#summary-box, .order-summary-inner'); if (!box || $('.m3-trust')) return;
     var ul = el('ul', 'm3-trust',
@@ -2770,7 +2804,7 @@
   function start() {
     if (!document.body.classList.contains('ordering-process')) return;
     if ($('#cart-wrapper')) return;
-    heads(); logos(); pairs(); company(); hints(); freeBar(); recap(); payNote(); trust();
+    heads(); logos(); pairs(); company(); hints(); freeBar(); recap(); ctaInBox(); zeroText(); payNote(); trust();
   }
   var t;
   function boot() {
