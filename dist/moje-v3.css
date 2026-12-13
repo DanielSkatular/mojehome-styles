@@ -2323,6 +2323,17 @@ html body .breadcrumbs .navigation-bullet {
 html body .breadcrumbs [data-testid=breadcrumbsLastLevel] { color: var(--ink) !important; font-weight: 700 !important; }
 html body .breadcrumbs .navigation-home-icon { display: inline !important; width: auto !important; height: auto !important; }
 
+/* jedno zarovnanie pre celý web: hlavička, omrvinky, obsah aj pätička začínajú na rovnakej linke */
+html body :is(#content-wrapper, .breadcrumbs-wrapper) {
+  max-width: var(--wrap) !important; width: auto !important;
+  margin-left: auto !important; margin-right: auto !important;
+  padding-left: 24px !important; padding-right: 24px !important;
+}
+html body #content-wrapper .content-inner { max-width: none !important; width: auto !important; margin-left: 0 !important; margin-right: 0 !important; }
+@media (max-width: 640px) {
+  html body :is(#content-wrapper, .breadcrumbs-wrapper) { padding-left: 16px !important; padding-right: 16px !important; }
+}
+
 /* =====================================================================
    v3.1 – horná lišta a hlavička 1:1 podľa prototypu (desktop)
    Hodnoty z mojehome.vercel.app pri 1 280 px: lišta 40 px modrá, hlavička 84 px,
