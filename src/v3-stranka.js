@@ -181,7 +181,7 @@
     var body = $('[itemprop="about"]', art) || art;
     body.classList.add('m3-pg-body');
     // stránka O nás má vlastné rozloženie (v3-onas.js), text sa neupravuje
-    if (body.querySelector('.m3-ab')) return;
+    if (body.querySelector('.m3-ab, .m3-ct')) return;
     var isShip = /doprava|platb/i.test(location.pathname);
     // pripravený text (kapitoly a číslované body) nadpisy hádať netreba
     var ready = !!body.querySelector('h2[data-num], .m3-lg-pt');
