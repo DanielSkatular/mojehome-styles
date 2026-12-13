@@ -4163,6 +4163,55 @@ html body.m3-cart .delivery-time { display: none !important; }
 /* prototyp má v pravom stĺpci iba zhrnutie */
 html body.m3-cart .checkout-box-wrapper, html body.m3-cart .contact-box-wrapper, html body.m3-co .contact-box-wrapper { display: none !important; }
 
+/* ---- v3.24: dorovnanie na prototyp ---- */
+/* biele pozadie stránky, béžové ostávajú len boxy */
+html body.m3-cart, html body.m3-cart .content-wrapper, html body.m3-cart #content-wrapper,
+html body.m3-cart .content-wrapper-in, html body.m3-cart main#content { background: #fff !important; }
+
+/* kroky nákupu so spojovacími čiarami */
+html body.m3-cart .cart-header { gap: 18px !important; align-items: center; }
+html body.m3-cart .cart-header .step + .step::before {
+  content: "" !important; display: block !important; width: 96px; height: 2px; flex: 0 1 96px;
+  margin-right: 4px; background: var(--line); align-self: center;
+}
+html body.m3-cart .cart-header .step :is(a, strong) { border-bottom: 0 !important; text-decoration: none !important; }
+
+/* pás dopravy zdarma: béžový box, modrý ukazovateľ */
+html body.m3-cart .m3-cart-free { margin: 0 0 20px !important; padding: 14px 18px !important; }
+html body.m3-cart .m3-cart-free > span { display: block !important; }
+html body.m3-cart .m3-cart-free > span::before { display: none !important; }
+html body.m3-cart .m3-cart-free b { font-weight: 700; }
+html body.m3-cart .m3-cart-free .price-range {
+  display: block !important; height: 8px !important; margin: 8px 0 0 !important; padding: 0 !important;
+  background: #fff !important; border: 0 !important; border-radius: 999px !important; overflow: hidden;
+}
+html body.m3-cart .m3-cart-free .price-range > div {
+  height: 100% !important; background: var(--blue) !important; border-radius: 999px !important;
+  transition: width .4s; min-width: 0 !important;
+}
+html body.m3-cart .m3-cart-free .price-range > div::before, html body.m3-cart .m3-cart-free .price-range > div::after { content: none !important; }
+
+/* množstvo: okrúhle tlačidlá s obrysom, bez rámu okolo skupiny */
+html body.m3-cart .p-quantity .quantity {
+  width: auto !important; height: auto !important; gap: 6px;
+  background: none !important; border: 0 !important; border-radius: 0 !important; overflow: visible !important;
+}
+html body.m3-cart .p-quantity :is(.increase, .decrease) {
+  width: 36px !important; height: 36px !important; border-radius: 50% !important;
+  border: 2px solid var(--ink) !important; background: #fff !important; color: var(--ink) !important;
+  font: 700 17px/1 var(--font) !important;
+}
+html body.m3-cart .p-quantity :is(.increase, .decrease):hover { background: var(--hover-grey) !important; }
+html body.m3-cart .p-quantity :is(.increase, .decrease):disabled,
+html body.m3-cart .p-quantity :is(.increase, .decrease).disabled { opacity: .3 !important; cursor: default; }
+html body.m3-cart .p-quantity input.amount { width: 42px !important; height: 36px !important; font-size: 16px !important; }
+
+/* zľavový kód: obyčajné pole a obrysové tlačidlo, bez tmavého rámu okolo skupiny */
+html body.m3-cart .m3-sh-code :is(.discount-coupon, form, .input-group) {
+  border: 0 !important; background: none !important; box-shadow: none !important; border-radius: 0 !important;
+}
+html body.m3-cart .m3-sh-code .input-group-btn, html body.m3-cart .m3-sh-code .input-group-append { display: flex !important; }
+
 /* =====================================================================
    v3.9 – pokladňa podľa prototypu (pokladna.html), kroky Doprava a platba / Údaje o vás
    Spôsoby dopravy a platby Shoptetu dostávajú vzhľad kariet s prepínačom,

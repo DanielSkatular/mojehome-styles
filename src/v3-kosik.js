@@ -34,7 +34,7 @@
       var price = $('.p-price', tr);
       if (price) {
         var u = el('span', 'm3-line-unit');
-        $$(':scope > span:not(.p-label)', price).forEach(function (s) { u.appendChild(s); });
+        $$(':scope > *:not(.p-label)', price).forEach(function (s) { u.appendChild(s); });
         name.appendChild(u);
       }
       // pôvodná cena a úspora – Shoptet ich drží v tooltipe pri cene za kus
@@ -56,6 +56,16 @@
     });
   }
 
+  // pás dopravy zdarma prepíšeme do znenia z prototypu, ukazovateľ Shoptetu necháme
+  function freeText(ex) {
+    var sp = $('span', ex); if (!sp || sp.getAttribute('data-m3')) return;
+    sp.setAttribute('data-m3', '1');
+    var bar = $('.price-range', ex);
+    var m = txt(sp).match(/([\d\s.,]+)\s*\u20ac/);
+    sp.innerHTML = m ? 'Do dopravy zdarma v\u00e1m ch\u00fdba <b>' + m[1].trim() + ' \u20ac</b>' : 'M\u00e1te dopravu zdarma \uD83C\uDF89';
+    if (bar) sp.appendChild(bar);
+  }
+
   function head() {
     var table = $('.cart-table'); if (!table || $('.m3-sh-head')) return;
     var n = 0;
@@ -65,7 +75,7 @@
     table.parentNode.insertBefore(h, table);
     // doprava zdarma nad zoznamom
     var ex = $('.extra.delivery');
-    if (ex) { ex.classList.add('m3-cart-free'); table.parentNode.insertBefore(ex, table); }
+    if (ex) { ex.classList.add('m3-cart-free'); freeText(ex); table.parentNode.insertBefore(ex, table); }
   }
 
   // odkaz „Späť do obchodu“ pod zoznam, ako v prototype
@@ -90,12 +100,20 @@
       var wrap = el('div', 'm3-sh-code', '<label for="discountCouponCode">Zľavový kód alebo poukážka</label>');
       wrap.appendChild(coupon);
       box.insertBefore(wrap, box.children[1] || null);
+      var inp = $('#discountCouponCode', coupon) || $('input[type=text]', coupon);
+      if (inp) inp.placeholder = 'Napr. VITAJ10';
+      var cb = $('button[type=submit], input[type=submit]', coupon);
+      if (cb) { if (cb.tagName === 'INPUT') cb.value = 'Pou\u017ei\u0165'; else cb.textContent = 'Pou\u017ei\u0165'; }
       var gifts = $('.cart-summary h2, .cart-summary .h4');
       var ec = $('.extras-col .discount-coupon') ? null : $('.extras-col');
       if (gifts && !$('.extras-col .extra')) gifts.classList.add('m3-moved');
     }
     var cta = $('#continue-order-button', box) || $('.next-step-forward', box);
-    if (cta) box.appendChild(el('p', 'm3-sh-note', 'Cenu dopravy vyberiete v ďalšom kroku. Ceny sú s DPH.'));
+    if (cta) {
+      var lab = $('.order-button-text', cta) || cta;
+      lab.textContent = 'Pokra\u010dova\u0165 k pokladni';
+      box.appendChild(el('p', 'm3-sh-note', 'Cenu dopravy vyberiete v \u010fal\u0161om kroku. Ceny s\u00fa s DPH.'));
+    }
   }
 
   // „Vyprázdniť košík“ – postupne odošle odoberacie formuláre Shoptetu
