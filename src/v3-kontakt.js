@@ -57,6 +57,8 @@
     if (form) {
       var host = $('.m3-ct-main', root);
       if (host && !host.contains(form)) host.appendChild(form);
+      // skratka #FORM# nechá za sebou prázdne odseky a úvodný text Shoptetu
+      if (host) $$(':scope > p', host).forEach(function (p) { p.remove(); });
       fields(form);
       var btn = $('.submit-wrapper .btn', form);
       if (btn && /^\s*Odoslať\s*$/.test(btn.textContent)) btn.textContent = 'Odoslať správu';

@@ -5735,7 +5735,9 @@ html body.m3-ctp #formContact .submit-wrapper .btn:hover { background: var(--plu
 .m3-ct-box { display: grid; gap: 16px; padding: 24px; background: var(--cream); border-radius: var(--r); }
 html body.m3-ctp .m3-ct-box h2 { margin: 0 !important; font: 700 22px/1.2 var(--font) !important; color: var(--ink) !important; text-align: left !important; }
 html body.m3-ctp .m3-ct-faq details { margin: 0 !important; padding: 12px 0 !important; border-top: 1px solid #e6ddd3 !important; }
-html body.m3-ctp .m3-ct-faq summary { font: 700 15px/1.5 var(--font) !important; color: var(--ink) !important; cursor: pointer; }
+html body.m3-ctp .m3-ct-faq summary { display: list-item !important; list-style: disclosure-closed inside !important; font: 700 15px/1.5 var(--font) !important; color: var(--ink) !important; cursor: pointer; }
+html body.m3-ctp .m3-ct-faq details[open] > summary { list-style-type: disclosure-open !important; }
+html body.m3-ctp .m3-ct-faq summary::-webkit-details-marker { display: inline-block; }
 html body.m3-ctp .m3-ct-faq details p { margin: 8px 0 0 !important; font: 400 14px/1.6 var(--font) !important; color: var(--muted) !important; }
 html body.m3-ctp .m3-ct-company p { margin: 0 !important; font: 400 15px/1.6 var(--font) !important; color: var(--muted) !important; }
 html body.m3-ctp .m3-ct-company b { color: var(--ink) !important; font-weight: 700 !important; }

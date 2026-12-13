@@ -3599,13 +3599,13 @@
     var head = $('header', art); if (head) head.classList.add('m3-pg-head');
     var body = $('[itemprop="about"]', art) || art;
     body.classList.add('m3-pg-body');
-    // stránka O nás má vlastné rozloženie (v3-onas.js), text sa neupravuje
-    if (body.querySelector('.m3-ab, .m3-ct')) return;
     var isShip = /doprava|platb/i.test(location.pathname);
     // pripravený text (kapitoly a číslované body) nadpisy hádať netreba
     var ready = !!body.querySelector('h2[data-num], .m3-lg-pt');
     if (!isShip && !ready) promote(body);
     if (head) lead(head);
+    // stránky s vlastným rozložením (v3-onas.js, v3-kontakt.js) sa ďalej neupravujú
+    if (body.querySelector('.m3-ab, .m3-ct')) return;
 
     var hs = headings(body);
     var isDoc = !isShip && (hs.length >= 4 || body.textContent.length > 6000);
@@ -4072,6 +4072,8 @@
     if (form) {
       var host = $('.m3-ct-main', root);
       if (host && !host.contains(form)) host.appendChild(form);
+      // skratka #FORM# nechá za sebou prázdne odseky a úvodný text Shoptetu
+      if (host) $$(':scope > p', host).forEach(function (p) { p.remove(); });
       fields(form);
       var btn = $('.submit-wrapper .btn', form);
       if (btn && /^\s*Odoslať\s*$/.test(btn.textContent)) btn.textContent = 'Odoslať správu';
