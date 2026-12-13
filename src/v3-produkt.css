@@ -298,3 +298,7 @@ html body.m3-pd :is(.add-to-cart, .p-tools, .add-to-cart-wrapper) { overflow: vi
 
 /* 6. výber farby rieši plugin */
 html body.m3-pd .m3-opt { display: none !important; }
+html body.m3-pd .p-image .m3-badges { flex-wrap: nowrap !important; width: max-content; right: auto !important; }
+html body.m3-pd .p-image .m3-badges .flag { float: none !important; flex: none !important; }
+/* vínová ozdoba za detailom z v2 – prototyp ju nemá a presvitá cez okraj */
+html body.m3-pd .p-detail-inner::after { content: none !important; display: none !important; }
