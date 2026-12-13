@@ -816,6 +816,106 @@
 })();
 
 /* =====================================================================
+   v3.42 – obsah úvodnej stránky z administrácie
+   Dáta sa berú z textu úvodnej stránky (Vzhľad a obsah → Úvodná stránka),
+   kde sú tabuľky pod nadpismi Hero, Rituály, Prečo Moje. Keď tabuľka chýba
+   alebo je prázdna, použijú sa predvolené hodnoty z kódu (v3-uvod.js).
+   Text úvodnej stránky sa na webe nezobrazuje, slúži len ako obsah.
+   ===================================================================== */
+(function () {
+  'use strict';
+  var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  var txt = function (n) { return n ? n.textContent.replace(/\s+/g, ' ').trim() : ''; };
+  var key = function (s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ''); };
+
+  // z bunky vezmeme obrázok, odkaz alebo text
+  function cell(td) {
+    if (!td) return '';
+    var img = td.querySelector('img');
+    if (img) return (img.getAttribute('data-src') || img.getAttribute('src') || '').trim();
+    var a = td.querySelector('a');
+    if (a && !txt(td)) return a.getAttribute('href') || '';
+    return txt(td);
+  }
+  // viac hodnôt v jednej bunke (odkazy na produkty)
+  function list(td) {
+    if (!td) return [];
+    var as = $$('a', td);
+    if (as.length) return as.map(function (a) { return [a.getAttribute('href'), txt(a)]; });
+    return txt(td).split(/[;\n]+/).map(function (s) { return s.trim(); }).filter(Boolean).map(function (s) { return [s, '']; });
+  }
+
+  function table(host, name) {
+    var want = key(name);
+    var heads = $$('h1, h2, h3, h4, p > strong, strong', host);
+    for (var i = 0; i < heads.length; i++) {
+      if (key(txt(heads[i])) !== want) continue;
+      var n = heads[i].closest('p') || heads[i];
+      while (n && n !== host) {
+        var sib = n.nextElementSibling;
+        while (sib) { if (sib.tagName === 'TABLE') return sib; if (/^H[1-4]$/.test(sib.tagName)) break; sib = sib.nextElementSibling; }
+        n = n.parentNode;
+      }
+    }
+    return null;
+  }
+
+  function rows(tb) {
+    if (!tb) return [];
+    var trs = $$('tr', tb); if (trs.length < 2) return [];
+    var cols = $$('th, td', trs[0]).map(function (c) { return key(txt(c)); });
+    return trs.slice(1).map(function (tr) {
+      var tds = $$('td, th', tr), o = { _td: {} };
+      cols.forEach(function (c, i) { if (c) { o[c] = cell(tds[i]); o._td[c] = tds[i]; } });
+      return o;
+    }).filter(function (o) { return Object.keys(o).some(function (k) { return k !== '_td' && o[k]; }); });
+  }
+
+  function hero(host) {
+    return rows(table(host, 'Hero')).map(function (r) {
+      var p = list(r._td['produkt'])[0];
+      var s = {
+        img: r['obrazok'] || '', url: r['obrazok'] || '',
+        photo: key(r['typ']) === 'foto',
+        chip: r['stitok'] || '', title: r['nadpis'] || '', text: r['text'] || '',
+        cta: r['tlacidlo'] || 'Pozrieť produkt', href: r['odkaz'] || '',
+        bg: r['farba'] || '', ritual: key(r['ritual'] || '') || null
+      };
+      if (p && p[0]) { if (s.photo) s.product = { p: p, img: '' }; else s.p = p; }
+      return s;
+    }).filter(function (s) { return s.title || s.img; });
+  }
+
+  function ritualy(host) {
+    return rows(table(host, 'Rituály')).map(function (r) {
+      return {
+        key: key(r['kratkynazov'] || r['nazov']), name: r['nazov'] || '', short: r['kratkynazov'] || r['nazov'] || '',
+        photo: r['obrazok'] || '', pos: r['vyrez'] || 'center', bg: r['farba'] || '#f8cfae',
+        text: r['text'] || '', products: list(r._td['produkty'])
+      };
+    }).filter(function (r) { return r.name; });
+  }
+
+  function preco(host) {
+    return rows(table(host, 'Prečo Moje')).map(function (r) {
+      return [r['ikona'] || '', r['nadpis'] || '', r['text'] || ''];
+    }).filter(function (r) { return r[1]; });
+  }
+
+  function start() {
+    var host = document.querySelector('.welcome, .welcome-wrapper');
+    var o = { hero: [], ritualy: [], preco: [] };
+    if (host) {
+      try { o.hero = hero(host); } catch (e) {}
+      try { o.ritualy = ritualy(host); } catch (e) {}
+      try { o.preco = preco(host); } catch (e) {}
+    }
+    window.MojeObsah = o;
+  }
+  start();
+})();
+
+/* =====================================================================
    v3.1 – horná lišta a hlavička podľa prototypu (fintula/mojehome-web)
    Texty hornej lišty ostávajú v administrácii Shoptetu (.top-info-bar);
    skript len odstráni emoji, doplní ikony prototypu a odkazy na stránky, ktoré existujú.
@@ -1376,6 +1476,8 @@
     tag: '<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9zm5-5.5A1.5 1.5 0 1 0 8 9.5a1.5 1.5 0 0 0 0-3Z"/></svg>',
     fact: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
   };
+  // obrázok z administrácie má celú adresu, obrázok z kódu je názov súboru v assets
+  var asset = function (v) { v = String(v || ''); return /^(https?:)?\/\//.test(v) || v.charAt(0) === '/' ? v : A + v; };
   var deco = function (cls, shape, color) {
     return '<span class="' + cls + ' m3-deco" style="--src:url(' + A + 'loops-' + shape + '.svg)' + (color ? ';--deco-c:' + color : '') + '" aria-hidden="true"></span>';
   };
@@ -1542,6 +1644,8 @@
   var BRAND_LOGO = { Koziol: 'brands-koziol.svg', Tupperware: 'brands-tupperware.svg', Amuse: 'brands-amuse.svg', Dopper: 'figma-dopper-logo.png', 'Day To Day': 'brands-day-to-day.svg' };
   var BRAND_URL = { Koziol: '/znacka/koziol/', Tupperware: '/znacka/tupperware/', Amuse: '/znacka/amuse/', Dopper: '/znacka/dopper/', 'Day To Day': '/znacka/day-to-day/', '82 Book': '/znacka/82-book/' };
   // hero: poradie a texty z prototypu; produkt = adresa v Shoptete (+ názov na dohľadanie)
+  // obsah z administrácie (v3-obsah.js) má prednosť pred predvolenými hodnotami nižšie
+  var ADMIN = (window.MojeObsah || {});
   var SLIDES = [
     { brand: 'Amuse', img: 'hero-tylla-700.webp', alt: 'Amuse Tylla misa 700 ml', bg: '#c4b4f1', loop: '#f6b6d3', loopRot: 0,
       chip: 'Amuse Tylla', title: 'Viac miesta pre obľúbené jedlá', text: 'Misy Amuse Tylla s viečkom. Z chladničky rovno na stôl aj do tašky.',
@@ -1615,6 +1719,9 @@
     ['figma-ico-chat.svg', 'Radi poradíme', 'Napíšte nám do chatu alebo zavolajte, pomôžeme vybrať to pravé.'],
     ['figma-ico-siete.svg', 'Inšpirácie na sieťach', 'Recepty a tipy nájdete na Instagrame, Facebooku aj YouTube.']
   ];
+  if (ADMIN.hero && ADMIN.hero.length) SLIDES = ADMIN.hero;
+  if (ADMIN.ritualy && ADMIN.ritualy.length) RITUALS = ADMIN.ritualy;
+  if (ADMIN.preco && ADMIN.preco.length) WHY = ADMIN.preco;
   var USP_ICO = [
     '<svg class="m3-usp-ico" viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10h18v18H16zM34 16h6l5 6v6H34"/><circle cx="21" cy="30" r="3" fill="#fff"/><circle cx="39" cy="30" r="3" fill="#fff"/><path d="M3 14h9M6 19h7M2 24h11"/></svg>',
     '<svg class="m3-usp-ico" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 12A15 15 0 1 1 5 20"/><path d="M4 7v6h6"/><text x="20" y="24.5" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" stroke="none" font-family="DokoSans, sans-serif">30</text></svg>',
@@ -1678,7 +1785,7 @@
       '<section class="m3-section"><div class="m3-wrap"><div class="m3-why"><div class="m3-why-art" data-loop="#ffffff|0"><img class="m3-why-p m3-why-p1" src="' + A + 'hero-aroma-blue.webp" alt=""><img class="m3-why-p m3-why-p2" src="' + A + 'hero-tylla-3x200.webp" alt=""><img class="m3-why-p m3-why-p3" src="' + A + 'hero-tylla-700.webp" alt="">' +
       '<span class="m3-why-stamp"><b>25</b>rokov<br>skúseností</span></div><div class="m3-why-copy"><span class="m3-eyebrow">Prečo Moje</span><h2 class="m3-display">Moje vám pomáha vyberať si lepšie</h2>' +
       '<p class="m3-lead">Každý deň môže byť jednoduchší s poctivými a premyslenými vecami, ktoré dobre slúžia.</p><ul class="m3-why-list">' +
-      WHY.map(function (w) { return '<li><img class="m3-why-3d" src="' + A + w[0] + '" alt=""><div><b>' + w[1] + '</b><small>' + w[2] + '</small></div></li>'; }).join('') +
+      WHY.map(function (w) { return '<li><img class="m3-why-3d" src="' + asset(w[0]) + '" alt=""><div><b>' + w[1] + '</b><small>' + w[2] + '</small></div></li>'; }).join('') +
       '</ul><a class="m3-btn m3-btn--primary" href="/kontakty/">Kontaktujte nás <span aria-hidden="true">→</span></a></div></div></div></section>' +
       '<section class="m3-ad-section m3-rs-ad" id="m3-ritualy">' + deco('m3-ad-deco m3-ad-deco--arrow', 'arrow') + '<div class="m3-wrap"><h2 class="m3-ad-title">Rituály, ktoré robia deň krajším</h2><div class="m3-rs-tabs" role="tablist" aria-label="Rituály">' +
       RITUALS.map(function (r) { return '<button type="button" data-k="' + r.key + '">' + r.short + '</button>'; }).join('') + '</div><div class="m3-rs-grid"></div></div></section>' +
@@ -1754,7 +1861,7 @@
       var r = RITUALS.filter(function (x) { return x.key === key; })[0] || RITUALS[0];
       $$('.m3-rs-tabs button', sec).forEach(function (b) { b.classList.toggle('m3-is-on', b.getAttribute('data-k') === r.key); });
       var grid = $('.m3-rs-grid', sec);
-      grid.innerHTML = '<div class="m3-rs-photo" style="--rs-bg:' + r.bg + '"><img src="' + A + r.photo + '" alt="' + esc(r.name) + '" style="object-position:' + r.pos + '" loading="lazy">' +
+      grid.innerHTML = '<div class="m3-rs-photo" style="--rs-bg:' + r.bg + '"><img src="' + asset(r.photo) + '" alt="' + esc(r.name) + '" style="object-position:' + r.pos + '" loading="lazy">' +
         '<span class="m3-rs-cap"><b class="m3-display">' + esc(r.name) + '</b><small>' + esc(r.text) + '</small></span></div>';
       grid.classList.add('m3-is-loading');
       Promise.all(r.products.map(function (x) { return detail(x[0], x[1]); })).then(function (ps) {
@@ -1780,13 +1887,13 @@
       if (s.product) {
         var p = s.product;
         return '<a class="m3-wi-corner m3-wi-prod' + (p.tall ? ' m3-is-tall' : '') + '" href="' + esc(p.p[0]) + '"' + (p.size ? ' style="--ps:' + p.size + (p.origin ? ';--po:' + p.origin : '') + '"' : '') +
-          '><img src="' + A + p.img + '" alt=""><span class="m3-wi-pcard"><span></span><b></b></span></a>';
+          '><img src="' + asset(p.img) + '" alt=""><span class="m3-wi-pcard"><span></span><b></b></span></a>';
       }
       if (s.brand) return '<a class="m3-wi-corner m3-wi-brand" href="' + BRAND_URL[s.brand] + '" title="Všetky produkty značky ' + s.brand + '" aria-label="Všetky produkty značky ' + s.brand + '"><span class="m3-wi-badge">' + logo(s.brand, 'm3-wi-blogo') + '</span></a>';
       return '';
     };
     wheel.innerHTML = SLIDES.map(function (s) {
-      return '<div class="m3-wheel-item' + (s.photo ? ' m3-is-photo' : '') + (s.product || s.brand ? ' m3-has-corner' : '') + '"><div class="m3-float"><img src="' + A + s.img + '" alt="' + esc(s.alt) + '"' + (s.pos ? ' style="object-position:' + s.pos + '"' : '') + '></div>' + corner(s) + '</div>';
+      return '<div class="m3-wheel-item' + (s.photo ? ' m3-is-photo' : '') + (s.product || s.brand ? ' m3-has-corner' : '') + '"><div class="m3-float"><img src="' + asset(s.img) + '" alt="' + esc(s.alt) + '"' + (s.pos ? ' style="object-position:' + s.pos + '"' : '') + '></div>' + corner(s) + '</div>';
     }).join('');
     var items = [].slice.call(wheel.children);
     prog.innerHTML = SLIDES.map(function (_, i) { return '<button type="button" aria-label="Produkt ' + (i + 1) + '"><i></i></button>'; }).join('');
