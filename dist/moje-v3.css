@@ -3993,6 +3993,12 @@ html body.m3-pd #p-detail-tabs { justify-content: flex-start !important; gap: 28
 html body.m3-pd #p-detail-tabs .shp-tab { margin: 0 !important; }
 html body.m3-pd .m3-rel-pane .products-related-header { margin: 0 0 18px !important; }
 html body.m3-pd .m3-rel-pane .products-related { display: grid !important; }
+html body.m3-pd .p-image-wrapper .p-image a.p-main-image img,
+html body.m3-pd .p-image-wrapper .p-image .p-main-image img,
+html body.m3-pd .p-image-wrapper .p-main-image .cloud-zoom-wrap img {
+  width: 100% !important; height: 100% !important;
+  object-fit: contain !important; object-position: center !important;
+}
 
 /* =====================================================================
    v3.8 – košík podľa prototypu (kosik.html)
