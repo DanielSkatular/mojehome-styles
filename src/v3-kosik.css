@@ -270,3 +270,25 @@ html body.m3-cart .m3-sh-code :is(.discount-coupon, form, .input-group) {
   border: 0 !important; background: none !important; box-shadow: none !important; border-radius: 0 !important;
 }
 html body.m3-cart .m3-sh-code .input-group-btn, html body.m3-cart .m3-sh-code .input-group-append { display: flex !important; }
+
+/* dostupnosť: zelená bodka a text, bez štítku */
+html body.m3-cart .m3-line-stock .availability-label {
+  background: none !important; padding: 0 !important; border-radius: 0 !important;
+  min-height: 0 !important; height: auto !important; margin: 2px 0 0 !important;
+}
+/* množstvo – prebíja pravidlá Shoptetu s vyššou váhou */
+html body.m3-cart .cart-table .quantity :is(.increase, .decrease) {
+  width: 36px !important; height: 36px !important; min-width: 0 !important; flex: none !important;
+  margin: 0 !important; padding: 0 !important; border-radius: 50% !important;
+  border: 2px solid var(--ink) !important; background: #fff !important; color: var(--ink) !important;
+  font: 700 17px/1 var(--font) !important; display: grid !important; place-items: center;
+}
+html body.m3-cart .cart-table .quantity :is(.increase, .decrease):hover { background: var(--hover-grey) !important; }
+html body.m3-cart .cart-table .quantity :is(.increase, .decrease):disabled,
+html body.m3-cart .cart-table .quantity :is(.increase, .decrease).disabled { opacity: .3 !important; }
+html body.m3-cart .cart-table .quantity input.amount { width: 42px !important; height: 36px !important; font: 700 16px/1 var(--font) !important; }
+html body.m3-cart .cart-table .quantity { display: flex !important; align-items: center; gap: 6px; height: auto !important; }
+/* zľavový kupón: tlačidlo rovnako vysoké ako pole */
+html body.m3-cart .m3-sh-code :is(button[type=submit], .btn) {
+  height: 44px !important; min-height: 0 !important; padding: 0 22px !important; font-size: 15px !important;
+}
