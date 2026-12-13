@@ -2481,10 +2481,22 @@
     ul.appendChild(li);
   }
 
+  // štítky nad fotkou patria do jedného radu, nie na seba
+  function badges() {
+    var img = $('.p-image'); if (!img) return;
+    var host = $('.m3-badges', img);
+    if (!host) { host = el('div', 'm3-badges'); img.insertBefore(host, img.firstChild); }
+    $$(':scope > .flags', img).forEach(function (g) {
+      if (g === host) return;
+      $$('.flag', g).forEach(function (f) { host.appendChild(f); });
+      g.remove();
+    });
+  }
+
   function start() {
     if (!document.body.classList.contains('type-detail')) return;
     document.body.classList.add('m3-pd');
-    buybox(); colors(); extras(); lead(); tabs();
+    buybox(); colors(); extras(); lead(); tabs(); badges();
     try {
       var host = $('.p-detail-tabs-wrapper') || $('#p-detail-tabs');
       if (host && !host.getAttribute('data-m3obs')) {

@@ -120,3 +120,7 @@ html body #content-wrapper .content-inner { max-width: none !important; width: a
   html body :is(#content-wrapper, .breadcrumbs-wrapper) { padding-left: 16px !important; padding-right: 16px !important; }
 }
 html body #content-wrapper main:is(.content, #content) { padding-left: 0 !important; padding-right: 0 !important; }
+
+/* čiara pod hlavičkou (na úvode a v kategóriách hlavička sedí na farebnom páse) */
+html body #header { border-bottom-color: var(--line) !important; }
+html body:is(.type-index, .m3-cat) #header { border-bottom-color: transparent !important; }

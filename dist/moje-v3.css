@@ -2335,6 +2335,10 @@ html body #content-wrapper .content-inner { max-width: none !important; width: a
 }
 html body #content-wrapper main:is(.content, #content) { padding-left: 0 !important; padding-right: 0 !important; }
 
+/* čiara pod hlavičkou (na úvode a v kategóriách hlavička sedí na farebnom páse) */
+html body #header { border-bottom-color: var(--line) !important; }
+html body:is(.type-index, .m3-cat) #header { border-bottom-color: transparent !important; }
+
 /* =====================================================================
    v3.1 – horná lišta a hlavička 1:1 podľa prototypu (desktop)
    Hodnoty z mojehome.vercel.app pri 1 280 px: lišta 40 px modrá, hlavička 84 px,
@@ -4099,6 +4103,31 @@ html body.m3-pd .p-image-wrapper .p-main-image .cloud-zoom-wrap img {
   width: 100% !important; height: 100% !important;
   object-fit: contain !important; object-position: center !important;
 }
+
+/* ---- v3.31: pripomienky k detailu ---- */
+/* 3. jeden rámček okolo fotky, nie dva */
+html body.m3-pd .p-image-wrapper .p-image .p-main-image {
+  border: 0 !important; border-radius: 0 !important; padding: 0 !important; background: none !important;
+}
+/* 3. štítky vedľa seba */
+html body.m3-pd .p-image .m3-badges {
+  position: absolute; top: 20px; left: 20px; z-index: 3; display: flex; flex-wrap: wrap; gap: 6px;
+}
+html body.m3-pd .p-image .m3-badges .flag { position: static !important; top: auto !important; left: auto !important; margin: 0 !important; }
+
+/* 2. menšia medzera nad produktom a pred záložkami */
+html body.m3-pd .product-top > .col-xs-12:first-child { display: none !important; }
+html body.m3-pd .p-detail > .shp-tabs-wrapper, html body.m3-pd .p-detail-tabs-wrapper { margin-top: 48px !important; }
+html body.m3-pd .p-detail > .benefitBanner { margin-top: 40px !important; }
+
+/* 4. názov značky nad nadpisom */
+html body.m3-pd .p-info-wrapper .m-pdp-brand { display: none !important; }
+
+/* 5. tlačidlo Pridať do košíka sa nesmie orezávať */
+html body.m3-pd :is(.add-to-cart, .p-tools, .add-to-cart-wrapper) { overflow: visible !important; }
+
+/* 6. výber farby rieši plugin */
+html body.m3-pd .m3-opt { display: none !important; }
 
 /* =====================================================================
    v3.8 – košík podľa prototypu (kosik.html)
