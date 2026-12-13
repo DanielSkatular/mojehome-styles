@@ -346,3 +346,6 @@ html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .filter-section-boolean.
 html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .filter-sections > .filter-section-boolean.filter-section-boolean {
   border: 1px solid var(--line) !important; border-radius: var(--r) !important;
 }
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .filter-sections > .filter-section-boolean.filter-section-boolean.filter-section-boolean {
+  border: 1px solid var(--line) !important; border-radius: var(--r) !important;
+}
