@@ -24,6 +24,12 @@
   function txt(a) { return a.textContent.replace(/\s+/g, ' ').trim(); }
   function li(name, href) { return '<li><a href="' + esc(href) + '">' + esc(name) + '</a></li>'; }
 
+  // malé logo v spodnom riadku pätičky (Shoptet mu vnucuje inline štýl, CSS naň nestačí)
+  function signature() {
+    var sig = document.querySelector('#footer #signature');
+    if (sig) sig.remove();
+  }
+
   function footer() {
     var f = document.getElementById('footer');
     var rows = f && f.querySelector('.footer-rows');
@@ -66,6 +72,6 @@
   }
 
   // moje-v2.js stavia pätičku a newsletter pri DOMContentLoaded – v3 až po ňom
-  function run() { footer(); envelope(); }
+  function run() { footer(); envelope(); signature(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(run, 0); }); else setTimeout(run, 0);
 })();
