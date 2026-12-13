@@ -3782,6 +3782,27 @@ html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .m3-fcolors .m3-fsw .fil
 html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .slider-content { margin: 16px 0 14px !important; }
 html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .slider-header { margin: 0 !important; }
 
+/* objem ako posuvník */
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .m3-vol :is(.param-filter-top, fieldset, .m3-fmore) { display: none !important; }
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .m3-rng { display: block; margin: 16px 0 0; }
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .m3-rng-track {
+  position: relative; height: 4px; margin: 0 12px 14px; border-radius: 4px; background: var(--line);
+}
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .m3-rng-fill {
+  position: absolute; top: 0; height: 4px; border-radius: 4px; background: var(--ink);
+}
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .m3-rng-h {
+  position: absolute; top: 50%; width: 22px; height: 22px; margin: 0 0 0 -11px; padding: 0;
+  transform: translateY(-50%); border: 2px solid var(--ink) !important; border-radius: 50%;
+  background: #fff !important; cursor: grab; touch-action: none;
+}
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .m3-rng-h:active { cursor: grabbing; }
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .m3-rng-h:focus-visible { outline: 3px solid var(--plum); outline-offset: 2px; }
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .m3-rng-vals {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font: 700 14px/1.4 var(--font); color: var(--ink);
+}
+
 /* =====================================================================
    v3.7 – detail produktu podľa prototypu (produkt.html)
    Prvky Shoptetu (galéria, cena, košík, záložky, súvisiace) dostávajú vzhľad prototypu;

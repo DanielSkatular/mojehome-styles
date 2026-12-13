@@ -2067,7 +2067,7 @@
   // vo filtri ukáž najviac päť možností, zvyšok pod tlačidlom
   function limitFilters() {
     $$('#filters .filter-section').forEach(function (sec) {
-      if (sec.getAttribute('data-m3f')) return;
+      if (sec.getAttribute('data-m3f') || sec.classList.contains('m3-vol')) return;
       var fs = $('fieldset', sec); if (!fs) return;
       var items = [].slice.call(fs.children).filter(function (n) { return n.nodeType === 1 && $('input', n); });
       sec.setAttribute('data-m3f', '1');
@@ -2177,8 +2177,97 @@
     });
   }
 
+  // objem ako posuvník namiesto zoznamu políčok
+  function toL(v) {
+    var t = String(v).toLowerCase().replace(/\s/g, '').replace(',', '.');
+    var m = t.match(/-?\d+(\.\d+)?/); if (!m) return null;
+    var n = parseFloat(m[0]);
+    if (/ml\b|ml$/.test(t)) return n / 1000;
+    if (/\bdl\b|dl$/.test(t)) return n / 10;
+    return n;
+  }
+  function volumeSlider() {
+    var sec = $$('#filters .filter-section-parametric').filter(function (x) { return /^objem/i.test(txt($('h4', x))); })[0];
+    if (!sec || sec.getAttribute('data-m3v')) return;
+    var items = $$('input[name="pv[]"]', sec).map(function (i) {
+      return { i: i, n: toL(i.value), label: String(i.value).trim(), row: i.closest('div') };
+    }).filter(function (x) { return x.n != null && x.row; });
+    if (items.length < 3) return;
+    items.sort(function (a, b) { return a.n - b.n; });
+    sec.setAttribute('data-m3v', '1');
+    sec.classList.add('m3-vol');
+
+    var last = items.length - 1;
+    var lo = 0, hi = last;
+    var on = items.map(function (x, k) { return x.i.checked ? k : -1; }).filter(function (k) { return k >= 0; });
+    if (on.length) { lo = on[0]; hi = on[on.length - 1]; }
+
+    var box = document.createElement('div');
+    box.className = 'm3-rng';
+    box.innerHTML = '<div class="m3-rng-track"><i class="m3-rng-fill"></i>' +
+      '<button type="button" class="m3-rng-h" data-h="0" aria-label="Najmen\u0161\u00ed objem"></button>' +
+      '<button type="button" class="m3-rng-h" data-h="1" aria-label="Najv\u00e4\u010d\u0161\u00ed objem"></button></div>' +
+      '<div class="m3-rng-vals"><span class="m3-rng-from"></span><span class="m3-rng-to"></span></div>';
+    var fs = $('fieldset', sec) || $('.param-filter-top', sec);
+    (fs ? fs.parentNode : sec).insertBefore(box, fs || null);
+
+    var track = $('.m3-rng-track', box), fill = $('.m3-rng-fill', box);
+    var hs = $$('.m3-rng-h', box), vFrom = $('.m3-rng-from', box), vTo = $('.m3-rng-to', box);
+    function pct(k) { return last ? (k / last) * 100 : 0; }
+    function draw() {
+      hs[0].style.left = pct(lo) + '%';
+      hs[1].style.left = pct(hi) + '%';
+      fill.style.left = pct(lo) + '%';
+      fill.style.width = (pct(hi) - pct(lo)) + '%';
+      vFrom.textContent = items[lo].label;
+      vTo.textContent = items[hi].label;
+      hs[0].setAttribute('aria-valuetext', items[lo].label);
+      hs[1].setAttribute('aria-valuetext', items[hi].label);
+    }
+    function apply() {
+      var all = lo === 0 && hi === last;
+      items.forEach(function (x, k) { x.i.checked = !all && k >= lo && k <= hi; });
+      var f = items[0].i.closest('form');
+      if (f) { if (typeof f.requestSubmit === 'function') f.requestSubmit(); else f.submit(); }
+    }
+    function idxFromX(x) {
+      var r = track.getBoundingClientRect();
+      var p = Math.min(1, Math.max(0, (x - r.left) / (r.width || 1)));
+      return Math.round(p * last);
+    }
+    var drag = null;
+    function move(e) {
+      if (drag === null) return;
+      var k = idxFromX(e.clientX !== undefined ? e.clientX : (e.touches && e.touches[0].clientX));
+      if (drag === 0) lo = Math.min(k, hi); else hi = Math.max(k, lo);
+      draw();
+    }
+    function up() {
+      if (drag === null) return;
+      drag = null;
+      document.removeEventListener('pointermove', move);
+      document.removeEventListener('pointerup', up);
+      apply();
+    }
+    hs.forEach(function (h, k) {
+      h.addEventListener('pointerdown', function (e) {
+        e.preventDefault(); drag = k;
+        document.addEventListener('pointermove', move);
+        document.addEventListener('pointerup', up);
+      });
+      h.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        if (k === 0) lo = Math.min(Math.max(0, lo + d), hi); else hi = Math.max(Math.min(last, hi + d), lo);
+        draw(); apply();
+      });
+    });
+    draw();
+  }
+
   function tools() {
-    limitFilters(); limitGroups(); sliderVals(); colorFilter();
+    limitFilters(); limitGroups(); sliderVals(); colorFilter(); volumeSlider();
     var bool = $('#filters .filter-section-boolean');
     if (bool && !$('h4', bool)) bool.insertAdjacentHTML('afterbegin', '<h4><span>Dostupnosť</span></h4>');
     var head = $('#category-header'); if (!head) return;
