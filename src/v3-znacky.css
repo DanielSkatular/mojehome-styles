@@ -41,3 +41,24 @@ html body.m3-bd .m3-bd-text { margin: 10px 0 0 !important; max-width: 560px; fon
   .m3-br-grid { grid-template-columns: minmax(0, 1fr); }
   .m3-bd-logo img { height: 38px; }
 }
+
+/* v3.48 – "Ďalšie značky" na detaile značky (prototyp: .bd-others) */
+html body .m3-bd-others { margin: 0; padding: 48px 0 64px; background: #fff; }
+html body .m3-bd-others-in { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+html body .m3-bd-others-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin: 0 0 24px; }
+html body .m3-bd-others-head h2 { margin: 0 !important; font-size: 30px !important; color: var(--ink) !important; }
+html body .m3-bd-others-row { display: flex; flex-wrap: wrap; gap: 14px; }
+html body a.m3-bd-pill {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 150px; height: 76px; padding: 12px 22px;
+  border: 1px solid var(--line); border-radius: 999px; background: #fff;
+  transition: border-color .15s, transform .15s;
+}
+html body a.m3-bd-pill:hover { border-color: var(--plum); transform: translateY(-2px); }
+html body a.m3-bd-pill img { max-width: 110px; max-height: 44px; width: auto !important; height: auto !important; object-fit: contain; }
+html body a.m3-bd-pill span { font-weight: 700; color: var(--ink); }
+@media (max-width: 900px) {
+  html body .m3-bd-others { padding: 36px 0 44px; }
+  html body .m3-bd-others-head h2 { font-size: 24px !important; }
+  html body a.m3-bd-pill { min-width: 128px; height: 64px; }
+}

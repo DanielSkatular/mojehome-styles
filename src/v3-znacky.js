@@ -98,6 +98,77 @@
     if (!$('.category-perex', hero) && POPISY[key]) hero.appendChild(el('p', 'm3-bd-text', POPISY[key]));
     var band = $('.m3-cat-band');
     if (FARBY[key] && band) band.style.setProperty('--m3-band-bg', FARBY[key]);
+    others();
+    zBlogu();
+  }
+
+  var ARROW = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+  function host() {
+    return $('#content .content-inner') || $('#content') || $('.content-inner') || document.querySelector('main') || document.body;
+  }
+
+  // "Ďalšie značky" – ostatné značky z menu
+  function others() {
+    if ($('.m3-bd-others')) return;
+    var lg = logos();
+    var items = $$('#navigation .nav-manufacturers a').filter(function (a) {
+      var h = a.getAttribute('href') || '';
+      return /\/znacka\/[^/]+\/?$/.test(h) && h.replace(/\/+$/, '') !== location.pathname.replace(/\/+$/, '');
+    });
+    var seen = {}, out = [];
+    items.forEach(function (a) {
+      var h = (a.getAttribute('href') || '').replace(/\/+$/, '') + '/';
+      if (seen[h]) return; seen[h] = 1;
+      var sp = a.querySelectorAll('span');
+      var nm = txt(sp.length ? sp[sp.length - 1] : a);
+      out.push({ href: h, name: nm, img: lg[h] || lg[h.replace(/\/$/, '')] });
+    });
+    if (out.length < 2) return;
+    var sec = el('section', 'm3-bd-others');
+    var inn = el('div', 'm3-bd-others-in');
+    inn.appendChild(el('div', 'm3-bd-others-head', '<h2>Ďalšie značky</h2><a class="m3-ar-more-all" href="/znacka/">Všetky značky ' + ARROW + '</a>'));
+    var row = el('div', 'm3-bd-others-row');
+    out.forEach(function (b) {
+      var a = el('a', 'm3-bd-pill', b.img
+        ? '<img src="' + esc(b.img) + '" alt="' + esc(b.name) + '" loading="lazy">'
+        : '<span>' + esc(b.name) + '</span>');
+      a.setAttribute('href', b.href);
+      a.setAttribute('title', b.name);
+      row.appendChild(a);
+    });
+    inn.appendChild(row); sec.appendChild(inn);
+    host().appendChild(sec);
+  }
+
+  // "Z blogu" – 3 najnovšie články
+  function zBlogu() {
+    if ($('.m3-ar-more')) return;
+    fetch('/blog/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (html) {
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      var items = $$('.news-item', doc).slice(0, 3);
+      if (!items.length) return;
+      var sec = el('section', 'm3-ar-more');
+      var inn = el('div', 'm3-ar-more-in');
+      inn.appendChild(el('div', 'm3-ar-more-head', '<h2>Z blogu</h2><a class="m3-ar-more-all" href="/blog/">Celý blog ' + ARROW + '</a>'));
+      var grid = el('div', 'm3-ar-more-grid');
+      items.forEach(function (it) {
+        var c = it.cloneNode(true);
+        c.removeAttribute('data-m3'); c.classList.remove('m3-feat');
+        $$('img', c).forEach(function (im) {
+          var src = im.getAttribute('data-src') || im.getAttribute('data-original');
+          if (src) { im.setAttribute('src', src); im.removeAttribute('data-src'); }
+          im.removeAttribute('loading');
+        });
+        var a = $('a.title', c), t2 = $('.text', c);
+        if (t2 && !$('.m3-more', c)) t2.appendChild(el('span', 'm3-more', 'Čítať článok ' + ARROW));
+        if (a) c.addEventListener('click', function (e) { if (e.target.closest('a')) return; location.href = a.getAttribute('href'); });
+        grid.appendChild(c);
+      });
+      inn.appendChild(grid); sec.appendChild(inn);
+      var o = $('.m3-bd-others');
+      if (o && o.parentNode) o.parentNode.insertBefore(sec, o); else host().appendChild(sec);
+    }).catch(function () {});
   }
 
   function start() {

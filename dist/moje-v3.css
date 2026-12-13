@@ -5295,44 +5295,44 @@ html body.m3-ar .moje-blog-wrap iframe { display: block; width: 100%; border: 0;
 /* =====================================================================
    v3.47 – "Ďalšie články a tipy" na konci článku (prototyp: .ad-section)
    ===================================================================== */
-html body.m3-ar .m3-ar-more {
+html body .m3-ar-more {
   position: relative; margin: 64px 0 0; padding: 56px 0 64px;
   background: var(--cream); overflow: hidden;
   width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
 }
-html body.m3-ar .m3-ar-more-in { max-width: 1200px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
-html body.m3-ar .m3-ar-more-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin: 0 0 28px; }
-html body.m3-ar .m3-ar-more-head h2 { margin: 0 !important; font-size: 34px !important; line-height: 1.15; color: var(--ink) !important; }
-html body.m3-ar a.m3-ar-more-all { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--plum) !important; text-decoration: none; white-space: nowrap; }
-html body.m3-ar a.m3-ar-more-all:hover { color: var(--plum-dark, #5c002a) !important; }
-html body.m3-ar .m3-ar-more-grid { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+html body .m3-ar-more-in { max-width: 1200px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+html body .m3-ar-more-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin: 0 0 28px; }
+html body .m3-ar-more-head h2 { margin: 0 !important; font-size: 34px !important; line-height: 1.15; color: var(--ink) !important; }
+html body a.m3-ar-more-all { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--plum) !important; text-decoration: none; white-space: nowrap; }
+html body a.m3-ar-more-all:hover { color: var(--plum-dark, #5c002a) !important; }
+html body .m3-ar-more-grid { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 28px; }
 @media (max-width: 900px) {
-  html body.m3-ar .m3-ar-more-grid { grid-template-columns: 1fr; gap: 24px; }
-  html body.m3-ar .m3-ar-more-head h2 { font-size: 26px !important; }
-  html body.m3-ar .m3-ar-more { padding: 40px 0 44px; }
+  html body .m3-ar-more-grid { grid-template-columns: 1fr; gap: 24px; }
+  html body .m3-ar-more-head h2 { font-size: 26px !important; }
+  html body .m3-ar-more { padding: 40px 0 44px; }
 }
-html body.m3-ar .m3-ar-more .news-item {
+html body .m3-ar-more .news-item {
   display: flex !important; flex-direction: column; width: auto !important; margin: 0 !important; padding: 0 !important;
   background: none !important; border: 0 !important; box-shadow: none !important; cursor: pointer;
 }
-html body.m3-ar .m3-ar-more .news-item .image { margin: 0 0 14px !important; aspect-ratio: 4 / 3; border-radius: var(--r); overflow: hidden; background: var(--cream); }
-html body.m3-ar .m3-ar-more .news-item .image a { display: block; width: 100%; height: 100%; }
-html body.m3-ar .m3-ar-more .news-item .image img { width: 100% !important; height: 100% !important; max-width: none !important; object-fit: cover; transition: transform .5s; border: 0 !important; border-radius: 0 !important; }
-html body.m3-ar .m3-ar-more .news-item:hover .image img { transform: scale(1.04); }
-html body.m3-ar .m3-ar-more .news-item .text { display: flex; flex-direction: column; padding: 0 !important; }
-html body.m3-ar .m3-ar-more .news-item time { order: -1; font: 700 12px/1.4 var(--font) !important; letter-spacing: .08em; text-transform: uppercase; color: var(--muted) !important; }
-html body.m3-ar .m3-ar-more .news-item a.title {
+html body .m3-ar-more .news-item .image { margin: 0 0 14px !important; aspect-ratio: 4 / 3; border-radius: var(--r); overflow: hidden; background: var(--cream); }
+html body .m3-ar-more .news-item .image a { display: block; width: 100%; height: 100%; }
+html body .m3-ar-more .news-item .image img { width: 100% !important; height: 100% !important; max-width: none !important; object-fit: cover; transition: transform .5s; border: 0 !important; border-radius: 0 !important; }
+html body .m3-ar-more .news-item:hover .image img { transform: scale(1.04); }
+html body .m3-ar-more .news-item .text { display: flex; flex-direction: column; padding: 0 !important; }
+html body .m3-ar-more .news-item time { order: -1; font: 700 12px/1.4 var(--font) !important; letter-spacing: .08em; text-transform: uppercase; color: var(--muted) !important; }
+html body .m3-ar-more .news-item a.title {
   order: 0; margin: 6px 0 !important; font: 700 19px/1.3 var(--font) !important; color: var(--ink) !important; text-decoration: none !important; text-transform: none !important;
 }
-html body.m3-ar .m3-ar-more .news-item:hover a.title { color: var(--plum) !important; }
-html body.m3-ar .m3-ar-more .news-item .description { order: 1; display: block !important; }
-html body.m3-ar .m3-ar-more .news-item .description p {
+html body .m3-ar-more .news-item:hover a.title { color: var(--plum) !important; }
+html body .m3-ar-more .news-item .description { order: 1; display: block !important; }
+html body .m3-ar-more .news-item .description p {
   margin: 0 0 10px !important; font: 400 15px/1.6 var(--font) !important; color: var(--muted) !important;
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
 }
-html body.m3-ar .m3-ar-more .m3-more { order: 2; display: inline-flex; align-items: center; gap: 6px; margin-top: auto; font: 700 15px/1.4 var(--font); color: var(--plum); }
-html body.m3-ar .m3-ar-more .news-item:hover .m3-more svg { transform: translateX(3px); }
-html body.m3-ar .m3-ar-more .m3-more svg { transition: transform .2s; }/* =====================================================================
+html body .m3-ar-more .m3-more { order: 2; display: inline-flex; align-items: center; gap: 6px; margin-top: auto; font: 700 15px/1.4 var(--font); color: var(--plum); }
+html body .m3-ar-more .news-item:hover .m3-more svg { transform: translateX(3px); }
+html body .m3-ar-more .m3-more svg { transition: transform .2s; }/* =====================================================================
    v3.15 – obsahové stránky (type-page) podľa prototypu
    ===================================================================== */
 html body.m3-pg .content-inner { max-width: var(--wrap) !important; margin: 0 auto !important; }
@@ -5646,6 +5646,27 @@ html body.m3-bd .m3-bd-text { margin: 10px 0 0 !important; max-width: 560px; fon
   html body.m3-br main#content { padding: 0 16px !important; }
   .m3-br-grid { grid-template-columns: minmax(0, 1fr); }
   .m3-bd-logo img { height: 38px; }
+}
+
+/* v3.48 – "Ďalšie značky" na detaile značky (prototyp: .bd-others) */
+html body .m3-bd-others { margin: 0; padding: 48px 0 64px; background: #fff; }
+html body .m3-bd-others-in { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+html body .m3-bd-others-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin: 0 0 24px; }
+html body .m3-bd-others-head h2 { margin: 0 !important; font-size: 30px !important; color: var(--ink) !important; }
+html body .m3-bd-others-row { display: flex; flex-wrap: wrap; gap: 14px; }
+html body a.m3-bd-pill {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 150px; height: 76px; padding: 12px 22px;
+  border: 1px solid var(--line); border-radius: 999px; background: #fff;
+  transition: border-color .15s, transform .15s;
+}
+html body a.m3-bd-pill:hover { border-color: var(--plum); transform: translateY(-2px); }
+html body a.m3-bd-pill img { max-width: 110px; max-height: 44px; width: auto !important; height: auto !important; object-fit: contain; }
+html body a.m3-bd-pill span { font-weight: 700; color: var(--ink); }
+@media (max-width: 900px) {
+  html body .m3-bd-others { padding: 36px 0 44px; }
+  html body .m3-bd-others-head h2 { font-size: 24px !important; }
+  html body a.m3-bd-pill { min-width: 128px; height: 64px; }
 }
 /* =====================================================================
    v3.34 – stránka O nás podľa prototypu (o-nas.html)
