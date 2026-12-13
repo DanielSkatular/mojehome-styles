@@ -71,7 +71,41 @@
     nl.insertBefore(img, form || null);
   }
 
+  /* Texty pätičky z administrácie – skrytá stránka /nastavenia-paticky/
+     (tabuľka Položka | Hodnota). Výsledok sa drží 12 h v localStorage. */
+  var FKEY = 'm3f:v1';
+  function kkey(s) {
+    return String(s || '').normalize ? String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim()
+      : String(s || '').toLowerCase().trim();
+  }
+  function pouzi(v) {
+    if (!v) return;
+    var a = document.querySelector('#footer .m3-about');
+    if (a && v['text o nas']) a.textContent = v['text o nas'];
+    var h = document.querySelector('#footer .m3-hours');
+    if (h && v['otvaracie hodiny']) h.textContent = v['otvaracie hodiny'];
+    var p = document.querySelector('#footer .m3-fpay p');
+    if (p && v['poznamka pri platbach']) p.textContent = v['poznamka pri platbach'];
+  }
+  function nastavenia() {
+    var c = null;
+    try { c = JSON.parse(localStorage.getItem(FKEY) || 'null'); } catch (e) {}
+    if (c && c.t && (Date.now() - c.t) < 43200000) { pouzi(c.v); return; }
+    fetch('/nastavenia-paticky/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (html) {
+      var d = new DOMParser().parseFromString(html, 'text/html');
+      var v = {};
+      [].slice.call(d.querySelectorAll('table tr')).forEach(function (tr) {
+        var td = tr.querySelectorAll('td');
+        if (td.length < 2) return;
+        var k = kkey(td[0].textContent), val = (td[1].textContent || '').replace(/\s+/g, ' ').trim();
+        if (k && val) v[k] = val;
+      });
+      try { localStorage.setItem(FKEY, JSON.stringify({ t: Date.now(), v: v })); } catch (e) {}
+      pouzi(v);
+    }).catch(function () {});
+  }
+
   // moje-v2.js stavia pätičku a newsletter pri DOMContentLoaded – v3 až po ňom
-  function run() { footer(); envelope(); signature(); }
+  function run() { footer(); envelope(); signature(); nastavenia(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(run, 0); }); else setTimeout(run, 0);
 })();
