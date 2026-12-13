@@ -3983,7 +3983,9 @@
     var box = $('#m3-ab-brands', root); if (!box || box.children.length) return;
     var seen = {}, html = '';
     $$('#navigation li.nav-manufacturers ul > li > a').forEach(function (a) {
-      var href = a.getAttribute('href') || '', name = (a.textContent || '').replace(/\s+/g, ' ').trim();
+      var href = a.getAttribute('href') || '';
+      var last = a.querySelector('span:last-child');
+      var name = ((last ? last.textContent : a.textContent) || '').replace(/\s+/g, ' ').trim();
       if (!href || /\/znacka\/?$/.test(href) || seen[href]) return;
       seen[href] = 1;
       var img = $('img', a), src = img && (img.getAttribute('data-src') || img.getAttribute('src'));
