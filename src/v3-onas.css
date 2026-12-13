@@ -94,7 +94,7 @@ html body.m3-about a.m3-ab-all svg { transition: transform .2s; }
 html body.m3-about a.m3-ab-all:hover svg { transform: translateX(3px); }
 .m3-ab-brandrow { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 12px; }
 html body.m3-about .m3-ab-brandrow a {
-  display: grid !important; place-items: center; height: 80px; min-width: 170px; padding: 0 26px;
+  display: grid !important; place-items: center; height: 76px; min-width: 150px; padding: 0 20px;
   background: #fff !important; border: 1px solid var(--line) !important; border-radius: 18px; text-decoration: none !important; color: var(--ink) !important; transition: border-color .2s;
 }
 html body.m3-about .m3-ab-brandrow a:hover { border-color: var(--ink) !important; }
