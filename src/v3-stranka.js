@@ -78,7 +78,7 @@
   // odkazy na ostatné informačné stránky berieme z pätičky
   function infoLinks() {
     var here = location.pathname;
-    var cols = $$('.footer .footer-item, footer .footer-item, .m3-ft-col, .footer-column');
+    var cols = $$('.m3-fgrid > div, .m-footer__col, .footer .footer-item, footer .footer-item');
     var best = null;
     cols.forEach(function (c) {
       var as = $$('a[href^="/"]', c);
