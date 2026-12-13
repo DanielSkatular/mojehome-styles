@@ -3579,6 +3579,14 @@
         var c = it.cloneNode(true);
         c.removeAttribute('data-m3');
         c.classList.remove('m3-feat');
+        // lazy-load placeholder -> skutočný obrázok
+        $$('img', c).forEach(function (im) {
+          var src = im.getAttribute('data-src') || im.getAttribute('data-original');
+          if (src) { im.setAttribute('src', src); im.removeAttribute('data-src'); }
+          var ss = im.getAttribute('data-srcset');
+          if (ss) { im.setAttribute('srcset', ss); im.removeAttribute('data-srcset'); }
+          im.removeAttribute('loading');
+        });
         var a = $('a.title', c);
         var t = $('.text', c);
         if (t && !$('.m3-more', c)) t.appendChild(el('span', 'm3-more', 'Čítať článok ' + ARROW));
