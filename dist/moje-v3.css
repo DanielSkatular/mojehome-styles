@@ -3940,6 +3940,60 @@ html body.m3-pd .browse-p .btn:hover { background: var(--hover-grey) !important;
   .m3-brand-mini a { margin-left: 0; }
 }
 
+/* ---- v3.27: detail produktu bližšie prototypu ---- */
+/* hlavná fotka sa nesmie orezávať */
+html body.m3-pd .p-main-image {
+  border: 1px solid var(--line) !important; border-radius: var(--r-lg) !important;
+  background: #fff !important; padding: 28px !important; overflow: hidden;
+}
+html body.m3-pd .p-main-image :is(img, .cloud-zoom-wrap img, picture img) {
+  width: 100% !important; height: 100% !important; object-fit: contain !important; object-position: center !important;
+}
+/* náhľady vždy vodorovne pod fotkou */
+html body.m3-pd .p-thumbnails-wrapper { margin-top: 12px !important; }
+html body.m3-pd .p-thumbnails { display: block !important; height: auto !important; }
+html body.m3-pd .p-thumbnails-inner {
+  display: flex !important; flex-wrap: wrap; gap: 10px; width: auto !important; height: auto !important;
+  transform: none !important; position: static !important;
+}
+html body.m3-pd .p-thumbnail {
+  flex: 0 0 auto !important; width: 96px !important; height: 96px !important; margin: 0 !important; padding: 6px !important;
+  border: 1px solid var(--line) !important; border-radius: 12px !important; background: #fff !important; overflow: hidden;
+}
+html body.m3-pd .p-thumbnail.highlighted, html body.m3-pd .p-thumbnail:hover { border: 2px solid var(--plum) !important; padding: 5px !important; }
+html body.m3-pd .p-thumbnail :is(img, a) { width: 100% !important; height: 100% !important; object-fit: contain !important; }
+html body.m3-pd :is(.p-thumbnails-button, .thumbnail-prev, .thumbnail-next) { display: none !important; }
+
+/* dostupnosť: zelená bodka a text, bez štítku */
+html body.m3-pd .m3-avail .availability-label, html body.m3-pd .availability > span {
+  display: inline-flex !important; align-items: center; gap: 6px;
+  padding: 0 !important; border-radius: 0 !important; background: none !important; min-height: 0 !important;
+  font: 700 15px/1.5 var(--font) !important; color: #3f7a1f !important;
+}
+html body.m3-pd .m3-avail .availability-label::before { content: none !important; }
+
+/* krátky popis a odkaz na celý popis */
+html body.m3-pd .m3-lead {
+  display: -webkit-box !important; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  margin: 14px 0 0 !important; font: 400 16px/1.6 var(--font) !important; color: var(--muted) !important;
+}
+html body.m3-pd .m3-lead :is(h2, h3, h4, p, strong, b) { display: inline !important; margin: 0 !important; font: inherit !important; color: inherit !important; }
+html body.m3-pd .m3-lead-more {
+  display: inline-flex !important; align-items: center; gap: 6px; margin: 8px 0 0;
+  font: 700 15px/1.4 var(--font) !important; color: var(--plum) !important; text-decoration: none !important;
+}
+html body.m3-pd .m3-lead-more:hover { text-decoration: underline !important; text-underline-offset: 3px; }
+
+/* v pravom stĺpci je len to, čo má prototyp */
+html body.m3-pd :is(.watchdog, .p-detail-tabs ~ .watchdog, .link-icons .watchdog, [class*=watchdog]) { display: none !important; }
+html body.m3-pd .detail-parameters-trigger, html body.m3-pd .p-details .detail-info-trigger { display: none !important; }
+
+/* záložky zarovnané vľavo ako v prototype */
+html body.m3-pd #p-detail-tabs { justify-content: flex-start !important; gap: 28px; padding-left: 0 !important; }
+html body.m3-pd #p-detail-tabs .shp-tab { margin: 0 !important; }
+html body.m3-pd .m3-rel-pane .products-related-header { margin: 0 0 18px !important; }
+html body.m3-pd .m3-rel-pane .products-related { display: grid !important; }
+
 /* =====================================================================
    v3.8 – košík podľa prototypu (kosik.html)
    Kroky nákupu, zoznam položiek ako karty a zhrnutie vpravo.

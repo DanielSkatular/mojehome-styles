@@ -114,10 +114,52 @@
     if (ben) ben.classList.add('m3-usp-band');
   }
 
+  // krátky popis skrátime a doplníme odkaz na celý popis, ako v prototype
+  function lead() {
+    var sd = $('.p-short-description'); if (!sd || sd.getAttribute('data-m3')) return;
+    var tabs = $('#p-detail-tabs'); if (!tabs) return;
+    sd.setAttribute('data-m3', '1');
+    sd.classList.add('m3-lead');
+    var a = el('a', 'm3-lead-more', 'Cel\u00fd popis ' + ARROW);
+    a.href = '#description';
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var first = $('#p-detail-tabs a'); if (first) first.click();
+      tabs.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    sd.parentNode.insertBefore(a, sd.nextSibling);
+  }
+
+  // názvy záložiek a záložka so súvisiacimi produktmi
+  function tabs() {
+    var ul = $('#p-detail-tabs'); if (!ul || ul.getAttribute('data-m3')) return;
+    ul.setAttribute('data-m3', '1');
+    var map = { 'Dodato\u010dn\u00e9 parametre': 'Parametre', 'Parametre': 'Parametre' };
+    $$('#p-detail-tabs a').forEach(function (a) {
+      var t = txt(a);
+      if (map[t]) a.textContent = map[t];
+      else if (/^Zna\u010dka\b/.test(t)) a.textContent = 'O zna\u010dke';
+    });
+    // súvisiace produkty ako ďalšia záložka
+    var rel = $('.products-related'), head = $('.products-related-header');
+    var cont = $('.p-detail-tabs-content') || (ul.nextElementSibling && ul.nextElementSibling.classList.contains('tab-content') ? ul.nextElementSibling : null);
+    if (!cont) { var any = $('#description'); cont = any && any.parentNode; }
+    if (!rel || !cont) return;
+    var pane = el('div', 'tab-pane fade m3-rel-pane');
+    pane.id = 'm3-related';
+    if (head) { head.classList.remove('m3-moved'); pane.appendChild(head); }
+    rel.classList.remove('m3-moved');
+    pane.appendChild(rel);
+    cont.appendChild(pane);
+    var li = el('li', 'shp-tab', '<a href="#m3-related" class="shp-tab-link" role="tab" data-toggle="tab">S\u00favisiace</a>');
+    li.setAttribute('role', 'none');
+    ul.appendChild(li);
+  }
+
   function start() {
     if (!document.body.classList.contains('type-detail')) return;
     document.body.classList.add('m3-pd');
-    buybox(); colors(); extras();
+    buybox(); colors(); extras(); lead(); tabs();
   }
   // v2 stavia .m-pdp-head pri DOMContentLoaded – v3 až po ňom
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(start, 0); }); else setTimeout(start, 0);
