@@ -181,7 +181,9 @@
     var body = $('[itemprop="about"]', art) || art;
     body.classList.add('m3-pg-body');
     var isShip = /doprava|platb/i.test(location.pathname);
-    if (!isShip) promote(body);
+    // pripravený text (kapitoly a číslované body) nadpisy hádať netreba
+    var ready = !!body.querySelector('h2[data-num], .m3-lg-pt');
+    if (!isShip && !ready) promote(body);
     if (head) lead(head);
 
     var hs = headings(body);
@@ -212,6 +214,16 @@
     toc.setAttribute('aria-label', 'Obsah dokumentu');
     grid2.appendChild(toc);
     grid2.appendChild(body);
+    // úvodné odstavce pred prvou kapitolou majú v obsahu vlastnú položku
+    if (ready && hs.length && hs[0].previousElementSibling) {
+      var top = el('span', 'm3-doc-top');
+      top.id = 'uvod';
+      body.insertBefore(top, body.firstChild);
+      var a0 = document.createElement('a');
+      a0.href = '#uvod';
+      a0.innerHTML = 'Úvod';
+      toc.appendChild(a0);
+    }
     var used = {};
     hs.forEach(function (h, i) {
       var id = h.id;
@@ -219,7 +231,15 @@
       h.classList.add('m3-doc-h');
       var a = document.createElement('a');
       a.href = '#' + id;
-      a.innerHTML = '<span>' + (i + 1) + '.</span>' + esc(txt(h));
+      var label = txt(h), n = h.getAttribute('data-num');
+      if (ready) {
+        var c = h.cloneNode(true), num = c.querySelector('.m3-ar-num');
+        if (num) num.remove();
+        label = txt(c);
+      } else {
+        n = String(i + 1);
+      }
+      a.innerHTML = (n ? '<span>' + esc(n) + '.</span>' : '') + esc(label);
       toc.appendChild(a);
     });
     try {
