@@ -1416,10 +1416,10 @@
       (socials.length ? '<div class="m3-socials">' + socials.map(function (s) {
         return '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener" aria-label="' + s[2] + '">' + SOC[s[0]] + '</a>';
       }).join('') + '</div>' : '') + '</div>' +
-      '<div><h4>Nákup</h4><ul>' + li('Doprava a platba', '/doprava-a-platba/') + li('Vrátenie tovaru', '/obchodne-podmienky/') +
-        li('Obchodné podmienky', '/obchodne-podmienky/') + li('Ochrana údajov', '/podmienky-ochrany-osobnych-udajov/') + '</ul></div>' +
+      '<div><h4>Nákup</h4><ul>' + li('Doprava a platba', '/doprava-a-platba/') + li('Vrátenie tovaru', '/vratenie-tovaru/') +
+        li('Reklamácie', '/reklamacie/') + li('Obchodné podmienky', '/obchodne-podmienky/') + li('Ochrana údajov', '/podmienky-ochrany-osobnych-udajov/') + '</ul></div>' +
       '<div><h4>Kategórie</h4><ul>' + cats.map(function (c) { return li(c[0], c[1]); }).join('') + '</ul></div>' +
-      '<div><h4>O nás</h4><ul>' + li('Značky', '/znacka/') + li('Blog a recepty', '/blog/') + li('Katalógy', '/katalogy/') + li('Kontakty', '/kontakty/') + '</ul></div>' +
+      '<div><h4>O nás</h4><ul>' + li('Náš príbeh', '/o-nas-2/') + li('Rituály', '/ritualy/') + li('Značky', '/znacka/') + li('Blog a recepty', '/blog/') + li('Katalógy', '/katalogy/') + li('Kontakty', '/kontakty/') + '</ul></div>' +
       '<div><h4>Kontakt</h4><ul>' +
         (mail ? '<li><a href="' + esc(mail.getAttribute('href')) + '">' + esc(mail.getAttribute('href').replace(/^mailto:/, '')) + '</a></li>' : '') +
         (tel ? '<li>' + esc(txt(tel)) + '</li>' : '') + '<li class="m3-hours">Po–Pi 10:00–17:00</li></ul></div></div>' +
@@ -2001,6 +2001,9 @@
     var on = function () { hd.classList.toggle('m3-solid', he.getBoundingClientRect().bottom < hd.offsetHeight + 10); };
     addEventListener('scroll', on, { passive: true }); on();
   }
+
+  // pomocníci pre ďalšie vrstvy (stránky rituálov)
+  window.MojeHome = { detail: detail, adCard: adCard, listing: listing, nb: nb, eur: eur };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(build, 0); }); else setTimeout(build, 0);
 })();
@@ -3753,11 +3756,11 @@
     body.classList.add('m3-pg-body');
     var isShip = /doprava|platb/i.test(location.pathname);
     // pripravený text (kapitoly a číslované body) nadpisy hádať netreba
-    var ready = !!body.querySelector('h2[data-num], .m3-lg-pt, .m3-ret, .m3-ab, .m3-ct');
+    var ready = !!body.querySelector('h2[data-num], .m3-lg-pt, .m3-ret, .m3-ab, .m3-ct, .m3-rt, .m3-rd');
     if (!isShip && !ready) promote(body);
     if (head) lead(head);
     // stránky s vlastným rozložením (v3-onas.js, v3-kontakt.js) sa ďalej neupravujú
-    if (body.querySelector('.m3-ab, .m3-ct')) return;
+    if (body.querySelector('.m3-ab, .m3-ct, .m3-rt, .m3-rd')) return;
 
     // informačná stránka s vlastnou štruktúrou (vrátenie tovaru, reklamácie): obsah vľavo, pomoc vpravo
     if (body.querySelector('.m3-ret')) {
@@ -4244,6 +4247,58 @@
       var btn = $('.submit-wrapper .btn', form);
       if (btn && /^\s*Odoslať\s*$/.test(btn.textContent)) btn.textContent = 'Odoslať správu';
     }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(start, 0); }); else setTimeout(start, 0);
+})();
+
+/* =====================================================================
+   v3.44 – stránky Rituály (prehľad) a detail rituálu
+   Obsah je v administrácii: prehľad má karty rituálov, detail má fotku,
+   text a odkazy na produkty. Produktové karty (ceny, dostupnosť, do košíka)
+   dopĺňa živými údajmi zo Shoptetu window.MojeHome.
+   ===================================================================== */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  var txt = function (n) { return n ? n.textContent.replace(/\s+/g, ' ').trim() : ''; };
+
+  function products(host) {
+    var M = window.MojeHome; if (!M) return;
+    var links = $$('a[href]', host).filter(function (a) { return /^\//.test(a.getAttribute('href') || ''); });
+    if (!links.length) return;
+    var refs = links.map(function (a) { return [a.getAttribute('href'), txt(a)]; });
+    var grid = document.createElement('div');
+    grid.className = 'm3-rd-grid m3-products m3-products--4';
+    host.parentNode.insertBefore(grid, host.nextSibling);
+    host.style.display = 'none';
+    Promise.all(refs.map(function (r) { return M.detail(r[0], r[1]); })).then(function (ps) {
+      var seen = {};
+      var ok = ps.filter(function (p) { if (!p || seen[p.url]) return false; seen[p.url] = 1; return true; });
+      if (!ok.length) { host.style.display = ''; grid.remove(); return; }
+      grid.innerHTML = ok.map(function (p) { return M.adCard(p); }).join('');
+    });
+  }
+
+  function vw() { document.documentElement.style.setProperty('--m3-vw', document.documentElement.clientWidth + 'px'); }
+
+  function hero(root) {
+    var h = $('.m3-rt-hero .m3-rt-wrap', root) || $('.m3-rt-hero', root);
+    if (!h) return;
+    var crumbs = $('.breadcrumbs-wrapper') || $('.breadcrumbs');
+    if (crumbs && !h.contains(crumbs)) h.insertBefore(crumbs, h.firstChild);
+    var ph = $('.m3-rt-h1', root), h1 = $('.m3-pg-head h1') || $('article.pageArticleDetail h1');
+    if (ph && h1) { h1.innerHTML = ph.innerHTML; h1.className = 'm3-rt-h1'; ph.parentNode.replaceChild(h1, ph); }
+    vw();
+    window.addEventListener('resize', vw);
+  }
+
+  function start() {
+    var rt = $('.m3-rt'), rd = $('.m3-rd');
+    if (rt || rd) hero(rt || rd);
+    if (rt) document.body.classList.add('m3-rtp');
+    if (rd) document.body.classList.add('m3-rdp');
+    if (rd) $$('.m3-rd-prods', rd).forEach(products);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(start, 0); }); else setTimeout(start, 0);
 })();

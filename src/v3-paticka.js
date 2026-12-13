@@ -49,10 +49,10 @@
       (socials.length ? '<div class="m3-socials">' + socials.map(function (s) {
         return '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener" aria-label="' + s[2] + '">' + SOC[s[0]] + '</a>';
       }).join('') + '</div>' : '') + '</div>' +
-      '<div><h4>Nákup</h4><ul>' + li('Doprava a platba', '/doprava-a-platba/') + li('Vrátenie tovaru', '/obchodne-podmienky/') +
-        li('Obchodné podmienky', '/obchodne-podmienky/') + li('Ochrana údajov', '/podmienky-ochrany-osobnych-udajov/') + '</ul></div>' +
+      '<div><h4>Nákup</h4><ul>' + li('Doprava a platba', '/doprava-a-platba/') + li('Vrátenie tovaru', '/vratenie-tovaru/') +
+        li('Reklamácie', '/reklamacie/') + li('Obchodné podmienky', '/obchodne-podmienky/') + li('Ochrana údajov', '/podmienky-ochrany-osobnych-udajov/') + '</ul></div>' +
       '<div><h4>Kategórie</h4><ul>' + cats.map(function (c) { return li(c[0], c[1]); }).join('') + '</ul></div>' +
-      '<div><h4>O nás</h4><ul>' + li('Značky', '/znacka/') + li('Blog a recepty', '/blog/') + li('Katalógy', '/katalogy/') + li('Kontakty', '/kontakty/') + '</ul></div>' +
+      '<div><h4>O nás</h4><ul>' + li('Náš príbeh', '/o-nas-2/') + li('Rituály', '/ritualy/') + li('Značky', '/znacka/') + li('Blog a recepty', '/blog/') + li('Katalógy', '/katalogy/') + li('Kontakty', '/kontakty/') + '</ul></div>' +
       '<div><h4>Kontakt</h4><ul>' +
         (mail ? '<li><a href="' + esc(mail.getAttribute('href')) + '">' + esc(mail.getAttribute('href').replace(/^mailto:/, '')) + '</a></li>' : '') +
         (tel ? '<li>' + esc(txt(tel)) + '</li>' : '') + '<li class="m3-hours">Po–Pi 10:00–17:00</li></ul></div></div>' +

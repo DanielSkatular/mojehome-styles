@@ -5796,3 +5796,54 @@ html body.m3-ctp .m3-ct-faq summary::-webkit-details-marker { display: inline-bl
 html body.m3-ctp .m3-ct-faq details p { margin: 8px 0 0 !important; font: 400 14px/1.6 var(--font) !important; color: var(--muted) !important; }
 html body.m3-ctp .m3-ct-company p { margin: 0 !important; font: 400 15px/1.6 var(--font) !important; color: var(--muted) !important; }
 html body.m3-ctp .m3-ct-company b { color: var(--ink) !important; font-weight: 700 !important; }
+
+/* =====================================================================
+   v3.44 – Rituály: prehľad a detail (podľa ritualy.html a ritual.html)
+   ===================================================================== */
+html body:is(.m3-rtp, .m3-rdp) .m3-pg-body { max-width: none !important; }
+html body:is(.m3-rtp, .m3-rdp) .m3-pg-head { display: none !important; }
+html body:is(.m3-rtp, .m3-rdp) .breadcrumbs-wrapper { display: none !important; }
+html body:is(.m3-rtp, .m3-rdp) .m3-rt-hero .breadcrumbs-wrapper { display: block !important; max-width: none !important; width: auto !important; margin: 0 !important; padding: 0 !important; }
+html body:is(.m3-rtp, .m3-rdp) .pageArticleDetail { padding-bottom: 0 !important; }
+
+/* pás cez celú šírku */
+.m3-rt-hero { position: relative; overflow: hidden; isolation: isolate; width: var(--m3-vw, 100vw); margin-left: calc(50% - var(--m3-vw, 100vw) / 2); padding: 0 0 48px; background: var(--lilac-50, #f2eefd); }
+.m3-rt-wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+@media (max-width: 640px) { .m3-rt-wrap { padding: 0 16px; } }
+.m3-rt-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-top: 12px; }
+@media (max-width: 860px) { .m3-rt-in { grid-template-columns: 1fr; gap: 24px; } }
+.m3-rt-copy { display: grid; gap: 16px; justify-items: start; }
+html body:is(.m3-rtp, .m3-rdp) .m3-rt-copy h1, html body:is(.m3-rtp, .m3-rdp) .m3-rt-copy .m3-rt-h1 {
+  margin: 0 !important; font-family: var(--font-display) !important; font-weight: 700 !important; line-height: 1.02 !important;
+  font-size: clamp(34px, 4.4vw, 56px) !important; color: var(--plum) !important; text-align: left !important;
+}
+html body:is(.m3-rtp, .m3-rdp) .m3-rt-copy p { margin: 0 !important; font-size: 18px !important; line-height: 1.55 !important; max-width: 560px; color: var(--ink) !important; }
+.m3-rt-collage { position: relative; height: 360px; }
+html body:is(.m3-rtp, .m3-rdp) .m3-rt-collage img { position: absolute; object-fit: cover; border-radius: 24px; box-shadow: var(--shadow-lift); margin: 0 !important; }
+html body:is(.m3-rtp, .m3-rdp) .m3-rt-collage img:nth-child(1) { width: 54%; height: 68%; left: 0; top: 0; }
+html body:is(.m3-rtp, .m3-rdp) .m3-rt-collage img:nth-child(2) { width: 50%; height: 56%; right: 0; top: 12%; }
+html body:is(.m3-rtp, .m3-rdp) .m3-rt-collage img:nth-child(3) { width: 40%; height: 46%; left: 28%; bottom: 0; }
+@media (max-width: 860px) { .m3-rt-collage { height: 260px; } }
+
+/* karty rituálov */
+html body.m3-rtp .m3-rt-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 48px 0 0 !important; padding: 0 !important; list-style: none !important; }
+@media (max-width: 760px) { html body.m3-rtp .m3-rt-grid { grid-template-columns: 1fr; } }
+html body.m3-rtp .m3-rt-card { position: relative; display: block !important; margin: 0 !important; padding: 0 !important; overflow: hidden; border-radius: var(--r-lg); background: var(--cream); text-decoration: none !important; color: var(--ink) !important; }
+html body.m3-rtp .m3-rt-card img { display: block; width: 100%; height: 300px; object-fit: cover; margin: 0 !important; border-radius: 0 !important; transition: transform .5s; }
+html body.m3-rtp .m3-rt-card:hover img { transform: scale(1.04); }
+html body.m3-rtp .m3-rt-card-body { padding: 22px 24px 26px; }
+html body.m3-rtp .m3-rt-card b { display: block; font: 700 24px/1.2 var(--font-display) !important; color: var(--ink) !important; }
+html body.m3-rtp .m3-rt-card span { display: block; margin-top: 8px; font: 400 16px/1.55 var(--font) !important; color: var(--muted) !important; }
+html body.m3-rtp .m3-rt-card em { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font: 700 15px/1.4 var(--font) !important; color: var(--plum) !important; font-style: normal; }
+
+/* detail rituálu */
+html body.m3-rdp .m3-rt-hero { background: var(--cream); }
+.m3-rd-photo { height: 360px; }
+html body.m3-rdp .m3-rd-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-lg); margin: 0 !important; }
+html body.m3-rdp .m3-rd-sec { margin-top: 56px; }
+html body.m3-rdp .m3-rd-sec h2 { margin: 0 0 24px !important; font: 700 var(--h2-section)/1.15 var(--font) !important; color: var(--ink) !important; text-align: left !important; }
+html body.m3-rdp .m3-rd-grid { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 991px) { html body.m3-rdp .m3-rd-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { html body.m3-rdp .m3-rd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+html body.m3-rdp .m3-rd-back { display: inline-flex; align-items: center; gap: 8px; margin-top: 48px; font: 700 15px/1.4 var(--font) !important; color: var(--ink) !important; text-decoration: none !important; }
+html body.m3-rdp .m3-rd-back:hover { color: var(--plum) !important; }

@@ -192,11 +192,11 @@
     body.classList.add('m3-pg-body');
     var isShip = /doprava|platb/i.test(location.pathname);
     // pripravený text (kapitoly a číslované body) nadpisy hádať netreba
-    var ready = !!body.querySelector('h2[data-num], .m3-lg-pt, .m3-ret, .m3-ab, .m3-ct');
+    var ready = !!body.querySelector('h2[data-num], .m3-lg-pt, .m3-ret, .m3-ab, .m3-ct, .m3-rt, .m3-rd');
     if (!isShip && !ready) promote(body);
     if (head) lead(head);
     // stránky s vlastným rozložením (v3-onas.js, v3-kontakt.js) sa ďalej neupravujú
-    if (body.querySelector('.m3-ab, .m3-ct')) return;
+    if (body.querySelector('.m3-ab, .m3-ct, .m3-rt, .m3-rd')) return;
 
     // informačná stránka s vlastnou štruktúrou (vrátenie tovaru, reklamácie): obsah vľavo, pomoc vpravo
     if (body.querySelector('.m3-ret')) {
