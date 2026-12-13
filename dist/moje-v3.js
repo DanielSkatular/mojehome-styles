@@ -3078,6 +3078,14 @@
     box.appendChild(el('p', 'm3-au-lead', 'Účet si založíte za minútu. Nabudúce nakúpite rýchlejšie a uvidíte všetky svoje objednávky.'));
     box.appendChild(form);
     box.appendChild(el('p', 'm3-au-switch', 'Už máte účet? <a href="/login/">Prihláste sa</a>'));
+    // Shoptet za názov typu zákazníka dopisuje rovnaký názov skupiny v zátvorke
+    $$('#register-form .form-group > label.whole-width', box).forEach(function (l) {
+      var st = l.querySelector('strong'); if (!st) return;
+      var rest = txt(l).replace(txt(st), '').trim();
+      if (rest && rest === '(' + txt(st) + ')') {
+        [].slice.call(l.childNodes).forEach(function (n) { if (n.nodeType === 3 && n.nodeValue.indexOf(txt(st)) > -1) n.nodeValue = ''; });
+      }
+    });
     grid.appendChild(side());
     return true;
   }
