@@ -221,11 +221,19 @@
       hs[0].setAttribute('aria-valuetext', items[lo].label);
       hs[1].setAttribute('aria-valuetext', items[hi].label);
     }
+    // Shoptet filtruje cez adresu: ?pv<id filtra>=<id hodnoty>,<id hodnoty>
+    var fid = items[0].i.getAttribute('data-filter-id') || '';
+    var key = 'pv' + fid;
     function apply() {
       var all = lo === 0 && hi === last;
-      items.forEach(function (x, k) { x.i.checked = !all && k >= lo && k <= hi; });
-      var f = items[0].i.closest('form');
-      if (f) { if (typeof f.requestSubmit === 'function') f.requestSubmit(); else f.submit(); }
+      var ids = all ? [] : items.slice(lo, hi + 1).map(function (x) {
+        return String(x.i.id || '').replace(/^pv\[\]/, '');
+      }).filter(Boolean);
+      var qs = location.search.replace(/^\?/, '').split('&').filter(function (p) {
+        return p && p.split('=')[0] !== key;
+      });
+      if (ids.length) qs.push(key + '=' + ids.join(','));
+      location.href = location.pathname + (qs.length ? '?' + qs.join('&') : '');
     }
     function idxFromX(x) {
       var r = track.getBoundingClientRect();
