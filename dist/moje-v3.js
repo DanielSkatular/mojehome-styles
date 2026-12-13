@@ -3554,6 +3554,44 @@
     var d = $('.news-item-detail'); if (!d) return;
     document.body.classList.add('m3-ar');
     if ($('.moje-blog-wrap', d)) document.body.classList.add('m3-ar-own');
+    more(d);
+  }
+
+  // "Ďalšie články a tipy" – 3 iné články z výpisu /blog/
+  function more(d) {
+    if ($('.m3-ar-more')) return;
+    var here = location.pathname.replace(/\/+$/, '');
+    fetch('/blog/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (html) {
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      var items = $$('.news-item', doc).filter(function (it) {
+        var a = $('a.title', it) || $('a[href]', it);
+        if (!a) return false;
+        var h = (a.getAttribute('href') || '').replace(/\/+$/, '');
+        return h && h !== here;
+      }).slice(0, 3);
+      if (!items.length) return;
+      var sec = el('section', 'm3-ar-more');
+      var inn = el('div', 'm3-ar-more-in');
+      var head = el('div', 'm3-ar-more-head',
+        '<h2>Ďalšie články a tipy</h2><a class="m3-ar-more-all" href="/blog/">Celý blog ' + ARROW + '</a>');
+      var grid = el('div', 'm3-ar-more-grid');
+      items.forEach(function (it) {
+        var c = it.cloneNode(true);
+        c.removeAttribute('data-m3');
+        c.classList.remove('m3-feat');
+        var a = $('a.title', c);
+        var t = $('.text', c);
+        if (t && !$('.m3-more', c)) t.appendChild(el('span', 'm3-more', 'Čítať článok ' + ARROW));
+        if (a) c.addEventListener('click', function (e) {
+          if (e.target.closest('a')) return;
+          location.href = a.getAttribute('href');
+        });
+        grid.appendChild(c);
+      });
+      inn.appendChild(head); inn.appendChild(grid); sec.appendChild(inn);
+      var host = d.closest('.content-inner') || d.parentNode;
+      host.appendChild(sec);
+    }).catch(function () {});
   }
 
   function start() {
