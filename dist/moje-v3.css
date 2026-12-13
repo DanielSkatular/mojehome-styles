@@ -3802,6 +3802,13 @@ html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .m3-rng-vals {
   display: flex; justify-content: space-between; align-items: baseline;
   font: 700 14px/1.4 var(--font); color: var(--ink);
 }
+/* farby: krúžky vedľa seba aj keď Shoptet nedá .param-filter-top */
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .m3-fcolors :is(.param-filter-top, form) { display: contents !important; }
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .m3-fcolors fieldset {
+  display: flex !important; flex-wrap: wrap; gap: 10px; width: auto !important; margin: 0 !important; padding: 0 !important;
+}
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .m3-fcolors fieldset > .advanced-filters-wrapper { display: none !important; }
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .m3-fcolors .m3-fmore { flex: 1 0 100%; }
 
 /* =====================================================================
    v3.7 – detail produktu podľa prototypu (produkt.html)

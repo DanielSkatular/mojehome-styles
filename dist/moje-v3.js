@@ -2071,7 +2071,8 @@
       var fs = $('fieldset', sec); if (!fs) return;
       var items = [].slice.call(fs.children).filter(function (n) { return n.nodeType === 1 && $('input', n); });
       sec.setAttribute('data-m3f', '1');
-      if (items.length <= 5) return;
+      var cap = sec.classList.contains('m3-fcolors') ? 12 : 5;
+      if (items.length <= cap) return;
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'm3-fmore';
@@ -2079,7 +2080,7 @@
         var shown = 0;
         items.forEach(function (d) {
           var i = $('input', d), on = i && i.checked;
-          var vis = open || on || shown < 5;
+          var vis = open || on || shown < cap;
           if (vis && !open) shown++;
           d.classList.toggle('m3-fhide', !vis);
         });
@@ -2267,7 +2268,7 @@
   }
 
   function tools() {
-    limitFilters(); limitGroups(); sliderVals(); colorFilter(); volumeSlider();
+    colorFilter(); volumeSlider(); limitFilters(); limitGroups(); sliderVals();
     var bool = $('#filters .filter-section-boolean');
     if (bool && !$('h4', bool)) bool.insertAdjacentHTML('afterbegin', '<h4><span>Dostupnosť</span></h4>');
     var head = $('#category-header'); if (!head) return;
