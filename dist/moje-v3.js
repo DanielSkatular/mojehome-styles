@@ -4002,6 +4002,13 @@
     window.addEventListener('resize', vw);
     hero(root);
     brands(root);
+    var cta = $('.m3-ab-cta', root);
+    if (cta && !$('.m3-ab-swoosh', cta)) {
+      var sw = document.createElement('span');
+      sw.className = 'm3-ab-swoosh';
+      sw.setAttribute('aria-hidden', 'true');
+      cta.insertBefore(sw, cta.firstChild);
+    }
     $$('.m3-ab-ig', root).forEach(function (a) { if (!$('svg', a)) a.insertAdjacentHTML('afterbegin', IG); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(start, 0); }); else setTimeout(start, 0);

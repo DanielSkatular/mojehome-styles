@@ -98,11 +98,15 @@ html body.m3-about .m3-ab-brandrow a {
   background: #fff !important; border: 1px solid var(--line) !important; border-radius: 18px; text-decoration: none !important; color: var(--ink) !important; transition: border-color .2s;
 }
 html body.m3-about .m3-ab-brandrow a:hover { border-color: var(--ink) !important; }
-html body.m3-about .m3-ab-brandrow img { max-height: 30px; max-width: 120px; width: auto; margin: 0 !important; border-radius: 0 !important; filter: grayscale(1) contrast(8); mix-blend-mode: multiply; opacity: .85; }
+html body.m3-about .m3-ab-brandrow img { max-height: 30px; max-width: 120px; width: auto; margin: 0 !important; border-radius: 0 !important; mix-blend-mode: multiply; }
 html body.m3-about .m3-ab-brandrow b { font-size: 17px; font-weight: 900; }
 
 /* výzva na konci */
-.m3-ab-cta { margin-top: var(--gap-section, 88px); background: var(--cream); padding: 72px 0 80px; }
+.m3-ab-cta { position: relative; overflow: hidden; isolation: isolate; margin-top: var(--gap-section, 88px); background: var(--cream); padding: 72px 0 80px; }
+.m3-ab-swoosh { position: absolute; z-index: -1; right: -90px; bottom: -220px; width: 420px; height: 744px; background: #a3c3f5; pointer-events: none;
+  -webkit-mask: url(https://cdn.jsdelivr.net/gh/DanielSkatular/mojehome-styles@1cc2d9a2fad7b45fc2144d8372ea98b8f80d5955/assets/p-loops-swoosh.svg) center / contain no-repeat;
+  mask: url(https://cdn.jsdelivr.net/gh/DanielSkatular/mojehome-styles@1cc2d9a2fad7b45fc2144d8372ea98b8f80d5955/assets/p-loops-swoosh.svg) center / contain no-repeat; }
+@media (max-width: 560px) { .m3-ab-swoosh { width: 260px; height: 460px; right: -70px; bottom: -140px; } }
 .m3-ab-cta-in { display: grid; justify-items: center; gap: 16px; text-align: center; }
 html body.m3-about .m3-ab-cta h2 { margin: 0 0 28px !important; font: 700 var(--h2-section)/1.15 var(--font) !important; color: var(--ink) !important; text-align: center !important; }
 html body.m3-about .m3-ab-cta p { margin: 0 !important; max-width: 560px; color: var(--muted) !important; font-size: 17px !important; }
