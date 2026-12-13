@@ -4807,6 +4807,9 @@ html body.m3-reg #register-form h2 {
   text-transform: none !important; background: none !important; border: 0 !important;
 }
 html body.m3-reg #register-form > h2 + fieldset { margin-top: 0 !important; padding-top: 0 !important; border-top: 0 !important; }
+/* v karte je jeden stĺpec, šablóna inak skladá polia do dvoch */
+html body.m3-reg #register-form :is(fieldset, .co-box, .co-box > fieldset) { display: block !important; }
+html body.m3-reg #register-form :is(h2, .form-legend, .form-group, #company-info) { grid-column: 1 / -1 !important; width: auto !important; float: none !important; }
 html body.m3-reg .form-legend { margin: -10px 0 14px !important; font: 400 13px/1.5 var(--font) !important; color: var(--muted) !important; }
 /* výber typu zákazníka: prepínače ako karty pod sebou */
 html body.m3-reg #register-form .form-group:has(> input[type=radio]) {
