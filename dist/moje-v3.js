@@ -3147,6 +3147,8 @@
     });
   }
 
+  function promoteHeads() {}
+
   // nadpisy pre obsah dokumentu (h2 alebo tučné začiatky bodov zoznamu)
   function headings(body) {
     var hs = $$('h2', body).filter(function (h) { return txt(h).length > 1; });
@@ -3241,7 +3243,9 @@
 
   function freeBar(body) {
     if ($('.m3-inf-free')) return;
-    var bar = $$('.top-navigation-bar li, .m3-top li, .topbar li').map(txt).filter(function (t) { return /doprava\s+zdarma|doprava\s+zadarmo/i.test(t); })[0];
+    var bar = $$('.top-info-bar, .top-info-bar *, .m3-top li, .top-navigation-bar li')
+      .map(txt).filter(function (t) { return t && t.length < 60 && /doprava\s+(zdarma|zadarmo)/i.test(t); })
+      .sort(function (a, b) { return a.length - b.length; })[0];
     if (!bar) return;
     body.parentNode.insertBefore(el('div', 'm3-inf-free',
       '<span class="m3-inf-free-ico">' + ICO.truck + '</span><div><b>' + esc(bar) + '</b><span>Prepočíta sa automaticky v košíku.</span></div>'), body);
@@ -3254,17 +3258,19 @@
     var head = $('header', art); if (head) head.classList.add('m3-pg-head');
     var body = $('[itemprop="about"]', art) || art;
     body.classList.add('m3-pg-body');
-    promote(body);
+    var isShip = /doprava|platb/i.test(location.pathname);
+    if (!isShip) promote(body);
     if (head) lead(head);
 
-    var isShip = /doprava|platb/i.test(location.pathname);
     var hs = headings(body);
     var isDoc = !isShip && (hs.length >= 4 || body.textContent.length > 6000);
 
     if (isShip) {
       document.body.classList.add('m3-inf');
+      promoteHeads(body);
       freeBar(body);
       cards(body);
+      promote(body);
       var side = sideBox();
       if (side) {
         var grid = el('div', 'm3-inf-grid');
