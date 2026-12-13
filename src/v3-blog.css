@@ -13,7 +13,7 @@ html body.m3-bl .news-item {
 }
 html body.m3-bl .news-item .image { margin: 0 0 14px !important; aspect-ratio: 4 / 3; border-radius: var(--r); overflow: hidden; background: var(--cream); }
 html body.m3-bl .news-item .image a { display: block; width: 100%; height: 100%; }
-html body.m3-bl .news-item .image img { width: 100% !important; height: 100% !important; max-width: none !important; object-fit: cover; transition: transform .5s; }
+html body.m3-bl .news-item .image img { width: 100% !important; height: 100% !important; max-width: none !important; object-fit: cover; transition: transform .5s; border: 0 !important; border-radius: 0 !important; }
 html body.m3-bl .news-item:hover .image img { transform: scale(1.04); }
 html body.m3-bl .news-item .text { display: flex; flex-direction: column; padding: 0 !important; }
 html body.m3-bl .news-item time { order: -1; font: 700 12px/1.4 var(--font) !important; letter-spacing: .08em; text-transform: uppercase; color: var(--muted) !important; }
