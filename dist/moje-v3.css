@@ -4256,8 +4256,7 @@ html body.m3-cart .next-step-forward :is(span, .order-button-text) {
 html body.m3-cart .cart-table .quantity .decrease.m3-off { opacity: .3 !important; cursor: default; }
 
 /* prázdny košík */
-html body.m3-cart-empty #content-wrapper .content-inner > *:not(.m3-sh-empty),
-html body.m3-cart-empty main#content > *:not(.m3-sh-empty) { display: none !important; }
+html body.m3-cart-empty .m3-empty-host > *:not(.m3-sh-empty) { display: none !important; }
 html body.m3-cart-empty .cart-header { display: flex !important; }
 .m3-sh-empty { display: grid; justify-items: center; gap: 10px; padding: 56px 16px 40px; text-align: center; }
 .m3-sh-empty-ico {

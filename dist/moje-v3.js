@@ -2509,6 +2509,7 @@
     var wrap = $('#content-wrapper .content-inner') || $('main#content') || $('#content-wrapper');
     if (!wrap) return;
     document.body.classList.add('m3-cart-empty');
+    wrap.classList.add('m3-empty-host');
     var box = el('div', 'm3-sh-empty',
       '<span class="m3-sh-empty-ico">' + CART_ICO + '</span>' +
       '<h1>Ko\u0161\u00edk je zatia\u013e pr\u00e1zdny</h1>' +
