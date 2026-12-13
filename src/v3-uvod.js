@@ -275,8 +275,24 @@
     ['figma-ico-chat.svg', 'Radi poradíme', 'Napíšte nám do chatu alebo zavolajte, pomôžeme vybrať to pravé.'],
     ['figma-ico-siete.svg', 'Inšpirácie na sieťach', 'Recepty a tipy nájdete na Instagrame, Facebooku aj YouTube.']
   ];
-  if (ADMIN.hero && ADMIN.hero.length) SLIDES = ADMIN.hero;
-  if (ADMIN.ritualy && ADMIN.ritualy.length) RITUALS = ADMIN.ritualy;
+  // obsah z administrácie prepíše texty a obrázky, zvyšok (farby, slučky, naklonenie,
+  // značka a malá produktová kartička) ostáva z predvoleného slidu na rovnakom mieste
+  var BG = ['#c4b4f1', '#a3c3f5', '#f8cfae', '#f6b6d3', '#f5e39a'];
+  function merge(def, row, i) {
+    var out = {}, k;
+    for (k in def) if (Object.prototype.hasOwnProperty.call(def, k)) out[k] = def[k];
+    for (k in row) if (Object.prototype.hasOwnProperty.call(row, k) && row[k] !== '' && row[k] != null) out[k] = row[k];
+    if (!out.bg) out.bg = BG[i % BG.length];
+    if (!out.alt) out.alt = out.title || out.name || '';
+    if (row.product && def.product) { out.product = {}; for (k in def.product) out.product[k] = def.product[k]; out.product.p = row.product.p; }
+    if (!row.photo) delete out.photo;
+    return out;
+  }
+  function overlay(defs, rows) {
+    return rows.map(function (r, i) { return merge(defs[i] || {}, r, i); });
+  }
+  if (ADMIN.hero && ADMIN.hero.length) SLIDES = overlay(SLIDES, ADMIN.hero);
+  if (ADMIN.ritualy && ADMIN.ritualy.length) RITUALS = overlay(RITUALS, ADMIN.ritualy);
   if (ADMIN.preco && ADMIN.preco.length) WHY = ADMIN.preco;
   var USP_ICO = [
     '<svg class="m3-usp-ico" viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10h18v18H16zM34 16h6l5 6v6H34"/><circle cx="21" cy="30" r="3" fill="#fff"/><circle cx="39" cy="30" r="3" fill="#fff"/><path d="M3 14h9M6 19h7M2 24h11"/></svg>',
