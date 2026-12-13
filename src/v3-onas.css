@@ -7,6 +7,7 @@ html body.m3-about .m3-pg-body { max-width: none !important; }
 html body.m3-about .m3-pg-head { display: none !important; }
 html body.m3-about .pageArticleDetail { padding-bottom: 0 !important; }
 html body.m3-about .breadcrumbs-wrapper { display: none !important; }
+html body.m3-about .m3-ab-hero .breadcrumbs-wrapper { display: block !important; max-width: none !important; width: auto !important; margin: 0 !important; padding: 0 !important; }
 html body.m3-about #content-wrapper { padding-top: 0 !important; }
 
 /* celošírkové pásy vo vnútri obsahu (šírku bez posuvníka dáva v3-onas.js) */
@@ -15,8 +16,14 @@ html body.m3-about #content-wrapper { padding-top: 0 !important; }
 @media (max-width: 640px) { .m3-ab-wrap { padding: 0 16px; } }
 
 /* hero */
-.m3-ab-hero { position: relative; overflow: hidden; isolation: isolate; background: var(--lilac, #c4b4f1); padding-bottom: 56px; }
-.m3-ab-hero .m3-crumbs, html body.m3-about .m3-ab-hero .breadcrumbs { padding: 20px 0 8px !important; margin: 0 !important; background: none !important; }
+.m3-ab-hero { position: relative; overflow: hidden; isolation: isolate; background: #f8cfae; padding: 0 0 56px; }
+.m3-ab-loop { position: absolute; z-index: -1; left: -160px; bottom: -200px; width: 640px; height: 540px; background: #a3c3f5; transform: rotate(18deg); pointer-events: none;
+  -webkit-mask: url(https://cdn.jsdelivr.net/gh/DanielSkatular/mojehome-styles@1cc2d9a2fad7b45fc2144d8372ea98b8f80d5955/assets/p-loops-loop.svg) center / contain no-repeat;
+  mask: url(https://cdn.jsdelivr.net/gh/DanielSkatular/mojehome-styles@1cc2d9a2fad7b45fc2144d8372ea98b8f80d5955/assets/p-loops-loop.svg) center / contain no-repeat; }
+@media (max-width: 860px) { .m3-ab-loop { width: 420px; height: 360px; left: -120px; bottom: -140px; } }
+html body.m3-about .m3-ab-copy .m3-chip--plum { background: var(--blue) !important; color: #fff !important; }
+html body.m3-about .m3-ab-hero .breadcrumbs { padding: 20px 0 8px !important; margin: 0 !important; background: none !important; border: 0 !important; color: var(--ink) !important; opacity: .72; }
+html body.m3-about .m3-ab-hero .breadcrumbs :is(a, span) { color: inherit !important; }
 .m3-ab-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-top: 8px; }
 .m3-ab-copy { display: grid; gap: 16px; justify-items: start; }
 html body.m3-about .m3-ab-copy h1, html body.m3-about .m3-ab-copy .m3-ab-h1 {
@@ -37,20 +44,20 @@ html body.m3-about .m3-ab-collage img { position: absolute; object-fit: cover; b
 .m3-ab-f-photo { width: 300px; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--cream); position: sticky; top: 110px; }
 html body.m3-about .m3-ab-f-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; border-radius: 0 !important; margin: 0 !important; }
 @media (max-width: 860px) { .m3-ab-f-photo { width: 200px; position: static; } }
-html body.m3-about .m3-ab-f-copy h2 { margin: 6px 0 0 !important; font: 700 clamp(26px, 3vw, 36px)/1.15 var(--font) !important; color: var(--ink) !important; }
+html body.m3-about .m3-ab-f-copy h2 { margin: 6px 0 0 !important; font: 700 var(--h2-section)/1.15 var(--font) !important; color: var(--ink) !important; }
 html body.m3-about .m3-ab-f-copy p { margin: 12px 0 0 !important; font-size: 18px !important; line-height: 1.65 !important; }
 html body.m3-about .m3-ab-motto { margin: 18px 0 8px !important; padding: 0 0 0 28px !important; border-left: 4px solid var(--plum) !important; background: none !important; }
 html body.m3-about .m3-ab-motto p {
   margin: 0 !important; font-family: var(--font-display) !important; font-weight: 700 !important;
   font-size: clamp(26px, 2.6vw, 34px) !important; line-height: 1.2 !important; color: var(--plum) !important;
 }
-html body.m3-about a.m3-ab-ig { display: inline-flex !important; align-items: center; gap: 8px; margin-top: 18px; font-size: 16px !important; font-weight: 700 !important; color: var(--ink) !important; text-decoration: none !important; }
-html body.m3-about a.m3-ab-ig:hover { color: var(--plum) !important; }
+html body.m3-about a.m3-ab-ig { display: inline-flex !important; align-items: center; gap: 8px; margin-top: 18px; font-size: 16px !important; font-weight: 700 !important; color: var(--plum) !important; text-decoration: none !important; }
+html body.m3-about a.m3-ab-ig:hover { color: var(--plum-dark, var(--plum)) !important; }
 .m3-ab-ig svg { width: 22px; height: 22px; }
 
 /* ako vzniklo Moje */
 .m3-ab-time, .m3-ab-how, .m3-ab-brands { margin-top: var(--gap-section, 88px); }
-html body.m3-about .m3-ab h2.m3-ab-h2 { margin: 0 !important; font: 700 clamp(26px, 3vw, 36px)/1.15 var(--font) !important; color: var(--ink) !important; text-align: left !important; }
+html body.m3-about .m3-ab h2.m3-ab-h2 { margin: 0 !important; font: 700 var(--h2-section)/1.15 var(--font) !important; color: var(--ink) !important; text-align: left !important; }
 html body.m3-about ol.m3-ab-steps { list-style: none !important; padding: 0 !important; margin: 28px 0 0 !important; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
 html body.m3-about .m3-ab-steps li { display: grid; gap: 8px; align-content: start; margin: 0 !important; }
 @media (max-width: 960px) { html body.m3-about ol.m3-ab-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -97,11 +104,11 @@ html body.m3-about .m3-ab-brandrow b { font-size: 17px; font-weight: 900; }
 /* výzva na konci */
 .m3-ab-cta { margin-top: var(--gap-section, 88px); background: var(--cream); padding: 72px 0 80px; }
 .m3-ab-cta-in { display: grid; justify-items: center; gap: 16px; text-align: center; }
-html body.m3-about .m3-ab-cta h2 { margin: 0 !important; font: 700 clamp(28px, 3.2vw, 40px)/1.15 var(--font) !important; color: var(--ink) !important; text-align: center !important; }
+html body.m3-about .m3-ab-cta h2 { margin: 0 0 28px !important; font: 700 var(--h2-section)/1.15 var(--font) !important; color: var(--ink) !important; text-align: center !important; }
 html body.m3-about .m3-ab-cta p { margin: 0 !important; max-width: 560px; color: var(--muted) !important; font-size: 17px !important; }
 html body.m3-about a.m3-ab-btn {
-  display: inline-flex !important; align-items: center; gap: 8px; height: 54px; padding: 0 28px; margin-top: 8px;
-  border-radius: 999px; background: var(--plum) !important; color: #fff !important; font: 700 17px/1 var(--font) !important; text-decoration: none !important;
+  display: inline-flex !important; align-items: center; gap: 8px; height: 52px; padding: 0 26px; margin-top: 8px;
+  border-radius: 999px; background: var(--plum) !important; color: #fff !important; font: 700 16px/1 var(--font) !important; text-decoration: none !important;
 }
 html body.m3-about a.m3-ab-btn:hover { background: var(--plum-dark) !important; }
 @media (max-width: 560px) { .m3-ab-cta { padding: 48px 0 56px; } .m3-ab-quote { padding: 48px 0; } }

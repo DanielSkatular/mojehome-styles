@@ -17,8 +17,15 @@
   }
 
   function hero(root) {
-    var h = $('.m3-ab-hero .m3-ab-wrap', root) || $('.m3-ab-hero', root);
+    var sec = $('.m3-ab-hero', root);
+    var h = $('.m3-ab-hero .m3-ab-wrap', root) || sec;
     if (!h) return;
+    if (sec && !$('.m3-ab-loop', sec)) {
+      var lo = document.createElement('span');
+      lo.className = 'm3-ab-loop';
+      lo.setAttribute('aria-hidden', 'true');
+      sec.insertBefore(lo, sec.firstChild);
+    }
     var crumbs = $('.breadcrumbs-wrapper') || $('.breadcrumbs');
     if (crumbs && !h.contains(crumbs)) h.insertBefore(crumbs, h.firstChild);
     // nadpis stránky zo Shoptetu dostane titulok z obsahu, aby bol na stránke jeden h1
