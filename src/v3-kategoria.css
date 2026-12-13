@@ -349,3 +349,6 @@ html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .filter-sections > .filt
 html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .filter-sections > .filter-section-boolean.filter-section-boolean.filter-section-boolean {
   border: 1px solid var(--line) !important; border-radius: var(--r) !important;
 }
+/* stará vínová ozdoba za filtrami z v2 – prototyp ju nemá a presvitá medzi kartami */
+html body:is(.m3-cat, .m3-bd) .sidebar-left::after,
+html body:is(.m3-cat, .m3-bd) .sidebar::after { content: none !important; display: none !important; }
