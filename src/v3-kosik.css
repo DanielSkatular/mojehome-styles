@@ -294,3 +294,13 @@ html body.m3-cart .m3-sh-code :is(button[type=submit], .btn) {
 }
 html body.m3-cart .p-total { text-align: right !important; }
 html body.m3-cart .p-total .m3-line-save { display: block; text-align: right; }
+
+/* kroky nákupu: bez podčiarknutia aktívneho kroku, na mobile krátke spojnice a všetky názvy */
+html body.m3-cart.ordering-process .cart-header .step.active :is(a, strong) { border-bottom: 0 !important; }
+@media (max-width: 760px) {
+  html body.m3-cart .cart-header { gap: 6px !important; margin: 24px 0 16px !important; }
+  html body.m3-cart .cart-header .step span { display: inline !important; }
+  html body.m3-cart .cart-header .step + .step::before { width: 14px; flex: 0 0 14px; margin-right: 0; }
+  html body.m3-cart .cart-header .step :is(a, strong) { gap: 8px; font-size: 13px !important; }
+  html body.m3-cart .cart-header .step :is(a, strong)::before { width: 28px; height: 28px; }
+}
