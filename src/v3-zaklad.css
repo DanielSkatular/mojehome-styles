@@ -123,4 +123,3 @@ html body #content-wrapper main:is(.content, #content) { padding-left: 0 !import
 
 /* čiara pod hlavičkou (na úvode a v kategóriách hlavička sedí na farebnom páse) */
 html body #header { border-bottom-color: var(--line) !important; }
-html body:is(.type-index, .m3-cat) #header { border-bottom-color: transparent !important; }

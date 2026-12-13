@@ -2337,7 +2337,6 @@ html body #content-wrapper main:is(.content, #content) { padding-left: 0 !import
 
 /* čiara pod hlavičkou (na úvode a v kategóriách hlavička sedí na farebnom páse) */
 html body #header { border-bottom-color: var(--line) !important; }
-html body:is(.type-index, .m3-cat) #header { border-bottom-color: transparent !important; }
 
 /* =====================================================================
    v3.1 – horná lišta a hlavička 1:1 podľa prototypu (desktop)
@@ -2366,7 +2365,7 @@ html body .top-info-bar .m3-ti-ico { width: 19px; height: 19px; color: var(--lim
 html body #header, html body #header .navigation-wrapper, html body #header .header-top {
   background: rgba(255, 255, 255, .96) !important;
 }
-html body #header { position: sticky !important; top: 0; z-index: 40; border: 0 !important; border-bottom: 1px solid transparent !important; backdrop-filter: blur(10px); }
+html body #header { position: sticky !important; top: 0; z-index: 40; border: 0 !important; border-bottom: 1px solid var(--line) !important; backdrop-filter: blur(10px); }
 @media (min-width: 992px) {
   html body #header .navigation-wrapper {
     display: flex !important; align-items: center !important; gap: 28px !important; column-gap: 28px !important;
@@ -4020,6 +4019,22 @@ html body.m3-pd .m-params-inner :is(th, td) { text-align: left; padding: 14px 0;
 html body.m3-pd .m-params-inner th { width: 40%; font-weight: 700; color: var(--ink); }
 
 /* súvisiace produkty */
+/* podobné produkty: vlastný pás pod záložkami, ako v prototype */
+html body.m3-pd .m3-pd-rel {
+  position: relative; width: var(--m3-vw, 100vw); margin: 56px 0 0 calc(50% - var(--m3-vw, 100vw) / 2);
+  padding: 48px 0 56px; background: var(--cream);
+}
+html body.m3-pd .m3-pd-rel-in { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+@media (max-width: 640px) { html body.m3-pd .m3-pd-rel-in { padding: 0 16px; } html body.m3-pd .m3-pd-rel { padding: 40px 0 44px; } }
+html body.m3-pd .m3-pd-rel .products-related-header {
+  margin: 0 0 44px !important; padding: 0 !important; font: 700 var(--h2-section)/1.15 var(--font) !important;
+  color: var(--ink) !important; text-align: center !important; text-transform: none !important; border: 0 !important;
+}
+html body.m3-pd .m3-pd-rel .products-related.products-block:not(.products-list-mode) { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 16px !important; }
+@media (max-width: 991px) { html body.m3-pd .m3-pd-rel .products-related.products-block:not(.products-list-mode) { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
+@media (max-width: 640px) { html body.m3-pd .m3-pd-rel .products-related.products-block:not(.products-list-mode) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; } }
+html body.m3-pd .browse-p { display: none !important; }
+html body.m3-pd .m3-bm-shop { filter: grayscale(1); mix-blend-mode: multiply; }
 html body.m3-pd .products-related-header { margin: var(--gap-section) 0 24px !important; padding: 0 !important; font: 700 var(--h2-section)/1.15 var(--font) !important; color: var(--ink) !important; text-align: left !important; text-transform: none !important; border: 0 !important; }
 html body.m3-pd .products-related { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0 !important; padding: 0 !important; }
 html body.m3-pd .products-related::before, html body.m3-pd .products-related::after { display: none !important; }

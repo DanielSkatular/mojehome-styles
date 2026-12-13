@@ -93,7 +93,6 @@
       var rh = $('.products-related-header'); if (rh) rh.classList.add('m3-moved');
       var br = $('.browse-p'); if (br) br.classList.add('m3-moved');
     }
-    if (short && box) info.insertBefore(short, box.nextSibling);
   }
 
   // akcie (tlač, otázka, strážny pes, zdieľať) a pásik značky
@@ -103,9 +102,13 @@
     var b = $('.m-pdp-brand');
     if (b) {
       var slug = (b.getAttribute('href') || '').replace(/.*\/znacka\/|\/$/g, '');
+      // prednosť má logo značky zo Shoptetu (dá sa vymeniť v administrácii), inak kreslené z prototypu
+      var shop = document.querySelector('#navigation .nav-manufacturers a[href*="/' + slug + '/"] img');
+      var src = shop && (shop.getAttribute('data-src') || shop.getAttribute('src'));
       var logo = BRAND_LOGO[slug];
       var mini = el('div', 'm3-brand-mini',
-        (logo ? '<img class="m3-bm-logo" src="' + A + logo + '" alt="' + esc(txt(b)) + '">' : '<b>' + esc(txt(b)) + '</b>') +
+        (src ? '<img class="m3-bm-logo m3-bm-shop" src="' + esc(src) + '" alt="' + esc(txt(b)) + '">'
+             : (logo ? '<img class="m3-bm-logo" src="' + A + logo + '" alt="' + esc(txt(b)) + '">' : '<b>' + esc(txt(b)) + '</b>')) +
         '<small>Oficiálny predajca</small><a class="m3-link-arrow" href="' + esc(b.getAttribute('href')) + '">Viac od značky ' + ARROW + '</a>');
       info.appendChild(mini);
     }
@@ -120,6 +123,10 @@
     var tabs = $('#p-detail-tabs'); if (!tabs) return;
     sd.setAttribute('data-m3', '1');
     sd.classList.add('m3-lead');
+    // krátky popis patrí hneď pod názov, nad výber variantu a cenu (ako v prototype)
+    var info = $('.p-info-wrapper');
+    var before = info && ($('.m3-opt', info) || $('.m3-buybox', info));
+    if (before && before.parentNode === info) info.insertBefore(sd, before);
     var a = el('a', 'm3-lead-more', 'Cel\u00fd popis ' + ARROW);
     a.href = '#description';
     a.addEventListener('click', function (e) {
@@ -143,22 +150,28 @@
   function tabs() {
     var ul = $('#p-detail-tabs'); if (!ul) return;
     tabNames();
-    if (ul.getAttribute('data-m3')) return;
-    ul.setAttribute('data-m3', '1');
-    // súvisiace produkty ako ďalšia záložka
-    var rel = $('.products-related'), head = $('.products-related-header');
-    var cont = $('.p-detail-tabs-content') || (ul.nextElementSibling && ul.nextElementSibling.classList.contains('tab-content') ? ul.nextElementSibling : null);
-    if (!cont) { var any = $('#description'); cont = any && any.parentNode; }
-    if (!rel || !cont) return;
-    var pane = el('div', 'tab-pane fade m3-rel-pane');
-    pane.id = 'm3-related';
-    if (head) { head.classList.remove('m3-moved'); pane.appendChild(head); }
-    rel.classList.remove('m3-moved');
-    pane.appendChild(rel);
-    cont.appendChild(pane);
-    var li = el('li', 'shp-tab', '<a href="#m3-related" class="shp-tab-link" role="tab" data-toggle="tab">S\u00favisiace</a>');
-    li.setAttribute('role', 'none');
-    ul.appendChild(li);
+  }
+
+  // šírka bez posuvníka pre pás cez celú stránku
+  function vw() { document.documentElement.style.setProperty('--m3-vw', document.documentElement.clientWidth + 'px'); }
+
+  // podobné produkty ako samostatný pás pod záložkami, ako v prototype
+  function related() {
+    var rel = $('.products-related'); if (!rel || $('.m3-pd-rel')) return;
+    if (rel.classList.contains('m3-moved')) return;
+    var wrap = $('.p-detail-tabs-wrapper') || $('.shp-tabs-wrapper');
+    if (!wrap) return;
+    var sec = el('section', 'm3-pd-rel');
+    var box = el('div', 'm3-pd-rel-in');
+    sec.appendChild(box);
+    var head = $('.products-related-header');
+    // názov meníme len ak je to pôvodný text Shoptetu; vlastný text z administrácie necháme
+    if (head) { if (/s\u00favisiac/i.test(txt(head))) head.textContent = 'Podobn\u00e9 produkty'; box.appendChild(head); }
+    else box.appendChild(el('h2', 'products-related-header', 'Podobn\u00e9 produkty'));
+    box.appendChild(rel);
+    wrap.parentNode.insertBefore(sec, wrap.nextSibling);
+    vw();
+    window.addEventListener('resize', vw);
   }
 
   // štítky nad fotkou patria do jedného radu, nie na seba
@@ -176,7 +189,7 @@
   function start() {
     if (!document.body.classList.contains('type-detail')) return;
     document.body.classList.add('m3-pd');
-    buybox(); colors(); extras(); lead(); tabs(); badges();
+    buybox(); colors(); extras(); lead(); tabs(); related(); badges();
     try {
       var host = $('.p-detail-tabs-wrapper') || $('#p-detail-tabs');
       if (host && !host.getAttribute('data-m3obs')) {

@@ -26,7 +26,7 @@ html body .top-info-bar .m3-ti-ico { width: 19px; height: 19px; color: var(--lim
 html body #header, html body #header .navigation-wrapper, html body #header .header-top {
   background: rgba(255, 255, 255, .96) !important;
 }
-html body #header { position: sticky !important; top: 0; z-index: 40; border: 0 !important; border-bottom: 1px solid transparent !important; backdrop-filter: blur(10px); }
+html body #header { position: sticky !important; top: 0; z-index: 40; border: 0 !important; border-bottom: 1px solid var(--line) !important; backdrop-filter: blur(10px); }
 @media (min-width: 992px) {
   html body #header .navigation-wrapper {
     display: flex !important; align-items: center !important; gap: 28px !important; column-gap: 28px !important;
