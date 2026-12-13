@@ -49,12 +49,24 @@
 
   function promoteHeads() {}
 
-  // nadpisy pre obsah dokumentu (h2 alebo tučné začiatky bodov zoznamu)
+  // nadpisy pre obsah dokumentu (h2 alebo tučné začiatky bodov hlavného zoznamu)
   function headings(body) {
     var hs = $$('h2', body).filter(function (h) { return txt(h).length > 1; });
-    if (hs.length >= 4) return hs;
-    var li = $$('ol > li > strong:first-child', body).filter(function (b) { return txt(b).length > 2 && txt(b).length < 90; });
-    return hs.concat(li);
+    if (hs.length < 4) {
+      $$('ol', body).forEach(function (o) {
+        if (o.parentElement && o.parentElement.closest('ol')) return;
+        [].slice.call(o.children).forEach(function (li) {
+          if (li.tagName !== 'LI') return;
+          var b = li.firstElementChild;
+          if (!b || !/^(STRONG|B)$/.test(b.tagName)) return;
+          var t = txt(b);
+          if (t.length > 2 && t.length < 90) hs.push(b);
+        });
+      });
+    }
+    return hs.sort(function (a, b) {
+      return (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) ? -1 : 1;
+    });
   }
 
   function lead(head) {
