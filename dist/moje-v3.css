@@ -4517,7 +4517,8 @@ html body.m3-co .radio-wrapper {
   border: 1.5px solid var(--line) !important; border-radius: 18px !important; box-shadow: none !important; transition: border-color .2s;
 }
 html body.m3-co .radio-wrapper:hover { border-color: #9a9a9a !important; }
-html body.m3-co .radio-wrapper.active { border-color: var(--ink) !important; }
+html body.m3-co .shipping-billing-table .radio-wrapper.active { border-color: var(--ink) !important; background: #fff !important; }
+html body.m3-co .radio-wrapper.active { border-color: var(--ink) !important; background: #fff !important; }
 html body.m3-co .radio-wrapper > input[type=radio] {
   -webkit-appearance: none; appearance: none; position: absolute !important; left: 20px; top: 50%; transform: translateY(-50%); margin: 0 !important;
   width: 22px !important; height: 22px !important; border: 2px solid var(--ink) !important; border-radius: 50% !important; background: #fff !important; cursor: pointer;
@@ -4551,6 +4552,7 @@ html body.m3-co :is(#summary-box, .checkout-box, .order-summary-inner) {
 html body.m3-co #summary-box h2 { margin: 0 0 16px !important; font: 700 22px/1.2 var(--font) !important; color: var(--ink) !important; text-transform: none !important; }
 html body.m3-co .cart-items { display: grid !important; gap: 12px; margin: 0 0 16px !important; padding: 0 0 16px !important; border-bottom: 1px solid var(--line) !important; }
 html body.m3-co .cart-item { display: grid !important; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: center; margin: 0 !important; padding: 0 !important; border: 0 !important; }
+html body.m3-co :is(.cart-item, .cart-item-name, .cart-item-amount, .cart-item-price, .cart-item > *) { border: 0 !important; }
 html body.m3-co .cart-item-name { font: 700 14px/1.4 var(--font) !important; color: var(--ink) !important; }
 html body.m3-co .cart-item-name .product-appendix { display: block; font: 400 13px/1.4 var(--font) !important; color: var(--muted) !important; }
 html body.m3-co :is(.cart-item-amount, .cart-item-price) { font: 400 14px/1.4 var(--font) !important; color: var(--ink) !important; text-align: right !important; }
