@@ -1,6 +1,7 @@
 /* =====================================================================
-   v3.15 – obsahové stránky (type-page) podľa prototypu.
-   Pri dlhých dokumentoch sa vľavo vyskladá obsah z nadpisov (lg-toc).
+   v3.20 – obsahové a informačné stránky podľa prototypu
+   (doprava-a-platba.html, obchodne-podmienky.html, ochrana-udajov.html).
+   Texty ostávajú zo Shoptetu, mení sa rozloženie, nadpisy a doplnky.
    ===================================================================== */
 (function () {
   'use strict';
@@ -8,10 +9,142 @@
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var txt = function (n) { return n ? n.textContent.replace(/\s+/g, ' ').trim() : ''; };
   var el = function (tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var ICO = {
+    truck: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h4l4 4v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>',
+    home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 4l9 6v10H3z"/><path d="M9 20v-6h6v6"/></svg>',
+    box: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>',
+    card: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg>',
+    bank: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 9 12 4l9 5M4 9v9M20 9v9M9 9v9M15 9v9M3 20h18"/></svg>',
+    cash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg>'
+  };
+  function icon(name) {
+    if (/dobierk/i.test(name)) return ICO.cash;
+    if (/prevod|účet|ucet|banko|faktur/i.test(name)) return ICO.bank;
+    if (/kart|online|google|apple|pay|brán/i.test(name)) return ICO.card;
+    if (/osobn|odber|predajn|vyzdvi/i.test(name)) return ICO.home;
+    if (/packeta|zásielkov|box|výdajn|odbern/i.test(name)) return ICO.box;
+    return ICO.truck;
+  }
 
   function slug(s) {
-    return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+    return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
       .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'cast';
+  }
+
+  // krátky odstavec s tučným textom je v skutočnosti nadpis
+  function promote(body) {
+    $$('p', body).forEach(function (p) {
+      if (p.getAttribute('data-m3h')) return;
+      var t = txt(p);
+      if (!t || t.length > 90) return;
+      var b = $('strong, b', p);
+      if (!b || txt(b) !== t) return;
+      if (p.querySelector('a, img')) return;
+      var h = el('h2', 'm3-pg-h2', esc(t));
+      h.setAttribute('data-m3h', '1');
+      p.parentNode.replaceChild(h, p);
+    });
+  }
+
+  // nadpisy pre obsah dokumentu (h2 alebo tučné začiatky bodov zoznamu)
+  function headings(body) {
+    var hs = $$('h2', body).filter(function (h) { return txt(h).length > 1; });
+    if (hs.length >= 4) return hs;
+    var li = $$('ol > li > strong:first-child', body).filter(function (b) { return txt(b).length > 2 && txt(b).length < 90; });
+    return hs.concat(li);
+  }
+
+  function lead(head) {
+    if ($('.m3-pg-lead', head)) return;
+    var m = $('meta[name="description"]');
+    var d = m ? m.content.trim() : '';
+    if (!d || d.length > 240) return;
+    head.appendChild(el('p', 'm3-pg-lead', esc(d)));
+  }
+
+  function metaRow(head) {
+    if ($('.m3-pg-meta', head)) return;
+    var row = el('div', 'm3-pg-meta');
+    var pr = el('button', 'm3-ck-link', 'Vytlačiť');
+    pr.type = 'button';
+    pr.addEventListener('click', function () { window.print(); });
+    row.appendChild(pr);
+    head.appendChild(row);
+  }
+
+  // odkazy na ostatné informačné stránky berieme z pätičky
+  function infoLinks() {
+    var here = location.pathname;
+    var cols = $$('.footer .footer-item, footer .footer-item, .m3-ft-col, .footer-column');
+    var best = null;
+    cols.forEach(function (c) {
+      var as = $$('a[href^="/"]', c);
+      if (as.some(function (a) { return a.getAttribute('href') === here; })) best = best || c;
+    });
+    if (!best) return [];
+    return $$('a[href^="/"]', best).map(function (a) {
+      return { href: a.getAttribute('href'), name: txt(a) };
+    }).filter(function (x) { return x.name; }).slice(0, 8);
+  }
+
+  function sideBox() {
+    var side = el('aside', 'm3-sh-side');
+    var mail = $('a[href^="mailto:"]'), tel = $('a[href^="tel:"]');
+    if (mail || tel) {
+      var help = el('div', 'm3-sh-box m3-inf-help', '<h2>Potrebujete poradiť?</h2>');
+      if (mail) help.insertAdjacentHTML('beforeend', '<a class="m3-inf-contact" href="' + esc(mail.getAttribute('href')) + '">' + esc(txt(mail)) + '</a>');
+      if (tel) help.insertAdjacentHTML('beforeend', '<a class="m3-inf-contact" href="' + esc(tel.getAttribute('href')) + '">' + esc(txt(tel)) + '</a>');
+      side.appendChild(help);
+    }
+    var links = infoLinks();
+    if (links.length > 1) {
+      var nav = el('nav', 'm3-sh-box m3-inf-nav', '<h2>Informácie</h2>');
+      nav.setAttribute('aria-label', 'Informácie pre zákazníkov');
+      links.forEach(function (l) {
+        nav.insertAdjacentHTML('beforeend', '<a href="' + esc(l.href) + '"' + (l.href === location.pathname ? ' aria-current="page"' : '') + '>' + esc(l.name) + '</a>');
+      });
+      side.appendChild(nav);
+    }
+    return side.children.length ? side : null;
+  }
+
+  // doprava a platba: z odstavcov „Názov – cena“ spravíme karty
+  function cards(body) {
+    $$('h2', body).forEach(function (h) {
+      var list = el('div', 'm3-inf-cards'), n = h.nextElementSibling, made = 0;
+      while (n && n.tagName !== 'H2') {
+        var next = n.nextElementSibling;
+        if (n.tagName === 'P') {
+          var b = $('strong, b', n), t = txt(b);
+          if (b && t && txt(n) === t && t.length < 90) {
+            var m = t.match(/^(.*?)[\u2013\u2014-]\s*([\d.,]+\s*\u20ac|zadarmo|zdarma)\s*$/i);
+            var name = m ? m[1].replace(/[\s\u2013\u2014-]+$/, '').trim() : t;
+            var price = m ? m[2].trim() : '';
+            var dp = next && next.tagName === 'P' && !$('strong, b', next) && txt(next) ? next : null;
+            var desc = dp ? txt(dp) : '';
+            list.appendChild(el('div', 'm3-inf-card',
+              '<span class="m3-inf-ico">' + icon(name) + '</span>' +
+              '<span><b>' + esc(name) + '</b>' + (desc ? '<p>' + esc(desc) + '</p>' : '') + '</span>' +
+              (price ? '<b class="m3-inf-price">' + esc(price.replace(/^zdarma$/i, 'zadarmo')) + '</b>' : '')));
+            if (dp) { next = dp.nextElementSibling; dp.remove(); }
+            n.remove();
+            made++;
+          }
+        }
+        n = next;
+      }
+      if (made) h.insertAdjacentElement('afterend', list);
+    });
+    $$('p', body).forEach(function (p) { if (!txt(p) && !$('img', p)) p.remove(); });
+  }
+
+  function freeBar(body) {
+    if ($('.m3-inf-free')) return;
+    var bar = $$('.top-navigation-bar li, .m3-top li, .topbar li').map(txt).filter(function (t) { return /doprava\s+zdarma|doprava\s+zadarmo/i.test(t); })[0];
+    if (!bar) return;
+    body.parentNode.insertBefore(el('div', 'm3-inf-free',
+      '<span class="m3-inf-free-ico">' + ICO.truck + '</span><div><b>' + esc(bar) + '</b><span>Prepočíta sa automaticky v košíku.</span></div>'), body);
   }
 
   function start() {
@@ -21,25 +154,46 @@
     var head = $('header', art); if (head) head.classList.add('m3-pg-head');
     var body = $('[itemprop="about"]', art) || art;
     body.classList.add('m3-pg-body');
+    promote(body);
+    if (head) lead(head);
 
-    // dlhý dokument: obsah vľavo
-    var hs = $$('h2', body).filter(function (h) { return txt(h).length > 1; });
-    if (hs.length < 4) return;
-    var grid = el('div', 'm3-lg-grid');
-    body.parentNode.insertBefore(grid, body);
+    var isShip = /doprava|platb/i.test(location.pathname);
+    var hs = headings(body);
+    var isDoc = !isShip && (hs.length >= 4 || body.textContent.length > 6000);
+
+    if (isShip) {
+      document.body.classList.add('m3-inf');
+      freeBar(body);
+      cards(body);
+      var side = sideBox();
+      if (side) {
+        var grid = el('div', 'm3-inf-grid');
+        body.parentNode.insertBefore(grid, body);
+        grid.appendChild(body);
+        grid.appendChild(side);
+      }
+      return;
+    }
+
+    if (!isDoc) return;
+    document.body.classList.add('m3-doc');
+    if (head) metaRow(head);
+    var grid2 = el('div', 'm3-lg-grid');
+    body.parentNode.insertBefore(grid2, body);
     var toc = el('nav', 'm3-toc', '<b>Obsah</b>');
-    grid.appendChild(toc);
-    grid.appendChild(body);
+    toc.setAttribute('aria-label', 'Obsah dokumentu');
+    grid2.appendChild(toc);
+    grid2.appendChild(body);
     var used = {};
     hs.forEach(function (h, i) {
       var id = h.id;
       if (!id) { id = slug(txt(h)); if (used[id]) id += '-' + i; used[id] = 1; h.id = id; }
+      h.classList.add('m3-doc-h');
       var a = document.createElement('a');
       a.href = '#' + id;
-      a.innerHTML = '<span>' + (i + 1) + '.</span>' + txt(h);
+      a.innerHTML = '<span>' + (i + 1) + '.</span>' + esc(txt(h));
       toc.appendChild(a);
     });
-    // zvýraznenie práve čítanej časti
     try {
       var links = $$('a', toc);
       var io = new IntersectionObserver(function (es) {

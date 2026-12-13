@@ -4910,6 +4910,56 @@ html body.m3-pg .contact-form button[type=submit] {
 }
 html body.m3-pg .contact-form button[type=submit]:hover { background: var(--plum-dark) !important; }
 html body.m3-pg .contact-form .consents p, html body.m3-pg .contact-form .label { font: 400 14px/1.5 var(--font) !important; color: var(--muted) !important; }
+
+
+/* ---- v3.20: informačné a dokumentové stránky podľa prototypu ---- */
+html body.m3-pg .m3-pg-lead { margin: 12px 0 0 !important; max-width: 680px; font: 400 18px/1.6 var(--font) !important; color: var(--muted) !important; }
+html body.m3-pg .m3-pg-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: 14px; font: 400 14px/1.5 var(--font); color: var(--muted); }
+html body.m3-pg .m3-ck-link { padding: 0; border: 0; background: none; font: 700 14px/1.5 var(--font); color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+html body.m3-pg .m3-ck-link:hover { color: var(--plum); }
+html body.m3-pg .m3-pg-h2 { margin: 40px 0 14px !important; font: 700 clamp(24px, 2.4vw, 30px)/1.25 var(--font) !important; color: var(--ink) !important; scroll-margin-top: 110px; }
+html body.m3-doc .m3-pg-body :is(h1, h2, .m3-doc-h) { scroll-margin-top: 110px; }
+html body.m3-doc .m3-pg-body > :is(p, div) > ol > li > strong:first-child { scroll-margin-top: 110px; }
+
+/* informačná stránka (doprava a platba) */
+.m3-inf-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; align-items: start; }
+.m3-inf-grid > * { min-width: 0; }
+html body.m3-inf .m3-pg-body { max-width: none; }
+.m3-inf-free { display: flex; gap: 16px; align-items: center; margin: 0 0 40px; padding: 18px 22px; border-radius: var(--r); background: var(--blue); color: #fff; }
+.m3-inf-free-ico svg { width: 30px; height: 30px; }
+html body.m3-inf .m3-inf-free b { display: block; font: 700 18px/1.35 var(--font); }
+html body.m3-inf .m3-inf-free > div > span { font: 400 15px/1.5 var(--font); opacity: .95; }
+.m3-inf-cards { display: grid; gap: 12px; margin: 0 0 8px; }
+.m3-inf-card { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 18px; padding: 18px 22px; border: 1px solid var(--line); border-radius: var(--r); background: #fff; }
+.m3-inf-ico { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--cream); color: var(--ink); }
+.m3-inf-ico svg { width: 26px; height: 26px; }
+html body.m3-inf .m3-inf-card b { font: 700 17px/1.35 var(--font) !important; color: var(--ink) !important; }
+html body.m3-inf .m3-inf-card p { margin: 4px 0 0 !important; font: 400 15px/1.55 var(--font) !important; color: var(--muted) !important; }
+html body.m3-inf .m3-inf-price { white-space: nowrap; font: 700 17px/1.2 var(--font) !important; }
+.m3-sh-side { position: sticky; top: 96px; display: grid; gap: 16px; }
+.m3-sh-box { display: grid; gap: 12px; padding: 24px; border-radius: var(--r); background: var(--cream); }
+html body.m3-pg .m3-sh-box h2 { margin: 0 !important; font: 700 22px/1.25 var(--font) !important; color: var(--ink) !important; }
+html body.m3-pg .m3-inf-contact { font: 700 17px/1.4 var(--font) !important; color: var(--plum) !important; text-decoration: none !important; }
+html body.m3-pg .m3-inf-contact:hover { text-decoration: underline !important; }
+.m3-inf-nav { gap: 2px; }
+html body.m3-pg .m3-inf-nav a { padding: 9px 0; font: 400 15px/1.4 var(--font) !important; color: var(--ink) !important; text-decoration: none !important; border-bottom: 1px solid #e6ddd3; }
+html body.m3-pg .m3-inf-nav a:last-child { border-bottom: 0; }
+html body.m3-pg .m3-inf-nav a:hover { color: var(--plum) !important; }
+html body.m3-pg .m3-inf-nav a[aria-current] { font-weight: 700 !important; color: var(--plum) !important; }
+
+@media (max-width: 960px) {
+  .m3-inf-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .m3-sh-side { position: static; }
+}
+@media (max-width: 560px) {
+  .m3-inf-card { grid-template-columns: 44px minmax(0, 1fr); row-gap: 8px; }
+  .m3-inf-ico { width: 44px; height: 44px; }
+  html body.m3-inf .m3-inf-price { grid-column: 2; justify-self: start; }
+}
+@media print {
+  html body.m3-pg :is(.m3-toc, .m3-pg-meta, .m3-sh-side, .header, #header, .footer, .m3-top) { display: none !important; }
+  .m3-lg-grid, .m3-inf-grid { display: block !important; }
+}
 /* =====================================================================
    v3.16 – výsledky vyhľadávania podľa prototypu (hladat.html)
    ===================================================================== */
