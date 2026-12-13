@@ -71,3 +71,7 @@
 #m3-mega .m3m-promo b { font: 700 26px/1.05 var(--font-display); }
 #m3-mega .m3m-promo em { font: 700 14px/1.55 var(--font); font-style: normal; }
 @media (max-width: 991px) { #m3-mega { display: none !important; } }
+
+/* v3.32: značky v mega menu majú ohraničenie ako v prototype */
+#m3-mega .m3m-brands a { border: 1px solid var(--line) !important; background: #fff !important; }
+#m3-mega .m3m-brands a:hover { border-color: var(--ink) !important; background: #fff !important; color: var(--ink) !important; }

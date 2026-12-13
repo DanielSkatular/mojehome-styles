@@ -2530,6 +2530,10 @@ html body #header .navigation-buttons .btn.cart-count i {
 #m3-mega .m3m-promo em { font: 700 14px/1.55 var(--font); font-style: normal; }
 @media (max-width: 991px) { #m3-mega { display: none !important; } }
 
+/* v3.32: značky v mega menu majú ohraničenie ako v prototype */
+#m3-mega .m3m-brands a { border: 1px solid var(--line) !important; background: #fff !important; }
+#m3-mega .m3m-brands a:hover { border-color: var(--ink) !important; background: #fff !important; color: var(--ink) !important; }
+
 /* =====================================================================
    v3.3 – menu Značky (#mega-brands v prototype) a menu účtu (#mega-account)
    Panel Značky: dlaždice s logom a krátkym popisom (4 v rade) + dlaždica „Značka mesiaca“.
