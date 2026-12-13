@@ -4992,7 +4992,7 @@ html body.m3-doc .m3-pg-body h2 {
   border-top: 1px solid var(--line) !important;
   font: 700 24px/1.3 var(--font) !important; color: var(--ink) !important;
 }
-html body.m3-doc .m3-pg-body h2 .m3-ar-num { flex: none; font-size: 26px; }
+html body.m3-doc .m3-pg-body h2 .m3-ar-num { flex: none; font-size: 26px !important; }
 html body.m3-doc .m3-doc-top { display: block; height: 0; scroll-margin-top: 110px; }
 html body.m3-doc .m3-pg-body .m3-lg-sub {
   display: grid !important; grid-template-columns: 52px minmax(0, 1fr); gap: 10px;
