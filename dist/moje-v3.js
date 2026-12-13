@@ -2307,15 +2307,20 @@
   }
 
   // názvy záložiek a záložka so súvisiacimi produktmi
-  function tabs() {
-    var ul = $('#p-detail-tabs'); if (!ul || ul.getAttribute('data-m3')) return;
-    ul.setAttribute('data-m3', '1');
-    var map = { 'Dodato\u010dn\u00e9 parametre': 'Parametre', 'Parametre': 'Parametre' };
-    $$('#p-detail-tabs a').forEach(function (a) {
+  // názvy záložiek prepisujeme pri každom prekreslení (Shoptet ich na mobile preskladá)
+  function tabNames() {
+    $$('#p-detail-tabs a, .shp-tabs a').forEach(function (a) {
       var t = txt(a);
-      if (map[t]) a.textContent = map[t];
+      if (t === 'Dodato\u010dn\u00e9 parametre') a.textContent = 'Parametre';
       else if (/^Zna\u010dka\b/.test(t)) a.textContent = 'O zna\u010dke';
     });
+  }
+
+  function tabs() {
+    var ul = $('#p-detail-tabs'); if (!ul) return;
+    tabNames();
+    if (ul.getAttribute('data-m3')) return;
+    ul.setAttribute('data-m3', '1');
     // súvisiace produkty ako ďalšia záložka
     var rel = $('.products-related'), head = $('.products-related-header');
     var cont = $('.p-detail-tabs-content') || (ul.nextElementSibling && ul.nextElementSibling.classList.contains('tab-content') ? ul.nextElementSibling : null);
@@ -2336,6 +2341,15 @@
     if (!document.body.classList.contains('type-detail')) return;
     document.body.classList.add('m3-pd');
     buybox(); colors(); extras(); lead(); tabs();
+    try {
+      var host = $('.p-detail-tabs-wrapper') || $('#p-detail-tabs');
+      if (host && !host.getAttribute('data-m3obs')) {
+        host.setAttribute('data-m3obs', '1');
+        var t2;
+        new MutationObserver(function () { clearTimeout(t2); t2 = setTimeout(function () { tabNames(); tabs(); }, 60); })
+          .observe(host.parentNode || host, { childList: true, subtree: true });
+      }
+    } catch (e) {}
   }
   // v2 stavia .m-pdp-head pri DOMContentLoaded – v3 až po ňom
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(start, 0); }); else setTimeout(start, 0);
