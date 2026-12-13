@@ -292,3 +292,5 @@ html body.m3-cart .cart-table .quantity { display: flex !important; align-items:
 html body.m3-cart .m3-sh-code :is(button[type=submit], .btn) {
   height: 44px !important; min-height: 0 !important; padding: 0 22px !important; font-size: 15px !important;
 }
+html body.m3-cart .p-total { text-align: right !important; }
+html body.m3-cart .p-total .m3-line-save { display: block; text-align: right; }

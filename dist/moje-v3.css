@@ -4233,6 +4233,8 @@ html body.m3-cart .cart-table .quantity { display: flex !important; align-items:
 html body.m3-cart .m3-sh-code :is(button[type=submit], .btn) {
   height: 44px !important; min-height: 0 !important; padding: 0 22px !important; font-size: 15px !important;
 }
+html body.m3-cart .p-total { text-align: right !important; }
+html body.m3-cart .p-total .m3-line-save { display: block; text-align: right; }
 
 /* =====================================================================
    v3.9 – pokladňa podľa prototypu (pokladna.html), kroky Doprava a platba / Údaje o vás
@@ -4449,6 +4451,10 @@ html body.m3-co .m3-hint { display: block; margin: 6px 0 0; font: 400 13px/1.5 v
   html body.m3-co .shipping-billing-name { font-size: 15px !important; }
 }
 html body.m3-co .radio-wrapper > label:has(.payment-logo) > :is(.payment-info, .shipping-info, .payment-logo, .payment-shipping-price) { grid-row: 1; align-self: center; }
+
+/* v3.24: biele pozadie pokladne, béžové ostávajú len boxy */
+html body.m3-co, html body.m3-co .content-wrapper, html body.m3-co #content-wrapper,
+html body.m3-co .content-wrapper-in, html body.m3-co main#content { background: #fff !important; }
 
 /* =====================================================================
    v3.10 – prihlásenie, zabudnuté heslo a registrácia podľa prototypu
