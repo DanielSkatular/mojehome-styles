@@ -1296,7 +1296,7 @@
     var rows = f && f.querySelector('.footer-rows');
     if (!rows || rows.querySelector('.m3-fgrid')) return;
     var box = f.querySelector('.contact-box');
-    var pick = function (sel) { var a = box && box.querySelector(sel); return a ? a.getAttribute('href') : null; };
+    var pick = function (sel) { var a = (box && box.querySelector(sel)) || f.querySelector(sel) || document.querySelector(sel); return a ? a.getAttribute('href') : null; };
     var mail = (box && box.querySelector('a[href^="mailto:"]')) || f.querySelector('a[href^="mailto:"]');
     var tel = (box && box.querySelector('a[href^="tel:"]')) || f.querySelector('a[href^="tel:"]');
     var socials = [['instagram', pick('[data-testid=contactboxInstagram]') || pick('a[href*="instagram.com"]'), 'Instagram'],

@@ -24,7 +24,7 @@
   html body #header .site-name, html body #header .site-name a { display: block; line-height: 0; margin: 0 !important; padding: 0 !important; }
   html body #header .site-name a {
     width: 50px; height: 50px; background: var(--plum);
-    -webkit-mask: url(https://cdn.jsdelivr.net/gh/DanielSkatular/mojehome-styles@LOGOHASH/assets/p-logo.png) center / contain no-repeat; mask: url(https://cdn.jsdelivr.net/gh/DanielSkatular/mojehome-styles@LOGOHASH/assets/p-logo.png) center / contain no-repeat;
+    -webkit-mask: url(https://cdn.jsdelivr.net/gh/DanielSkatular/mojehome-styles@98b2b1b9255799146e24ed9f63b03f8907a2d714/assets/p-logo.png) center / contain no-repeat; mask: url(https://cdn.jsdelivr.net/gh/DanielSkatular/mojehome-styles@98b2b1b9255799146e24ed9f63b03f8907a2d714/assets/p-logo.png) center / contain no-repeat;
   }
   html body #header .site-name img { width: 50px !important; height: 50px !important; max-height: none !important; opacity: 0 !important; }
   html body #header nav#navigation, html body #header .menu-helper { display: none !important; }

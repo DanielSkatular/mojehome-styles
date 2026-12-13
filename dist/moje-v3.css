@@ -2376,7 +2376,11 @@ html body #header { position: sticky !important; top: 0; z-index: 40; border: 0 
   }
   html body #header .site-name-wrapper { order: 1; flex: none !important; margin: 0 !important; padding: 0 !important; }
   html body #header .site-name a { display: block; line-height: 0; }
-  html body #header .site-name img { width: 62px !important; height: 62px !important; max-height: none !important; object-fit: contain; transform: none !important; }
+  html body #header .site-name a {
+    display: block; width: 62px; height: 62px; background: var(--plum);
+    -webkit-mask: url(https://cdn.jsdelivr.net/gh/DanielSkatular/mojehome-styles@98b2b1b9255799146e24ed9f63b03f8907a2d714/assets/p-logo.png) center / contain no-repeat; mask: url(https://cdn.jsdelivr.net/gh/DanielSkatular/mojehome-styles@98b2b1b9255799146e24ed9f63b03f8907a2d714/assets/p-logo.png) center / contain no-repeat;
+  }
+  html body #header .site-name img { width: 62px !important; height: 62px !important; max-height: none !important; opacity: 0 !important; }
   html body #header nav#navigation { order: 2; flex: 1 1 0% !important; min-width: 0; margin: 0 !important; padding: 0 !important; }
   html body #header .menu-level-1 { display: flex !important; gap: 26px !important; flex-wrap: nowrap; margin: 0 !important; padding: 0 !important; }
   html body #header .menu-level-1 > li { margin: 0 !important; padding: 0 !important; }
@@ -2620,7 +2624,11 @@ html body #header .m3-acc.is-open .m3-chev svg { transform: rotate(180deg); }
   html body #header .header-top { display: contents !important; }
   html body #header .site-name-wrapper { order: 1; flex: none !important; width: auto !important; margin: 0 !important; padding: 0 !important; }
   html body #header .site-name, html body #header .site-name a { display: block; line-height: 0; margin: 0 !important; padding: 0 !important; }
-  html body #header .site-name img { width: 50px !important; height: 50px !important; max-height: none !important; object-fit: contain; transform: none !important; }
+  html body #header .site-name a {
+    width: 50px; height: 50px; background: var(--plum);
+    -webkit-mask: url(https://cdn.jsdelivr.net/gh/DanielSkatular/mojehome-styles@98b2b1b9255799146e24ed9f63b03f8907a2d714/assets/p-logo.png) center / contain no-repeat; mask: url(https://cdn.jsdelivr.net/gh/DanielSkatular/mojehome-styles@98b2b1b9255799146e24ed9f63b03f8907a2d714/assets/p-logo.png) center / contain no-repeat;
+  }
+  html body #header .site-name img { width: 50px !important; height: 50px !important; max-height: none !important; opacity: 0 !important; }
   html body #header nav#navigation, html body #header .menu-helper { display: none !important; }
   html body #header .navigation-buttons {
     order: 2; display: flex !important; align-items: center; gap: 14px !important; height: 68px;
@@ -2769,6 +2777,7 @@ html body #footer .footer-bottom {
   font: 400 13px/1.55 var(--font) !important; color: var(--muted) !important; text-align: center;
 }
 html body #footer .footer-bottom > :not(.copyright) { display: none !important; }
+html body #footer .footer-bottom #signature { display: none !important; }
 html body #footer .footer-bottom .copyright, html body #footer .footer-bottom .copyright * { font: 400 13px/1.55 var(--font) !important; color: var(--muted) !important; }
 html body #footer .m-footer-mark { position: absolute; right: -28px !important; bottom: -32px !important; width: 240px !important; height: 240px !important; z-index: 0; pointer-events: none; }
 @media (max-width: 1020px) {
@@ -2854,6 +2863,9 @@ html:root { --shadow-lift: 0 2px 4px rgba(36, 24, 32, .05), 0 16px 36px rgba(36,
 .m3-price { font-weight: 900; font-size: 20px; line-height: 1; }
 .m3-add { width: 46px; height: 46px; border-radius: 50%; background: var(--plum); color: rgb(255, 255, 255); display: grid; place-items: center; flex: 0 0 auto; transition: background 0.2s, transform 0.2s; }
 .m3-add:hover { background: var(--plum-dark); transform: scale(1.06); }
+/* šablóna Shoptetu prefarbuje odkazy pri prejdení myšou a vypredaný tovar má miesto tlačidla odkaz */
+html body :is(a, button).m3-add, html body :is(a, button).m3-add:hover, html body :is(a, button).m3-add:focus { color: #fff !important; }
+html body a.m3-go, html body a.m3-go:hover { color: #fff !important; }
 .m3-add svg { width: 21px; height: 21px; }
 .m3-add.m3-is-done { background: rgb(63, 122, 31); }
 @media (max-width: 680px) { .m3-card-body { padding: 2px 12px 12px; } }
