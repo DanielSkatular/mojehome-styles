@@ -307,3 +307,5 @@ html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .m3-fcolors .m3-fsw :is(
   position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
 html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .m3-fcolors .m3-fsw .filter-label.disabled { opacity: .35; cursor: default; }
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .slider-content { margin: 16px 0 14px !important; }
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .slider-header { margin: 0 !important; }
