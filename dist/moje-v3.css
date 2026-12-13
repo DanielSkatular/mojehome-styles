@@ -3810,6 +3810,15 @@ html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .m3-fcolors fieldset {
 html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .m3-fcolors fieldset > .advanced-filters-wrapper { display: none !important; }
 html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .m3-fcolors .m3-fmore { flex: 1 0 100%; }
 
+/* v3.30: pod posuvníkom nesmie byť druhý sivý pás a karta Dostupnosť má mať celý rám */
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .slider-content {
+  background: none !important; border: 0 !important; height: auto !important; box-shadow: none !important;
+}
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .filter-section-boolean.filter-section-boolean,
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .filter-sections > .filter-section-boolean.filter-section-boolean {
+  border: 1px solid var(--line) !important; border-radius: var(--r) !important;
+}
+
 /* =====================================================================
    v3.7 – detail produktu podľa prototypu (produkt.html)
    Prvky Shoptetu (galéria, cena, košík, záložky, súvisiace) dostávajú vzhľad prototypu;
