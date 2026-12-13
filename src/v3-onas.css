@@ -1,0 +1,107 @@
+/* =====================================================================
+   v3.34 – stránka O nás podľa prototypu (o-nas.html)
+   Obsah je v administrácii (HTML stránky), tu je len vzhľad.
+   Fotky sú nahraté v Shoptete: /user/documents/upload/onas-*.jpg
+   ===================================================================== */
+html body.m3-about .m3-pg-body { max-width: none !important; }
+html body.m3-about .m3-pg-head { display: none !important; }
+html body.m3-about .pageArticleDetail { padding-bottom: 0 !important; }
+html body.m3-about .breadcrumbs-wrapper { display: none !important; }
+html body.m3-about #content-wrapper { padding-top: 0 !important; }
+
+/* celošírkové pásy vo vnútri obsahu (šírku bez posuvníka dáva v3-onas.js) */
+.m3-ab-bleed { width: var(--m3-vw, 100vw); margin-left: calc(50% - var(--m3-vw, 100vw) / 2); }
+.m3-ab-wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+@media (max-width: 640px) { .m3-ab-wrap { padding: 0 16px; } }
+
+/* hero */
+.m3-ab-hero { position: relative; overflow: hidden; isolation: isolate; background: var(--lilac, #c4b4f1); padding-bottom: 56px; }
+.m3-ab-hero .m3-crumbs, html body.m3-about .m3-ab-hero .breadcrumbs { padding: 20px 0 8px !important; margin: 0 !important; background: none !important; }
+.m3-ab-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-top: 8px; }
+.m3-ab-copy { display: grid; gap: 16px; justify-items: start; }
+html body.m3-about .m3-ab-copy h1, html body.m3-about .m3-ab-copy .m3-ab-h1 {
+  margin: 0 !important; font-family: var(--font-display) !important; font-weight: 700 !important; letter-spacing: 0 !important;
+  line-height: 1.02 !important; font-size: clamp(38px, 4.8vw, 64px) !important; color: var(--plum) !important; text-align: left !important;
+}
+html body.m3-about .m3-ab-copy p.m3-ab-lead { margin: 0 !important; font-size: 19px !important; line-height: 1.55 !important; max-width: 520px; color: var(--ink) !important; }
+.m3-ab-collage { position: relative; height: 420px; }
+html body.m3-about .m3-ab-collage img { position: absolute; object-fit: cover; border-radius: 24px; box-shadow: var(--shadow-lift); margin: 0 !important; }
+.m3-ab-c1 { width: 56%; height: 70%; left: 0; top: 0; object-position: center 40%; }
+.m3-ab-c2 { width: 52%; height: 56%; right: 0; top: 14%; }
+.m3-ab-c3 { width: 40%; height: 46%; left: 30%; bottom: 0; object-position: center 60%; }
+@media (max-width: 860px) { .m3-ab-in { grid-template-columns: 1fr; gap: 28px; } .m3-ab-collage { height: 300px; } }
+
+/* zakladateľ */
+.m3-ab-founder { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 56px; align-items: start; margin-top: var(--gap-section, 88px); }
+@media (max-width: 860px) { .m3-ab-founder { grid-template-columns: 1fr; gap: 28px; justify-items: start; } }
+.m3-ab-f-photo { width: 300px; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--cream); position: sticky; top: 110px; }
+html body.m3-about .m3-ab-f-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; border-radius: 0 !important; margin: 0 !important; }
+@media (max-width: 860px) { .m3-ab-f-photo { width: 200px; position: static; } }
+html body.m3-about .m3-ab-f-copy h2 { margin: 6px 0 0 !important; font: 700 clamp(26px, 3vw, 36px)/1.15 var(--font) !important; color: var(--ink) !important; }
+html body.m3-about .m3-ab-f-copy p { margin: 12px 0 0 !important; font-size: 18px !important; line-height: 1.65 !important; }
+html body.m3-about .m3-ab-motto { margin: 18px 0 8px !important; padding: 0 0 0 28px !important; border-left: 4px solid var(--plum) !important; background: none !important; }
+html body.m3-about .m3-ab-motto p {
+  margin: 0 !important; font-family: var(--font-display) !important; font-weight: 700 !important;
+  font-size: clamp(26px, 2.6vw, 34px) !important; line-height: 1.2 !important; color: var(--plum) !important;
+}
+html body.m3-about a.m3-ab-ig { display: inline-flex !important; align-items: center; gap: 8px; margin-top: 18px; font-size: 16px !important; font-weight: 700 !important; color: var(--ink) !important; text-decoration: none !important; }
+html body.m3-about a.m3-ab-ig:hover { color: var(--plum) !important; }
+.m3-ab-ig svg { width: 22px; height: 22px; }
+
+/* ako vzniklo Moje */
+.m3-ab-time, .m3-ab-how, .m3-ab-brands { margin-top: var(--gap-section, 88px); }
+html body.m3-about .m3-ab h2.m3-ab-h2 { margin: 0 !important; font: 700 clamp(26px, 3vw, 36px)/1.15 var(--font) !important; color: var(--ink) !important; text-align: left !important; }
+html body.m3-about ol.m3-ab-steps { list-style: none !important; padding: 0 !important; margin: 28px 0 0 !important; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+html body.m3-about .m3-ab-steps li { display: grid; gap: 8px; align-content: start; margin: 0 !important; }
+@media (max-width: 960px) { html body.m3-about ol.m3-ab-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { html body.m3-about ol.m3-ab-steps { grid-template-columns: 1fr; } }
+.m3-ab-s-img { aspect-ratio: 4 / 3; border-radius: var(--r); overflow: hidden; margin-bottom: 6px; background: var(--cream); display: block; }
+html body.m3-about .m3-ab-s-img img { width: 100%; height: 100%; object-fit: cover; border-radius: 0 !important; margin: 0 !important; }
+.m3-ab-s-logo { display: grid; place-items: center; background: #fff; border: 1px solid var(--line); }
+html body.m3-about .m3-ab-s-logo img { width: 46%; height: auto; object-fit: contain; }
+html body.m3-about .m3-ab-steps b { font-size: 19px; line-height: 1.3; }
+html body.m3-about .m3-ab-steps li > span:last-child { color: var(--muted); font-size: 15px; line-height: 1.55; }
+.m3-ab-num { font-family: var(--font-display); font-size: 34px; color: var(--plum); line-height: 1; }
+
+/* citát */
+.m3-ab-quote { margin-top: var(--gap-section, 88px); background: var(--cream); padding: 64px 0; text-align: center; }
+html body.m3-about .m3-ab-quote p.m3-ab-q {
+  margin: 0 auto !important; max-width: 900px; font-family: var(--font-display) !important; font-weight: 700 !important;
+  font-size: clamp(28px, 3.2vw, 42px) !important; line-height: 1.15 !important; color: var(--plum) !important;
+}
+.m3-ab-q-by { display: inline-flex; align-items: center; gap: 12px; margin-top: 24px; font-size: 16px; text-align: left; }
+html body.m3-about .m3-ab-q-by img { width: 48px; height: 48px; border-radius: 50% !important; object-fit: cover; margin: 0 !important; }
+
+/* ako vyberáme */
+html body.m3-about ol.m3-ab-princ { list-style: none !important; padding: 0 !important; margin: 28px 0 0 !important; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+html body.m3-about .m3-ab-princ li { display: grid; gap: 10px; align-content: start; margin: 0 !important; padding-top: 20px; border-top: 2px solid var(--ink); }
+@media (max-width: 860px) { html body.m3-about ol.m3-ab-princ { grid-template-columns: 1fr; gap: 28px; } }
+html body.m3-about .m3-ab-princ b { font-size: 21px; }
+html body.m3-about .m3-ab-princ p { margin: 0 !important; color: var(--muted) !important; font-size: 16px !important; line-height: 1.6 !important; }
+
+/* značky */
+.m3-ab-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+@media (max-width: 640px) { .m3-ab-head { flex-direction: column; align-items: flex-start; } }
+html body.m3-about a.m3-ab-all { display: inline-flex !important; align-items: center; gap: 6px; font-weight: 700 !important; color: var(--plum) !important; white-space: nowrap; text-decoration: none !important; }
+html body.m3-about a.m3-ab-all svg { transition: transform .2s; }
+html body.m3-about a.m3-ab-all:hover svg { transform: translateX(3px); }
+.m3-ab-brandrow { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 12px; }
+html body.m3-about .m3-ab-brandrow a {
+  display: grid !important; place-items: center; height: 72px; min-width: 150px; padding: 0 24px;
+  background: #fff !important; border: 1px solid var(--line) !important; border-radius: 18px; text-decoration: none !important; color: var(--ink) !important; transition: border-color .2s;
+}
+html body.m3-about .m3-ab-brandrow a:hover { border-color: var(--ink) !important; }
+html body.m3-about .m3-ab-brandrow img { max-height: 30px; max-width: 120px; width: auto; margin: 0 !important; border-radius: 0 !important; filter: grayscale(1) contrast(8); mix-blend-mode: multiply; opacity: .85; }
+html body.m3-about .m3-ab-brandrow b { font-size: 17px; font-weight: 900; }
+
+/* výzva na konci */
+.m3-ab-cta { margin-top: var(--gap-section, 88px); background: var(--cream); padding: 72px 0 80px; }
+.m3-ab-cta-in { display: grid; justify-items: center; gap: 16px; text-align: center; }
+html body.m3-about .m3-ab-cta h2 { margin: 0 !important; font: 700 clamp(28px, 3.2vw, 40px)/1.15 var(--font) !important; color: var(--ink) !important; text-align: center !important; }
+html body.m3-about .m3-ab-cta p { margin: 0 !important; max-width: 560px; color: var(--muted) !important; font-size: 17px !important; }
+html body.m3-about a.m3-ab-btn {
+  display: inline-flex !important; align-items: center; gap: 8px; height: 54px; padding: 0 28px; margin-top: 8px;
+  border-radius: 999px; background: var(--plum) !important; color: #fff !important; font: 700 17px/1 var(--font) !important; text-decoration: none !important;
+}
+html body.m3-about a.m3-ab-btn:hover { background: var(--plum-dark) !important; }
+@media (max-width: 560px) { .m3-ab-cta { padding: 48px 0 56px; } .m3-ab-quote { padding: 48px 0; } }
