@@ -27,10 +27,14 @@
     $$('.alternative-links, .login-info', inner).forEach(function (n) { if (!box.contains(n)) box.appendChild(n); });
     // odkazy pod formulárom na jeden riadok (šablóna ich robí blokovými)
     $$('.alternative-links a', box).forEach(function (a) { a.style.setProperty('display', 'inline', 'important'); });
-    grid.appendChild(el('aside', 'm3-au-side',
-      '<h2>Výhody účtu Moje</h2><ul class="m3-au-perks">' + PERKS.map(function (p) { return '<li>' + p + '</li>'; }).join('') +
-      '</ul><p class="m3-au-note">Nakupovať môžete aj bez registrácie.</p>'));
+    grid.appendChild(side());
     return true;
+  }
+
+  function side(extra) {
+    return el('aside', 'm3-au-side',
+      '<h2>Výhody účtu Moje</h2><ul class="m3-au-perks">' + PERKS.map(function (p) { return '<li>' + p + '</li>'; }).join('') +
+      '</ul><p class="m3-au-note">Nakupovať môžete aj bez registrácie.</p>' + (extra || ''));
   }
 
   function registration() {
@@ -38,16 +42,16 @@
     if (document.querySelector('.client-center-box a[href*="logout"]')) return false;
     var form = $('#register-form'); if (!form) return false;
     document.body.classList.add('m3-au', 'm3-reg');
-    var inner = $('.content-inner');
-    if (inner && !$('.m3-au-head')) {
-      var h1 = $('h1', inner);
-      if (h1) {
-        var head = el('header', 'm3-au-head');
-        h1.parentNode.insertBefore(head, h1);
-        head.appendChild(h1);
-        head.appendChild(el('p', 'm3-au-lead', 'Účet si založíte za minútu. Nabudúce nakúpite rýchlejšie a uvidíte všetky svoje objednávky.'));
-      }
-    }
+    var inner = $('.content-inner'); if (!inner || $('.m3-au-card')) return true;
+    var grid = el('div', 'm3-au-grid');
+    var box = el('div', 'm3-au-card');
+    inner.insertBefore(grid, inner.firstChild);
+    grid.appendChild(box);
+    var h1 = $('h1', inner); if (h1) box.appendChild(h1);
+    box.appendChild(el('p', 'm3-au-lead', 'Účet si založíte za minútu. Nabudúce nakúpite rýchlejšie a uvidíte všetky svoje objednávky.'));
+    box.appendChild(form);
+    box.appendChild(el('p', 'm3-au-switch', 'Už máte účet? <a href="/login/">Prihláste sa</a>'));
+    grid.appendChild(side());
     return true;
   }
 
