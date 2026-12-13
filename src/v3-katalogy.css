@@ -25,3 +25,12 @@ html body a.m3-kat-card .m3-kat-dl { display: inline-flex; align-items: center; 
 html body a.m3-kat-card:hover .m3-kat-dl { text-decoration: underline; }
 @media (max-width: 1100px) { html body .m3-kat-grid { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 820px) { html body .m3-kat-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; } html body h2.m3-kat-h { font-size: 24px !important; } }
+
+/* stránka katalógov nemá bočný obsah – obsah na celú šírku */
+html body.m3-kat-page .m3-lg-grid { display: block !important; }
+html body.m3-kat-page .m3-pg-body { max-width: 1100px; width: auto !important; }
+html body.m3-kat-page a.m3-kat-card,
+html body.m3-kat-page a.m3-kat-card:hover { text-decoration: none !important; color: var(--ink) !important; }
+html body.m3-kat-page a.m3-kat-card b,
+html body.m3-kat-page a.m3-kat-card small { text-decoration: none !important; }
+html body.m3-kat-page a.m3-kat-card .m3-kat-dl { color: var(--plum) !important; }
