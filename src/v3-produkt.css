@@ -302,3 +302,4 @@ html body.m3-pd .p-image .m3-badges { flex-wrap: nowrap !important; width: max-c
 html body.m3-pd .p-image .m3-badges .flag { float: none !important; flex: none !important; }
 /* vínová ozdoba za detailom z v2 – prototyp ju nemá a presvitá cez okraj */
 html body.m3-pd .p-detail-inner::after { content: none !important; display: none !important; }
+html body.m3-pd .p-image .m3-badges { flex-direction: row !important; align-items: center; }
