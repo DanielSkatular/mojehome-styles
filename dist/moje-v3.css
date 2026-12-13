@@ -3725,6 +3725,61 @@ html body:is(.m3-cat, .m3-bd) .m3-fgroups {
 }
 html body:is(.m3-cat, .m3-bd) .m3-fgroups:hover { background: var(--hover-grey); }
 
+/* ---- v3.28: filtre – posuvník, riadky a farby ---- */
+/* každý filter na celú šírku karty (Shoptet skladá formuláre vedľa seba) */
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .param-filter-top {
+  display: block !important; width: 100% !important; margin: 0 !important; padding: 0 !important;
+}
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .param-filter-top > form,
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .param-filter-top fieldset,
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .param-filter-top fieldset > div {
+  display: block !important; width: auto !important; float: none !important;
+}
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .param-filter-top fieldset > div:not(.advanced-filters-wrapper) {
+  display: flex !important; align-items: center; gap: 10px; width: auto !important;
+}
+
+/* cenový posuvník: hodnoty pod lištou, jazdce v rámci karty */
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .slider-wrapper { gap: 0; }
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .slider-content { order: 1; padding: 0 12px !important; margin: 10px 0 0 !important; }
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .slider-header {
+  order: 2; display: flex !important; justify-content: space-between; align-items: baseline;
+  width: auto !important; height: auto !important; margin: 10px 0 0 !important; padding: 0 !important;
+  font: 700 14px/1.4 var(--font) !important; color: var(--ink) !important;
+}
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .slider-header :is(.from, .to) {
+  position: static !important; transform: none !important; left: auto !important; right: auto !important; top: auto !important;
+  margin: 0 !important; padding: 0 !important; white-space: nowrap;
+  font: inherit !important; color: inherit !important; background: none !important; border: 0 !important;
+}
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .ui-slider-handle :is(.from, .to) { display: none; }
+
+/* farby ako krúžky */
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .m3-fcolors .param-filter-top { display: flex !important; flex-wrap: wrap; gap: 10px; }
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .m3-fcolors .param-filter-top > form { display: contents !important; }
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .m3-fcolors fieldset { display: contents !important; }
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .m3-fcolors fieldset > div.m3-fsw {
+  display: block !important; width: auto !important; padding: 0 !important; margin: 0 !important;
+}
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .m3-fcolors .m3-fsw input[type=checkbox] {
+  position: absolute !important; width: 1px !important; height: 1px !important; opacity: 0; pointer-events: none;
+}
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .m3-fcolors .m3-fsw .filter-label {
+  display: block !important; width: 30px !important; height: 30px !important; padding: 0 !important; margin: 0 !important;
+  border: 2px solid #fff !important; border-radius: 50% !important;
+  background: var(--sw, #e9e4e7) !important; box-shadow: 0 0 0 1px var(--line); cursor: pointer; font-size: 0 !important;
+  transition: box-shadow .15s;
+}
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .m3-fcolors .m3-fsw .filter-label.m3-fsw-mix {
+  background: conic-gradient(#e58bb0, #f2c744, #5aa469, #4a6fd4, #e58bb0) !important;
+}
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .m3-fcolors .m3-fsw .filter-label:hover { box-shadow: 0 0 0 2px var(--ink); }
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .m3-fcolors .m3-fsw:has(input:checked) .filter-label { box-shadow: 0 0 0 2px var(--plum); }
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .m3-fcolors .m3-fsw :is(.m3-fsw-name, .filter-count) {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .m3-fcolors .m3-fsw .filter-label.disabled { opacity: .35; cursor: default; }
+
 /* =====================================================================
    v3.7 – detail produktu podľa prototypu (produkt.html)
    Prvky Shoptetu (galéria, cena, košík, záložky, súvisiace) dostávajú vzhľad prototypu;

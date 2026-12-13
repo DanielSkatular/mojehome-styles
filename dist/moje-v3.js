@@ -2133,8 +2133,52 @@
     if (btn.textContent !== t2) btn.textContent = t2;
   }
 
+  // hodnoty cenového posuvníka patria pod lištu, nie na jazdce
+  function sliderVals() {
+    $$('#filters .slider-wrapper').forEach(function (w) {
+      var head = $('.slider-header', w); if (!head) return;
+      ['.from', '.to'].forEach(function (sel) {
+        var v = $(sel, w);
+        if (v && v.parentNode !== head) head.appendChild(v);
+      });
+    });
+  }
+
+  // farby ako krúžky, ako v prototype
+  var COLORS = {
+    'biela': '#ffffff', 'cierna': '#241820', 'siva': '#9a9a9a', 'bezova': '#e8dcc8', 'hneda': '#8b5a2b',
+    'cervena': '#d6453c', 'oranzova': '#f0883c', 'zlta': '#f2c744', 'zelena': '#5aa469', 'svetlozelena': '#9ccc8f',
+    'tmavozelena': '#2f6b43', 'modra': '#4a6fd4', 'svetlomodra': '#a8c4ee', 'tmavomodra': '#27408b',
+    'fialova': '#8a6fd4', 'ruzova': '#e58bb0', 'zlata': '#c9a227', 'strieborna': '#c0c0c0', 'medena': '#b87333',
+    'tyrkysova': '#49b6b0', 'kremova': '#f3ead7', 'piskova': '#e3d2b0', 'antracitova': '#3b3b3b'
+  };
+  function key(s) {
+    return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]/g, '');
+  }
+  function colorFilter() {
+    $$('#filters .filter-section-parametric').forEach(function (sec) {
+      if (!/^farba/i.test(txt($('h4', sec)))) return;
+      sec.classList.add('m3-fcolors');
+      $$('fieldset > div', sec).forEach(function (row) {
+        var lab = $('.filter-label', row); if (!lab || lab.getAttribute('data-m3c')) return;
+        lab.setAttribute('data-m3c', '1');
+        var full = txt(lab);
+        var name = full.replace(/\s*\d+\s*$/, '').trim();
+        var c = COLORS[key(name)];
+        row.classList.add('m3-fsw');
+        lab.setAttribute('title', full);
+        lab.setAttribute('aria-label', full);
+        if (c) lab.style.setProperty('--sw', c); else lab.classList.add('m3-fsw-mix');
+        var t = document.createElement('span');
+        t.className = 'm3-fsw-name';
+        t.textContent = name;
+        lab.appendChild(t);
+      });
+    });
+  }
+
   function tools() {
-    limitFilters(); limitGroups();
+    limitFilters(); limitGroups(); sliderVals(); colorFilter();
     var bool = $('#filters .filter-section-boolean');
     if (bool && !$('h4', bool)) bool.insertAdjacentHTML('afterbegin', '<h4><span>Dostupnosť</span></h4>');
     var head = $('#category-header'); if (!head) return;
