@@ -5443,6 +5443,30 @@ html body.m3-doc .m3-pg-body .m3-lg-file:any-link:hover { background: var(--ink)
   html body.m3-doc .m3-pg-body :is(.m3-lg-pt, .m3-lg-sub) { grid-template-columns: 44px minmax(0, 1fr); gap: 8px; }
   html body.m3-doc .m3-pg-body .m3-lg-pt.lvl-3 { padding-left: 12px !important; }
 }
+
+/* =====================================================================
+   v3.43 – informačné stránky s vlastnou štruktúrou (vrátenie tovaru, reklamácie)
+   Obsah je v administrácii, bočný stĺpec stavia v3-stranka.js z kontaktov a pätičky.
+   ===================================================================== */
+html body.m3-inf .m3-ret { display: block; }
+.m3-ret-sec + .m3-ret-sec { margin-top: 48px; }
+html body.m3-pg .m3-ret-sec > h2 { margin: 0 0 16px !important; font: 700 26px/1.25 var(--font) !important; color: var(--ink) !important; }
+html body.m3-pg ol.m3-ret-steps { list-style: none !important; margin: 0 !important; padding: 0 !important; display: grid; gap: 22px; }
+html body.m3-pg .m3-ret-steps li { display: grid !important; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; margin: 0 !important; }
+html body.m3-pg .m3-ret-num { font-family: var(--font-display) !important; font-weight: 700 !important; font-size: 34px !important; line-height: 1 !important; color: var(--plum) !important; }
+html body.m3-pg .m3-ret-steps b { font: 700 18px/1.35 var(--font) !important; color: var(--ink) !important; }
+html body.m3-pg :is(.m3-ret-steps p, .m3-ret-p) { margin: 4px 0 0 !important; font: 400 16px/1.6 var(--font) !important; color: var(--muted) !important; }
+html body.m3-pg :is(.m3-ret-steps a, .m3-ret-p a) { color: var(--plum) !important; font-weight: 700 !important; text-decoration: none !important; }
+html body.m3-pg :is(.m3-ret-steps a, .m3-ret-p a):hover { text-decoration: underline !important; }
+.m3-ret-addr { display: flex; gap: 16px; align-items: center; margin-top: 28px; padding: 20px 22px; border-radius: var(--r); background: var(--cream); }
+.m3-ret-ico { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border: 2px solid var(--ink); border-radius: 50%; color: var(--ink); }
+.m3-ret-ico svg { width: 24px; height: 24px; }
+html body.m3-pg .m3-ret-addr small { display: block; font: 400 14px/1.5 var(--font) !important; color: var(--muted) !important; }
+html body.m3-pg .m3-ret-addr b { display: block; font: 700 17px/1.4 var(--font) !important; color: var(--ink) !important; }
+html body.m3-pg .m3-ret-addr > div > span { font: 400 15px/1.5 var(--font) !important; color: var(--ink) !important; }
+html body.m3-pg ul.m3-ret-list { list-style: none !important; display: grid; gap: 10px; margin: 14px 0 0 !important; padding: 0 !important; }
+html body.m3-pg .m3-ret-list li { position: relative; margin: 0 !important; padding-left: 30px !important; font: 400 16px/1.55 var(--font) !important; color: var(--ink) !important; }
+html body.m3-pg .m3-ret-list li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 13px; height: 7px; border-left: 2.4px solid var(--ink); border-bottom: 2.4px solid var(--ink); transform: rotate(-45deg); }
 /* =====================================================================
    v3.16 – výsledky vyhľadávania podľa prototypu (hladat.html)
    ===================================================================== */

@@ -112,6 +112,16 @@
     }).filter(function (x) { return x.name; }).slice(0, 8);
   }
 
+  // ikony v obsahu podľa data-ico (obsah v administrácii nemusí obsahovať SVG)
+  function icons(root) {
+    var ICO = {
+      box: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>',
+      mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+      phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>'
+    };
+    $$('[data-ico]', root).forEach(function (n) { if (!$('svg', n)) n.innerHTML = ICO[n.getAttribute('data-ico')] || ''; });
+  }
+
   function sideBox() {
     var side = el('aside', 'm3-sh-side');
     var mail = $('a[href^="mailto:"]'), tel = $('a[href^="tel:"]');
@@ -182,11 +192,25 @@
     body.classList.add('m3-pg-body');
     var isShip = /doprava|platb/i.test(location.pathname);
     // pripravený text (kapitoly a číslované body) nadpisy hádať netreba
-    var ready = !!body.querySelector('h2[data-num], .m3-lg-pt');
+    var ready = !!body.querySelector('h2[data-num], .m3-lg-pt, .m3-ret, .m3-ab, .m3-ct');
     if (!isShip && !ready) promote(body);
     if (head) lead(head);
     // stránky s vlastným rozložením (v3-onas.js, v3-kontakt.js) sa ďalej neupravujú
     if (body.querySelector('.m3-ab, .m3-ct')) return;
+
+    // informačná stránka s vlastnou štruktúrou (vrátenie tovaru, reklamácie): obsah vľavo, pomoc vpravo
+    if (body.querySelector('.m3-ret')) {
+      document.body.classList.add('m3-inf');
+      icons(body);
+      var sideR = sideBox();
+      if (sideR) {
+        var gridR = el('div', 'm3-inf-grid');
+        body.parentNode.insertBefore(gridR, body);
+        gridR.appendChild(body);
+        gridR.appendChild(sideR);
+      }
+      return;
+    }
 
     var hs = headings(body);
     var isDoc = !isShip && (hs.length >= 4 || body.textContent.length > 6000);
