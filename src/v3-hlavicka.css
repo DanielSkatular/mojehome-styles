@@ -99,6 +99,8 @@ html body #header .search-form fieldset button {
   font-size: 0 !important; color: transparent !important;
 }
 html body #header .search-form fieldset button::before, html body #header .search-form fieldset button::after { display: none !important; content: none !important; }
+/* bez našepkávača pri vyhľadávaní */
+html body .search-whisperer, html body .js-search-whisperer { display: none !important; }
 
 /* ikony 22 px bez pozadia, hover bordová */
 html body #header .m3-ico, html body #header .navigation-buttons .btn.cart-count {
