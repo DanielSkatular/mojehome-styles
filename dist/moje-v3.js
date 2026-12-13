@@ -2497,15 +2497,57 @@
     host.insertBefore(el('header', 'm3-sh-head', '<h1>' + (txt(act) || 'Objedn\u00e1vka') + '</h1>'), host.firstChild);
   }
 
+  // prázdny košík podľa prototypu
+  var CART_ICO = '<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6"/><circle cx="9.5" cy="20" r="1.2"/><circle cx="17.5" cy="20" r="1.2"/></svg>';
+  function shopHref() {
+    var a = $('#navigation a[href^="/"], .menu-level-1 a[href^="/"], .navigation-in a[href^="/"]');
+    var h = a && a.getAttribute('href');
+    return h && h.length > 2 ? h : '/';
+  }
+  function emptyState() {
+    if ($('.cart-table') || $('.m3-sh-empty')) return;
+    var wrap = $('#content-wrapper .content-inner') || $('main#content') || $('#content-wrapper');
+    if (!wrap) return;
+    document.body.classList.add('m3-cart-empty');
+    var box = el('div', 'm3-sh-empty',
+      '<span class="m3-sh-empty-ico">' + CART_ICO + '</span>' +
+      '<h1>Ko\u0161\u00edk je zatia\u013e pr\u00e1zdny</h1>' +
+      '<p>Vyberte si nie\u010do pekn\u00e9 do kuchyne, na cesty alebo pre deti.</p>');
+    var btns = el('div', 'm3-sh-empty-btns');
+    var a = document.createElement('a');
+    a.className = 'm3-sh-empty-btn';
+    a.href = shopHref();
+    a.innerHTML = 'Pozrie\u0165 produkty ' + ARROW;
+    btns.appendChild(a);
+    box.appendChild(btns);
+    wrap.insertBefore(box, wrap.firstChild);
+  }
+
+  // mínus sa nedá použiť pri jednom kuse – zošedne, ako v prototype
+  function minus() {
+    $$('.cart-table tbody tr.removeable').forEach(function (tr) {
+      var i = $('input.amount', tr), d = $('.decrease', tr);
+      if (!i || !d) return;
+      var min = +(i.getAttribute('min') || 1) || 1;
+      d.classList.toggle('m3-off', (+i.value || 1) <= min);
+    });
+  }
+
   function start() {
     if (document.body.classList.contains('ordering-process') && !$('#cart-wrapper')) { steps(); checkout(); return; }
     if (!$('#cart-wrapper')) return;
     document.body.classList.add('m3-cart');
-    rows(); head(); under(); summary(); sums(); trust(); steps(); stepsTop();
+    emptyState();
+    rows(); head(); under(); summary(); sums(); trust(); steps(); stepsTop(); minus();
   }
   var t;
   function boot() {
     start();
+    ['input', 'change', 'click'].forEach(function (ev) {
+      document.addEventListener(ev, function (e) {
+        if (e.target.closest && e.target.closest('.cart-table')) setTimeout(minus, 40);
+      }, true);
+    });
     new MutationObserver(function () { clearTimeout(t); t = setTimeout(start, 60); }).observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 0); }); else setTimeout(boot, 0);
