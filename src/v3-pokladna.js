@@ -328,9 +328,10 @@
             return '<div class="m3-check-card"><div class="m3-check-top"><span>' + esc(x[1].toUpperCase()) +
               '</span><a href="/objednavka/krok-1/">Zmeni\u0165</a></div><b>' + esc(x[0].nazov) + '</b></div>';
           }).join('') + '</div>';
-        var cil = $('#order-form');
-        var spat = $('#order-form .next-step-back') || $('.co-nav');
-        if (spat && spat.parentNode) spat.parentNode.insertBefore(sek, spat); else cil.appendChild(sek);
+        var boxy = $$('.cart-content .co-box');
+        var posl = boxy[boxy.length - 1];
+        if (posl && posl.parentNode) posl.parentNode.insertBefore(sek, posl.nextSibling);
+        else ($('.cart-content') || $('#order-form')).appendChild(sek);
       }
     }
 
