@@ -3367,6 +3367,95 @@
     return t;
   }
 
+  /* ---- bočné menu účtu podľa prototypu: avatar, ikony, poradie ---- */
+  var IKO = {
+    home: '<path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
+    box: '<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>',
+    pin: '<path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/>',
+    vratit: '<path d="M4 9h11a5 5 0 0 1 0 10H8"/><path d="M8 5 4 9l4 4"/>',
+    doklad: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/>',
+    faktura: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+    dobropis: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 11h6"/>',
+    auto: '<path d="M3 16V7h11v9"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
+    karta: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/>',
+    zlava: '<path d="M20.5 12.5 12 21l-8.5-8.5V4h8.5z"/><circle cx="8.5" cy="8.5" r="1.3"/>',
+    hviezda: '<path d="m12 4 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4L4.2 9.7l5.4-.8z"/>',
+    chat: '<path d="M21 12a7.5 7.5 0 0 1-7.5 7.5c-1.3 0-2.6-.3-3.7-.9L4 20l1.4-4.2A7.5 7.5 0 1 1 21 12Z"/>',
+    odhlasit: '<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l-4-4 4-4M6 12h10"/>'
+  };
+  var MAPA = [
+    ['/klient/objednavky/', 'box'],
+    ['/klient/nastavenie/', 'pin'],
+    ['/klient/klient-doklady/', 'doklad'],
+    ['/klient/klientske-proforma-faktury/', 'faktura'],
+    ['/klient/klientske-dobropisy/', 'dobropis'],
+    ['/klient/dodacie-listy-klienta/', 'auto'],
+    ['/klient/danove-doklady-platba/', 'karta'],
+    ['/klient/klient-zlavy/', 'zlava'],
+    ['/klient/klient-hodnotenie/', 'hviezda'],
+    ['/klient/klient-diskusia/', 'chat'],
+    ['/vratenie-tovaru/', 'vratit']
+  ];
+  function svg(k) {
+    return '<svg class="m3-ac-i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IKO[k] || '') + '</svg>';
+  }
+  function iniciala(meno) {
+    var c = String(meno || '').trim().split(/\s+/).slice(0, 2).map(function (x) { return x.charAt(0); }).join('');
+    return c ? c.toUpperCase() : '?';
+  }
+  function bok() {
+    var box = $('.client-center-box'); if (!box || box.getAttribute('data-m3')) return;
+    var ul = $('ul', box); if (!ul) return;
+    box.setAttribute('data-m3', '1');
+
+    var prvy = ul.firstElementChild;
+    var meno = txt($('strong', prvy)) || txt(prvy);
+    var mail = (function () { var i = $('input[name=email]'); return i && i.value ? i.value : ''; })();
+
+    // hlavička s avatarom
+    var hlav = el('div', 'm3-ac-user',
+      '<span class="m3-ac-av">' + iniciala(meno) + '</span>' +
+      '<span class="m3-ac-who"><b>' + (meno || 'Môj účet') + '</b>' + (mail ? '<small>' + mail + '</small>' : '') + '</span>');
+    box.insertBefore(hlav, ul);
+
+    // prvá položka (meno) sa zmení na Prehľad
+    var aPrvy = $('a', prvy);
+    if (aPrvy) {
+      aPrvy.setAttribute('href', '/klient/');
+      aPrvy.innerHTML = svg('home') + '<span>Prehľad</span>';
+      prvy.className = (prvy.className || '') + ' m3-ac-prehlad';
+      if (/^\/klient\/?$/.test(location.pathname)) prvy.classList.add('active');
+    }
+
+    // odhlásenie na koniec
+    var out = $('li.logout', ul);
+
+    // ikony a premenovanie
+    $$('li', ul).forEach(function (li) {
+      var a = $('a', li); if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (li === prvy) return;
+      if (li === out) { a.innerHTML = svg('odhlasit') + '<span>Odhlásiť sa</span>'; return; }
+      var t = txt(a);
+      if (/\/klient\/nastavenie\//.test(href)) t = 'Adresy a osobné údaje';
+      var k = '';
+      for (var i = 0; i < MAPA.length; i++) if (href.indexOf(MAPA[i][0]) === 0) { k = MAPA[i][1]; break; }
+      a.innerHTML = (k ? svg(k) : svg('doklad')) + '<span>' + t + '</span>';
+    });
+
+    // poradie: Prehľad, objednávky, adresy, zvyšok, vrátenie, odhlásiť
+    var obj = $('a[href^="/klient/objednavky/"]', ul), nas = $('a[href^="/klient/nastavenie/"]', ul);
+    if (obj) ul.insertBefore(obj.closest('li'), prvy.nextSibling);
+    if (nas) ul.insertBefore(nas.closest('li'), (obj ? obj.closest('li') : prvy).nextSibling);
+
+    // vrátenie a reklamácie (stránka e-shopu, prototyp ju má v menu účtu)
+    if (!$('a[href="/vratenie-tovaru/"]', ul)) {
+      var li = el('li', 'm3-ac-extra', '<a href="/vratenie-tovaru/">' + svg('vratit') + '<span>Vrátenie a reklamácie</span></a>');
+      ul.appendChild(li);
+    }
+    if (out) ul.appendChild(out);
+  }
+
   function detail() {
     var tab = $('.table-order-details'); if (!tab) return;
     if (!$('.m3-od-head')) {
@@ -3477,10 +3566,54 @@
     tab.classList.add('m3-hid2');
   }
 
+
+  /* ---- /klient/nastavenie/: samostatná karta na zmenu hesla a potvrdenie ---- */
+  function udaje() {
+    var f = $('form.registration-form'); if (!f || f.getAttribute('data-m3')) return;
+    var osobne = $('fieldset.box', f); if (!osobne) return;
+    f.setAttribute('data-m3', '1');
+
+    var sk = function (n) { var i = $('[name="' + n + '"]', f); return i ? (i.closest('.form-group') || i.parentElement) : null; };
+
+    // newsletter patrí k osobným údajom
+    var news = $('fieldset.stay-in-touch', f);
+    var newsGrp = news && $('.form-group', news);
+    if (newsGrp) {
+      osobne.appendChild(newsGrp);
+      var lab = $('label', newsGrp);
+      if (lab) lab.insertAdjacentHTML('afterend', '<small class="m3-ac-hint">Odhlásiť sa dá kedykoľvek.</small>');
+      news.remove();
+    }
+
+    // zmena hesla ako samostatná karta
+    var nove1 = sk('password'), nove2 = sk('passwordAgain');
+    if (nove1 || nove2) {
+      var karta = el('fieldset', 'box m3-ac-pass',
+        '<h2>Zmena hesla</h2><p class="m3-ac-hint m3-ac-hint--blok">Vyplňte, len ak si chcete nastaviť nové heslo. Inak polia nechajte prázdne.</p>');
+      osobne.insertAdjacentElement('afterend', karta);
+      if (nove1) karta.appendChild(nove1);
+      if (nove2) karta.appendChild(nove2);
+    }
+
+    // súčasné heslo potvrdzuje každú zmenu – patrí k tlačidlu Uložiť
+    var sucasne = sk('currentPassword');
+    var btn = $('button[type=submit], .btn-primary', f);
+    if (sucasne && btn) {
+      var pas = el('div', 'm3-ac-confirm', '<p class="m3-ac-hint m3-ac-hint--blok">Zmeny uložíme až po zadaní vášho súčasného hesla.</p>');
+      btn.parentNode.insertBefore(pas, btn);
+      pas.appendChild(sucasne);
+      pas.appendChild(btn);
+    }
+
+    // doručovacie adresy ako karta
+    var sa = $('.shipping-addresses');
+    if (sa) sa.classList.add('m3-ac-box');
+  }
+
   function start() {
     if (!$('.client-center-box a[href*="logout"]') && !$('table.customer-orders') && !$('.table-order-details')) return;
     document.body.classList.add('m3-ac');
-    nadpis(); orders(); detail(); overview();
+    nadpis(); bok(); orders(); detail(); overview(); udaje();
   }
   var t2;
   function boot() {
