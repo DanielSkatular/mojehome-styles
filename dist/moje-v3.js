@@ -3100,7 +3100,37 @@
     });
   }
 
+  // vysúvací panel košíka sprava (ako v prototype)
+  function panel() {
+    var w = document.getElementById('cart-widget'); if (!w) return;
+    document.body.classList.add('m3-cartbox');
+    if (!$('.m3-cart-head', w)) {
+      var h = el('div', 'm3-cart-head');
+      h.innerHTML = '<span>Ko\u0161\u00edk</span><button type="button" class="m3-cart-x" aria-label="Zavrie\u0165">' +
+        '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';
+      w.insertBefore(h, w.firstChild);
+      $('.m3-cart-x', h).addEventListener('click', function () {
+        w.setAttribute('aria-hidden', 'true');
+        w.classList.add('m3-cart-off');
+        setTimeout(function () { w.classList.remove('m3-cart-off'); }, 600);
+      });
+    }
+    var box = $('.cart-widget-button', w); if (!box) return;
+    var cena = txt($('.cart-price')) || '';
+    var sum = $('.m3-cart-sum', box);
+    if (cena) {
+      if (!sum) { sum = el('div', 'm3-cart-sum'); box.insertBefore(sum, box.firstChild); }
+      sum.innerHTML = '<span>Spolu</span><b>' + cena + '</b>';
+    } else if (sum) { sum.remove(); }
+    if (!$('.m3-cart-all', box)) {
+      var a = el('a', 'm3-cart-all', 'Zobrazi\u0165 ko\u0161\u00edk');
+      a.href = '/kosik/';
+      box.appendChild(a);
+    }
+  }
+
   function start() {
+    panel();
     if (document.body.classList.contains('ordering-process') && !$('#cart-wrapper')) { steps(); checkout(); return; }
     if (!$('#cart-wrapper')) return;
     document.body.classList.add('m3-cart');
