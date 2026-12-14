@@ -60,6 +60,36 @@
   }
 
   // detail objednávky: hlavička so stavom, údaje do kariet, položky bez stĺpcov navyše
+  /* nadpis a perex podľa stránky (prototyp ucet/objednavky/objednavka/adresy) */
+  function kod() {
+    var m = location.search.match(/[?&]code=([^&]+)/);
+    return m ? decodeURIComponent(m[1]) : '';
+  }
+  function nadpis() {
+    var inner = $('.content-inner'); if (!inner) return '';
+    var h1 = $('h1', inner); if (!h1) return '';
+    var path = location.pathname.replace(/\/+$/, '/') ;
+    var t = '', lead = '';
+    if (/^\/klient\/?$/.test(location.pathname)) {
+      var meno = txt($('.client-center-box li:first-child strong'));
+      if (!meno) return '';
+      t = 'Dobrý deň, ' + meno;
+      lead = 'Tu nájdete svoje objednávky, doklady a osobné údaje.';
+    } else if (/\/klient\/objednavky\//.test(location.pathname)) {
+      var c = kod();
+      if (c) { t = 'Objednávka ' + c; }
+      else { t = 'Moje objednávky'; lead = 'Všetky vaše objednávky, ich stav a faktúry.'; }
+    } else if (/\/klient\/nastavenie\//.test(location.pathname)) {
+      t = 'Adresy a osobné údaje';
+      lead = 'Údaje, ktoré použijeme pri vašich objednávkach.';
+    } else {
+      return '';
+    }
+    if (t && txt(h1) !== t) h1.textContent = t;
+    if (lead && !$('.m3-lead', inner)) h1.insertAdjacentElement('afterend', el('p', 'm3-lead', lead));
+    return t;
+  }
+
   function detail() {
     var tab = $('.table-order-details'); if (!tab) return;
     if (!$('.m3-od-head')) {
@@ -74,8 +104,10 @@
           if (m) { date = m[1].trim(); stat = m[2].trim(); }
           p.classList.add('m3-hid2');
         }
+        var hlavny = txt($('.content-inner h1'));
+        var dvakrat = /^Objednávka\b/i.test(hlavny);
         var head = el('div', 'm3-od-head',
-          '<div><h2>' + txt(h2) + '</h2>' + (date ? '<small>Vytvorená ' + date + '</small>' : '') + '</div>' +
+          '<div>' + (dvakrat ? '' : '<h2>' + txt(h2) + '</h2>') + (date ? '<small>Vytvorená ' + date + '</small>' : '') + '</div>' +
           (stat ? '<span class="m3-st">' + stat + '</span>' : ''));
         h2.parentNode.insertBefore(head, h2);
         h2.remove();
@@ -112,11 +144,8 @@
   // prehľad účtu (/klient/) podľa prototypu: pozdrav, posledná objednávka, dlaždice, zoznam
   function overview() {
     var inner = $('.content-inner'); if (!inner || $('.m3-ac-tiles')) return;
+    if (!/^\/klient\/?$/.test(location.pathname)) return;
     var tab = $('table.table', inner); if (!tab || !$('a[href*="code="]', tab)) return;
-    var h1 = $('h1', inner);
-    var name = txt($('.client-center-box li:first-child strong'));
-    if (h1 && name) h1.textContent = 'Dobr\u00fd de\u0148, ' + name;
-    if (h1 && !$('.m3-lead', inner)) h1.insertAdjacentElement('afterend', el('p', 'm3-lead', 'Tu n\u00e1jdete svoje objedn\u00e1vky, doklady a osobn\u00e9 \u00fadaje.'));
 
     var rows = $$('tbody tr', tab).map(function (tr) {
       var a = $('a[href*="code="]', tr), tds = $$('td', tr);
@@ -174,7 +203,7 @@
   function start() {
     if (!$('.client-center-box a[href*="logout"]') && !$('table.customer-orders') && !$('.table-order-details')) return;
     document.body.classList.add('m3-ac');
-    orders(); detail(); overview();
+    nadpis(); orders(); detail(); overview();
   }
   var t2;
   function boot() {

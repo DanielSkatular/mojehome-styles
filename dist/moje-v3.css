@@ -5086,6 +5086,41 @@ html body.m3-ac .m3-ac-orow:hover b { color: var(--plum); }
   .m3-ac-orow { grid-template-columns: minmax(0, 1fr) auto; row-gap: 8px; }
   html body.m3-ac .m3-ac-sum { grid-column: 2; }
 }
+
+/* =====================================================================
+   v3.51 – Adresy a osobné údaje (/klient/nastavenie/) podľa prototypu
+   ===================================================================== */
+html body.m3-ac form.registration-form { max-width: none !important; width: auto !important; }
+html body.m3-ac form.registration-form fieldset.box,
+html body.m3-ac form.registration-form fieldset.box-sm {
+  max-width: none !important; width: auto !important;
+  margin: 0 0 24px !important; padding: 28px !important;
+  background: #fff !important; border: 1px solid var(--line) !important; border-radius: var(--r-lg) !important;
+}
+html body.m3-ac form.registration-form fieldset > h2 { margin: 0 0 16px !important; }
+html body.m3-ac form.registration-form fieldset > .form-legend { margin: -8px 0 16px !important; font-size: 13px !important; color: var(--muted) !important; }
+html body.m3-ac form.registration-form fieldset.box > .form-group {
+  display: block; margin: 0 0 16px !important;
+}
+/* dve polia vedľa seba na širších obrazovkách */
+@media (min-width: 900px) {
+  html body.m3-ac form.registration-form fieldset.box {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; align-items: start;
+  }
+  html body.m3-ac form.registration-form fieldset.box > h2,
+  html body.m3-ac form.registration-form fieldset.box > .form-legend,
+  html body.m3-ac form.registration-form fieldset.box > .sr-only,
+  html body.m3-ac form.registration-form fieldset.box > .whole-width,
+  html body.m3-ac form.registration-form fieldset.box > .form-group:first-of-type,
+  html body.m3-ac form.registration-form fieldset.box > .checkbox-wrapper,
+  html body.m3-ac form.registration-form fieldset.box > .company-fields { grid-column: 1 / -1; }
+}
+html body.m3-ac fieldset.stay-in-touch {
+  margin: 0 0 24px !important; padding: 28px !important;
+  background: #fff !important; border: 1px solid var(--line) !important; border-radius: var(--r-lg) !important;
+}
+html body.m3-ac .content-inner > h2,
+html body.m3-ac form.registration-form + h2 { margin: 32px 0 14px !important; }
 /* =====================================================================
    v3.13 – ďakovacia stránka podľa prototypu (potvrdenie.html)
    ===================================================================== */
