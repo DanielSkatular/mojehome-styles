@@ -307,3 +307,5 @@ html body.in-krok-2 .m3-nl .m3-hint { display: block; margin: 2px 0 0 32px; }
 @media (max-width: 560px) { html body.in-krok-2 .m3-check-grid { grid-template-columns: 1fr; } }
 html body.in-krok-2 .form-group.m3-hid,
 html body.in-krok-2 .m3-hid.m3-hid { display: none !important; }
+html body.m3-co #order-form .form-group.m3-hid:has(> input[type=checkbox]),
+html body.m3-co #order-form .m3-hid { display: none !important; }
