@@ -291,3 +291,17 @@ html body.ordering-process .order-summary-inner .cart-items { border-bottom: 0 !
 html body.ordering-process button#orderFormButton.btn,
 html body.ordering-process button#orderFormButton.btn .order-button-text,
 html body.ordering-process .next-step .btn-conversion .order-button-text { font-weight: 800 !important; }
+
+/* v3.72 – 3. krok: kontrola objednávky, krajina a drobnosti podľa prototypu */
+html body.in-krok-2 .m3-hid { display: none !important; }
+html body.in-krok-2 .m3-check { margin: 28px 0 0; }
+html body.in-krok-2 .m3-check h2 { margin: 0 0 14px !important; font: 700 20px/1.3 var(--font) !important; color: var(--ink) !important; }
+html body.in-krok-2 .m3-check-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+html body.in-krok-2 .m3-check-card { padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--r, 18px); background: #fff; }
+html body.in-krok-2 .m3-check-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+html body.in-krok-2 .m3-check-top span { font: 700 11px/1.4 var(--font); letter-spacing: .08em; color: var(--muted); }
+html body.in-krok-2 .m3-check-top a { font: 700 13px/1.4 var(--font); color: var(--plum) !important; text-decoration: underline; text-underline-offset: 3px; }
+html body.in-krok-2 .m3-check-card b { font: 700 15px/1.4 var(--font); color: var(--ink); }
+html body.in-krok-2 .m3-country .form-control-wrapper { pointer-events: none; }
+html body.in-krok-2 .m3-nl .m3-hint { display: block; margin: 2px 0 0 32px; }
+@media (max-width: 560px) { html body.in-krok-2 .m3-check-grid { grid-template-columns: 1fr; } }

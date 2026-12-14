@@ -8,6 +8,7 @@
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var txt = function (n) { return n ? n.textContent.replace(/\s+/g, ' ').trim() : ''; };
   var el = function (tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  var esc = function (v) { return String(v == null ? '' : v).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); };
   var ks = function (n) { return n === 1 ? 'kus' : (n >= 2 && n <= 4 ? 'kusy' : 'kusov'); };
   var ICO = {
     ret: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5"/><path d="M4 4v4.5h4.5"/></svg>',
@@ -244,7 +245,110 @@
     host.appendChild(ul);
   }
 
+
+  /* ---------- 3. krok: Údaje o vás podľa prototypu ---------- */
+  function krok3() {
+    if (!$('#order-form') || !$('#billFullName')) return;
+
+    // e-mail ako prvé pole kontaktu
+    var em = $('#email'), nm = $('#billFullName');
+    if (em && nm) {
+      var ge = em.closest('.form-group'), gn = nm.closest('.form-group');
+      if (ge && gn && ge.parentNode === gn.parentNode && gn.previousElementSibling !== ge) ge.parentNode.insertBefore(ge, gn);
+    }
+
+    // jeden prepínač pre firmu – Shoptetov, náš zrušíme
+    var shop = $('#company-shopping'), moj = $('#m3-firm-cb'), firma = $('.m3-firm');
+    if (shop && firma) {
+      var gs = shop.closest('.form-group');
+      var lb = gs && $('label[for="company-shopping"]', gs);
+      if (lb && txt(lb) !== 'Nakupujem na firmu') lb.textContent = 'Nakupujem na firmu';
+      if (moj) { var gm = moj.closest('.form-group'); if (gm) gm.remove(); }
+      if (gs && firma.previousElementSibling !== gs) firma.parentNode.insertBefore(gs, firma);
+      var syn = function () { firma.hidden = !shop.checked; };
+      if (!shop.getAttribute('data-m3')) { shop.setAttribute('data-m3', '1'); shop.addEventListener('change', syn); }
+      syn();
+    }
+
+    // krajina: vysvetlivka ako v prototype
+    var kraj = $('#billCountryId');
+    if (kraj) {
+      var gk = kraj.closest('.form-group');
+      if (gk && !$('.m3-hint', gk)) gk.appendChild(el('small', 'm3-hint', 'Doru\u010dujeme iba na Slovensku.'));
+      if (gk) gk.classList.add('m3-country');
+    }
+
+    // poznámka k objednávke je rovno otvorená
+    var ad = $('#add-note'), nb = $('#note');
+    if (ad && nb) {
+      var gad = ad.closest('.form-group');
+      if (!ad.checked) { ad.checked = true; ad.dispatchEvent(new Event('change', { bubbles: true })); }
+      nb.classList.remove('js-hidden');
+      nb.hidden = false;
+      if (gad) gad.classList.add('m3-hid');
+      var lr = $('label[for="remark"]', nb);
+      if (lr && !/Pozn\u00e1mka k objedn\u00e1vke/.test(txt(lr))) lr.innerHTML = 'Pozn\u00e1mka k objedn\u00e1vke <span>(nepovinn\u00e9)</span>';
+    }
+
+    // newsletter: prihlásenie namiesto odhlásenia
+    var nl = $('#sendNewsletter');
+    if (nl && !$('.m3-nl')) {
+      var gnl = nl.closest('.form-group');
+      if (gnl) {
+        var w = el('div', 'form-group m3-nl');
+        var cb = document.createElement('input'); cb.type = 'checkbox'; cb.id = 'm3-nl-cb'; cb.checked = !nl.checked;
+        var l2 = document.createElement('label'); l2.className = 'whole-width'; l2.htmlFor = 'm3-nl-cb';
+        l2.textContent = 'Chcem dost\u00e1va\u0165 tipy, recepty a akcie e-mailom';
+        w.appendChild(cb); w.appendChild(l2);
+        w.appendChild(el('small', 'm3-hint', 'Odhl\u00e1si\u0165 sa d\u00e1 kedyko\u013evek.'));
+        gnl.parentNode.insertBefore(w, gnl);
+        gnl.classList.add('m3-hid');
+        cb.addEventListener('change', function () {
+          nl.checked = !cb.checked;
+          nl.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+      }
+    }
+
+    // kontrola objednávky: doprava a platba s odkazom na úpravu
+    var zdroj = $$('.order-summary-inner .recapitulation-single');
+    if (zdroj.length >= 2 && !$('.m3-check')) {
+      var udaj = function (i) {
+        var e = zdroj[i]; if (!e) return null;
+        var st = $('strong', e); if (!st) return null;
+        var cena = $('span[data-testid="recapItemPrice"]', st);
+        var nazov = st.textContent.replace(cena ? cena.textContent : '', '').replace(/\s+/g, ' ').trim();
+        return { popis: txt($('span', e)), nazov: nazov };
+      };
+      var d1 = udaj(0), d2 = udaj(1);
+      if (d1 && d2) {
+        var sek = el('section', 'm3-check');
+        sek.innerHTML = '<h2>Kontrola objedn\u00e1vky</h2><div class="m3-check-grid">' +
+          [[d1, 'Doprava'], [d2, 'Platba']].map(function (x) {
+            return '<div class="m3-check-card"><div class="m3-check-top"><span>' + esc(x[1].toUpperCase()) +
+              '</span><a href="/objednavka/krok-1/">Zmeni\u0165</a></div><b>' + esc(x[0].nazov) + '</b></div>';
+          }).join('') + '</div>';
+        var cil = $('#order-form');
+        var spat = $('#order-form .next-step-back') || $('.co-nav');
+        if (spat && spat.parentNode) spat.parentNode.insertBefore(sek, spat); else cil.appendChild(sek);
+      }
+    }
+
+    // tlačidlo so sumou na jednom riadku
+    var btn = $('#submit-order');
+    if (btn) {
+      var sum = txt($('.order-summary-item.price .price-wrapper strong')) || txt($('.price-wrapper .price'));
+      var t1 = $('.order-button-text', btn), t2 = $('.order-button-suffix', btn);
+      if (t1 && t2) {
+        var cena2 = (document.querySelector('[data-testid="recapTotalPrice"]') || {}).textContent;
+        t1.textContent = 'Objedna\u0165 s povinnos\u0165ou platby' + (cena2 ? ' \u2013 ' + cena2.replace(/\s+/g, ' ').trim() : '');
+        t2.classList.add('m3-hid');
+      }
+    }
+  }
+
   function start() {
+    if (document.body.classList.contains('in-krok-2')) krok3();
     if (!document.body.classList.contains('ordering-process')) return;
     if ($('#cart-wrapper')) return;
     heads(); logos(); pairs(); company(); hints(); freeBar(); recap(); ctaInBox(); zeroText(); payNote(); trust();
