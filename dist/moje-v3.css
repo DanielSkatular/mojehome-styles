@@ -5333,6 +5333,21 @@ html body.m3-ac .m3-ac-arr { display: none; }
   html body.m3-ac .m3-ac-arr.is-off { opacity: 0; pointer-events: none; }
   html body.m3-ac .m3-ac-navwrap--scroll ul { padding-right: 34px !important; }
 }
+
+/* v3.55b – šípky bez rámu a podfarbenia, úplne pri okraji; bez čiary nad „Vrátenie a reklamácie“ */
+html body.m3-ac .client-center-box li.m3-ac-extra { margin-top: 0 !important; padding-top: 0 !important; border-top: 0 !important; }
+@media (max-width: 960px) {
+  html body.m3-ac .m3-ac-navwrap--scroll .m3-ac-arr {
+    width: 22px; height: 28px; border: 0 !important; border-radius: 0 !important;
+    background: none !important; box-shadow: none !important; color: var(--ink) !important;
+  }
+  html body.m3-ac .m3-ac-arr--prev { left: -10px; }
+  html body.m3-ac .m3-ac-arr--next { right: -10px; }
+  html body.m3-ac .m3-ac-navwrap--scroll { padding: 0 10px; }
+  html body.m3-ac .m3-ac-navwrap--scroll::before { left: 10px; width: 26px; }
+  html body.m3-ac .m3-ac-navwrap--scroll::after { right: 10px; width: 26px; }
+  html body.m3-ac .m3-ac-navwrap--scroll ul { padding-right: 6px !important; }
+}
 /* =====================================================================
    v3.13 – ďakovacia stránka podľa prototypu (potvrdenie.html)
    ===================================================================== */
