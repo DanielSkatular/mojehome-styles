@@ -3391,6 +3391,10 @@
     if (location.pathname.indexOf(DOM_HOST) !== 0) return;
     var inner = $('.content-inner'); if (!inner || $('.m3-doc-sec', inner)) return;
     document.body.classList.add('m3-doc-page');
+    // drobček a titulka stránky nech sedia s novým názvom
+    var br = $$('.breadcrumbs span[itemprop=name], .breadcrumbs .breadcrumb-last, nav.breadcrumbs > *:last-child').pop();
+    if (br && /daňové doklady/i.test(txt(br))) br.textContent = 'Moje doklady';
+    if (/Daňové doklady/i.test(document.title)) document.title = document.title.replace(/Daňové doklady/i, 'Moje doklady');
 
     // 1. sekcia: tabuľka, ktorá je na tejto stránke
     var tab = $('table.table', inner), pag = $('.pagination-wrapper', inner), h4 = $('h4', inner);
