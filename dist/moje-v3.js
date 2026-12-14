@@ -1454,8 +1454,29 @@
     return String(s || '').normalize ? String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim()
       : String(s || '').toLowerCase().trim();
   }
+  // limit dopravy zdarma z nastavení prepíše číslo v našich textoch
+  function limit(hod) {
+    var n = String(hod || '').replace(/\s+/g, ' ').trim();
+    if (!n) return;
+    if (!/[€]/.test(n)) n = n + ' \u20ac';
+    var miesta = '.m3-free-ship-line, .m3-ship-limit, .m3-usp p, .m3-usp small, .m3-why-copy p, .m3-values span, .m3-tb-item';
+    var prepis = function () {
+      [].slice.call(document.querySelectorAll(miesta)).forEach(function (e) {
+        if (!/\d+\s*\u20ac/.test(e.textContent)) return;
+        [].slice.call(e.childNodes).forEach(function (uzol) {
+          if (uzol.nodeType === 3 && /\d+\s*\u20ac/.test(uzol.nodeValue)) uzol.nodeValue = uzol.nodeValue.replace(/\d+(?:[.,]\d+)?\s*\u20ac/g, n);
+        });
+      });
+    };
+    prepis();
+    var t; new MutationObserver(function () { clearTimeout(t); t = setTimeout(prepis, 200); }).observe(document.body, { childList: true, subtree: true });
+    setTimeout(prepis, 1500); setTimeout(prepis, 4000);
+  }
+
   function pouzi(v) {
     if (!v) return;
+    window.MojeNastavenia = v;
+    limit(v['doprava zdarma od'] || v['limit dopravy zdarma'] || '');
     var a = document.querySelector('#footer .m3-about');
     if (a && v['text o nas']) a.textContent = v['text o nas'];
     var h = document.querySelector('#footer .m3-hours');
