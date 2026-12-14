@@ -398,3 +398,38 @@ html body.m3-ac .m3-doc-sec table.table tbody td:last-child { font-weight: 700 !
   html body.m3-ac .m3-doc-sec table.table tbody td .client-table-heading,
   html body.m3-ac .m3-doc-sec table.table tbody td::before { color: var(--muted) !important; font-weight: 400 !important; text-align: left; }
 }
+
+/* =====================================================================
+   v3.55 – mobil: karta s menom a e-mailom, šípky pri vodorovnom menu
+   ===================================================================== */
+html body.m3-ac .m3-ac-navwrap { position: relative; }
+html body.m3-ac .m3-ac-arr { display: none; }
+@media (max-width: 960px) {
+  /* profil ako v prototype – nad menom nie je nič, menu je pod ním */
+  html body.m3-ac .m3-ac-user {
+    display: flex !important; padding: 2px 4px 14px !important; margin: 0 0 12px !important;
+    border-bottom: 1px solid #e6ddd3 !important;
+  }
+  html body.m3-ac .m3-ac-av { width: 40px; height: 40px; font-size: 14px; }
+  html body.m3-ac .m3-ac-who b { font-size: 15px; }
+  html body.m3-ac .m3-ac-who small { font-size: 12.5px; }
+  html body.m3-ac .client-center-box ul { scroll-padding-left: 16px; }
+  html body.m3-ac .m3-ac-navwrap--scroll { padding: 0 2px; }
+  html body.m3-ac .m3-ac-navwrap--scroll::before,
+  html body.m3-ac .m3-ac-navwrap--scroll::after {
+    content: ""; position: absolute; top: 0; bottom: 0; width: 36px; pointer-events: none; z-index: 1;
+  }
+  html body.m3-ac .m3-ac-navwrap--scroll::before { left: 0; background: linear-gradient(90deg, var(--cream), rgba(250, 246, 241, 0)); }
+  html body.m3-ac .m3-ac-navwrap--scroll::after { right: 0; background: linear-gradient(270deg, var(--cream), rgba(250, 246, 241, 0)); }
+  html body.m3-ac .m3-ac-navwrap--scroll .m3-ac-arr {
+    display: grid; place-items: center; position: absolute; top: 50%; transform: translateY(-50%);
+    width: 30px; height: 30px; padding: 0; z-index: 2;
+    border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--ink); cursor: pointer;
+    box-shadow: 0 2px 6px rgba(36, 24, 32, .12); transition: opacity .15s;
+  }
+  html body.m3-ac .m3-ac-arr--prev { left: 0; }
+  html body.m3-ac .m3-ac-arr--prev svg { transform: rotate(180deg); }
+  html body.m3-ac .m3-ac-arr--next { right: 0; }
+  html body.m3-ac .m3-ac-arr.is-off { opacity: 0; pointer-events: none; }
+  html body.m3-ac .m3-ac-navwrap--scroll ul { padding-right: 34px !important; }
+}

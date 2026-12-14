@@ -3319,10 +3319,11 @@
   var STEPS = ['Prijat\u00e1', 'Bal\u00edme', 'Odoslan\u00e1', 'Doru\u010den\u00e1'];
   function stepOf(s) {
     if (/storn|zru\u0161/i.test(s)) return -1;
-    if (/neprijat|nevybaven|nov\u00e1|prijat|\u010dak/i.test(s)) return 0;
-    if (/doru\u010den|vybaven|dokon\u010den|uzavret/i.test(s)) return 3;
-    if (/expedov|odoslan|odosiel|na ceste|preprav|vyzdvih/i.test(s)) return 2;
-    if (/bal\u00edm|pripravuj|vybavuje|sprac|rezerv/i.test(s)) return 1;
+    // pozor na poradie: „Nevybavená“ obsahuje „vybavená“
+    if (/nevybaven|neprijat|nov\u00e1|prijat|\u010dak|zaplaten|uhraden/i.test(s)) return 0;
+    if (/bal\u00edm|pripravuj|vybavuje|spracov|rezerv/i.test(s)) return 1;
+    if (/doru\u010den|dodan|prevzat/i.test(s)) return 3;
+    if (/expedov|odoslan|odosiel|na ceste|preprav|vyzdvih|vybaven|dokon\u010den|uzavret/i.test(s)) return 2;
     return 0;
   }
   function timeline(stat) {
@@ -3330,7 +3331,7 @@
     if (n < 0) return el('p', 'm3-ac-cancel', 'Objedn\u00e1vka bola stornovan\u00e1. Ak to nesed\u00ed, nap\u00ed\u0161te n\u00e1m.');
     var ol = el('ol', 'm3-ty-next m3-ac-tl');
     STEPS.forEach(function (s, i) {
-      var cls = i < n ? 'is-done' : (i === n ? 'is-on' : '');
+      var cls = i < n ? 'is-done' : (i === n ? 'is-done is-on' : '');
       ol.appendChild(el('li', cls, '<i>' + (i + 1) + '</i><b>' + s + '</b><span></span>'));
     });
     return ol;
@@ -3466,6 +3467,8 @@
     ['/klient/klient-diskusia/', 'chat'],
     ['/vratenie-tovaru/', 'vratit']
   ];
+  var ARR = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+
   function svg(k) {
     return '<svg class="m3-ac-i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IKO[k] || '') + '</svg>';
   }
@@ -3563,6 +3566,50 @@
       ul.appendChild(li);
     }
     if (out) ul.appendChild(out);
+
+    sipky(box, ul);
+  }
+
+  // vodorovné menu na mobile: šípky, aby bolo jasné, že sa dá posúvať
+  function sipky(box, ul) {
+    if ($('.m3-ac-navwrap', box)) return;
+    var wrap = el('div', 'm3-ac-navwrap');
+    ul.parentNode.insertBefore(wrap, ul);
+    wrap.appendChild(ul);
+    var prev = el('button', 'm3-ac-arr m3-ac-arr--prev', ARR);
+    var next = el('button', 'm3-ac-arr m3-ac-arr--next', ARR);
+    prev.type = next.type = 'button';
+    prev.setAttribute('aria-label', 'Posunúť menu doľava');
+    next.setAttribute('aria-label', 'Posunúť menu doprava');
+    wrap.appendChild(prev); wrap.appendChild(next);
+
+    function posun(smer) {
+      ul.scrollBy({ left: smer * Math.max(160, ul.clientWidth * 0.7), behavior: 'smooth' });
+    }
+    prev.addEventListener('click', function () { posun(-1); });
+    next.addEventListener('click', function () { posun(1); });
+
+    function stav() {
+      var max = ul.scrollWidth - ul.clientWidth;
+      var je = max > 8;
+      wrap.classList.toggle('m3-ac-navwrap--scroll', je);
+      prev.classList.toggle('is-off', !je || ul.scrollLeft <= 4);
+      next.classList.toggle('is-off', !je || ul.scrollLeft >= max - 4);
+    }
+    ul.addEventListener('scroll', stav, { passive: true });
+    window.addEventListener('resize', stav);
+    setTimeout(stav, 60);
+    setTimeout(stav, 600);
+
+    // na mobile posuň na aktívnu položku
+    setTimeout(function () {
+      var akt = $('li.active', ul);
+      if (akt && ul.scrollWidth > ul.clientWidth + 8) {
+        var l = akt.offsetLeft - 16;
+        if (l > 0) ul.scrollTo({ left: l, behavior: 'auto' });
+        stav();
+      }
+    }, 120);
   }
 
   function detail() {
