@@ -251,6 +251,10 @@
         setTimeout(function () { w.classList.remove('m3-cart-off'); }, 600);
       });
     }
+    var vnutro = $('.cart-widget-inner', w);
+    var doprava = vnutro && $('.cart-free-shipping', vnutro);
+    if (doprava && vnutro.firstElementChild !== doprava) vnutro.insertBefore(doprava, vnutro.firstChild);
+
     var box = $('.cart-widget-button', w); if (!box) return;
     var cena = txt($('.cart-price')) || '';
     var sum = $('.m3-cart-sum', box);
