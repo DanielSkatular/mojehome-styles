@@ -319,3 +319,50 @@ html body.m3-pd .p-image .m3-badges .flag { float: none !important; flex: none !
 /* vínová ozdoba za detailom z v2 – prototyp ju nemá a presvitá cez okraj */
 html body.m3-pd .p-detail-inner::after { content: none !important; display: none !important; }
 html body.m3-pd .p-image .m3-badges { flex-direction: row !important; align-items: center; }
+
+/* =====================================================================
+   v3.56 – mobilný detail produktu: náhľady ako carousel, bez outline,
+           jeden štítok, opravená cenovka; odkazy bordovou
+   ===================================================================== */
+/* náhľady: žiadne zvýraznenie aktívneho */
+html body.m3-pd .p-thumbnail.highlighted,
+html body.m3-pd .p-thumbnail:hover {
+  border: 1px solid var(--line) !important; padding: 6px !important;
+}
+/* vnútorný obal náhľadov je jeden blok – spravíme z neho rad */
+html body.m3-pd .p-thumbnails-inner > div { display: flex !important; flex-wrap: wrap; gap: 10px; }
+
+/* na detaile ostáva len jeden štítok (zľava je pri cene) */
+html body.m3-pd .p-image .m3-badges .flag-discount { display: none !important; }
+
+/* tlačidlo a množstvo sa nesmú prekrývať s dostupnosťou */
+html body.m3-pd .m3-buybox .add-to-cart { height: auto !important; min-height: 0 !important; align-items: center; flex-wrap: wrap; }
+
+/* odkazy v bordovej */
+html body.m3-pd .m3-free-ship-line a,
+html body.m3-pd a.m3-link-arrow,
+html body.m3-pd .m3-brand-mini a { color: var(--plum) !important; }
+html body.m3-pd .m3-free-ship-line a:hover,
+html body.m3-pd a.m3-link-arrow:hover,
+html body.m3-pd .m3-brand-mini a:hover { color: var(--plum-dark, #5c002a) !important; }
+
+@media (max-width: 768px) {
+  /* náhľady v jednom rade, posúvateľné */
+  html body.m3-pd .p-thumbnails-inner {
+    flex-wrap: nowrap !important; overflow-x: auto !important; overflow-y: hidden;
+    scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    padding-bottom: 2px; gap: 8px;
+  }
+  html body.m3-pd .p-thumbnails-inner::-webkit-scrollbar { display: none; }
+  html body.m3-pd .p-thumbnails-inner > div { flex-wrap: nowrap !important; gap: 8px; }
+  html body.m3-pd .p-thumbnail {
+    flex: 0 0 auto !important; width: 72px !important; height: 72px !important;
+    padding: 5px !important; border-radius: 10px !important; scroll-snap-align: start;
+  }
+  html body.m3-pd .p-thumbnail.highlighted, html body.m3-pd .p-thumbnail:hover { padding: 5px !important; }
+  /* cenovka a nákup pod sebou, bez prekrývania */
+  html body.m3-pd .m3-buybox .add-to-cart { display: grid !important; grid-template-columns: 1fr; gap: 10px; width: 100%; }
+  html body.m3-pd .m3-buybox .quantity { width: 100% !important; justify-content: space-between; }
+  html body.m3-pd .m3-buybox .add-to-cart-button { width: 100% !important; }
+  html body.m3-pd .m3-delivery { margin-top: 14px; }
+}
