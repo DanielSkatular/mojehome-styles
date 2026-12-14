@@ -168,8 +168,9 @@
     refs = refs.filter(function (r) { var k = r[0].replace(/\/+$/, ''); if (seenUrl[k]) return false; seenUrl[k] = 1; return true; });
     if (!refs.length) return;
 
+    var DECO = '<span class="m3-ad-deco m3-ad-deco--zig m3-deco" style="--src:url(' + ASSET + 'loops-zigzag.svg);--deco-c:#c4b4f1" aria-hidden="true"></span>';
     var sec = el('section', 'm3-ad-section m3-pd-rel',
-      '<div class="m3-wrap"><h2 class="m3-ad-title">' + nazov + '</h2><div class="m3-ad-grid" data-carousel></div></div>');
+      DECO + '<div class="m3-wrap"><h2 class="m3-ad-title">' + nazov + '</h2><div class="m3-ad-grid" data-carousel></div></div>');
     wrap.parentNode.insertBefore(sec, wrap.nextSibling);
     var grid = $('[data-carousel]', sec);
     rel.classList.add('m3-rel-orig');
@@ -180,7 +181,9 @@
       var ok = ps.filter(function (p) { if (!p || seen[p.url]) return false; seen[p.url] = 1; return true; });
       if (!ok.length) { sec.remove(); rel.classList.remove('m3-rel-orig'); if (head) head.classList.remove('m3-rel-orig'); return; }
       grid.innerHTML = ok.map(function (p) { return M.adCard(p); }).join('');
-      if (M.carousels) M.carousels(sec);
+      // málo produktov = vyplnia celý riadok, veľa = carousel ako na úvode
+      grid.style.setProperty('--m3-rel-n', Math.min(ok.length, 5));
+      if (ok.length > 5 && M.carousels) M.carousels(sec);
     }).catch(function () { sec.remove(); rel.classList.remove('m3-rel-orig'); if (head) head.classList.remove('m3-rel-orig'); });
   }
 
@@ -213,6 +216,8 @@
   }
 
   // náhľady: ukáž, že sa dá posúvať (gradient vpravo)
+  var ASSET = 'https://cdn.jsdelivr.net/gh/DanielSkatular/mojehome-styles@1cc2d9a2fad7b45fc2144d8372ea98b8f80d5955/assets/p-';
+
   function thumbs() {
     var inner = $('.p-thumbnails-inner'); if (!inner) return;
     var wrap = inner.closest('.p-thumbnails-wrapper') || inner.closest('.p-thumbnails');
@@ -226,6 +231,49 @@
     inner.addEventListener('scroll', upd, { passive: true });
     window.addEventListener('resize', upd);
     setTimeout(upd, 60); setTimeout(upd, 900);
+
+    // dá sa chytiť myšou a potiahnuť, koliesko posúva do strán
+    var sx = 0, sl = 0, dx = 0, drag = false;
+    inner.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'touch' || e.button) return;
+      if (inner.scrollWidth <= inner.clientWidth + 2) return;
+      drag = true; dx = 0; sx = e.clientX; sl = inner.scrollLeft;
+      try { inner.setPointerCapture(e.pointerId); } catch (x) {}
+      inner.classList.add('m3-drag');
+    });
+    inner.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      dx = e.clientX - sx; inner.scrollLeft = sl - dx;
+    });
+    var koniec = function () {
+      if (!drag) return;
+      drag = false; inner.classList.remove('m3-drag');
+      if (Math.abs(dx) > 6) {
+        inner.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); }, { capture: true, once: true });
+      }
+    };
+    inner.addEventListener('pointerup', koniec);
+    inner.addEventListener('pointercancel', koniec);
+    inner.addEventListener('wheel', function (e) {
+      if (inner.scrollWidth <= inner.clientWidth + 2) return;
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      e.preventDefault(); inner.scrollLeft += e.deltaY;
+    }, { passive: false });
+  }
+
+  // každý tab má nadpis s rovnakým názvom ako tab (ako v prototype)
+  var DUPL = /^(podrobn\u00fd popis|popis|starostlivos\u0165|dodato\u010dn\u00e9 parametre|parametre|o zna\u010dke)$/i;
+  function tabyH2() {
+    $$('.p-detail-tabs a[href^="#"], ul.nav-tabs a[href^="#"]').forEach(function (a) {
+      var id = (a.getAttribute('href') || '').slice(1); if (!id) return;
+      var pane = document.getElementById(id); if (!pane || $('.m3-tab-h2', pane)) return;
+      var nazov = txt(a).replace(/\s*\(\d+\)\s*$/, '').trim(); if (!nazov) return;
+      var h = el('h2', 'm3-tab-h2'); h.textContent = nazov;
+      pane.insertBefore(h, pane.firstChild);
+      // pôvodný Shoptet nadpis, ktorý hovorí to isté, necháme preč
+      var prvy = $('h3, h2:not(.m3-tab-h2)', pane);
+      if (prvy && DUPL.test(txt(prvy).trim())) prvy.classList.add('m3-tab-dupl');
+    });
   }
 
 
@@ -244,7 +292,7 @@
   function start() {
     if (!document.body.classList.contains('type-detail')) return;
     document.body.classList.add('m3-pd');
-    buybox(); colors(); extras(); lead(); tabs(); related(); badges(); actions(); thumbs();
+    buybox(); colors(); extras(); lead(); tabs(); related(); badges(); actions(); thumbs(); tabyH2();
     try {
       var host = $('.p-detail-tabs-wrapper') || $('#p-detail-tabs');
       if (host && !host.getAttribute('data-m3obs')) {

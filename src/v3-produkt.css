@@ -477,3 +477,45 @@ html body.m3-pd .m3-rel-orig.m3-rel-orig { display: none !important; }
 
 /* akcie: odkazy Shoptetu si nechávajú svoje triedy, preto ich treba znovu zviditeľniť */
 html body.m3-pd .m3-pd-acts .m3-pd-act { display: inline-flex !important; }
+
+/* =====================================================================
+   v3.60 – náhľady sa dajú ťahať, nadpisy tabov, Podobné produkty 1:1
+   ===================================================================== */
+/* náhľady pod hlavnou fotkou: ťahanie myšou aj posúvanie kolieskom */
+html body.m3-pd .p-thumbnails-inner { cursor: grab; scrollbar-width: none; -ms-overflow-style: none; overscroll-behavior-x: contain; }
+html body.m3-pd .p-thumbnails-inner::-webkit-scrollbar { display: none; }
+html body.m3-pd .p-thumbnails-inner.m3-drag { cursor: grabbing; user-select: none; scroll-behavior: auto; }
+html body.m3-pd .p-thumbnails-inner.m3-drag a, html body.m3-pd .p-thumbnails-inner.m3-drag img { pointer-events: none; }
+
+/* nadpis v každom tabe, rovnaký text ako názov tabu */
+html body.m3-pd .tab-content .tab-pane > h2.m3-tab-h2 {
+  font: 700 clamp(24px, 2.4vw, 28px)/1.15 var(--font) !important; color: var(--ink) !important;
+  letter-spacing: -.01em !important; margin: 0 0 14px !important; padding: 0 !important; text-transform: none !important;
+}
+html body.m3-pd .tab-content .tab-pane .m3-tab-dupl { display: none !important; }
+
+/* Podobné produkty – ako sekcia na úvode v prototype */
+html body.m3-pd section.m3-pd-rel { position: relative; overflow: hidden; isolation: isolate; }
+html body.m3-pd section.m3-pd-rel .m3-ad-title {
+  font: 700 clamp(28px, 3.2vw, 40px)/1.15 var(--font) !important; color: var(--ink) !important;
+  text-align: center !important; letter-spacing: -.01em !important; margin: 0 0 36px !important;
+}
+html body.m3-pd section.m3-pd-rel .m3-ad-card { border: 3.5px solid var(--ink) !important; }
+html body.m3-pd section.m3-pd-rel .m3-ad-name { color: var(--ink) !important; font-weight: 700 !important; text-decoration: none !important; }
+html body.m3-pd section.m3-pd-rel .m3-ad-name:hover { color: var(--plum) !important; }
+html body.m3-pd section.m3-pd-rel .m3-ad-cat { color: var(--ink) !important; }
+html body.m3-pd section.m3-pd-rel .m3-ad-cat:hover { color: var(--plum) !important; }
+html body.m3-pd section.m3-pd-rel :is(a, button).m3-add {
+  border: 0 !important; outline: 0 !important; box-shadow: none !important; padding: 0 !important;
+  background: var(--plum) !important; color: #fff !important;
+}
+html body.m3-pd section.m3-pd-rel :is(a, button).m3-add:hover { background: var(--plum-dark, #5c002a) !important; }
+html body.m3-pd section.m3-pd-rel .m3-ad-deco {
+  position: absolute !important; z-index: -1; left: -120px; top: -50px; width: 420px; height: 754px;
+}
+@media (min-width: 921px) {
+  html body.m3-pd section.m3-pd-rel .m3-ad-grid { grid-template-columns: repeat(var(--m3-rel-n, 4), minmax(0, 1fr)) !important; }
+}
+@media (max-width: 560px) {
+  html body.m3-pd section.m3-pd-rel .m3-ad-deco { width: 200px; height: 360px; left: -60px; top: -20px; }
+}

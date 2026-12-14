@@ -366,3 +366,17 @@ html body:is(.m3-cat, .m3-bd) #content-wrapper #filters h4 { margin: 0 0 8px !im
 html body:is(.m3-cat, .m3-bd) #content-wrapper #filters fieldset > div:not(.advanced-filters-wrapper) { padding: 3px 0 !important; gap: 10px !important; }
 html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .param-filter-top form + form fieldset > div:first-child { padding-top: 3px !important; }
 html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .filter-label { font-size: 14.5px !important; line-height: 1.45 !important; }
+
+/* =====================================================================
+   v3.60 – filtre: rozostupy riadkov 1:1 s prototypom
+   ===================================================================== */
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters { gap: 12px !important; }
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters :is(.slider-wrapper, .filter-section:not(.filter-section-count)) {
+  padding: 18px !important;
+}
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters h4 { margin: 0 0 12px !important; }
+/* Shoptet dáva niektorým zoznamom flex s medzerou – riadky potom nesedia s ostatnými */
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters :is(form, fieldset) { gap: 0 !important; }
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters fieldset > div:not(.advanced-filters-wrapper) { padding: 5px 0 !important; gap: 10px !important; }
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .param-filter-top form + form fieldset > div:first-child { padding-top: 5px !important; }
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .filter-label { font-size: 15px !important; line-height: 1.55 !important; }
