@@ -86,9 +86,10 @@
     var prepis = function () {
       [].slice.call(document.querySelectorAll(miesta)).forEach(function (e) {
         if (!/\d+\s*\u20ac/.test(e.textContent)) return;
-        [].slice.call(e.childNodes).forEach(function (uzol) {
-          if (uzol.nodeType === 3 && /\d+\s*\u20ac/.test(uzol.nodeValue)) uzol.nodeValue = uzol.nodeValue.replace(/\d+(?:[.,]\d+)?\s*\u20ac/g, n);
-        });
+        var w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT, null, false), t;
+        while ((t = w.nextNode())) {
+          if (/\d+\s*\u20ac/.test(t.nodeValue)) t.nodeValue = t.nodeValue.replace(/\d+(?:[.,]\d+)?\s*\u20ac/g, n);
+        }
       });
     };
     prepis();
