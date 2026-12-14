@@ -1462,7 +1462,7 @@
     var n = String(hod || '').replace(/\s+/g, ' ').trim();
     if (!n) return;
     if (!/[€]/.test(n)) n = n + ' \u20ac';
-    var miesta = '.m3-free-ship-line, .m3-ship-limit, .m3-usp p, .m3-usp small, .m3-why-copy p, .m3-values span, .m3-tb-item';
+    var miesta = '.m3-free-ship-line, .m3-ship-limit, .m3-usp p, .m3-usp small, .m3-why-copy p, .m3-values span, .m3-tb-item, .top-info-bar span, .m3-topbar span';
     var prepis = function () {
       [].slice.call(document.querySelectorAll(miesta)).forEach(function (e) {
         if (!/\d+\s*\u20ac/.test(e.textContent)) return;
@@ -1477,9 +1477,24 @@
     setTimeout(prepis, 1500); setTimeout(prepis, 4000);
   }
 
+  // texty hornej lišty z nastavení (Lišta 1 – Lišta 3)
+  function lista(v) {
+    var t = [v['lista 1'], v['lista 2'], v['lista 3']].filter(function (x) { return x && x.trim(); });
+    if (!t.length) return;
+    var uprav = function () {
+      var bar = document.querySelector('.top-info-bar, .m3-topbar');
+      if (!bar || bar.getAttribute('data-m3t') === String(t.length)) return;
+      bar.setAttribute('data-m3t', String(t.length));
+      bar.innerHTML = t.map(function (x) { return '<span>' + x.replace(/[&<>]/g, '') + '</span>'; }).join('');
+    };
+    uprav();
+    var k; new MutationObserver(function () { clearTimeout(k); k = setTimeout(uprav, 200); }).observe(document.documentElement, { childList: true, subtree: true });
+  }
+
   function pouzi(v) {
     if (!v) return;
     window.MojeNastavenia = v;
+    lista(v);
     limit(v['doprava zdarma od'] || v['limit dopravy zdarma'] || '');
     var a = document.querySelector('#footer .m3-about');
     if (a && v['text o nas']) a.textContent = v['text o nas'];
