@@ -284,7 +284,15 @@
     for (k in row) if (Object.prototype.hasOwnProperty.call(row, k) && row[k] !== '' && row[k] != null) out[k] = row[k];
     if (!out.bg) out.bg = BG[i % BG.length];
     if (!out.alt) out.alt = out.title || out.name || '';
-    if (row.product && def.product) { out.product = {}; for (k in def.product) out.product[k] = def.product[k]; out.product.p = row.product.p; }
+    if (row.product) {
+      out.product = {};
+      var dp = def.product || {};
+      for (k in dp) out.product[k] = dp[k];
+      if (row.product.p) out.product.p = row.product.p;
+      if (row.product.img) out.product.img = row.product.img;
+      if (row.product.brand) out.product.brand = row.product.brand;
+      if (!out.product.p && !out.product.img) delete out.product;
+    }
     if (!row.photo) delete out.photo;
     return out;
   }
@@ -454,9 +462,12 @@
     var prog = $('.m3-hero-progress', heroEl), count = $('.m3-hero-count', heroEl);
     var TIME = 5200, STEP = 42, n = SLIDES.length;
     heroEl.style.setProperty('--hero-time', TIME + 'ms');
-    var logo = function (b, cls) { return BRAND_LOGO[b] ? '<img class="' + cls + '" src="' + A + BRAND_LOGO[b] + '" alt="' + b + '">' : '<b class="' + cls + ' m3-is-text">' + b + '</b>'; };
+    var logo = function (b, cls) {
+      if (/^(https?:)?\/\//.test(b) || String(b).charAt(0) === '/') return '<img class="' + cls + '" src="' + esc(b) + '" alt="">';
+      return BRAND_LOGO[b] ? '<img class="' + cls + '" src="' + A + BRAND_LOGO[b] + '" alt="' + esc(b) + '">' : '<b class="' + cls + ' m3-is-text">' + esc(b) + '</b>';
+    };
     var corner = function (s) {
-      if (s.product) {
+      if (s.product && s.product.p) {
         var p = s.product;
         return '<a class="m3-wi-corner m3-wi-prod' + (p.tall ? ' m3-is-tall' : '') + '" href="' + esc(p.p[0]) + '"' + (p.size ? ' style="--ps:' + p.size + (p.origin ? ';--po:' + p.origin : '') + '"' : '') +
           '><img src="' + asset(p.img) + '" alt=""><span class="m3-wi-pcard"><span></span><b></b></span></a>';

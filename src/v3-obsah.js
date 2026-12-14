@@ -58,6 +58,7 @@
   function hero(host) {
     return rows(table(host, 'Hero')).map(function (r) {
       var p = list(r._td['produkt'])[0];
+      var cislo = function (v) { var n = parseFloat(String(v || '').replace(',', '.')); return isNaN(n) ? null : n; };
       var s = {
         img: r['obrazok'] || '', url: r['obrazok'] || '',
         photo: key(r['typ']) === 'foto',
@@ -65,7 +66,16 @@
         cta: r['tlacidlo'] || 'Pozrieť produkt', href: r['odkaz'] || '',
         bg: r['farba'] || '', ritual: key(r['ritual'] || '') || null
       };
-      if (p && p[0]) { if (s.photo) s.product = { p: p, img: '' }; else s.p = p; }
+      var vyrez = r['vyrezproduktu'] || r['vyrez'] || '';
+      var logo = r['logo'] || '';
+      var vel = cislo(r['velkost']), nak = cislo(r['naklonenie']);
+      if (vel !== null) s.scale = vel;
+      if (nak !== null) s.tilt = nak;
+      if (p && p[0]) {
+        if (s.photo || vyrez) s.product = { p: p, img: vyrez, brand: logo };
+        else s.p = p;
+      }
+      if (logo && !(p && p[0] && (s.photo || vyrez))) s.brand = logo;
       return s;
     }).filter(function (s) { return s.title || s.img; });
   }
