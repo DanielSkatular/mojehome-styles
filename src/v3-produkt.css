@@ -533,7 +533,7 @@ html body.m3-pd #m3-suvisiace :is(a, button).m3-add {
    v3.68 – náhľady: jeden rad so šípkami po stranách (ako to má Shoptet),
            posúvanie riešime sami, aby sa nebilo so starou vrstvou.
    ===================================================================== */
-html body.m3-pd .m3-thumbs { position: relative; padding: 0 40px; }
+html body.m3-pd .m3-thumbs { position: relative; padding: 0 40px !important; }
 html body.m3-pd .p-thumbnails { position: static !important; overflow: visible !important; display: block !important; margin: 0 !important; padding: 0 !important; height: auto !important; }
 html body.m3-pd .p-thumbnails-inner {
   display: flex !important; flex-wrap: nowrap !important; gap: 10px !important;
@@ -559,7 +559,7 @@ html body.m3-pd button.m3-th-prev { left: 0; }
 html body.m3-pd button.m3-th-next { right: 0; }
 html body.m3-pd .m3-thumbs:not(.m3-thumbs-scroll) button.m3-th-arr { display: none; }
 @media (max-width: 680px) {
-  html body.m3-pd .m3-thumbs { padding: 0; }
+  html body.m3-pd .m3-thumbs { padding: 0 !important; }
   html body.m3-pd .p-thumbnails-inner .p-thumbnail { width: 72px !important; height: 72px !important; }
   html body.m3-pd button.m3-th-arr { display: none !important; }
 }
