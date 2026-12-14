@@ -29,8 +29,13 @@ html body .siteCookies .siteCookies__link.m3-ck-set {
   font: 700 14px/1 var(--font) !important; color: var(--ink) !important; text-decoration: underline; text-underline-offset: 3px;
 }
 @media (max-width: 560px) {
-  html body .siteCookies.siteCookies--bottom { left: 12px !important; right: 12px !important; bottom: 12px !important; width: auto !important; }
-  html body .siteCookies .siteCookies__button { flex: 1 1 auto; }
+  html body .siteCookies.siteCookies--bottom {
+    left: 12px !important; right: 12px !important; bottom: 12px !important;
+    width: calc(100vw - 24px) !important; max-width: calc(100vw - 24px) !important; padding: 18px !important;
+  }
+  html body .siteCookies .siteCookies__form, html body .siteCookies .siteCookies__content { width: 100% !important; max-width: 100% !important; }
+  html body .siteCookies .siteCookies__button { flex: 1 1 140px !important; min-width: 0 !important; padding: 0 12px !important; }
+  html body .siteCookies .siteCookies__link.m3-ck-set { flex: 1 0 100%; margin: 4px 0 0 !important; text-align: center; }
 }
 
 /* nastavenia cookies: dialóg v dizajne prototypu */
