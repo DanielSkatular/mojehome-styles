@@ -4801,9 +4801,8 @@ html body #cart-widget.cart-widget {
   transition: transform .3s ease, visibility .3s;
 }
 html body #cart-widget.cart-widget[aria-hidden="false"]:not(.m3-cart-off) { transform: none; visibility: visible; }
-html body #cart-widget.cart-widget[aria-hidden="false"]:not(.m3-cart-off)::before {
-  content: ""; position: fixed; top: 0; bottom: 0; right: min(440px, 92vw); width: 100vw;
-  background: rgba(36, 24, 32, .4); pointer-events: none;
+html body.m3-cart-open::after {
+  content: ""; position: fixed; inset: 0; background: rgba(36, 24, 32, .4); z-index: 9990; pointer-events: none;
 }
 html body #cart-widget .m3-cart-head {
   display: flex; align-items: center; justify-content: space-between; gap: 16px; flex: none;

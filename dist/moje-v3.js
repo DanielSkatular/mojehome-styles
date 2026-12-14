@@ -3115,6 +3115,16 @@
         setTimeout(function () { w.classList.remove('m3-cart-off'); }, 600);
       });
     }
+    if (!w.getAttribute('data-m3obs')) {
+      w.setAttribute('data-m3obs', '1');
+      var syn = function () {
+        document.body.classList.toggle('m3-cart-open',
+          w.getAttribute('aria-hidden') === 'false' && !w.classList.contains('m3-cart-off'));
+      };
+      new MutationObserver(syn).observe(w, { attributes: true, attributeFilter: ['aria-hidden', 'class'] });
+      syn();
+    }
+
     var vnutro = $('.cart-widget-inner', w);
     var doprava = vnutro && $('.cart-free-shipping', vnutro);
     if (doprava && vnutro.firstElementChild !== doprava) vnutro.insertBefore(doprava, vnutro.firstChild);
