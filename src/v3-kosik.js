@@ -329,8 +329,16 @@
     ukazovatel(ex, m ? m[1] : null);
   }
 
+  // okno „Pridané do košíka“: pás dopravy zdarma ako v košíku
+  function popupFree() {
+    var ex = $('#colorbox .advanced-order .extra.delivery'); if (!ex) return;
+    ex.classList.add('m3-cart-free');
+    freeText(ex);
+  }
+
   function start() {
     panel();
+    popupFree();
     if (document.body.classList.contains('ordering-process') && !$('#cart-wrapper')) { steps(); checkout(); return; }
     if (!$('#cart-wrapper')) return;
     document.body.classList.add('m3-cart');

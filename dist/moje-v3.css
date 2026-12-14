@@ -7002,6 +7002,63 @@ html body #colorbox .content-modal .btn-secondary, html body #colorbox .content-
   html body #colorbox .content-modal { padding: 24px 20px 28px !important; }
   html body #colorbox .content-modal :is(h1, h2) { font-size: 22px !important; }
 }
+
+/* okno „Pridané do košíka“ */
+html body #colorbox .advanced-order { padding: 32px 36px 36px !important; text-align: center; }
+html body #colorbox .advanced-order .h1 {
+  font: 700 28px/1.2 var(--font) !important; color: var(--ink) !important; margin: 0 0 8px !important;
+  text-transform: none !important; letter-spacing: 0 !important;
+}
+html body #colorbox .advanced-order .h2 {
+  font: 400 17px/1.45 var(--font) !important; color: var(--ink) !important; margin: 0 0 4px !important;
+  text-transform: none !important; letter-spacing: 0 !important;
+}
+html body #colorbox .advanced-order .product-appendix { display: block; color: var(--muted) !important; font-size: 15px !important; }
+html body #colorbox .advanced-order .extras-wrap { margin: 20px auto 22px !important; max-width: 460px; }
+html body #colorbox .m3-cart-free {
+  display: block !important; margin: 0 !important; padding: 16px 20px !important;
+  border: 0 !important; border-radius: var(--r, 18px) !important; background: var(--cream) !important;
+  font: 400 15px/1.5 var(--font) !important; color: var(--ink) !important; text-align: left !important;
+}
+html body #colorbox .m3-cart-free::before, html body #colorbox .m3-cart-free > span::before { content: none !important; display: none !important; }
+html body #colorbox .m3-cart-free > span { display: block !important; }
+html body #colorbox .m3-cart-free b { font-weight: 700 !important; }
+html body #colorbox .m3-cart-free .price-range {
+  display: block !important; height: 8px !important; margin: 8px 0 0 !important; padding: 0 !important;
+  background: #fff !important; border: 0 !important; border-radius: 999px !important; overflow: hidden;
+}
+html body #colorbox .m3-cart-free .price-range > div {
+  height: 100% !important; background: var(--blue) !important; border-radius: 999px !important; min-width: 0 !important;
+}
+html body #colorbox .advancedOrder__buttons {
+  display: flex !important; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin: 0 0 8px !important;
+}
+html body #colorbox .advancedOrder__buttons .btn {
+  display: inline-flex !important; align-items: center; justify-content: center;
+  height: 52px !important; min-height: 0 !important; padding: 0 26px !important; margin: 0 !important;
+  border-radius: 999px !important; font: 700 16px/1 var(--font) !important;
+  text-transform: none !important; letter-spacing: 0 !important; box-shadow: none !important;
+}
+html body #colorbox .advancedOrder__buttons .next-step-back {
+  background: #fff !important; color: var(--ink) !important; border: 1.5px solid #d9cfd4 !important;
+}
+html body #colorbox .advancedOrder__buttons .next-step-back:hover { background: var(--hover-grey, #f6f1f3) !important; border-color: #c6b6bf !important; }
+html body #colorbox .advancedOrder__buttons .next-step-back::before, html body #colorbox .advancedOrder__buttons .next-step-back::after { content: none !important; }
+html body #colorbox .advancedOrder__buttons .btn-conversion {
+  background: var(--plum) !important; color: #fff !important; border: 1.5px solid var(--plum) !important;
+}
+html body #colorbox .advancedOrder__buttons .btn-conversion:hover { background: var(--plum-dark, #5c002a) !important; border-color: var(--plum-dark, #5c002a) !important; }
+html body #colorbox .advanced-order-suggestion {
+  margin: 28px 0 16px !important; padding-top: 28px !important; border-top: 1px solid var(--line) !important;
+  font-size: 22px !important;
+}
+html body #colorbox .advanced-order #products { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(0, 251px)); gap: 16px; justify-content: center; }
+html body #colorbox .advanced-order #products .product { width: auto !important; max-width: 251px; margin: 0 auto !important; padding: 0 !important; }
+@media (max-width: 560px) {
+  html body #colorbox .advanced-order { padding: 24px 18px 28px !important; }
+  html body #colorbox .advanced-order .h1 { font-size: 23px !important; }
+  html body #colorbox .advancedOrder__buttons .btn { flex: 1 1 160px; padding: 0 16px !important; }
+}
 /* cookies lišta: karta vľavo dole ako v prototype */
 html body .siteCookies.siteCookies--bottom {
   position: fixed !important; left: 20px !important; right: auto !important; bottom: 20px !important; top: auto !important;
