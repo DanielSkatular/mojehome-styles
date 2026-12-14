@@ -66,6 +66,8 @@
         cta: r['tlacidlo'] || 'Pozrieť produkt', href: r['odkaz'] || '',
         bg: r['farba'] || '', ritual: key(r['ritual'] || '') || null
       };
+      var zob = key(r['zobrazit'] || r['zobrazit'] || '');
+      s._skryt = zob === 'nie' || zob === '0' || zob === 'skryt' || zob === 'skryte' || zob === 'vypnute';
       var vyrez = r['vyrezproduktu'] || r['vyrez'] || '';
       var logo = r['logo'] || '';
       var vel = cislo(r['velkost']), nak = cislo(r['naklonenie']);
@@ -78,7 +80,7 @@
       }
       if (logo && !(p && p[0] && (s.photo || vyrez))) s.brand = logo;
       return s;
-    }).filter(function (s) { return s.title || s.img; });
+    }).filter(function (s) { return (s.title || s.img) && !s._skryt; });
   }
 
   function ritualy(host) {
