@@ -69,6 +69,7 @@
       var vyrez = r['vyrezproduktu'] || r['vyrez'] || '';
       var logo = r['logo'] || '';
       var vel = cislo(r['velkost']), nak = cislo(r['naklonenie']);
+      if (!s.img && vyrez) { s.img = vyrez; s.url = vyrez; }
       if (vel !== null) s.scale = vel;
       if (nak !== null) s.tilt = nak;
       if (p && p[0]) {

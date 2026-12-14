@@ -507,7 +507,13 @@
       s._live = 1;
       detail(ref[0], ref[1]).then(function (p) {
         if (!p) return;
-        if (s.p) s.href = p.url; if (s.product) { var a = $('.m3-wi-prod', items[i]); if (a) { a.href = p.url; $('.m3-wi-pcard span', a).textContent = nb(p.name + (p.variant ? ' ' + p.variant : '')); $('.m3-wi-pcard b', a).textContent = eur(p.price); upratRohy(); } if (!s.href && !s.ritual) s.href = p.url; }
+        if (s.p) s.href = p.url;
+        if (!s.img && p.img) {
+          s.img = p.img;
+          var ii = $('.m3-float img', items[i]);
+          if (ii) { ii.src = p.img; ii.alt = p.name || ''; }
+        }
+        if (s.product) { var a = $('.m3-wi-prod', items[i]); if (a) { a.href = p.url; $('.m3-wi-pcard span', a).textContent = nb(p.name + (p.variant ? ' ' + p.variant : '')); $('.m3-wi-pcard b', a).textContent = eur(p.price); upratRohy(); } if (!s.href && !s.ritual) s.href = p.url; }
         s.disc = disc(p);
         if (i === cur()) { var c = $('[data-f=cta]', copy); c.href = linkOf(s); showTag(s); }
       });
