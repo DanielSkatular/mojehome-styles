@@ -5121,6 +5121,20 @@ html body.m3-ac fieldset.stay-in-touch {
 }
 html body.m3-ac .content-inner > h2,
 html body.m3-ac form.registration-form + h2 { margin: 32px 0 14px !important; }
+
+/* checkboxy na stránke údajov rovnako ako v registrácii */
+html body.m3-ac .form-group > input[type=checkbox] {
+  -webkit-appearance: none; appearance: none; position: static !important; clip: auto !important; opacity: 1 !important;
+  width: 20px !important; height: 20px !important; margin: 0 !important; flex: none;
+  border: 1.5px solid #c9bcc3 !important; border-radius: 6px !important; background: #fff !important; cursor: pointer;
+  display: grid !important; place-items: center;
+}
+html body.m3-ac .form-group > input[type=checkbox]:checked { background: var(--ink) !important; border-color: var(--ink) !important; }
+html body.m3-ac .form-group > input[type=checkbox]:checked::after { content: ""; width: 10px; height: 6px; border: 2px solid #fff; border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px, -1px); }
+html body.m3-ac .form-group:has(> input[type=checkbox]) { display: flex !important; align-items: center; gap: 12px; }
+html body.m3-ac .form-group > input[type=checkbox] + label.whole-width { margin: 0 !important; font: 400 15px/1.4 var(--font) !important; color: var(--ink) !important; }
+html body.m3-ac .form-group > input[type=checkbox] + label.whole-width::before,
+html body.m3-ac .form-group > input[type=checkbox] + label.whole-width::after { content: none !important; display: none !important; }
 /* =====================================================================
    v3.13 – ďakovacia stránka podľa prototypu (potvrdenie.html)
    ===================================================================== */
