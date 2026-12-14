@@ -159,18 +159,6 @@
   }
 
   // moje-v2.js stavia pätičku a newsletter pri DOMContentLoaded – v3 až po ňom
-  function cookies() {
-    document.addEventListener('click', function (e) {
-      var b = e.target.closest && e.target.closest('.m3-cookies');
-      if (!b) return;
-      e.preventDefault();
-      var otvor = document.querySelector('.CookiesOK__settings, .cookies-settings, [data-testid=cookiesSettings], a[href*="cookie"]');
-      if (otvor && otvor.click) { otvor.click(); return; }
-      if (window.shoptet && shoptet.cookiesConsent && shoptet.cookiesConsent.showSettings) { shoptet.cookiesConsent.showSettings(); return; }
-      location.href = '/podmienky-ochrany-osobnych-udajov/';
-    });
-  }
-
-  function run() { footer(); envelope(); signature(); nastavenia(); cookies(); }
+  function run() { footer(); envelope(); signature(); nastavenia(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(run, 0); }); else setTimeout(run, 0);
 })();

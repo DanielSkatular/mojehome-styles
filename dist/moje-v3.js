@@ -1539,19 +1539,7 @@
   }
 
   // moje-v2.js stavia pätičku a newsletter pri DOMContentLoaded – v3 až po ňom
-  function cookies() {
-    document.addEventListener('click', function (e) {
-      var b = e.target.closest && e.target.closest('.m3-cookies');
-      if (!b) return;
-      e.preventDefault();
-      var otvor = document.querySelector('.CookiesOK__settings, .cookies-settings, [data-testid=cookiesSettings], a[href*="cookie"]');
-      if (otvor && otvor.click) { otvor.click(); return; }
-      if (window.shoptet && shoptet.cookiesConsent && shoptet.cookiesConsent.showSettings) { shoptet.cookiesConsent.showSettings(); return; }
-      location.href = '/podmienky-ochrany-osobnych-udajov/';
-    });
-  }
-
-  function run() { footer(); envelope(); signature(); nastavenia(); cookies(); }
+  function run() { footer(); envelope(); signature(); nastavenia(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(run, 0); }); else setTimeout(run, 0);
 })();
 
@@ -1895,10 +1883,20 @@
     var akcia = cats.filter(function (c) { return /akci|výpred|zľav/i.test(c.name); })[0];
     var mainCats = cats.filter(function (c) { return c !== akcia; });
     // výhody z benefit bannera Shoptetu
-    var usp = $$('.benefitBanner__item, .benefitBanner .benefitBanner__content').map(function (it) {
+    var USP_DEF = [
+      { t: 'Doprava zdarma nad 50 \u20ac', d: '\u017diadne skryt\u00e9 poplatky. Nakupujte v\u00fdhodne.' },
+      { t: '30 dn\u00ed na vr\u00e1tenie tovaru', d: 'Tovar m\u00f4\u017eete jednoducho vr\u00e1ti\u0165 alebo vymeni\u0165.' },
+      { t: '25 rokov sk\u00fasenost\u00ed', d: 'D\u00f4vera budovan\u00e1 rokmi a spokojnos\u0165ou z\u00e1kazn\u00edkov.' },
+      { t: 'Overen\u00e9 a kvalitn\u00e9 zna\u010dky', d: 'Vyber\u00e1me iba produkty, ktor\u00fdm sami d\u00f4verujeme.' }
+    ];
+    var videne = {};
+    var usp = $$('.benefitBanner__item').map(function (it) {
       return { t: txt($('.benefitBanner__title, strong, h3, h4', it)), d: txt($('.benefitBanner__data, p', it)) };
-    }).filter(function (u) { return u.t; });
-    if (!usp.length) usp = [{ t: 'Doprava zdarma', d: 'Platí pre všetky objednávky nad 50 €. Žiadne skryté poplatky.' }, { t: '30 dní na vrátenie', d: 'Tovar môžete jednoducho vrátiť alebo vymeniť.' }];
+    }).filter(function (u) {
+      if (!u.t || videne[u.t]) return false;
+      videne[u.t] = 1; return true;
+    });
+    USP_DEF.forEach(function (d) { if (usp.length < 4 && !videne[d.t]) { videne[d.t] = 1; usp.push(d); } });
     var blog = $$('.middle-banners-wrapper .banner-wrapper a').map(function (a) {
       var img = $('img', a);
       return { url: a.getAttribute('href'), img: img ? (img.getAttribute('data-src') || img.getAttribute('src')) : '', t: txt($('.extended-banner-title', a)) || (img && img.alt) || '', d: txt($('.extended-banner-text', a)) };
@@ -5789,4 +5787,123 @@
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(start, 0); }); else setTimeout(start, 0);
+})();
+/* stránkovanie: čísla strán ako v prototype (Shoptet dáva len aktuálnu, ďalšiu a poslednú) */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  var SIP = {
+    l: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
+    p: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'
+  };
+
+  // adresa n-tej strany podľa adresy, ktorú dáva Shoptet
+  function adresa(vzor, n) {
+    var u = vzor.replace(/strana-\d+\/?/, n > 1 ? 'strana-' + n + '/' : '');
+    return u.replace(/\/{2,}$/, '/');
+  }
+
+  function cisla(teraz, spolu) {
+    var out = [], i;
+    var od = Math.max(2, teraz - 1), po = Math.min(spolu - 1, teraz + 1);
+    out.push(1);
+    if (od > 2) out.push('…');
+    for (i = od; i <= po; i++) out.push(i);
+    if (po < spolu - 1) out.push('…');
+    if (spolu > 1) out.push(spolu);
+    return out;
+  }
+
+  function prestav(nav) {
+    var zoz = $('.pagination__list', nav); if (!zoz) return;
+    var cur = $('.pagination__currentPage', nav);
+    var posl = $('.pagination__link--last', nav) || $('.pagination__link--next', nav);
+    if (!cur || !posl) return;
+    var teraz = parseInt((cur.textContent || '1').replace(/\D/g, ''), 10) || 1;
+    var vzor = posl.getAttribute('href') || '';
+    var m = vzor.match(/strana-(\d+)/);
+    var spolu = parseInt((($('.pagination__link--last', nav) || {}).textContent || '').replace(/\D/g, ''), 10) || (m ? parseInt(m[1], 10) : teraz);
+    if (spolu < teraz) spolu = teraz;
+    var podpis = teraz + '/' + spolu;
+    if (nav.getAttribute('data-m3') === podpis) return;
+    nav.setAttribute('data-m3', podpis);
+
+    var box = $('.m3-pages', nav);
+    if (!box) { box = document.createElement('nav'); box.className = 'm3-pages'; box.setAttribute('aria-label', 'Stránkovanie'); nav.appendChild(box); }
+    var html = '';
+    html += teraz > 1
+      ? '<a class="m3-pg-arrow" href="' + adresa(vzor, teraz - 1) + '" aria-label="Predchádzajúca strana">' + SIP.l + '</a>'
+      : '<span class="m3-pg-arrow is-off" aria-hidden="true">' + SIP.l + '</span>';
+    cisla(teraz, spolu).forEach(function (n) {
+      if (n === '…') { html += '<span class="m3-pg-dots">…</span>'; return; }
+      html += n === teraz
+        ? '<strong class="is-active" aria-current="page">' + n + '</strong>'
+        : '<a href="' + adresa(vzor, n) + '">' + n + '</a>';
+    });
+    html += teraz < spolu
+      ? '<a class="m3-pg-arrow" href="' + adresa(vzor, teraz + 1) + '" aria-label="Ďalšia strana">' + SIP.p + '</a>'
+      : '<span class="m3-pg-arrow is-off" aria-hidden="true">' + SIP.p + '</span>';
+    box.innerHTML = html;
+    zoz.classList.add('m3-hid-list');
+  }
+
+  function start() { $$('nav.pagination').forEach(prestav); }
+  var t;
+  function boot() {
+    start();
+    new MutationObserver(function () { clearTimeout(t); t = setTimeout(start, 120); }).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 0); }); else setTimeout(boot, 0);
+})();
+/* cookies lišta a nastavenia: vzhľad a texty ako v prototype (vstavaná lišta Shoptetu) */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  var TXT = 'Používame nevyhnutné cookies, aby web fungoval. S vaším súhlasom aj analytické a marketingové, aby sme web zlepšovali a ukazovali vám ponuky, ktoré vás zaujímajú. <a href="/podmienky-ochrany-osobnych-udajov/">Viac o cookies</a>';
+
+  function lista() {
+    var c = $('.siteCookies'); if (!c || c.getAttribute('data-m3') === '1') return;
+    c.setAttribute('data-m3', '1');
+    var t = $('.siteCookies__text', c);
+    if (t) {
+      t.innerHTML = TXT;
+      var h = document.createElement('b');
+      h.className = 'm3-ck-h';
+      h.textContent = 'Cookies na lepší nákup';
+      t.parentNode.insertBefore(h, t);
+    }
+    $$('.siteCookies__button', c).forEach(function (b) {
+      var v = b.getAttribute('value');
+      if (v === 'all') { b.textContent = 'Prijať všetky'; b.classList.add('m3-ck-all'); }
+      if (v === 'reject') { b.textContent = 'Iba nevyhnutné'; b.classList.add('m3-ck-none'); }
+    });
+    var nas = $('.js-cookies-settings', c);
+    if (nas) { nas.textContent = 'Nastavenia'; nas.classList.add('m3-ck-set'); }
+  }
+
+  // odkaz „Nastavenia cookies“ v pätičke otvorí dialóg aj po udelení súhlasu
+  function otvor() {
+    var b = $('.js-cookies-settings');
+    if (b) { b.click(); return; }
+    try { if (window.shoptet && shoptet.cookieBar && shoptet.cookieBar.setCookieBarVisibility) shoptet.cookieBar.setCookieBarVisibility(true); } catch (e) {}
+    setTimeout(function () { var b2 = $('.js-cookies-settings'); if (b2) b2.click(); }, 350);
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.m3-cookies');
+    if (!b) return;
+    e.preventDefault();
+    otvor();
+  }, true);
+
+  function start() { lista(); }
+  var t;
+  function boot() {
+    start();
+    new MutationObserver(function () { clearTimeout(t); t = setTimeout(start, 120); }).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 0); }); else setTimeout(boot, 0);
+  window.MojeCookies = { open: otvor };
 })();

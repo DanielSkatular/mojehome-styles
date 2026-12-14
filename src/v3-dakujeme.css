@@ -85,3 +85,20 @@ html body:is(.m3-ty, .m3-ac) .m3-ty-next .is-done i::after {
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 html body.m3-ty .m3-ty-hero h1 { font-family: var(--font-display) !important; font-weight: 700 !important; letter-spacing: 0 !important; }
+
+/* ďakovacia stránka na mobile: fotka vľavo, text vpravo pod sebou */
+@media (max-width: 760px) {
+  html body.m3-ty .co-order .cart-table tbody tr {
+    grid-template-columns: 64px minmax(0, 1fr) !important; column-gap: 14px !important; row-gap: 2px !important;
+    align-items: start !important; direction: ltr !important; text-align: left !important;
+  }
+  html body.m3-ty .co-order .cart-table td { text-align: left !important; direction: ltr !important; }
+  html body.m3-ty .co-order .cart-table td::before { content: none !important; }
+  html body.m3-ty .co-order .cart-p-image { grid-column: 1 !important; grid-row: 1 / span 3 !important; width: 64px !important; }
+  html body.m3-ty .co-order .cart-p-image img { width: 64px !important; height: 64px !important; }
+  html body.m3-ty .co-order .p-name { grid-column: 2 !important; grid-row: 1 !important; font-size: 15px !important; }
+  html body.m3-ty .co-order .p-quantity { grid-column: 2 !important; grid-row: 2 !important; }
+  html body.m3-ty .co-order .p-price {
+    grid-column: 2 !important; grid-row: 3 !important; justify-self: start !important; font-size: 17px !important;
+  }
+}

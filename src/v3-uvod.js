@@ -339,10 +339,20 @@
     var akcia = cats.filter(function (c) { return /akci|výpred|zľav/i.test(c.name); })[0];
     var mainCats = cats.filter(function (c) { return c !== akcia; });
     // výhody z benefit bannera Shoptetu
-    var usp = $$('.benefitBanner__item, .benefitBanner .benefitBanner__content').map(function (it) {
+    var USP_DEF = [
+      { t: 'Doprava zdarma nad 50 \u20ac', d: '\u017diadne skryt\u00e9 poplatky. Nakupujte v\u00fdhodne.' },
+      { t: '30 dn\u00ed na vr\u00e1tenie tovaru', d: 'Tovar m\u00f4\u017eete jednoducho vr\u00e1ti\u0165 alebo vymeni\u0165.' },
+      { t: '25 rokov sk\u00fasenost\u00ed', d: 'D\u00f4vera budovan\u00e1 rokmi a spokojnos\u0165ou z\u00e1kazn\u00edkov.' },
+      { t: 'Overen\u00e9 a kvalitn\u00e9 zna\u010dky', d: 'Vyber\u00e1me iba produkty, ktor\u00fdm sami d\u00f4verujeme.' }
+    ];
+    var videne = {};
+    var usp = $$('.benefitBanner__item').map(function (it) {
       return { t: txt($('.benefitBanner__title, strong, h3, h4', it)), d: txt($('.benefitBanner__data, p', it)) };
-    }).filter(function (u) { return u.t; });
-    if (!usp.length) usp = [{ t: 'Doprava zdarma', d: 'Platí pre všetky objednávky nad 50 €. Žiadne skryté poplatky.' }, { t: '30 dní na vrátenie', d: 'Tovar môžete jednoducho vrátiť alebo vymeniť.' }];
+    }).filter(function (u) {
+      if (!u.t || videne[u.t]) return false;
+      videne[u.t] = 1; return true;
+    });
+    USP_DEF.forEach(function (d) { if (usp.length < 4 && !videne[d.t]) { videne[d.t] = 1; usp.push(d); } });
     var blog = $$('.middle-banners-wrapper .banner-wrapper a').map(function (a) {
       var img = $('img', a);
       return { url: a.getAttribute('href'), img: img ? (img.getAttribute('data-src') || img.getAttribute('src')) : '', t: txt($('.extended-banner-title', a)) || (img && img.alt) || '', d: txt($('.extended-banner-text', a)) };
