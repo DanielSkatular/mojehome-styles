@@ -5171,6 +5171,12 @@ html body.in-krok-2 .form-group.m3-hid,
 html body.in-krok-2 .m3-hid.m3-hid { display: none !important; }
 html body.m3-co #order-form .form-group.m3-hid:has(> input[type=checkbox]),
 html body.m3-co #order-form .m3-hid { display: none !important; }
+/* vysvetlivka pri newsletteri cez celú šírku */
+html body.in-krok-2 .m3-nl { grid-template-columns: auto minmax(0, 1fr) !important; }
+html body.in-krok-2 .m3-nl .m3-hint { grid-column: 1 / -1 !important; width: auto !important; margin: 2px 0 0 32px !important; white-space: normal !important; }
+/* krajina: jedna popiska a hodnota ako pole */
+html body.in-krok-2 .m3-country > label.js-location--hidden { display: none !important; }
+html body.in-krok-2 .m3-country .js-location-text, html body.in-krok-2 .m3-country > .js-location:not(.form-control-wrapper) { font: 400 16px/1.5 var(--font) !important; color: var(--ink) !important; }
 
 /* =====================================================================
    v3.10 – prihlásenie, zabudnuté heslo a registrácia podľa prototypu
