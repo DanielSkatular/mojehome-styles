@@ -40,7 +40,4 @@ out = HLAVICKA + tokeny + zaklad + "".join((ROOT / f).read_text(encoding="utf-8"
 (ROOT / "dist/moje-v3.css").write_text(out, encoding="utf-8")
 js = "".join((ROOT / f).read_text(encoding="utf-8") for f in VRSTVY_JS)
 (ROOT / "dist/moje-v3.js").write_text(js, encoding="utf-8")
-# kópia pod starým menom, kým sa prepne Záhlavie
-(ROOT / "dist/moje-v4.css").write_text(out, encoding="utf-8")
-(ROOT / "dist/moje-v4.js").write_text(js, encoding="utf-8")
 print(len(out), "znakov CSS,", len(js), "znakov JS (bez vrstvy v2)")
