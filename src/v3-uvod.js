@@ -470,6 +470,25 @@
     var items = [].slice.call(wheel.children);
     prog.innerHTML = SLIDES.map(function (_, i) { return '<button type="button" aria-label="Produkt ' + (i + 1) + '"><i></i></button>'; }).join('');
     var dots = [].slice.call(prog.children);
+    // prázdne rožné kartičky (bez názvu produktu alebo bez loga) nemajú čo ukázať
+    var upratRohy = function () {
+      [].slice.call(wheel.querySelectorAll('.m3-wi-corner')).forEach(function (a) {
+        var ok;
+        if (a.classList.contains('m3-wi-prod')) {
+          var c = a.querySelector('.m3-wi-pcard');
+          ok = !!(c && c.textContent.replace(/\s+/g, '').length);
+        } else {
+          var im = a.querySelector('img'), b = a.querySelector('b');
+          ok = im ? (!im.complete || im.naturalWidth > 0) : !!(b && b.textContent.trim().length);
+        }
+        a.classList.toggle('m3-wi-off', !ok);
+      });
+    };
+    wheel.addEventListener('error', upratRohy, true);
+    wheel.addEventListener('load', upratRohy, true);
+    setTimeout(upratRohy, 1200);
+    setTimeout(upratRohy, 4000);
+
     // odkaz a živé údaje produktu slidu
     var linkOf = function (s) { return s.href || (s.p && s.p[0]) || (s.ritual ? '#m3-ritualy' : (s.product && s.product.p[0])) || '/e-shop/'; };
     var live = function (i) {
@@ -477,7 +496,7 @@
       s._live = 1;
       detail(ref[0], ref[1]).then(function (p) {
         if (!p) return;
-        if (s.p) s.href = p.url; if (s.product) { var a = $('.m3-wi-prod', items[i]); if (a) { a.href = p.url; $('.m3-wi-pcard span', a).textContent = nb(p.name + (p.variant ? ' ' + p.variant : '')); $('.m3-wi-pcard b', a).textContent = eur(p.price); } if (!s.href && !s.ritual) s.href = p.url; }
+        if (s.p) s.href = p.url; if (s.product) { var a = $('.m3-wi-prod', items[i]); if (a) { a.href = p.url; $('.m3-wi-pcard span', a).textContent = nb(p.name + (p.variant ? ' ' + p.variant : '')); $('.m3-wi-pcard b', a).textContent = eur(p.price); upratRohy(); } if (!s.href && !s.ritual) s.href = p.url; }
         s.disc = disc(p);
         if (i === cur()) { var c = $('[data-f=cta]', copy); c.href = linkOf(s); showTag(s); }
       });
