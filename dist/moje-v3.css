@@ -4218,6 +4218,42 @@ html body.m3-pd .m3-brand-mini a:hover { color: var(--plum-dark, #5c002a) !impor
 }
 
 /* =====================================================================
+   v3.57 – náhľady bez dvojitého rámika, bez rámov vo fotkách v popise
+           a v zväčšenej fotke, medzera pri množstve, bez „Detailné informácie“
+   ===================================================================== */
+/* malé náhľady: jeden rámik, zvýraznená je aktívna fotka */
+html body.m3-pd .p-thumbnails-inner .p-thumbnail,
+html body.m3-pd .p-thumbnails-inner .p-thumbnail:hover {
+  border: 2px solid var(--line) !important; background: #fff !important; box-shadow: none !important;
+}
+html body.m3-pd .p-thumbnails-inner .p-thumbnail.highlighted {
+  border: 2px solid var(--ink) !important; box-shadow: none !important;
+}
+html body.m3-pd .p-thumbnails-inner .p-thumbnail img,
+html body.m3-pd .p-thumbnails-inner .p-thumbnail picture img { border: 0 !important; box-shadow: none !important; }
+html body.m3-pd .p-thumbnails-inner .p-thumbnail::before,
+html body.m3-pd .p-thumbnails-inner .p-thumbnail::after { content: none !important; display: none !important; background: none !important; }
+
+/* fotky v popise bez čierneho rámu */
+html body.m3-pd .jj-media img,
+html body.m3-pd .p-detail-tabs-wrapper img,
+html body.m3-pd #description img { border: 0 !important; box-shadow: none !important; }
+
+/* zväčšená fotka (colorbox) bez čierneho rámu */
+#colorbox:has(.cboxPhoto) #cboxContent,
+#colorbox:has(img.cboxPhoto) #cboxLoadedContent {
+  border: 0 !important; box-shadow: none !important; background: #fff !important;
+}
+#colorbox .cboxPhoto { border: 0 !important; box-shadow: none !important; }
+
+/* medzera medzi množstvom a tlačidlom */
+html body.m3-pd .m3-buybox .add-to-cart { gap: 12px !important; }
+
+/* odkaz „Detailné informácie“ nepotrebujeme – obsah je v záložkách nižšie */
+html body.m3-pd .p-info-wrapper a.chevron-after[href="#description"],
+html body.m3-pd .p-info-wrapper p:has(> a.chevron-after[href="#description"]) { display: none !important; }
+
+/* =====================================================================
    v3.8 – košík podľa prototypu (kosik.html)
    Kroky nákupu, zoznam položiek ako karty a zhrnutie vpravo.
    Značky stavia src/v3-kosik.js, obsah ostáva Shoptetu.
