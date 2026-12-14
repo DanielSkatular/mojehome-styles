@@ -270,9 +270,27 @@
     if (!wrap || wrap.getAttribute('data-m3t')) return;
     wrap.setAttribute('data-m3t', '1');
     wrap.classList.add('m3-thumbs');
+    var sip = function (smer, cls) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'm3-th-arr ' + cls;
+      b.setAttribute('aria-label', smer < 0 ? 'Predchádzajúce fotky' : 'Ďalšie fotky');
+      b.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="' +
+        (smer < 0 ? 'M15 6l-6 6 6 6' : 'M9 6l6 6-6 6') + '"/></svg>';
+      b.addEventListener('click', function (e) {
+        e.preventDefault();
+        var krok = (inner.clientWidth * 0.8) * smer;
+        if (inner.scrollBy) inner.scrollBy({ left: krok, behavior: 'smooth' }); else inner.scrollLeft += krok;
+      });
+      wrap.appendChild(b);
+      return b;
+    };
+    var vlavo = sip(-1, 'm3-th-prev'), vpravo = sip(1, 'm3-th-next');
     var upd = function () {
       var max = inner.scrollWidth - inner.clientWidth;
+      wrap.classList.toggle('m3-thumbs-scroll', max > 8);
       wrap.classList.toggle('m3-thumbs-more', max > 8 && inner.scrollLeft < max - 8);
+      vlavo.disabled = inner.scrollLeft <= 4;
+      vpravo.disabled = inner.scrollLeft >= max - 4;
     };
     inner.addEventListener('scroll', upd, { passive: true });
     window.addEventListener('resize', upd);

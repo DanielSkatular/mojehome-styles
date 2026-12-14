@@ -4417,50 +4417,38 @@ html body.m3-pd #m3-suvisiace :is(a, button).m3-add {
 @media (max-width: 640px) { html body.m3-pd #m3-suvisiace .m3-rel-tabgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
 
 /* =====================================================================
-   v3.68 – náhľady necháme na natívnom posúvaní Shoptetu (šípky po stranách),
-           len ich oblečieme do nášho dizajnu. Každý náhľad je klikateľný.
+   v3.68 – náhľady: jeden rad so šípkami po stranách (ako to má Shoptet),
+           posúvanie riešime sami, aby sa nebilo so starou vrstvou.
    ===================================================================== */
-html body.m3-pd .p-thumbnails {
-  position: relative !important; overflow: hidden !important; display: block !important;
-  margin: 0 !important; padding: 0 40px !important; height: auto !important;
-}
+html body.m3-pd .m3-thumbs { position: relative; padding: 0 40px; }
+html body.m3-pd .p-thumbnails { position: static !important; overflow: visible !important; display: block !important; margin: 0 !important; padding: 0 !important; height: auto !important; }
 html body.m3-pd .p-thumbnails-inner {
   display: flex !important; flex-wrap: nowrap !important; gap: 10px !important;
-  overflow: visible !important; position: relative !important; width: auto !important; height: auto !important;
-  transform: none !important; scroll-snap-type: none !important; transition: left .25s ease;
+  overflow-x: auto !important; overflow-y: hidden !important; position: static !important;
+  width: auto !important; height: auto !important; transform: none !important;
+  scroll-behavior: smooth; scrollbar-width: none; -ms-overflow-style: none;
 }
+html body.m3-pd .p-thumbnails-inner::-webkit-scrollbar { display: none; }
 html body.m3-pd .p-thumbnails-inner > div { display: flex !important; flex-wrap: nowrap !important; gap: 10px !important; }
-html body.m3-pd .p-thumbnails-inner .p-thumbnail { flex: 0 0 auto !important; width: 96px !important; height: 96px !important; aspect-ratio: auto !important; }
+html body.m3-pd .p-thumbnails-inner .p-thumbnail { flex: 0 0 auto !important; width: 96px !important; height: 96px !important; }
 html body.m3-pd .m3-thumbs::after { content: none !important; }
+html body.m3-pd :is(a.thumbnail-prev, a.thumbnail-next) { display: none !important; }
 
-html body.m3-pd .p-thumbnails :is(a.thumbnail-prev, a.thumbnail-next) {
-  position: absolute !important; top: 50% !important; transform: translateY(-50%) !important;
-  width: 34px !important; height: 34px !important; margin: 0 !important; padding: 0 !important; z-index: 3;
-  border: 1px solid var(--line) !important; border-radius: 50% !important; background: #fff !important;
-  text-indent: 0 !important; font-size: 0 !important; cursor: pointer; transition: border-color .2s, background .2s;
+html body.m3-pd button.m3-th-arr {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 34px; height: 34px; padding: 0; z-index: 3;
+  border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--ink);
+  display: grid; place-items: center; cursor: pointer; transition: border-color .2s, background .2s, opacity .2s;
 }
-html body.m3-pd .p-thumbnails :is(a.thumbnail-prev, a.thumbnail-next)::before {
-  content: ""; position: absolute; inset: 0; background: var(--ink);
-  -webkit-mask: var(--m3-sip) center / 16px no-repeat; mask: var(--m3-sip) center / 16px no-repeat;
-}
-html body.m3-pd .p-thumbnails a.thumbnail-prev {
-  left: 0 !important; right: auto !important;
-  --m3-sip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 6l-6 6 6 6'/%3E%3C/svg%3E");
-}
-html body.m3-pd .p-thumbnails a.thumbnail-next {
-  right: 0 !important; left: auto !important;
-  --m3-sip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E");
-}
-html body.m3-pd .p-thumbnails :is(a.thumbnail-prev, a.thumbnail-next):hover { border-color: var(--ink) !important; background: var(--cream) !important; }
-/* šípky ukážeme, len keď sa náhľady nezmestia do riadku (Shoptet vtedy pridá triedu) */
-html body.m3-pd .p-thumbnails :is(a.thumbnail-prev, a.thumbnail-next) { display: none !important; }
-html body.m3-pd .p-thumbnails:is(.overflow-next, .overflow-prev) :is(a.thumbnail-prev, a.thumbnail-next) { display: block !important; }
+html body.m3-pd button.m3-th-arr:hover { border-color: var(--ink); background: var(--cream); }
+html body.m3-pd button.m3-th-arr[disabled] { opacity: .3; cursor: default; }
+html body.m3-pd button.m3-th-prev { left: 0; }
+html body.m3-pd button.m3-th-next { right: 0; }
+html body.m3-pd .m3-thumbs:not(.m3-thumbs-scroll) button.m3-th-arr { display: none; }
 @media (max-width: 680px) {
-  html body.m3-pd .p-thumbnails { padding: 0 !important; }
-  html body.m3-pd .p-thumbnails-inner { overflow-x: auto !important; scrollbar-width: none; }
-  html body.m3-pd .p-thumbnails-inner::-webkit-scrollbar { display: none; }
+  html body.m3-pd .m3-thumbs { padding: 0; }
   html body.m3-pd .p-thumbnails-inner .p-thumbnail { width: 72px !important; height: 72px !important; }
-  html body.m3-pd .p-thumbnails :is(a.thumbnail-prev, a.thumbnail-next) { display: none !important; }
+  html body.m3-pd button.m3-th-arr { display: none !important; }
 }
 
 /* =====================================================================
