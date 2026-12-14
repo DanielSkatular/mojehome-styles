@@ -314,6 +314,37 @@
       }
     }
 
+    // podnadpis s prihlásením ako v prototype
+    var hl = $('.m3-sh-head h1');
+    if (hl && !$('.m3-co-login')) {
+      var pl = el('p', 'm3-co-login');
+      pl.innerHTML = 'M\u00e1te \u00fa\u010det? <a href="/login/">Prihl\u00e1ste sa</a> a \u00fadaje vypln\u00edme za v\u00e1s.';
+      hl.parentNode.insertBefore(pl, hl.nextSibling);
+    }
+
+    // poznámka "* Povinné polia" preč
+    $$('#order-form .form-legend').forEach(function (e) {
+      if (/Povinn\u00e9 polia/i.test(txt(e))) e.style.setProperty('display', 'none', 'important');
+    });
+
+    // nadpis skupiny ďalších možností
+    var firmG = $('#company-shopping') && $('#company-shopping').closest('.form-group');
+    if (firmG && !$('.m3-co-more')) {
+      var hm = el('h2', 'm3-co-more', '\u010eal\u0161ie mo\u017enosti');
+      firmG.parentNode.insertBefore(hm, firmG);
+    }
+
+    // súhlasy do vlastnej sekcie v ľavom stĺpci
+    var cons = $('#order-form .consents') || $('.consents');
+    if (cons && !$('.m3-consents')) {
+      var sc = el('section', 'm3-consents');
+      sc.appendChild(el('h2', '', 'S\u00fahlasy'));
+      sc.appendChild(cons);
+      var bx = $$('.cart-content .co-box');
+      var pb = bx[bx.length - 1];
+      if (pb && pb.parentNode) pb.parentNode.insertBefore(sc, pb.nextSibling);
+    }
+
     // kontrola objednávky: doprava a platba s odkazom na úpravu
     var zdroj = $$('.order-summary-inner .recapitulation-single');
     if (zdroj.length >= 2 && !$('.m3-check')) {
