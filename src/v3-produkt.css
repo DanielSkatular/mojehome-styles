@@ -515,3 +515,16 @@ html body.m3-pd section.m3-pd-rel :is(a, button).m3-add {
   background: var(--plum) !important; color: #fff !important;
 }
 html body.m3-pd section.m3-pd-rel :is(a, button).m3-add:hover { background: var(--plum-dark, #5c002a) !important; }
+
+/* v3.62 – súvisiaci tovar ako záložka (Podobné idú dolu do pásu) */
+html body.m3-pd #m3-suvisiace .m3-rel-tabgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); }
+html body.m3-pd #m3-suvisiace .m3-ad-card { border: 3.5px solid var(--ink) !important; }
+html body.m3-pd #m3-suvisiace .m3-ad-name { color: var(--ink) !important; font-weight: 700 !important; text-decoration: none !important; }
+html body.m3-pd #m3-suvisiace .m3-ad-name:hover { color: var(--plum) !important; }
+html body.m3-pd #m3-suvisiace .m3-ad-cat { color: var(--ink) !important; }
+html body.m3-pd #m3-suvisiace :is(a, button).m3-add {
+  border: 0 !important; outline: 0 !important; box-shadow: none !important; padding: 0 !important;
+  background: var(--plum) !important; color: #fff !important;
+}
+@media (max-width: 991px) { html body.m3-pd #m3-suvisiace .m3-rel-tabgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { html body.m3-pd #m3-suvisiace .m3-rel-tabgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }

@@ -155,34 +155,82 @@
   // šírka bez posuvníka pre pás cez celú stránku
   function vw() { document.documentElement.style.setProperty('--m3-vw', document.documentElement.clientWidth + 'px'); }
 
-  // podobné produkty ako samostatný pás pod záložkami, ako v prototype
+  // odkazy na produkty z bloku Shoptetu
+  function odkazy(box) {
+    if (!box) return [];
+    var refs = $$('.product a.name, .product a.image', box).map(function (a) { return [a.getAttribute('href'), txt(a)]; })
+      .filter(function (r) { return r[0] && /^\//.test(r[0]); });
+    var videl = {};
+    return refs.filter(function (r) { var k = r[0].replace(/\/+$/, ''); if (videl[k]) return false; videl[k] = 1; return true; });
+  }
+
+  // Shoptet má dva zoznamy: Súvisiaci tovar (.products-related) a Podobné produkty (.products-alternative).
+  // Podobné idú dolu do pásu ako v prototype, Súvisiace do záložky.
   function related() {
-    var rel = $('.products-related'); if (!rel || $('.m3-pd-rel')) return;
+    if ($('.m3-pd-rel')) return;
     var wrap = $('.p-detail-tabs-wrapper') || $('.shp-tabs-wrapper'); if (!wrap) return;
     var M = window.MojeHome; if (!M || !M.detail) return;
-    var head = $('.products-related-header');
-    var nazov = head && !/s\u00favisiac/i.test(txt(head)) ? txt(head) : 'Podobn\u00e9 produkty';
-    var refs = $$('.product a.name, .product a.image', rel).map(function (a) { return [a.getAttribute('href'), txt(a)]; })
-      .filter(function (r) { return r[0] && /^\//.test(r[0]); });
-    var seenUrl = {};
-    refs = refs.filter(function (r) { var k = r[0].replace(/\/+$/, ''); if (seenUrl[k]) return false; seenUrl[k] = 1; return true; });
-    if (!refs.length) return;
+
+    var alt = $('.products-alternative'), rel = $('.products-related');
+    var refAlt = odkazy(alt), refRel = odkazy(rel);
+    var dole = refAlt.length ? { box: alt, refs: refAlt, nazov: 'Podobn\u00e9 produkty' }
+      : (refRel.length ? { box: rel, refs: refRel, nazov: 'S\u00favisiace produkty' } : null);
+    if (!dole) return;
 
     var DECO = '<span class="m3-ad-deco m3-ad-deco--slash m3-deco" style="--src:url(' + ASSET + 'loops-zigzag.svg)" aria-hidden="true"></span>';
     var sec = el('section', 'm3-ad-section m3-pd-rel',
-      DECO + '<div class="m3-wrap"><h2 class="m3-ad-title">' + nazov + '</h2><div class="m3-ad-grid" data-carousel></div></div>');
+      DECO + '<div class="m3-wrap"><h2 class="m3-ad-title">' + dole.nazov + '</h2><div class="m3-ad-grid" data-carousel></div></div>');
     wrap.parentNode.insertBefore(sec, wrap.nextSibling);
     var grid = $('[data-carousel]', sec);
-    rel.classList.add('m3-rel-orig');
-    if (head) head.classList.add('m3-rel-orig');
 
-    Promise.all(refs.map(function (r) { return M.detail(r[0], r[1]); })).then(function (ps) {
-      var seen = {};
-      var ok = ps.filter(function (p) { if (!p || seen[p.url]) return false; seen[p.url] = 1; return true; });
-      if (!ok.length) { sec.remove(); rel.classList.remove('m3-rel-orig'); if (head) head.classList.remove('m3-rel-orig'); return; }
+    // pôvodný zoznam schováme – aj so záložkou, ak v nej bol
+    dole.box.classList.add('m3-rel-orig');
+    var head = $('.products-related-header');
+    if (dole.box === rel && head) head.classList.add('m3-rel-orig');
+    var pane = dole.box.closest ? dole.box.closest('.tab-pane') : null;
+    if (pane) {
+      pane.classList.add('m3-rel-orig');
+      var liA = $('#p-detail-tabs a[href="#' + pane.id + '"], .shp-tabs a[href="#' + pane.id + '"]');
+      if (liA && liA.parentNode) liA.parentNode.classList.add('m3-rel-orig');
+    }
+
+    Promise.all(dole.refs.map(function (r) { return M.detail(r[0], r[1]); })).then(function (ps) {
+      var videl = {};
+      var ok = ps.filter(function (p) { if (!p || videl[p.url]) return false; videl[p.url] = 1; return true; });
+      if (!ok.length) { sec.remove(); $$('.m3-rel-orig').forEach(function (e) { e.classList.remove('m3-rel-orig'); }); return; }
       grid.innerHTML = ok.map(function (p) { return M.adCard(p); }).join('');
       if (M.carousels) M.carousels(sec);
-    }).catch(function () { sec.remove(); rel.classList.remove('m3-rel-orig'); if (head) head.classList.remove('m3-rel-orig'); });
+    }).catch(function () { sec.remove(); $$('.m3-rel-orig').forEach(function (e) { e.classList.remove('m3-rel-orig'); }); });
+
+    // súvisiaci tovar ako záložka, keď dole idú podobné
+    if (dole.box !== rel && refRel.length) suvisiaceTab(rel, refRel, M);
+  }
+
+  function suvisiaceTab(rel, refs, M) {
+    var ul = $('#p-detail-tabs') || $('.shp-tabs'); var cont = $('.tab-content');
+    if (!ul || !cont || $('#m3-suvisiace')) return;
+    var pane = el('div', 'tab-pane fade');
+    pane.id = 'm3-suvisiace';
+    pane.innerHTML = '<h2 class="m3-tab-h2">S\u00favisiace</h2><div class="m3-ad-grid m3-rel-tabgrid"></div>';
+    cont.appendChild(pane);
+    var li = el('li', 'shp-tab');
+    li.setAttribute('role', 'none');
+    li.innerHTML = '<a href="#m3-suvisiace" class="shp-tab-link" role="tab" data-toggle="tab">S\u00favisiace</a>';
+    ul.appendChild(li);
+    li.querySelector('a').addEventListener('click', function (e) {
+      e.preventDefault();
+      $$('#p-detail-tabs li, .shp-tabs li').forEach(function (x) { x.classList.remove('active'); });
+      $$('.tab-content > .tab-pane').forEach(function (x) { x.classList.remove('active', 'in'); });
+      li.classList.add('active'); pane.classList.add('active', 'in');
+    });
+    rel.classList.add('m3-rel-orig');
+    var head = $('.products-related-header'); if (head) head.classList.add('m3-rel-orig');
+    Promise.all(refs.map(function (r) { return M.detail(r[0], r[1]); })).then(function (ps) {
+      var videl = {};
+      var ok = ps.filter(function (p) { if (!p || videl[p.url]) return false; videl[p.url] = 1; return true; });
+      if (!ok.length) { pane.remove(); li.remove(); rel.classList.remove('m3-rel-orig'); if (head) head.classList.remove('m3-rel-orig'); return; }
+      $('.m3-ad-grid', pane).innerHTML = ok.map(function (p) { return M.adCard(p); }).join('');
+    }).catch(function () { pane.remove(); li.remove(); rel.classList.remove('m3-rel-orig'); if (head) head.classList.remove('m3-rel-orig'); });
   }
 
   var IKO_SRD = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7 3c0 5-7 9.4-7 9.4Z"/></svg>';
