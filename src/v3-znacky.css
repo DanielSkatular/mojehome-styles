@@ -160,3 +160,4 @@ html body a.m3-bd-all-btn {
   font: 700 16px/1 var(--font); color: var(--ink) !important; text-decoration: none !important; transition: background .2s, color .2s;
 }
 html body a.m3-bd-all-btn:hover { background: var(--ink); color: #fff !important; }
+html body .m3-bd-st-title { font-family: var(--font-display) !important; font-weight: 700 !important; letter-spacing: 0 !important; }

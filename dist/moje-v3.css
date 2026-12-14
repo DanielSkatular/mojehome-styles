@@ -14,6 +14,16 @@
    @font-face vkladá moje-v2.js z domény e-shopu (/user/documents/upload/Fonts/…),
    aby fonty neboli vo verejnom repozitári a nenarážali na CORS. */
 
+/* ---------- 1b. Fonty ----------
+   Doko Sans = písmo prototypu (texty aj nadpisy). Neulis = značkové písmo z brand manuálu.
+   Cesty sú relatívne k dist/moje-v3.css, takže idú z rovnakého commitu na jsDelivr. */
+@font-face { font-family: "DokoSans"; src: url(../fonts/DokoSans-Regular.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "DokoSans"; src: url(../fonts/DokoSans-Bold.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "DokoSans"; src: url(../fonts/DokoSans-Black.woff2) format("woff2"); font-weight: 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Neulis"; src: url(../fonts/Neulis-Bold.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Neulis"; src: url(../fonts/Neulis-SemiBoldItalic.woff2) format("woff2"); font-weight: 600; font-style: italic; font-display: swap; }
+@font-face { font-family: "Neulis Alt"; src: url(../fonts/NeulisAlt-Bold.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
 /* ---------- 2. Tokeny ----------
    v3: hodnoty z prototypu (fintula/mojehome-web, migracia/style-cisty.css, :root).
    Premenné --m-* z v2 ostávajú ako aliasy, aby sa nemuselo prepisovať všetko naraz.
@@ -43,6 +53,7 @@ html:root {
   --field-line: #d9cfd4;
   --check-line: #c9bcc3;
   --error: #b3261e;
+  --font-brand: "Neulis", "Neulis Alt", var(--font);
   --font: "DokoSans", "DokoSans Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Neulis Alt", "DokoSans", "DokoSans Fallback", sans-serif; /* rozhodnutie 11. 12.: Neulis Alt Bold namiesto Neulis Cursive */
   --r-sm: 10px;
@@ -3505,6 +3516,9 @@ html body :is(a, button).m3-btn--primary:focus,
 html body :is(a, button).m3-btn--primary:active { color: #fff !important; }
 html body :is(a, button).m3-btn--ghost:hover,
 html body :is(a, button).m3-btn--ghost:focus { color: #fff !important; }
+/* marketingové nadpisy (.display z prototypu) musia prebiť nadpisové pravidlá v2 vrstvy */
+html body .m3-display,
+html body .m3-main .m3-display { font-family: var(--font-display) !important; letter-spacing: 0 !important; }
 
 /* =====================================================================
    v3.6 – stránka kategórie podľa prototypu (kategoria.html)
@@ -5853,6 +5867,7 @@ html body:is(.m3-ty, .m3-ac) .m3-ty-next .is-done i::after {
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
+html body.m3-ty .m3-ty-hero h1 { font-family: var(--font-display) !important; font-weight: 700 !important; letter-spacing: 0 !important; }
 /* =====================================================================
    v3.14 – blog a článok podľa prototypu (blog.html, clanok.html)
    ===================================================================== */
@@ -6478,6 +6493,7 @@ html body a.m3-bd-all-btn {
   font: 700 16px/1 var(--font); color: var(--ink) !important; text-decoration: none !important; transition: background .2s, color .2s;
 }
 html body a.m3-bd-all-btn:hover { background: var(--ink); color: #fff !important; }
+html body .m3-bd-st-title { font-family: var(--font-display) !important; font-weight: 700 !important; letter-spacing: 0 !important; }
 /* =====================================================================
    v3.34 – stránka O nás podľa prototypu (o-nas.html)
    Obsah je v administrácii (HTML stránky), tu je len vzhľad.

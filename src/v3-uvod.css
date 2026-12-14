@@ -40,3 +40,6 @@ html body :is(a, button).m3-btn--primary:focus,
 html body :is(a, button).m3-btn--primary:active { color: #fff !important; }
 html body :is(a, button).m3-btn--ghost:hover,
 html body :is(a, button).m3-btn--ghost:focus { color: #fff !important; }
+/* marketingové nadpisy (.display z prototypu) musia prebiť nadpisové pravidlá v2 vrstvy */
+html body .m3-display,
+html body .m3-main .m3-display { font-family: var(--font-display) !important; letter-spacing: 0 !important; }
