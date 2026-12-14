@@ -34,8 +34,23 @@
   function otvor() {
     var b = $('.js-cookies-settings');
     if (b) { b.click(); return; }
-    try { if (window.shoptet && shoptet.cookieBar && shoptet.cookieBar.setCookieBarVisibility) shoptet.cookieBar.setCookieBarVisibility(true); } catch (e) {}
-    setTimeout(function () { var b2 = $('.js-cookies-settings'); if (b2) b2.click(); }, 350);
+    // Shoptet lištu po udelení súhlasu nevykresľuje – súhlas zmažeme a stránku načítame znova
+    var host = location.hostname;
+    ['/', location.pathname].forEach(function (cesta) {
+      ['', host, '.' + host].forEach(function (dom) {
+        document.cookie = 'CookiesConsent=; Max-Age=0; path=' + cesta + (dom ? '; domain=' + dom : '');
+      });
+    });
+    location.hash = 'nastavenia-cookies';
+    location.reload();
+  }
+
+  // po návrate otvoríme rovno nastavenia
+  function hash() {
+    if (location.hash !== '#nastavenia-cookies') return;
+    var b = $('.js-cookies-settings'); if (!b) return;
+    history.replaceState(null, '', location.pathname + location.search);
+    setTimeout(function () { b.click(); }, 150);
   }
 
   document.addEventListener('click', function (e) {
@@ -45,7 +60,7 @@
     otvor();
   }, true);
 
-  function start() { lista(); }
+  function start() { lista(); hash(); }
   var t;
   function boot() {
     start();

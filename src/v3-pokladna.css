@@ -374,3 +374,5 @@ html body.ordering-process .navigation-buttons { margin-left: auto !important; }
 html body.ordering-process .container.navigation-wrapper { display: flex !important; align-items: center !important; justify-content: space-between !important; }
 html body.m3-co .phone-combined-input { max-width: none !important; flex: 1 1 auto !important; }
 html body.m3-co .phone-form-group .form-control-wrapper { display: block !important; }
+html body.in-krok-2 .m3-country .form-control-wrapper { justify-content: flex-start !important; text-align: left !important; }
+html body.in-krok-2 .m3-country .form-control-wrapper :is(span, p, div) { text-align: left !important; margin: 0 !important; }
