@@ -2797,6 +2797,9 @@ html body #footer .m-footer-mark { position: absolute; right: -28px !important; 
   html body #footer .m-footer-mark { width: 170px !important; height: 170px !important; right: -18px !important; bottom: -22px !important; }
 }
 
+/* v3.69 – logo v rohu pätičky preč (orezávalo sa o okraj) a rad platieb bez ikony dobierky */
+html body #footer .m-footer-mark { display: none !important; }
+
 /* =====================================================================
    v3.5 – úvodná stránka a karty produktov: pravidlá prevzaté z prototypu (css/style.css)
    Automaticky vybrané pravidlá komponentov úvodnej stránky; triedy majú predponu m3-,
