@@ -352,3 +352,17 @@ html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .filter-sections > .filt
 /* stará vínová ozdoba za filtrami z v2 – prototyp ju nemá a presvitá medzi kartami */
 html body:is(.m3-cat, .m3-bd) .sidebar-left::after,
 html body:is(.m3-cat, .m3-bd) .sidebar::after { content: none !important; display: none !important; }
+
+/* =====================================================================
+   v3.58 – kategória: kompaktnejšie filtre s rovnakými rozostupmi,
+           medzera medzi nadpisom a podkategóriami
+   ===================================================================== */
+html body.m3-cat .m3-subcats { margin-top: 20px !important; }
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters { gap: 10px !important; }
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters :is(.slider-wrapper, .filter-section:not(.filter-section-count)) {
+  padding: 16px 16px 14px !important;
+}
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters h4 { margin: 0 0 8px !important; }
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters fieldset > div:not(.advanced-filters-wrapper) { padding: 3px 0 !important; gap: 10px !important; }
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .param-filter-top form + form fieldset > div:first-child { padding-top: 3px !important; }
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .filter-label { font-size: 14.5px !important; line-height: 1.45 !important; }

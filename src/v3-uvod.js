@@ -559,7 +559,7 @@
   }
 
   // pomocníci pre ďalšie vrstvy (stránky rituálov)
-  window.MojeHome = { detail: detail, adCard: adCard, listing: listing, nb: nb, eur: eur };
+  window.MojeHome = { detail: detail, adCard: adCard, listing: listing, nb: nb, eur: eur, carousels: carousels };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(build, 0); }); else setTimeout(build, 0);
 })();

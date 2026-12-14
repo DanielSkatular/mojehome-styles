@@ -402,3 +402,69 @@ html body.m3-pd .m3-buybox .add-to-cart { gap: 12px !important; }
 /* odkaz „Detailné informácie“ nepotrebujeme – obsah je v záložkách nižšie */
 html body.m3-pd .p-info-wrapper a.chevron-after[href="#description"],
 html body.m3-pd .p-info-wrapper p:has(> a.chevron-after[href="#description"]) { display: none !important; }
+
+/* =====================================================================
+   v3.58 – detail: akcie pod cenovkou, náhľady v rade, tabs na plnú šírku,
+           sivé oddeľovače, viditeľné +/-, bez krémového pásika
+   ===================================================================== */
+/* pásik okolo pásu výhod (v2 ho robil cez box-shadow) preč */
+html body.m3-pd .m3-usp-band,
+html body.m3-pd .benefitBanner.position--benefitProduct { box-shadow: none !important; clip-path: none !important; }
+
+/* záložky a popis na plnú šírku */
+html body.m3-pd .tab-content .tab-pane { max-width: none !important; }
+html body.m3-pd .tab-content .tab-pane > * { max-width: none !important; }
+
+/* oddeľovacie čiary sivé, nie čierne */
+html body.m3-pd .jj-tech-row,
+html body.m3-pd .tab-content :is(hr, fieldset),
+html body.m3-pd .tab-content [style*="border-top"] { border-color: var(--line) !important; }
+html body.m3-pd .jj-tech-row { border-top: 1px solid var(--line) !important; }
+
+/* doprava a platba: tučne a bez podčiarknutia */
+html body.m3-pd .m3-free-ship-line a,
+html body.m3-pd .m3-delivery a { font-weight: 700 !important; text-decoration: none !important; }
+html body.m3-pd .m3-free-ship-line a:hover { text-decoration: underline !important; }
+
+/* množstvo: znaky + a − musia byť vidieť */
+html body.m3-pd .m3-buybox .quantity :is(.increase, .decrease) :is(span, .increase__sign, .decrease__sign) {
+  display: inline !important; font: 400 22px/1 var(--font) !important; color: var(--ink) !important;
+}
+html body.m3-pd .m3-buybox .quantity :is(.increase, .decrease):hover :is(span, .increase__sign, .decrease__sign) { color: var(--plum) !important; }
+
+/* náhľady: jeden rad aj na desktope + gradient do biela vpravo */
+html body.m3-pd .p-thumbnails-inner {
+  flex-wrap: nowrap !important; overflow-x: auto !important; overflow-y: hidden;
+  scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 10px;
+}
+html body.m3-pd .p-thumbnails-inner::-webkit-scrollbar { display: none; }
+html body.m3-pd .p-thumbnails-inner > div { flex-wrap: nowrap !important; gap: 10px; }
+html body.m3-pd .p-thumbnails-inner .p-thumbnail { flex: 0 0 auto !important; scroll-snap-align: start; }
+html body.m3-pd .m3-thumbs { position: relative; }
+html body.m3-pd .m3-thumbs::after {
+  content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 72px; pointer-events: none;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), #fff 72%); opacity: 0; transition: opacity .2s;
+}
+html body.m3-pd .m3-thumbs.m3-thumbs-more::after { opacity: 1; }
+
+/* akcie pod cenovkou: obľúbené, strážny pes, opýtať sa */
+html body.m3-pd .m3-pd-actions { display: block !important; margin: 18px 0 0 !important; padding: 0 !important; border: 0 !important; }
+html body.m3-pd .m3-pd-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-left: -10px; }
+html body.m3-pd :is(button, a).m3-pd-act {
+  display: inline-flex !important; align-items: center; gap: 8px; padding: 8px 12px !important; margin: 0 !important;
+  border: 0 !important; border-radius: 999px !important; background: none !important; cursor: pointer;
+  font: 700 14px/1.2 var(--font) !important; color: var(--muted) !important; text-transform: none !important; text-decoration: none !important;
+  transition: background-color .15s, color .15s;
+}
+html body.m3-pd :is(button, a).m3-pd-act:hover { background: var(--hover-grey, #f4f0f2) !important; color: var(--ink) !important; }
+html body.m3-pd :is(button, a).m3-pd-act svg { flex: none; }
+html body.m3-pd .m3-pd-act::before, html body.m3-pd .m3-pd-act::after { content: none !important; display: none !important; }
+
+/* podobné produkty ako karusel pod záložkami (prototyp) */
+html body.m3-pd section.m3-pd-rel { background: var(--cream) !important; padding: 64px 0 72px !important; margin: 48px 0 0 !important; }
+html body.m3-pd section.m3-pd-rel .m3-ad-title { margin: 0 0 28px !important; }
+html body.m3-pd section.m3-pd-rel .products-related,
+html body.m3-pd section.m3-pd-rel .products-related-header { display: none !important; }
+@media (max-width: 760px) {
+  html body.m3-pd section.m3-pd-rel { padding: 44px 0 48px !important; }
+}

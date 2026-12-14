@@ -2037,7 +2037,7 @@
   }
 
   // pomocníci pre ďalšie vrstvy (stránky rituálov)
-  window.MojeHome = { detail: detail, adCard: adCard, listing: listing, nb: nb, eur: eur };
+  window.MojeHome = { detail: detail, adCard: adCard, listing: listing, nb: nb, eur: eur, carousels: carousels };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(build, 0); }); else setTimeout(build, 0);
 })();
@@ -2644,21 +2644,75 @@
   // podobné produkty ako samostatný pás pod záložkami, ako v prototype
   function related() {
     var rel = $('.products-related'); if (!rel || $('.m3-pd-rel')) return;
-    if (rel.classList.contains('m3-moved')) return;
-    var wrap = $('.p-detail-tabs-wrapper') || $('.shp-tabs-wrapper');
-    if (!wrap) return;
-    var sec = el('section', 'm3-pd-rel');
-    var box = el('div', 'm3-pd-rel-in');
-    sec.appendChild(box);
+    var wrap = $('.p-detail-tabs-wrapper') || $('.shp-tabs-wrapper'); if (!wrap) return;
+    var M = window.MojeHome; if (!M || !M.detail) return;
     var head = $('.products-related-header');
-    // názov meníme len ak je to pôvodný text Shoptetu; vlastný text z administrácie necháme
-    if (head) { if (/s\u00favisiac/i.test(txt(head))) head.textContent = 'Podobn\u00e9 produkty'; box.appendChild(head); }
-    else box.appendChild(el('h2', 'products-related-header', 'Podobn\u00e9 produkty'));
-    box.appendChild(rel);
+    var nazov = head && !/s\u00favisiac/i.test(txt(head)) ? txt(head) : 'Podobn\u00e9 produkty';
+    var refs = $$('.product a.name, .product a.image', rel).map(function (a) { return [a.getAttribute('href'), txt(a)]; })
+      .filter(function (r) { return r[0] && /^\//.test(r[0]); });
+    var seenUrl = {};
+    refs = refs.filter(function (r) { var k = r[0].replace(/\/+$/, ''); if (seenUrl[k]) return false; seenUrl[k] = 1; return true; });
+    if (!refs.length) return;
+
+    var sec = el('section', 'm3-ad-section m3-pd-rel',
+      '<div class="m3-wrap"><h2 class="m3-ad-title">' + nazov + '</h2><div class="m3-ad-grid" data-carousel></div></div>');
     wrap.parentNode.insertBefore(sec, wrap.nextSibling);
-    vw();
-    window.addEventListener('resize', vw);
+    var grid = $('[data-carousel]', sec);
+    rel.style.display = 'none';
+    if (head) head.style.display = 'none';
+
+    Promise.all(refs.map(function (r) { return M.detail(r[0], r[1]); })).then(function (ps) {
+      var seen = {};
+      var ok = ps.filter(function (p) { if (!p || seen[p.url]) return false; seen[p.url] = 1; return true; });
+      if (!ok.length) { sec.remove(); rel.style.display = ''; if (head) head.style.display = ''; return; }
+      grid.innerHTML = ok.map(function (p) { return M.adCard(p); }).join('');
+      if (M.carousels) M.carousels(sec);
+    }).catch(function () { sec.remove(); rel.style.display = ''; if (head) head.style.display = ''; });
   }
+
+  var IKO_SRD = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7 3c0 5-7 9.4-7 9.4Z"/></svg>';
+  var IKO_ZVON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6"/><path d="M10.5 19a2 2 0 0 0 3 0"/></svg>';
+  var IKO_CHAT = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a7.5 7.5 0 0 1-7.5 7.5c-1.3 0-2.6-.3-3.7-.9L4 20l1.4-4.2A7.5 7.5 0 1 1 21 12Z"/></svg>';
+
+  // obľúbené (zatiaľ len vzhľad), strážny pes a opýtať sa pod cenovkou
+  function actions() {
+    var sb = $('.social-buttons-wrapper'); if (!sb || sb.getAttribute('data-m3a')) return;
+    var icons = $('.link-icons', sb); if (!icons) return;
+    sb.setAttribute('data-m3a', '1');
+    var row = el('div', 'm3-pd-acts');
+
+    var fav = el('button', 'm3-pd-act m3-pd-fav', IKO_SRD + '<span>Do obľúbených</span>');
+    fav.type = 'button';
+    fav.setAttribute('title', 'Obľúbené pripravujeme');
+    row.appendChild(fav);
+
+    var watch = $('a.link-icon.watchdog', icons);
+    if (watch) { watch.className = 'm3-pd-act m3-pd-watch'; watch.innerHTML = IKO_ZVON + '<span>Strážny pes</span>'; row.appendChild(watch); }
+    var chat = $('a.link-icon.chat', icons);
+    if (chat) { chat.className = 'm3-pd-act m3-pd-chat'; chat.innerHTML = IKO_CHAT + '<span>Opýtať sa</span>'; row.appendChild(chat); }
+
+    icons.remove();
+    sb.appendChild(row);
+    var brand = $('.m3-brand-mini');
+    if (brand && brand.parentNode && sb.nextElementSibling !== brand) brand.parentNode.insertBefore(sb, brand);
+  }
+
+  // náhľady: ukáž, že sa dá posúvať (gradient vpravo)
+  function thumbs() {
+    var inner = $('.p-thumbnails-inner'); if (!inner) return;
+    var wrap = inner.closest('.p-thumbnails-wrapper') || inner.closest('.p-thumbnails');
+    if (!wrap || wrap.getAttribute('data-m3t')) return;
+    wrap.setAttribute('data-m3t', '1');
+    wrap.classList.add('m3-thumbs');
+    var upd = function () {
+      var max = inner.scrollWidth - inner.clientWidth;
+      wrap.classList.toggle('m3-thumbs-more', max > 8 && inner.scrollLeft < max - 8);
+    };
+    inner.addEventListener('scroll', upd, { passive: true });
+    window.addEventListener('resize', upd);
+    setTimeout(upd, 60); setTimeout(upd, 900);
+  }
+
 
   // štítky nad fotkou patria do jedného radu, nie na seba
   function badges() {
@@ -2675,7 +2729,7 @@
   function start() {
     if (!document.body.classList.contains('type-detail')) return;
     document.body.classList.add('m3-pd');
-    buybox(); colors(); extras(); lead(); tabs(); related(); badges();
+    buybox(); colors(); extras(); lead(); tabs(); related(); badges(); actions(); thumbs();
     try {
       var host = $('.p-detail-tabs-wrapper') || $('#p-detail-tabs');
       if (host && !host.getAttribute('data-m3obs')) {
