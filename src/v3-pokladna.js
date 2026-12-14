@@ -340,7 +340,10 @@
       var sum = txt($('.order-summary-item.price .price-wrapper strong')) || txt($('.price-wrapper .price'));
       var t1 = $('.order-button-text', btn), t2 = $('.order-button-suffix', btn);
       if (t1 && t2) {
-        var cena2 = (document.querySelector('[data-testid="recapTotalPrice"]') || {}).textContent;
+        var cena2 = '';
+        $$('.order-summary-item.price dt').forEach(function (d) {
+          if (/Spolu/i.test(txt(d)) && d.nextElementSibling) cena2 = txt(d.nextElementSibling);
+        });
         t1.textContent = 'Objedna\u0165 s povinnos\u0165ou platby' + (cena2 ? ' \u2013 ' + cena2.replace(/\s+/g, ' ').trim() : '');
         t2.classList.add('m3-hid');
       }
