@@ -5149,6 +5149,9 @@ html body.ordering-process a.next-step-back::before {
 }
 
 html body.ordering-process .order-summary-inner .cart-items { border-bottom: 0 !important; padding-bottom: 6px !important; }
+html body.ordering-process button#orderFormButton.btn,
+html body.ordering-process button#orderFormButton.btn .order-button-text,
+html body.ordering-process .next-step .btn-conversion .order-button-text { font-weight: 800 !important; }
 
 /* =====================================================================
    v3.10 – prihlásenie, zabudnuté heslo a registrácia podľa prototypu
