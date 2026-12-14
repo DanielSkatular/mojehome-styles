@@ -99,8 +99,28 @@
     var band = $('.m3-cat-band');
     if (FARBY[key] && band) band.style.setProperty('--m3-band-bg', FARBY[key]);
     pribeh();
+    vyber(name);
     others();
     zBlogu();
+  }
+
+  // na detaile značky nechceme filtre – len 8 najpredávanejších a odkaz na celý výpis
+  function vyber(name) {
+    document.body.classList.add('m3-bd-vyber');
+    if ($('.m3-bd-all')) return;
+    var zoznam = $('#products'); if (!zoznam) return;
+    var ciel = null;
+    $$('#navigation a').forEach(function (a) {
+      var h = a.getAttribute('href') || '';
+      if (ciel || /\/znacka\//.test(h) || !/^\//.test(h)) return;
+      if (txt(a).toLowerCase() === String(name || '').toLowerCase()) ciel = h;
+    });
+    if (!ciel) return;
+    var wrap = el('div', 'm3-bd-all');
+    var a2 = el('a', 'm3-bd-all-btn', 'Zobrazi\u0165 v\u0161etky produkty zna\u010dky');
+    a2.href = ciel;
+    wrap.appendChild(a2);
+    zoznam.parentNode.insertBefore(wrap, zoznam.nextSibling);
   }
 
   // obsah stránky značky z administrácie (.jj-brand-page) do dizajnu prototypu
@@ -140,10 +160,28 @@
     var inn = el('div', 'm3-bd-story-in');
     inn.appendChild(el('h2', 'm3-bd-st-title', 'Pr\u00edbeh zna\u010dky ' + esc(name)));
 
+    // prvý veľký obrázok patrí do úvodného pásu vpravo
+    var bannerHotovy = false;
+    if (band && !$('.m3-bd-photo', band)) {
+      var prvyObr = $('.hero img', box) || $(':scope > .hover-media img', box) || $('img', box);
+      if (prvyObr) {
+        var copy = $('.m3-bd-copy', band);
+        if (!copy) {
+          copy = el('div', 'm3-bd-copy');
+          while (band.firstChild) copy.appendChild(band.firstChild);
+          band.appendChild(copy);
+        }
+        band.appendChild(el('div', 'm3-bd-photo', '<img src="' + esc(prvyObr.getAttribute('src') || '') +
+          '" alt="' + esc(prvyObr.getAttribute('alt') || name) + '">'));
+        bannerHotovy = true;
+      }
+    }
+
     var prvy = true;
     $$(':scope > *', box).forEach(function (uzol) {
       if (uzol === hero) return;
       if (uzol.classList.contains('hover-media') || uzol.tagName === 'FIGURE' || uzol.tagName === 'IMG') {
+        if (bannerHotovy && prvy) { prvy = false; return; }
         var f = obrazok(uzol, name, prvy && !$('.m3-bd-st-sec', inn));
         if (f) inn.appendChild(f);
         return;

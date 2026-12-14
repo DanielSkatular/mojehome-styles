@@ -6239,6 +6239,32 @@ html body .m3-bd-st-quote-sub { margin: 18px auto 0 !important; max-width: 640px
   html body .m3-bd-st-sec { grid-template-columns: 1fr; gap: 16px; padding: 32px 0; }
   html body .m3-bd-st-facts { grid-template-columns: 1fr; }
 }
+
+/* =====================================================================
+   v3.64 – detail značky: obrázok v úvode, bez filtrov, 2 rady produktov
+   ===================================================================== */
+/* úvodný pás na dva stĺpce */
+@media (min-width: 861px) {
+  html body.m3-bd .m3-cat-hero { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+}
+html body.m3-bd .m3-bd-copy { display: block; min-width: 0; }
+html body.m3-bd .m3-bd-photo { border-radius: var(--r-lg, 24px); overflow: hidden; aspect-ratio: 4 / 3; background: #fff; }
+html body.m3-bd .m3-bd-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 860px) { html body.m3-bd .m3-bd-photo { margin-top: 24px; aspect-ratio: 16 / 10; } }
+
+/* žiadne filtre, radenie ani stránkovanie – stránka značky je vizitka, nie výpis */
+html body.m3-bd-vyber :is(#filters-wrapper, #filters, .category-header, .listingControls, .m3-filter-toggle, .m3-sort-sel) { display: none !important; }
+html body.m3-bd-vyber #products > .product:nth-child(n+9) { display: none !important; }
+html body.m3-bd-vyber #products { margin-bottom: 0 !important; }
+
+/* odkaz na celý výpis značky */
+html body .m3-bd-all { display: flex; justify-content: center; margin: 32px 0 0; }
+html body a.m3-bd-all-btn {
+  display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 30px;
+  border: 2px solid var(--ink); border-radius: 999px; background: #fff;
+  font: 700 16px/1 var(--font); color: var(--ink) !important; text-decoration: none !important; transition: background .2s, color .2s;
+}
+html body a.m3-bd-all-btn:hover { background: var(--ink); color: #fff !important; }
 /* =====================================================================
    v3.34 – stránka O nás podľa prototypu (o-nas.html)
    Obsah je v administrácii (HTML stránky), tu je len vzhľad.
