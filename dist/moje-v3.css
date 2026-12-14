@@ -55,7 +55,7 @@ html:root {
   --error: #b3261e;
   --font-brand: "Neulis", "Neulis Alt", var(--font);
   --font: "DokoSans", "DokoSans Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Neulis Alt", "DokoSans", "DokoSans Fallback", sans-serif; /* rozhodnutie 11. 12.: Neulis Alt Bold namiesto Neulis Cursive */
+  --font-display: "neulis-cursive", "Neulis Alt", "DokoSans", "DokoSans Fallback", sans-serif; /* 14. 12.: Neulis Cursive z Adobe Fonts (kit wpj0cmb) ako v prototype, Neulis Alt ako záloha */
   --r-sm: 10px;
   --r: 18px;
   --r-lg: 28px;
