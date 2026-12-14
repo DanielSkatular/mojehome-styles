@@ -62,3 +62,75 @@ html body a.m3-bd-pill span { font-weight: 700; color: var(--ink); }
   html body .m3-bd-others-head h2 { font-size: 24px !important; }
   html body a.m3-bd-pill { min-width: 128px; height: 64px; }
 }
+
+/* =====================================================================
+   v3.63 – detail značky: úvod a príbeh značky podľa prototypu
+   ===================================================================== */
+html body.m3-bd .m3-bd-orig { display: none !important; }
+
+/* úvodný pás */
+html body.m3-bd .m3-bd-eyebrow {
+  display: block; font: 700 13px/1.4 var(--font); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--ink); opacity: .75; margin: 0 0 6px;
+}
+html body.m3-bd .m3-bd-head { margin: 6px 0 0 !important; font: 700 20px/1.3 var(--font) !important; color: var(--ink) !important; }
+html body.m3-bd .m3-bd-tags {
+  list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, auto)); justify-content: start;
+  gap: 10px 32px; margin: 14px 0 12px; padding: 0;
+}
+html body.m3-bd .m3-bd-tags li { position: relative; padding-left: 26px; font: 400 16px/1.5 var(--font); color: var(--ink); }
+html body.m3-bd .m3-bd-tags li::before {
+  content: ""; position: absolute; left: 2px; top: 50%; width: 12px; height: 6px;
+  border-left: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: translateY(-75%) rotate(-45deg);
+}
+@media (max-width: 560px) { html body.m3-bd .m3-bd-tags { grid-template-columns: 1fr; } }
+html body.m3-bd .m3-bd-facts { list-style: none; display: flex; flex-wrap: wrap; gap: 0; margin: 4px 0 0; padding: 0; }
+html body.m3-bd .m3-bd-facts li { font: 400 15px/1.5 var(--font); color: var(--ink); opacity: .75; }
+html body.m3-bd .m3-bd-facts li + li::before { content: "·"; margin: 0 10px; }
+
+/* príbeh značky */
+html body .m3-bd-story {
+  margin: 88px 0 0 calc(50% - var(--m3-vw, 100vw) / 2); width: var(--m3-vw, 100vw);
+  padding: 88px 0; background: var(--cream);
+}
+html body .m3-bd-story-in { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+html body .m3-bd-st-title { font: 700 clamp(28px, 3.2vw, 40px)/1.15 var(--font) !important; color: var(--plum) !important; margin: 0 0 40px !important; }
+html body .m3-bd-st-sec {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 24px 64px; align-items: start;
+  padding: 48px 0; border-top: 1px solid #e6ddd3;
+}
+html body .m3-bd-st-title + .m3-bd-st-sec { border-top: 0; padding-top: 0; }
+html body .m3-bd-st-head { display: grid; gap: 6px; align-content: start; }
+html body .m3-bd-st-head .m3-ar-num { font: 700 24px/1 var(--font); color: var(--plum); }
+html body .m3-bd-st-head h2 { margin: 0 !important; font: 700 clamp(26px, 3vw, 36px)/1.15 var(--font) !important; color: var(--ink) !important; letter-spacing: -.01em; }
+html body .m3-bd-st-body { display: grid; gap: 20px; }
+html body .m3-bd-st-text { margin: 0 !important; font: 400 17px/1.7 var(--font) !important; color: var(--ink) !important; }
+html body .m3-bd-st-benefits { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+html body .m3-bd-st-benefits li { position: relative; padding-left: 30px; font: 400 16px/1.55 var(--font); color: var(--ink); }
+html body .m3-bd-st-benefits li::before {
+  content: ""; position: absolute; left: 3px; top: 8px; width: 13px; height: 7px;
+  border-left: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(-45deg);
+}
+html body .m3-bd-st-pills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+html body .m3-bd-st-pills li { background: #fff; border-radius: 999px; padding: 8px 16px; font: 700 14px/1.4 var(--font); color: var(--ink); }
+html body .m3-bd-st-facts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 8px; }
+html body .m3-bd-st-fact { background: #fff; border-radius: var(--r, 18px); padding: 22px 24px; }
+html body .m3-bd-st-fact h3 { margin: 0 0 8px !important; font: 700 18px/1.3 var(--font) !important; color: var(--ink) !important; }
+html body .m3-bd-st-fact p { margin: 0 !important; font: 400 15px/1.6 var(--font) !important; color: var(--muted) !important; }
+html body .m3-bd-st-img { margin: 0 0 8px; border-radius: var(--r-lg, 24px); overflow: hidden; background: #fff; }
+html body .m3-bd-st-img img { display: block; width: 100%; max-height: 560px; object-fit: cover; }
+html body .m3-bd-st-img figcaption { padding: 10px 16px 14px; font: 400 14px/1.5 var(--font); color: var(--muted); text-align: center; }
+html body .m3-bd-st-img--first { margin-bottom: 48px; }
+html body .m3-bd-st-img.is-tall { max-width: 440px; margin-left: auto; margin-right: auto; }
+html body .m3-bd-st-img.is-tall img { max-height: none; }
+html body .m3-bd-st-quote { margin: 48px 0 0; padding: 48px 0 0; border-top: 1px solid #e6ddd3; text-align: center; }
+html body .m3-bd-st-quote .m3-display {
+  margin: 0 auto !important; max-width: 860px; font-family: var(--font-display, var(--font)) !important;
+  font-weight: 700 !important; font-size: clamp(26px, 3.2vw, 38px) !important; line-height: 1.25 !important; color: var(--plum) !important;
+}
+html body .m3-bd-st-quote-sub { margin: 18px auto 0 !important; max-width: 640px; font: 400 17px/1.6 var(--font) !important; color: var(--ink) !important; }
+@media (max-width: 860px) {
+  html body .m3-bd-story { margin-top: 56px; padding: 56px 0; }
+  html body .m3-bd-st-sec { grid-template-columns: 1fr; gap: 16px; padding: 32px 0; }
+  html body .m3-bd-st-facts { grid-template-columns: 1fr; }
+}

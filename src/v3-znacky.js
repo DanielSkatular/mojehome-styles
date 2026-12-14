@@ -98,8 +98,105 @@
     if (!$('.category-perex', hero) && POPISY[key]) hero.appendChild(el('p', 'm3-bd-text', POPISY[key]));
     var band = $('.m3-cat-band');
     if (FARBY[key] && band) band.style.setProperty('--m3-band-bg', FARBY[key]);
+    pribeh();
     others();
     zBlogu();
+  }
+
+  // obsah stránky značky z administrácie (.jj-brand-page) do dizajnu prototypu
+  function pribeh() {
+    var box = $('.jj-brand-page'); if (!box || $('.m3-bd-story')) return;
+    var band = $('.m3-cat-band .m3-cat-hero');
+    var name = txt($('h1', band) || $('h1')) || '';
+    var hero = $('.hero', box);
+
+    // 1) úvod do pása s nadpisom
+    if (band && hero) {
+      var h1 = $('h1', band);
+      var ey = $('.eyebrow', hero);
+      if (ey && h1 && !$('.m3-bd-eyebrow', band)) band.insertBefore(el('span', 'm3-bd-eyebrow', esc(txt(ey))), h1);
+      var hd = $('h2', hero);
+      if (hd && h1 && !$('.m3-bd-head', band)) h1.insertAdjacentElement('afterend', el('p', 'm3-bd-head', esc(txt(hd))));
+      var lead = $('p.lead', hero);
+      var intro = $('.pills strong', hero);
+      if (lead) {
+        var html = lead.innerHTML + (intro ? ' <b>' + intro.innerHTML + '</b>' : '');
+        var star = $('.m3-bd-text', band);
+        if (star) star.innerHTML = html; else band.appendChild(el('p', 'm3-bd-text', html));
+      }
+      var pil = $$('.pills .pill', hero);
+      if (pil.length && !$('.m3-bd-tags', band)) {
+        var ul = el('ul', 'm3-bd-tags');
+        pil.forEach(function (x) { ul.appendChild(el('li', '', esc(txt(x)))); });
+        band.appendChild(ul);
+      }
+      var pocet = txt($('.listItemsTotal')) || '';
+      var m = pocet.match(/\d+/);
+      if (m && !$('.m3-bd-facts', band)) band.appendChild(el('ul', 'm3-bd-facts', '<li><b>' + m[0] + '</b> produktov</li>'));
+    }
+
+    // 2) príbeh značky pod výpisom produktov
+    var sec = el('section', 'm3-bd-story');
+    var inn = el('div', 'm3-bd-story-in');
+    inn.appendChild(el('h2', 'm3-bd-st-title', 'Pr\u00edbeh zna\u010dky ' + esc(name)));
+
+    var prvy = true;
+    $$(':scope > *', box).forEach(function (uzol) {
+      if (uzol === hero) return;
+      if (uzol.classList.contains('hover-media') || uzol.tagName === 'FIGURE' || uzol.tagName === 'IMG') {
+        var f = obrazok(uzol, name, prvy && !$('.m3-bd-st-sec', inn));
+        if (f) inn.appendChild(f);
+        return;
+      }
+      if (uzol.classList.contains('section')) { sekcia(uzol, inn, name); prvy = false; return; }
+      if (uzol.classList.contains('quote')) {
+        var hl = $('.quote-main', uzol), sub = $('.quote-sub', uzol);
+        if (hl) inn.appendChild(el('blockquote', 'm3-bd-st-quote',
+          '<p class="m3-display">' + hl.innerHTML + '</p>' + (sub ? '<p class="m3-bd-st-quote-sub">' + sub.innerHTML + '</p>' : '')));
+      }
+    });
+
+    if (!$('.m3-bd-st-sec', inn) && !$('.m3-bd-st-quote', inn)) return;
+    sec.appendChild(inn);
+    var pred = $('.m3-ar-more') || $('.m3-bd-others');
+    if (pred) pred.parentNode.insertBefore(sec, pred); else host().appendChild(sec);
+
+    var hold = box.closest('.manufacturerDetail') || box;
+    hold.classList.add('m3-bd-orig');
+  }
+
+  function obrazok(uzol, name, prvy) {
+    var im = uzol.tagName === 'IMG' ? uzol : $('img', uzol); if (!im) return null;
+    var pop = $('strong', uzol);
+    var f = el('figure', 'm3-bd-st-img' + (prvy ? ' m3-bd-st-img--first' : ''),
+      '<img src="' + esc(im.getAttribute('src') || im.getAttribute('data-src') || '') + '" alt="' + esc(im.getAttribute('alt') || name) + '" loading="lazy">' +
+      (pop ? '<figcaption>' + esc(txt(pop)) + '</figcaption>' : ''));
+    var i2 = $('img', f);
+    var vyska = function () { f.classList.toggle('is-tall', i2.naturalHeight > i2.naturalWidth); };
+    if (i2.complete) vyska(); else i2.addEventListener('load', vyska);
+    return f;
+  }
+
+  function sekcia(src, inn, name) {
+    var i = $$('.m3-bd-st-sec', inn).length + 1;
+    var h = $('.section-title', src) || $('h3', src);
+    var txtP = $('p.text', src) || $('p', src);
+    var ben = $$('.benefit-list li', src);
+    var pil = $$('.pills .pill', src);
+    var fakty = $$('.fact', src);
+    var telo = (txtP ? '<p class="m3-bd-st-text">' + txtP.innerHTML + '</p>' : '') +
+      (ben.length ? '<ul class="m3-bd-st-benefits">' + ben.map(function (l) { return '<li>' + l.innerHTML + '</li>'; }).join('') + '</ul>' : '') +
+      (pil.length ? '<ul class="m3-bd-st-pills">' + pil.map(function (x) { return '<li>' + esc(txt(x)) + '</li>'; }).join('') + '</ul>' : '');
+    var fh = fakty.length ? '<div class="m3-bd-st-facts">' + fakty.map(function (f) {
+      var fh2 = $('h3, h4, strong, b', f), fp = $('p', f);
+      return '<div class="m3-bd-st-fact">' + (fh2 ? '<h3>' + esc(txt(fh2)) + '</h3>' : '') + (fp ? '<p>' + fp.innerHTML + '</p>' : '') + '</div>';
+    }).join('') + '</div>' : '';
+    var s = el('section', 'm3-bd-st-sec' + (ben.length ? ' m3-bd-st-sec--list' : ''),
+      '<div class="m3-bd-st-head"><span class="m3-ar-num">' + (i < 10 ? '0' : '') + i + '</span><h2>' + esc(txt(h)) + '</h2></div>' +
+      '<div class="m3-bd-st-body">' + telo + '</div>' + fh);
+    inn.appendChild(s);
+    var media = $('.center-media, .hover-media, img', src);
+    if (media) { var f2 = obrazok(media, name, false); if (f2) inn.appendChild(f2); }
   }
 
   var ARROW = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
