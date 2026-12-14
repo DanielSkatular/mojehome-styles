@@ -379,6 +379,13 @@ html body #header { border-bottom-color: var(--line) !important; }
   .m-newsletter form { width: 100%; min-width: 0; }
 }
 
+/* šablóna Classic píše časť textov verzálkami – v3 ich vracia do normálu (predtým to robila vrstva v2) */
+html body :is(.cart-table, .cart-item-name, .p-name, .m3-sum-head, .m3-card, .co-box, .summary-wrapper) :is(a, b, strong, span, h2, h3, h4) {
+  text-transform: none !important; letter-spacing: 0 !important;
+}
+html body :is(a.main-link, .product-appendix, .cart-item-name, .m3-sum-head, .step) { text-transform: none !important; letter-spacing: 0 !important; }
+html body .cart-summary .step, html body .cart-header .step { text-transform: none !important; }
+
 /* =====================================================================
    v3.1 – horná lišta a hlavička 1:1 podľa prototypu (desktop)
    Hodnoty z mojehome.vercel.app pri 1 280 px: lišta 40 px modrá, hlavička 84 px,

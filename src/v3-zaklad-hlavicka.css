@@ -174,3 +174,10 @@
   .m-newsletter__title { font-size: 26px !important; line-height: 32px !important; }
   .m-newsletter form { width: 100%; min-width: 0; }
 }
+
+/* šablóna Classic píše časť textov verzálkami – v3 ich vracia do normálu (predtým to robila vrstva v2) */
+html body :is(.cart-table, .cart-item-name, .p-name, .m3-sum-head, .m3-card, .co-box, .summary-wrapper) :is(a, b, strong, span, h2, h3, h4) {
+  text-transform: none !important; letter-spacing: 0 !important;
+}
+html body :is(a.main-link, .product-appendix, .cart-item-name, .m3-sum-head, .step) { text-transform: none !important; letter-spacing: 0 !important; }
+html body .cart-summary .step, html body .cart-header .step { text-transform: none !important; }
