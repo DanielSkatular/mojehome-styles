@@ -23,9 +23,6 @@ html body.m3-ac .client-center-box li a {
 }
 html body.m3-ac .client-center-box li a:hover { background: #fff; }
 html body.m3-ac .client-center-box li.active:not(:first-child) > a { background: var(--ink) !important; color: #fff !important; font-weight: 700 !important; }
-html body.m3-ac .client-center-box li:first-child a strong { font: 800 20px/1.2 var(--font) !important; color: var(--ink) !important; }
-html body.m3-ac .client-center-box li:first-child a { padding: 0 12px 10px !important; }
-html body.m3-ac .client-center-box li:first-child a:hover { background: none; }
 html body.m3-ac .client-center-box li.logout { margin: 10px 0 14px !important; }
 html body.m3-ac .client-center-box li.logout a {
   justify-content: center; height: 44px; padding: 0 18px !important; border: 2px solid var(--ink) !important; border-radius: 999px !important;
@@ -153,7 +150,7 @@ html body.m3-ac .m3-ac-tl { grid-template-columns: repeat(4, minmax(0, 1fr)) !im
   html body.m3-ac aside.sidebar { padding: 14px !important; }
   html body.m3-ac .client-center-box ul { grid-auto-flow: column; grid-auto-columns: max-content; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px !important; }
   html body.m3-ac .client-center-box ul::-webkit-scrollbar { display: none; }
-  html body.m3-ac .client-center-box li:first-child { display: none; }
+  html body.m3-ac .client-center-box li:first-child:not(.m3-ac-prehlad) { display: none; }
   html body.m3-ac .client-center-box li a { white-space: nowrap; }
   html body.m3-ac .client-center-box li.logout { margin: 0 !important; order: 99; }
   html body.m3-ac .client-center-box li.logout a { height: 40px; }
