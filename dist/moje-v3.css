@@ -4372,14 +4372,16 @@ html body.m3-pd .tab-content .tab-pane > h2.m3-tab-h2 {
 }
 html body.m3-pd .tab-content .tab-pane .m3-tab-dupl { display: none !important; }
 
-/* Podobné produkty – ako sekcia na úvode v prototype */
+/* Podobné produkty – presne tá istá sekcia ako Novinky na úvode;
+   tu len vraciame to, čo na detaile produktu prebíja šablóna Shoptetu */
 html body.m3-pd section.m3-pd-rel {
   position: relative; overflow: hidden; isolation: isolate;
+  padding: 48px 0 56px !important;
   margin: 48px 0 0 calc(50% - var(--m3-vw, 100vw) / 2) !important;
 }
 html body.m3-pd section.m3-pd-rel .m3-ad-title {
   font: 700 clamp(28px, 3.2vw, 40px)/1.15 var(--font) !important; color: var(--ink) !important;
-  text-align: center !important; letter-spacing: -.01em !important; margin: 0 0 36px !important;
+  text-align: center !important; letter-spacing: -.01em !important; margin: 0 0 44px !important;
 }
 html body.m3-pd section.m3-pd-rel .m3-ad-card { border: 3.5px solid var(--ink) !important; }
 html body.m3-pd section.m3-pd-rel .m3-ad-name { color: var(--ink) !important; font-weight: 700 !important; text-decoration: none !important; }
@@ -4391,15 +4393,6 @@ html body.m3-pd section.m3-pd-rel :is(a, button).m3-add {
   background: var(--plum) !important; color: #fff !important;
 }
 html body.m3-pd section.m3-pd-rel :is(a, button).m3-add:hover { background: var(--plum-dark, #5c002a) !important; }
-html body.m3-pd section.m3-pd-rel .m3-ad-deco {
-  position: absolute !important; z-index: -1; left: -120px; top: -50px; width: 420px; height: 754px;
-}
-@media (min-width: 921px) {
-  html body.m3-pd section.m3-pd-rel .m3-ad-grid.m3-rel-fill { grid-template-columns: repeat(var(--m3-rel-n, 4), minmax(0, 1fr)) !important; }
-}
-@media (max-width: 560px) {
-  html body.m3-pd section.m3-pd-rel .m3-ad-deco { width: 200px; height: 360px; left: -60px; top: -20px; }
-}
 
 /* =====================================================================
    v3.8 – košík podľa prototypu (kosik.html)

@@ -2654,7 +2654,7 @@
     refs = refs.filter(function (r) { var k = r[0].replace(/\/+$/, ''); if (seenUrl[k]) return false; seenUrl[k] = 1; return true; });
     if (!refs.length) return;
 
-    var DECO = '<span class="m3-ad-deco m3-ad-deco--zig m3-deco" style="--src:url(' + ASSET + 'loops-zigzag.svg);--deco-c:#c4b4f1" aria-hidden="true"></span>';
+    var DECO = '<span class="m3-ad-deco m3-ad-deco--slash m3-deco" style="--src:url(' + ASSET + 'loops-zigzag.svg)" aria-hidden="true"></span>';
     var sec = el('section', 'm3-ad-section m3-pd-rel',
       DECO + '<div class="m3-wrap"><h2 class="m3-ad-title">' + nazov + '</h2><div class="m3-ad-grid" data-carousel></div></div>');
     wrap.parentNode.insertBefore(sec, wrap.nextSibling);
@@ -2667,13 +2667,7 @@
       var ok = ps.filter(function (p) { if (!p || seen[p.url]) return false; seen[p.url] = 1; return true; });
       if (!ok.length) { sec.remove(); rel.classList.remove('m3-rel-orig'); if (head) head.classList.remove('m3-rel-orig'); return; }
       grid.innerHTML = ok.map(function (p) { return M.adCard(p); }).join('');
-      // málo produktov = vyplnia celý riadok, veľa = carousel ako na úvode
-      if (ok.length <= 5) {
-        grid.classList.add('m3-rel-fill');
-        grid.style.setProperty('--m3-rel-n', ok.length);
-      } else if (M.carousels) {
-        M.carousels(sec);
-      }
+      if (M.carousels) M.carousels(sec);
     }).catch(function () { sec.remove(); rel.classList.remove('m3-rel-orig'); if (head) head.classList.remove('m3-rel-orig'); });
   }
 
