@@ -4037,11 +4037,12 @@
   // Shoptet skladá ukážku z celého textu, takže sa v nej zopakuje nadnadpis aj názov článku
   function orez(box, nazov) {
     if (!box || !nazov) return;
-    var uzol = null;
-    [].slice.call(box.childNodes).some(function (n) { if (n.nodeType === 3 && n.nodeValue.trim().length > 20) { uzol = n; return true; } return false; });
+    var d = box.querySelector('.description') || box;
+    var w = document.createTreeWalker(d, NodeFilter.SHOW_TEXT), uzol = null;
+    while (w.nextNode()) { if (w.currentNode.nodeValue.trim().length > 20) { uzol = w.currentNode; break; } }
     if (!uzol) return;
     var v = uzol.nodeValue, i = v.indexOf(nazov);
-    if (i > -1 && i < 120) uzol.nodeValue = v.slice(i + nazov.length).replace(/^[\s:·.,–-]+/, '');
+    if (i > -1 && i < 160) uzol.nodeValue = v.slice(i + nazov.length).replace(/^[\s:·.,–-]+/, '');
   }
 
   // výpis článkov
