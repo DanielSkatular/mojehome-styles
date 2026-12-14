@@ -4941,7 +4941,7 @@
     for (var i = 0; i < uzly.length; i++) {
       var e = uzly[i];
       if (e.children.length) continue;
-      var m = (e.textContent || '').match(/farba\s*[:\-]?\s*(#[0-9a-fA-F]{3,8})/);
+      var m = (e.textContent || '').match(/farba\s*[:\-]?\s*(#[0-9a-fA-F]{3,8})/i);
       if (m) { e.style.display = 'none'; return m[1]; }
     }
     return '';
