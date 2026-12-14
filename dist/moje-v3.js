@@ -3043,13 +3043,14 @@
     var m = txt(sp).match(/([\d\s.,]+)\s*\u20ac/);
     sp.innerHTML = m ? 'Do dopravy zdarma v\u00e1m ch\u00fdba <b>' + m[1].trim() + ' \u20ac</b>' : 'M\u00e1te dopravu zdarma \uD83C\uDF89';
     if (bar) sp.appendChild(bar);
-    ukazovatel(ex, m ? m[1] : null);
+    var nas = ex.querySelector('.m3-free-bar'); if (nas) nas.remove();
   }
 
   // ukazovateľ do dopravy zdarma ako v prototype
   function ukazovatel(ex, chyba) {
     var n = ex.querySelector('.m3-free-bar');
     if (!n) { n = el('div', 'm3-free-bar', '<i></i>'); ex.appendChild(n); }
+    if (!n.firstChild) n.innerHTML = '<i></i>';
     var limit = 0, nas = window.MojeNastavenia || {};
     var l = (nas['doprava zdarma od'] || '').match(/[\d.,]+/);
     if (l) limit = parseFloat(l[0].replace(',', '.'));
@@ -3276,6 +3277,7 @@
     var vnutro = $('.cart-widget-inner', w);
     var doprava = vnutro && $('.cart-free-shipping', vnutro);
     if (doprava && vnutro.firstElementChild !== doprava) vnutro.insertBefore(doprava, vnutro.firstChild);
+    if (doprava) panelFree(doprava);
 
     var box = $('.cart-widget-button', w); if (!box) return;
     var cena = txt($('.cart-price')) || '';
@@ -3289,6 +3291,21 @@
       a.href = '/kosik/';
       box.appendChild(a);
     }
+  }
+
+  // vysúvací košík: znenie a ukazovateľ ako v prototype
+  function panelFree(ex) {
+    var t = txt(ex);
+    var m = t.match(/([\d\s.,]+)\s*\u20ac/);
+    var nove = m ? 'Do dopravy zdarma v\u00e1m ch\u00fdba <b>' + m[1].trim() + ' \u20ac</b>' : 'M\u00e1te dopravu zdarma \uD83C\uDF89';
+    var hl = ex.querySelector('.m3-free-txt');
+    if (!hl) {
+      ex.innerHTML = '';
+      hl = el('div', 'm3-free-txt');
+      ex.appendChild(hl);
+    }
+    if (hl.getAttribute('data-t') !== nove) { hl.innerHTML = nove; hl.setAttribute('data-t', nove); }
+    ukazovatel(ex, m ? m[1] : null);
   }
 
   function start() {
