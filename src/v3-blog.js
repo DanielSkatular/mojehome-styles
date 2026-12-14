@@ -48,7 +48,19 @@
     var d = $('.news-item-detail'); if (!d) return;
     document.body.classList.add('m3-ar');
     if ($('.moje-blog-wrap', d)) document.body.classList.add('m3-ar-own');
+    sipky(d);
     more(d);
+  }
+
+  // predchádzajúci / ďalší článok: šípka podľa smeru, nie podľa poradia
+  function sipky(d) {
+    var np = $('.next-prev', d); if (!np) return;
+    [].slice.call(np.querySelectorAll('a')).forEach(function (a) {
+      var t = (a.textContent || '').trim().toLowerCase();
+      a.classList.remove('m3-np-prev', 'm3-np-next');
+      if (/predch/.test(t)) a.classList.add('m3-np-prev');
+      else if (/\u010fal\u0161/.test(t) || /nasleduj/.test(t)) a.classList.add('m3-np-next');
+    });
   }
 
   // "Ďalšie články a tipy" – 3 iné články z výpisu /blog/

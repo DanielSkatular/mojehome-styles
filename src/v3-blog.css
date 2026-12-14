@@ -210,12 +210,12 @@ html body.m3-ar .news-item-detail .next-prev a.btn::before,
 html body.m3-ar .news-item-detail .next-prev a.btn::after {
   content: ""; display: none; width: 17px; height: 17px; flex: none; background: currentColor;
 }
-html body.m3-ar .news-item-detail .next-prev a.btn:first-child::before {
+html body.m3-ar .news-item-detail .next-prev a.btn.m3-np-prev::before {
   display: inline-block;
   --m3-sip-l: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5M11 18l-6-6 6-6'/%3E%3C/svg%3E");
   -webkit-mask: var(--m3-sip-l) center / 17px no-repeat; mask: var(--m3-sip-l) center / 17px no-repeat;
 }
-html body.m3-ar .news-item-detail .next-prev a.btn:last-child::after {
+html body.m3-ar .news-item-detail .next-prev a.btn.m3-np-next::after {
   display: inline-block;
   --m3-sip-p: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
   -webkit-mask: var(--m3-sip-p) center / 17px no-repeat; mask: var(--m3-sip-p) center / 17px no-repeat;
