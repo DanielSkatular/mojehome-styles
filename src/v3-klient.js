@@ -79,7 +79,7 @@
       var c = kod();
       if (c) { t = 'Objednávka ' + c; }
       else { t = 'Moje objednávky'; lead = 'Všetky vaše objednávky, ich stav a faktúry.'; }
-    } else if (DOKLADY.some(function (d) { return location.pathname.indexOf(d[0]) === 0; })) {
+    } else if (location.pathname.indexOf(DOM_HOST) === 0) {
       t = 'Moje doklady';
       lead = 'Faktúry, dobropisy, dodacie listy a doklady k platbe na jednom mieste.';
     } else if (/\/klient\/nastavenie\//.test(location.pathname)) {
