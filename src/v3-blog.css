@@ -193,7 +193,7 @@ html body.m3-ar .moje-blog-image--tall { max-width: 440px; margin-left: auto !im
 /* článok: prechod na predchádzajúci / ďalší článok */
 html body.m3-ar .news-item-detail .next-prev {
   display: flex !important; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px;
-  margin: 48px 0 8px !important; padding: 0 !important;
+  margin: 16px 0 56px !important; padding: 0 !important;
 }
 html body.m3-ar .news-item-detail .next-prev a.btn {
   display: inline-flex !important; align-items: center; gap: 8px;
