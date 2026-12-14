@@ -5244,6 +5244,36 @@ html body.ordering-process .cart-count, html body.ordering-process a.toggle-wind
 html body.ordering-process .m3-co-cart { display: inline-flex !important; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--ink) !important; }
 html body.ordering-process .m3-co-cart:hover { color: var(--plum) !important; }
 
+/* 3. krok: polia 1:1 s prototypom */
+html body.m3-co #order-form label:not(.billing-name):not(.shipping-name) { font: 700 14px/1.5 var(--font) !important; color: var(--ink) !important; }
+html body.m3-co #order-form .required-asterisk::after { content: none !important; }
+html body.m3-co #order-form p.label { font: 700 14px/1.5 var(--font) !important; color: var(--ink) !important; margin: 0 0 6px !important; }
+/* telefón: predvoľba a číslo ako jedno pole */
+html body.m3-co .phone-combined-input { display: flex !important; width: 100% !important; }
+html body.m3-co .phone-combined-input .country-flags {
+  height: 50px !important; display: flex !important; align-items: center !important; flex: none !important;
+  padding: 0 10px 0 12px !important; border: 1.5px solid #d9cfd4 !important; border-right: 0 !important;
+  border-radius: 12px 0 0 12px !important; background: #f6f3f4 !important; font-weight: 700 !important;
+}
+html body.m3-co .phone-combined-input input.form-control {
+  flex: 1 1 auto !important; width: auto !important; min-width: 0 !important;
+  border-radius: 0 12px 12px 0 !important; border-left-width: 1.5px !important;
+}
+/* krajina: zablokované pole ako v prototype */
+html body.in-krok-2 .m3-country .form-control-wrapper {
+  display: flex !important; align-items: center !important; height: 50px !important;
+  padding: 0 14px !important; border: 1.5px solid #d9cfd4 !important; border-radius: 12px !important;
+  background: #f6f3f4 !important; color: var(--muted) !important;
+}
+html body.in-krok-2 .m3-country .form-control-wrapper :is(span, p, div) { color: var(--muted) !important; }
+/* súhlasy v pravom stĺpci */
+html body.m3-co .m3-consents.m3-consents-side { margin: 0 0 14px !important; padding: 0 !important; background: none !important; border: 0 !important; }
+html body.m3-co .m3-consents.m3-consents-side h2 { display: none !important; }
+html body.m3-co .m3-consents.m3-consents-side :is(p, label) { font-size: 13px !important; line-height: 1.45 !important; }
+/* košík v hlavičke pokladne vpravo */
+html body.ordering-process .navigation-buttons { margin-left: auto !important; }
+html body.ordering-process .container.navigation-wrapper { display: flex !important; align-items: center !important; justify-content: space-between !important; }
+
 /* =====================================================================
    v3.10 – prihlásenie, zabudnuté heslo a registrácia podľa prototypu
    Karta s formulárom vľavo, panel s výhodami účtu vpravo; polia podľa prototypu.

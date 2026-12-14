@@ -3406,7 +3406,7 @@
 
   // vysvetlivky pod poľami, ako v prototype
   var HINT = {
-    email: 'Sem po\u0161leme potvrdenie objedn\u00e1vky.',
+    email: 'Sem po\u0161leme potvrdenie a inform\u00e1cie o doru\u010den\u00ed.',
     phone: 'Kuri\u00e9r v\u00e1m zavol\u00e1 alebo po\u0161le SMS pred doru\u010den\u00edm.'
   };
   function hints() {
@@ -3668,14 +3668,23 @@
     var kraG = $('#billCountryId') && $('#billCountryId').closest('.form-group');
     var firmW = $('.m3-firm');
     if (firmG && kraG && kraG.parentNode) {
-      var hm = $('.m3-co-more');
-      if (!hm) hm = el('h2', 'm3-co-more', '\u010eal\u0161ie mo\u017enosti');
+      var hm = $('.m3-co-more'); if (hm) hm.remove();
       var po = kraG;
-      [hm, firmG, firmW].forEach(function (e) {
+      [firmG, firmW].forEach(function (e) {
         if (!e) return;
         po.parentNode.insertBefore(e, po.nextSibling);
         po = e;
       });
+    }
+
+    // „Nakupujem na firmu“ necháme vypnuté, kým nie sú firemné údaje vyplnené
+    var fsw = $('#company-shopping');
+    if (fsw && fsw.checked && !fsw.getAttribute('data-m3f')) {
+      fsw.setAttribute('data-m3f', '1');
+      var prazdne = ['companyId', 'company', 'vatId', 'taxId'].every(function (id) {
+        var e = $('#' + id); return !e || !String(e.value || '').trim();
+      });
+      if (prazdne) { fsw.checked = false; fsw.dispatchEvent(new Event('change', { bubbles: true })); }
     }
 
     // súhlasy do vlastnej sekcie v ľavom stĺpci
@@ -3700,7 +3709,22 @@
       }
     }
 
-    // kontrola objednávky: doprava a platba s odkazom na úpravu
+    // súhlasy: na desktope do súhrnu nad tlačidlo, na úzkom späť do ľavého stĺpca
+  function consentsSide() {
+    var sc = $('.m3-consents'); if (!sc) return;
+    var step = $('#summary-box .next-step, .order-summary-inner .next-step');
+    var siroko = window.matchMedia('(min-width: 981px)').matches;
+    if (siroko && step) {
+      if (sc.nextElementSibling !== step || sc.parentNode !== step.parentNode) step.parentNode.insertBefore(sc, step);
+      sc.classList.add('m3-consents-side');
+    } else {
+      sc.classList.remove('m3-consents-side');
+      var ciel = $('.m3-check');
+      if (ciel && ciel.parentNode && sc.nextElementSibling !== ciel) ciel.parentNode.insertBefore(sc, ciel);
+    }
+  }
+
+  // kontrola objednávky: doprava a platba s odkazom na úpravu
     var zdroj = $$('.order-summary-inner .recapitulation-single');
     if (zdroj.length >= 2 && !$('.m3-check')) {
       var udaj = function (i) {
@@ -3727,6 +3751,8 @@
       }
     }
 
+    consentsSide();
+
     // tlačidlo so sumou na jednom riadku
     var btn = $('#submit-order');
     if (btn) {
@@ -3737,7 +3763,7 @@
         $$('.order-summary-item.price dt').forEach(function (d) {
           if (/Spolu/i.test(txt(d)) && d.nextElementSibling) cena2 = txt(d.nextElementSibling);
         });
-        t1.textContent = 'Objedna\u0165 s povinnos\u0165ou platby' + (cena2 ? ' \u2013 ' + cena2.replace(/\s+/g, ' ').trim() : '');
+        t1.textContent = 'Objedna\u0165 s povinnos\u0165ou platby' + (cena2 ? ' \u00b7 ' + cena2.replace(/\s+/g, ' ').trim() : '');
         t2.classList.add('m3-hid');
       }
     }
