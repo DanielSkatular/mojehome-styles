@@ -4417,19 +4417,51 @@ html body.m3-pd #m3-suvisiace :is(a, button).m3-add {
 @media (max-width: 640px) { html body.m3-pd #m3-suvisiace .m3-rel-tabgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
 
 /* =====================================================================
-   v3.68 – náhľady na desktope ako v prototype: mriežka 5 v riadku,
-           každá fotka je celá vidieť a klikateľná. Na mobile ostáva rad.
+   v3.68 – náhľady necháme na natívnom posúvaní Shoptetu (šípky po stranách),
+           len ich oblečieme do nášho dizajnu. Každý náhľad je klikateľný.
    ===================================================================== */
-@media (min-width: 681px) {
-  html body.m3-pd .p-thumbnails-inner {
-    display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-    flex-wrap: wrap !important; overflow: visible !important; gap: 10px !important; scroll-snap-type: none !important;
-  }
-  html body.m3-pd .p-thumbnails-inner > div { display: contents !important; }
-  html body.m3-pd .p-thumbnails-inner .p-thumbnail {
-    flex: 0 0 auto !important; width: 100% !important; height: auto !important; aspect-ratio: 1 / 1;
-  }
-  html body.m3-pd .m3-thumbs::after { content: none !important; }
+html body.m3-pd .p-thumbnails {
+  position: relative !important; overflow: hidden !important; display: block !important;
+  margin: 0 !important; padding: 0 40px !important; height: auto !important;
+}
+html body.m3-pd .p-thumbnails-inner {
+  display: flex !important; flex-wrap: nowrap !important; gap: 10px !important;
+  overflow: visible !important; position: relative !important; width: auto !important; height: auto !important;
+  transform: none !important; scroll-snap-type: none !important;
+}
+html body.m3-pd .p-thumbnails-inner > div { display: flex !important; flex-wrap: nowrap !important; gap: 10px !important; }
+html body.m3-pd .p-thumbnails-inner .p-thumbnail { flex: 0 0 auto !important; width: 96px !important; height: 96px !important; aspect-ratio: auto !important; }
+html body.m3-pd .m3-thumbs::after { content: none !important; }
+
+html body.m3-pd .p-thumbnails :is(a.thumbnail-prev, a.thumbnail-next) {
+  position: absolute !important; top: 50% !important; transform: translateY(-50%) !important;
+  width: 34px !important; height: 34px !important; margin: 0 !important; padding: 0 !important; z-index: 3;
+  border: 1px solid var(--line) !important; border-radius: 50% !important; background: #fff !important;
+  text-indent: 0 !important; font-size: 0 !important; cursor: pointer; transition: border-color .2s, background .2s;
+}
+html body.m3-pd .p-thumbnails :is(a.thumbnail-prev, a.thumbnail-next)::before {
+  content: ""; position: absolute; inset: 0; background: var(--ink);
+  -webkit-mask: var(--m3-sip) center / 16px no-repeat; mask: var(--m3-sip) center / 16px no-repeat;
+}
+html body.m3-pd .p-thumbnails a.thumbnail-prev {
+  left: 0 !important; right: auto !important;
+  --m3-sip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 6l-6 6 6 6'/%3E%3C/svg%3E");
+}
+html body.m3-pd .p-thumbnails a.thumbnail-next {
+  right: 0 !important; left: auto !important;
+  --m3-sip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E");
+}
+html body.m3-pd .p-thumbnails :is(a.thumbnail-prev, a.thumbnail-next):hover { border-color: var(--ink) !important; background: var(--cream) !important; }
+/* šípku ukážeme len vtedy, keď je kam posúvať */
+html body.m3-pd .p-thumbnails :is(a.thumbnail-prev, a.thumbnail-next) { display: none !important; }
+html body.m3-pd .p-thumbnails.overflow-prev a.thumbnail-prev,
+html body.m3-pd .p-thumbnails.overflow-next a.thumbnail-next { display: block !important; }
+@media (max-width: 680px) {
+  html body.m3-pd .p-thumbnails { padding: 0 !important; }
+  html body.m3-pd .p-thumbnails-inner { overflow-x: auto !important; scrollbar-width: none; }
+  html body.m3-pd .p-thumbnails-inner::-webkit-scrollbar { display: none; }
+  html body.m3-pd .p-thumbnails-inner .p-thumbnail { width: 72px !important; height: 72px !important; }
+  html body.m3-pd .p-thumbnails :is(a.thumbnail-prev, a.thumbnail-next) { display: none !important; }
 }
 
 /* =====================================================================
