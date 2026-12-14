@@ -128,3 +128,49 @@
 .type-index .welcome-wrapper.homepage-box { display: none !important; }
 .type-index .middle-banners-wrapper .banners-content::after { display: none !important; }
 .type-posts-listing #newsWrapper::before, .type-posts-listing #newsWrapper::after { display: none !important; }
+
+/* Newsletter box nad pätičkou */
+.m-newsletter-wrap { padding: 80px 16px; background: #fff; }
+.m-newsletter {
+  max-width: 1488px; margin: 0 auto; position: relative;
+  background: var(--m-blue); border: var(--m-border); border-radius: 999px;
+  padding: 40px 56px; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap;
+}
+.m-newsletter__title { font: 700 36px/44px var(--m-font-head) !important; color: #fff !important; margin: 0 0 6px !important; }
+.m-newsletter__text { font: 500 14px/20px var(--m-font) !important; color: #fff !important; margin: 0 !important; }
+.m-newsletter__text a { color: #fff !important; text-decoration: underline; }
+.m-newsletter form { margin: 0 !important; min-width: 360px; }
+.m-newsletter form > fieldset { display: block !important; border: 0 !important; background: none !important; padding: 0 !important; margin: 0 !important; }
+.m-newsletter .smart-label-wrapper > label,
+.m-newsletter .consents,
+.m-newsletter fieldset.box h2 { display: none !important; }
+.m-newsletter .form-group { margin: 0 !important; padding: 0 !important; }
+.m-newsletter .m-newsletter__field {
+  display: flex !important; align-items: center; gap: 8px;
+  background: #fff; border: var(--m-border); border-radius: 999px; padding: 6px 6px 6px 20px;
+}
+.m-newsletter input[type=email] {
+  flex: 1; border: 0 !important; box-shadow: none !important; background: transparent !important;
+  font: 400 15px/20px var(--m-font) !important; padding: 8px 0 !important; height: auto !important; min-width: 0; outline: 0;
+}
+.m-newsletter .m-newsletter__field button[type=submit],
+.m-newsletter .m-newsletter__field button.btn.btn-primary {
+  width: 40px !important; height: 40px !important; min-width: 40px; padding: 0 !important; border-radius: 50% !important; border: 0 !important;
+  background: var(--m-wine) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/20px no-repeat !important;
+  font-size: 0 !important; color: transparent !important; box-shadow: none !important;
+}
+/* captcha sa ukáže až po kliknutí do poľa */
+.m-newsletter fieldset.box { display: none !important; }
+.m-newsletter.is-active fieldset.box {
+  display: flex !important; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin: 12px 0 0 !important; padding: 10px 16px !important;
+  background: #fff !important; border: var(--m-border) !important; border-radius: 20px !important;
+}
+.m-newsletter fieldset.box .captcha-image img { display: block; border-radius: 8px; }
+.m-newsletter fieldset.box input { height: 40px !important; border: 2px solid #000 !important; border-radius: 999px !important; padding: 0 14px !important; font: 400 14px var(--m-font) !important; max-width: 160px; }
+
+@media (max-width: 991px) {
+  .m-newsletter { border-radius: 32px; padding: 32px 24px; }
+  .m-newsletter__title { font-size: 26px !important; line-height: 32px !important; }
+  .m-newsletter form { width: 100%; min-width: 0; }
+}

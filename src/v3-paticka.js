@@ -158,7 +158,39 @@
     }).catch(function () {});
   }
 
-  // moje-v2.js stavia pätičku a newsletter pri DOMContentLoaded – v3 až po ňom
-  function run() { footer(); envelope(); signature(); nastavenia(); }
+  function el(tag, cls, html) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+
+  // newsletter nad pätičkou (prenesené z vrstvy v2)
+  function newsletter() {
+    var form = document.getElementById('formNewsletterWidget');
+    var f = document.getElementById('footer');
+    if (!form || !f || document.querySelector('.m-newsletter')) return;
+    var wrap = el('div', 'm-newsletter-wrap',
+      '<div class="m-newsletter"><div class="m-newsletter__copy">' +
+        '<p class="m-newsletter__title">Prihláste sa na odber newslettera</p>' +
+        '<p class="m-newsletter__text">Vložením e-mailu súhlasíte s podmienkami <a href="/podmienky-ochrany-osobnych-udajov/">ochrany osobných údajov</a>.</p>' +
+      '</div></div>');
+    var box = wrap.firstChild;
+    box.appendChild(form);
+    var input = form.querySelector('input[type=email], input[name=email]');
+    var btn = form.querySelector('button[type=submit]');
+    if (input) {
+      if (!input.placeholder) input.placeholder = 'Vaša e-mailová adresa';
+      var w = input.parentNode;
+      w.classList.add('m-newsletter__field');
+      if (btn) w.appendChild(btn);
+      var on = function () { box.classList.add('is-active'); };
+      input.addEventListener('focus', on);
+      input.addEventListener('input', on);
+    }
+    f.parentNode.insertBefore(wrap, f);
+  }
+
+  function run() { newsletter(); footer(); envelope(); signature(); nastavenia(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(run, 0); }); else setTimeout(run, 0);
 })();
