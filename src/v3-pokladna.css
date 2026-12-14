@@ -153,7 +153,7 @@ html body.m3-co .payment-logo .m3-ico svg { width: 24px; height: 24px; }
 html body.m3-co .radio-wrapper > label:has(.payment-logo) .payment-shipping-price { grid-column: 4; }
 
 /* ---- v3.11: krok Údaje o vás – formulár podľa prototypu ---- */
-html body.m3-co .cart-header { margin: 0 0 8px !important; }
+html body.m3-co .cart-header { margin: 32px 0 28px !important; }
 html body.m3-co #order-form .co-box, html body.m3-co #order-form fieldset.box { margin: 0 0 32px !important; }
 html body.m3-co #order-form .co-box > fieldset.box { margin: 0 !important; }
 html body.m3-co #order-form h2 { margin: 0 0 12px !important; }
