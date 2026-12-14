@@ -277,6 +277,8 @@
       if (gk && !$('.m3-hint', gk)) gk.appendChild(el('small', 'm3-hint', 'Doru\u010dujeme iba na Slovensku.'));
       if (gk) {
         gk.classList.add('m3-country');
+        var pk = gk.querySelector('p.label.js-location');
+        if (pk && !/Krajina/.test(pk.textContent)) pk.textContent = 'Krajina';
         var dupl = gk.querySelectorAll('label.js-location--hidden, .form-control-wrapper.js-location--hidden');
         for (var di = 0; di < dupl.length; di++) dupl[di].style.setProperty('display', 'none', 'important');
       }

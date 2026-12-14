@@ -22,7 +22,12 @@
       if (v === 'reject') { b.textContent = 'Iba nevyhnutné'; b.classList.add('m3-ck-none'); }
     });
     var nas = $('.js-cookies-settings', c);
-    if (nas) { nas.textContent = 'Nastavenia'; nas.classList.add('m3-ck-set'); }
+    var bw = $('.siteCookies__buttonWrap', c);
+    if (nas) {
+      nas.textContent = 'Nastavenia';
+      nas.classList.add('m3-ck-set');
+      if (bw) bw.appendChild(nas);
+    }
   }
 
   // odkaz „Nastavenia cookies“ v pätičke otvorí dialóg aj po udelení súhlasu

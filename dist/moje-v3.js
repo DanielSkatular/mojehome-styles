@@ -3611,6 +3611,8 @@
       if (gk && !$('.m3-hint', gk)) gk.appendChild(el('small', 'm3-hint', 'Doru\u010dujeme iba na Slovensku.'));
       if (gk) {
         gk.classList.add('m3-country');
+        var pk = gk.querySelector('p.label.js-location');
+        if (pk && !/Krajina/.test(pk.textContent)) pk.textContent = 'Krajina';
         var dupl = gk.querySelectorAll('label.js-location--hidden, .form-control-wrapper.js-location--hidden');
         for (var di = 0; di < dupl.length; di++) dupl[di].style.setProperty('display', 'none', 'important');
       }
@@ -5880,7 +5882,12 @@
       if (v === 'reject') { b.textContent = 'Iba nevyhnutné'; b.classList.add('m3-ck-none'); }
     });
     var nas = $('.js-cookies-settings', c);
-    if (nas) { nas.textContent = 'Nastavenia'; nas.classList.add('m3-ck-set'); }
+    var bw = $('.siteCookies__buttonWrap', c);
+    if (nas) {
+      nas.textContent = 'Nastavenia';
+      nas.classList.add('m3-ck-set');
+      if (bw) bw.appendChild(nas);
+    }
   }
 
   // odkaz „Nastavenia cookies“ v pätičke otvorí dialóg aj po udelení súhlasu
