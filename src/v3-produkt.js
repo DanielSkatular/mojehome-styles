@@ -280,18 +280,25 @@
 
     // dá sa chytiť myšou a potiahnuť, koliesko posúva do strán
     var sx = 0, sl = 0, dx = 0, drag = false;
+    var pripravene = false;
     inner.addEventListener('pointerdown', function (e) {
       if (e.pointerType === 'touch' || e.button) return;
       if (inner.scrollWidth <= inner.clientWidth + 2) return;
-      drag = true; dx = 0; sx = e.clientX; sl = inner.scrollLeft;
-      try { inner.setPointerCapture(e.pointerId); } catch (x) {}
-      inner.classList.add('m3-drag');
+      pripravene = true; drag = false; dx = 0; sx = e.clientX; sl = inner.scrollLeft;
     });
     inner.addEventListener('pointermove', function (e) {
-      if (!drag) return;
-      dx = e.clientX - sx; inner.scrollLeft = sl - dx;
+      if (!pripravene) return;
+      dx = e.clientX - sx;
+      // ukazovateľ zachytíme až keď ide o ťahanie – inak by sa stratil klik na náhľad
+      if (!drag && Math.abs(dx) > 4) {
+        drag = true;
+        try { inner.setPointerCapture(e.pointerId); } catch (x) {}
+        inner.classList.add('m3-drag');
+      }
+      if (drag) inner.scrollLeft = sl - dx;
     });
     var koniec = function () {
+      pripravene = false;
       if (!drag) return;
       drag = false; inner.classList.remove('m3-drag');
       if (Math.abs(dx) > 6) {

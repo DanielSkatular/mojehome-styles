@@ -4417,6 +4417,22 @@ html body.m3-pd #m3-suvisiace :is(a, button).m3-add {
 @media (max-width: 640px) { html body.m3-pd #m3-suvisiace .m3-rel-tabgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
 
 /* =====================================================================
+   v3.68 – náhľady na desktope ako v prototype: mriežka 5 v riadku,
+           každá fotka je celá vidieť a klikateľná. Na mobile ostáva rad.
+   ===================================================================== */
+@media (min-width: 681px) {
+  html body.m3-pd .p-thumbnails-inner {
+    display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    flex-wrap: wrap !important; overflow: visible !important; gap: 10px !important; scroll-snap-type: none !important;
+  }
+  html body.m3-pd .p-thumbnails-inner > div { display: contents !important; }
+  html body.m3-pd .p-thumbnails-inner .p-thumbnail {
+    flex: 0 0 auto !important; width: 100% !important; height: auto !important; aspect-ratio: 1 / 1;
+  }
+  html body.m3-pd .m3-thumbs::after { content: none !important; }
+}
+
+/* =====================================================================
    v3.8 – košík podľa prototypu (kosik.html)
    Kroky nákupu, zoznam položiek ako karty a zhrnutie vpravo.
    Značky stavia src/v3-kosik.js, obsah ostáva Shoptetu.
