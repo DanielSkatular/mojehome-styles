@@ -2686,12 +2686,13 @@
     fav.setAttribute('title', 'Obľúbené pripravujeme');
     row.appendChild(fav);
 
+    // triedy Shoptetu nechávame (visí na nich otvorenie okna), len pridáme svoje
     var watch = $('a.link-icon.watchdog', icons);
-    if (watch) { watch.className = 'm3-pd-act m3-pd-watch'; watch.innerHTML = IKO_ZVON + '<span>Strážny pes</span>'; row.appendChild(watch); }
+    if (watch) { watch.classList.add('m3-pd-act', 'm3-pd-watch'); watch.innerHTML = IKO_ZVON + '<span>Strážny pes</span>'; row.appendChild(watch); }
     var chat = $('a.link-icon.chat', icons);
-    if (chat) { chat.className = 'm3-pd-act m3-pd-chat'; chat.innerHTML = IKO_CHAT + '<span>Opýtať sa</span>'; row.appendChild(chat); }
+    if (chat) { chat.classList.add('m3-pd-act', 'm3-pd-chat'); chat.innerHTML = IKO_CHAT + '<span>Opýtať sa</span>'; row.appendChild(chat); }
 
-    icons.remove();
+    if (!icons.children.length) icons.remove(); else icons.style.display = 'none';
     sb.appendChild(row);
     var brand = $('.m3-brand-mini');
     if (brand && brand.parentNode && sb.nextElementSibling !== brand) brand.parentNode.insertBefore(sb, brand);

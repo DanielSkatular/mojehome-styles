@@ -4139,7 +4139,7 @@ html body.m3-pd .m3-lead-more {
 html body.m3-pd .m3-lead-more:hover { text-decoration: underline !important; text-underline-offset: 3px; }
 
 /* v pravom stĺpci je len to, čo má prototyp */
-html body.m3-pd :is(.watchdog, .p-detail-tabs ~ .watchdog, .link-icons .watchdog, [class*=watchdog]) { display: none !important; }
+html body.m3-pd :is(.watchdog, .p-detail-tabs ~ .watchdog, .link-icons .watchdog, [class*=watchdog]):not(.m3-pd-act):not(.m3-pd-acts *) { display: none !important; }
 html body.m3-pd .detail-parameters-trigger, html body.m3-pd .p-details .detail-info-trigger { display: none !important; }
 
 /* záložky zarovnané vľavo ako v prototype */
@@ -4338,6 +4338,9 @@ html body.m3-pd .products-related.products-block.m3-rel-orig.m3-rel-orig,
 html body.m3-pd .products-related.m3-rel-orig.m3-rel-orig,
 html body.m3-pd .products-related-header.m3-rel-orig.m3-rel-orig,
 html body.m3-pd .m3-rel-orig.m3-rel-orig { display: none !important; }
+
+/* akcie: odkazy Shoptetu si nechávajú svoje triedy, preto ich treba znovu zviditeľniť */
+html body.m3-pd .m3-pd-acts .m3-pd-act { display: inline-flex !important; }
 
 /* =====================================================================
    v3.8 – košík podľa prototypu (kosik.html)
