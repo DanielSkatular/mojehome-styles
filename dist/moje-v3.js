@@ -3578,6 +3578,11 @@
     // newsletter patrí k osobným údajom
     var news = $('fieldset.stay-in-touch', f);
     var newsGrp = news && $('.form-group', news);
+    if (news) {
+      // nadpis „Odoberať newsletter“ patrí k tomuto bloku – ide preč s ním
+      var pred = news.previousElementSibling;
+      if (pred && /^H[1-4]$/.test(pred.tagName) && /newsletter/i.test(txt(pred))) pred.remove();
+    }
     if (newsGrp) {
       osobne.appendChild(newsGrp);
       var lab = $('label', newsGrp);

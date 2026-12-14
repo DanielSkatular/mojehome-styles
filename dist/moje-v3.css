@@ -5191,6 +5191,14 @@ html body.m3-ac .shipping-addresses.m3-ac-box p:last-child { margin: 0 !importan
 @media (max-width: 960px) {
   html body.m3-ac .m3-ac-user { display: none; }
 }
+
+/* newsletter: popiska a poznámka pod sebou vedľa checkboxu */
+html body.m3-ac fieldset.box > .form-group:has(> input[type=checkbox][name=doNotSendNewsletter]) {
+  display: grid !important; grid-template-columns: 20px 1fr; gap: 4px 12px; align-items: start;
+}
+html body.m3-ac .form-group > input[type=checkbox][name=doNotSendNewsletter] { margin-top: 2px !important; }
+html body.m3-ac .form-group > input[type=checkbox][name=doNotSendNewsletter] + label.whole-width { grid-column: 2; }
+html body.m3-ac .form-group > input[type=checkbox][name=doNotSendNewsletter] ~ .m3-ac-hint { grid-column: 2; margin-top: 0; }
 /* =====================================================================
    v3.13 – ďakovacia stránka podľa prototypu (potvrdenie.html)
    ===================================================================== */
