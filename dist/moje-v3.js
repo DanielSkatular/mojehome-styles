@@ -3469,6 +3469,23 @@
   function svg(k) {
     return '<svg class="m3-ac-i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IKO[k] || '') + '</svg>';
   }
+  function email() {
+    var i = $('input[name=email]');
+    if (i && i.value) { try { sessionStorage.setItem('m3:mail', i.value); } catch (e) {} return i.value; }
+    try { return sessionStorage.getItem('m3:mail') || ''; } catch (e) { return ''; }
+  }
+  function dotiahniEmail(hlav) {
+    fetch('/klient/nastavenie/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (html) {
+      var d = new DOMParser().parseFromString(html, 'text/html');
+      var i = d.querySelector('input[name=email]');
+      var v = i && i.getAttribute('value');
+      if (!v) return;
+      try { sessionStorage.setItem('m3:mail', v); } catch (e) {}
+      var s2 = hlav && hlav.querySelector('small');
+      if (s2) s2.textContent = v;
+    }).catch(function () {});
+  }
+
   function iniciala(meno) {
     var c = String(meno || '').trim().split(/\s+/).slice(0, 2).map(function (x) { return x.charAt(0); }).join('');
     return c ? c.toUpperCase() : '?';
@@ -3480,13 +3497,14 @@
 
     var prvy = ul.firstElementChild;
     var meno = txt($('strong', prvy)) || txt(prvy);
-    var mail = (function () { var i = $('input[name=email]'); return i && i.value ? i.value : ''; })();
+    var mail = email();
 
     // hlavička s avatarom
     var hlav = el('div', 'm3-ac-user',
       '<span class="m3-ac-av">' + iniciala(meno) + '</span>' +
-      '<span class="m3-ac-who"><b>' + (meno || 'Môj účet') + '</b>' + (mail ? '<small>' + mail + '</small>' : '') + '</span>');
+      '<span class="m3-ac-who"><b>' + (meno || 'Môj účet') + '</b><small>' + (mail || '') + '</small></span>');
     box.insertBefore(hlav, ul);
+    if (!mail) dotiahniEmail(hlav);
 
     // prvá položka (meno) sa zmení na Prehľad
     var aPrvy = $('a', prvy);
@@ -3505,7 +3523,11 @@
       var a = $('a', li); if (!a) return;
       var href = a.getAttribute('href') || '';
       if (li === prvy) return;
-      if (li === out) { a.innerHTML = svg('odhlasit') + '<span>Odhlásiť sa</span>'; return; }
+      if (li === out) {
+        a.classList.remove('btn', 'btn-xs', 'btn-sm', 'btn-primary', 'btn-secondary', 'btn-default');
+        a.innerHTML = svg('odhlasit') + '<span>Odhlásiť sa</span>';
+        return;
+      }
       var t = txt(a);
       if (/\/klient\/nastavenie\//.test(href)) t = 'Adresy a osobné údaje';
       var k = '';
