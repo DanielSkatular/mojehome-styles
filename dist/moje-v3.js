@@ -5400,12 +5400,22 @@
       var t = nadpis ? txt(nadpis) : txt($('img', a).getAttribute('alt') || 'Katalóg');
       var zn = znacka(t);
       var img = $('img', a);
-      karty.push({ href: a.getAttribute('href'), img: img.getAttribute('data-src') || img.getAttribute('src'), znacka: zn[0], nazov: zn[1] });
+      var popis = '';
+      var dd = blok.nextElementSibling;
+      if (dd && /^P$/.test(dd.tagName) && !NAVOD.test(txt(dd)) && !$('a', dd) && !$('img', dd) && txt(dd)) { popis = txt(dd); spotreba.push(dd); }
+      karty.push({ href: a.getAttribute('href'), img: img.getAttribute('data-src') || img.getAttribute('src'), znacka: zn[0], nazov: zn[1], popis: popis });
       spotreba.push(blok);
       if (nadpis) spotreba.push(nadpis);
       // „Kliknite na obrázok…“ hneď za blokom
       var d = blok.nextElementSibling;
       if (d && NAVOD.test(txt(d))) spotreba.push(d);
+    });
+
+    // leták mesiaca ide ako veľká karta nad mriežku
+    var letak = null;
+    karty = karty.filter(function (k) {
+      if (!letak && /^let\u00e1k/i.test(k.nazov + ' ' + k.znacka)) { letak = k; return false; }
+      return true;
     });
 
     var grid = el('div', 'm3-kat-grid');
@@ -5421,6 +5431,18 @@
     });
 
     var sec = el('section', 'm3-kat');
+    if (letak) {
+      var lead = el('a', 'm3-kat-lead',
+        '<span class="m3-kat-cover"><img src="' + esc(letak.img) + '" alt="' + esc(letak.nazov) + '"></span>' +
+        '<span class="m3-kat-lead-copy"><span class="m3-chip">Aktu\u00e1lna ponuka</span>' +
+        '<b class="m3-display">' + esc(letak.nazov) + '</b>' +
+        '<span>' + esc(letak.popis || 'Najlep\u0161ie ponuky mesiaca na jednom mieste. Stiahnite si let\u00e1k v PDF.') + '</span>' +
+        '<span class="m3-btn m3-btn--primary">' + PDF + ' Stiahnu\u0165 let\u00e1k</span></span>');
+      lead.setAttribute('href', letak.href);
+      lead.setAttribute('target', '_blank');
+      lead.setAttribute('rel', 'noopener');
+      sec.appendChild(lead);
+    }
     sec.appendChild(el('h2', 'm3-kat-h', 'Katalógy značiek'));
     sec.appendChild(grid);
 

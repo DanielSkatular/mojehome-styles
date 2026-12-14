@@ -6818,6 +6818,26 @@ html body.m3-kat-page a.m3-kat-card:hover { text-decoration: none !important; co
 html body.m3-kat-page a.m3-kat-card b,
 html body.m3-kat-page a.m3-kat-card small { text-decoration: none !important; }
 html body.m3-kat-page a.m3-kat-card .m3-kat-dl { color: var(--plum) !important; }
+/* leták mesiaca – veľká karta nad mriežkou (prototyp .kat-lead) */
+html body .m3-kat-lead {
+  display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; align-items: center;
+  padding: 28px; border-radius: 28px; background: #f8cfae; margin: 0 0 56px; text-decoration: none !important; color: var(--ink) !important;
+}
+html body .m3-kat-lead .m3-kat-cover { aspect-ratio: auto; background: none; padding: 0; }
+html body .m3-kat-lead .m3-kat-cover img { border-radius: 10px; box-shadow: var(--shadow-lift); }
+html body .m3-kat-lead-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+html body .m3-kat-lead-copy .m3-chip { background: #fff; color: var(--ink); font: 700 13px/1 var(--font); padding: 8px 12px; border-radius: 999px; }
+html body .m3-kat-lead-copy b { font: 700 clamp(28px, 3.2vw, 40px)/1.05 var(--font-display); color: var(--plum); letter-spacing: 0; }
+html body .m3-kat-lead-copy > span:not(.m3-chip):not(.m3-btn) { font: 400 17px/1.6 var(--font); max-width: 460px; }
+html body .m3-kat-lead-copy .m3-btn {
+  display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 26px; border-radius: 999px;
+  background: var(--plum); color: #fff; font: 700 16px/1 var(--font);
+}
+html body .m3-kat-lead:hover .m3-kat-lead-copy .m3-btn { background: var(--plum-dark); }
+@media (max-width: 640px) {
+  html body .m3-kat-lead { grid-template-columns: 1fr; gap: 20px; padding: 20px; }
+  html body .m3-kat-lead .m3-kat-cover { max-width: 200px; }
+}
 /* =====================================================================
    v3.59 – vyskakovacie okná (colorbox) v dizajne v3
    Týka sa okien Opýtať sa, Strážny pes, Pridané do košíka a pod.
