@@ -383,3 +383,18 @@ html body.m3-ac .m3-doc-sec table.table tbody td:last-child { font-weight: 700 !
   html body.m3-ac .m3-doc-sec table.table tbody td:last-child,
   html body.m3-ac .m3-doc-sec table.table tbody td:nth-last-child(2) { text-align: left !important; }
 }
+
+/* mobil: doklady kompaktnejšie (label: hodnota v jednom riadku) */
+@media (max-width: 560px) {
+  html body.m3-ac .m3-doc-sec table.table tbody tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  html body.m3-ac .m3-doc-sec table.table tbody tr:last-child { border-bottom: 0; }
+  html body.m3-ac .m3-doc-sec table.table tbody td,
+  html body.m3-ac .m3-doc-sec table.table tbody td:first-child,
+  html body.m3-ac .m3-doc-sec table.table tbody td:last-child,
+  html body.m3-ac .m3-doc-sec table.table tbody td:nth-last-child(2) {
+    display: flex !important; justify-content: space-between; gap: 16px;
+    padding: 2px 0 !important; border: 0 !important; text-align: right !important;
+  }
+  html body.m3-ac .m3-doc-sec table.table tbody td .client-table-heading,
+  html body.m3-ac .m3-doc-sec table.table tbody td::before { color: var(--muted) !important; font-weight: 400 !important; text-align: left; }
+}
