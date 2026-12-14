@@ -3356,6 +3356,9 @@
       var c = kod();
       if (c) { t = 'Objednávka ' + c; }
       else { t = 'Moje objednávky'; lead = 'Všetky vaše objednávky, ich stav a faktúry.'; }
+    } else if (DOKLADY.some(function (d) { return location.pathname.indexOf(d[0]) === 0; })) {
+      t = 'Moje doklady';
+      lead = 'Faktúry, dobropisy, dodacie listy a doklady k platbe na jednom mieste.';
     } else if (/\/klient\/nastavenie\//.test(location.pathname)) {
       t = 'Adresy a osobné údaje';
       lead = 'Údaje, ktoré použijeme pri vašich objednávkach.';
@@ -3365,6 +3368,69 @@
     if (t && txt(h1) !== t) h1.textContent = t;
     if (lead && !$('.m3-lead', inner)) h1.insertAdjacentElement('afterend', el('p', 'm3-lead', lead));
     return t;
+  }
+
+  /* ---- Moje doklady: 5 Shoptet stránok na jednej ---- */
+  var DOKLADY = [
+    ['/klient/klient-doklady/', 'Daňové doklady', 'doklad'],
+    ['/klient/klientske-proforma-faktury/', 'Zálohové faktúry', 'faktura'],
+    ['/klient/klientske-dobropisy/', 'Dobropisy', 'dobropis'],
+    ['/klient/dodacie-listy-klienta/', 'Dodacie listy', 'auto'],
+    ['/klient/danove-doklady-platba/', 'Doklady k prijatej platbe', 'karta']
+  ];
+  var DOM_HOST = DOKLADY[0][0];
+
+  function sekcia(nazov, obsah, href, viac) {
+    var sec = el('section', 'm3-doc-sec', '<h2>' + nazov + '</h2>');
+    if (obsah) sec.appendChild(obsah);
+    if (viac) sec.insertAdjacentHTML('beforeend', '<p class="m3-doc-viac"><a href="' + href + '">Zobraziť všetky ' + GO + '</a></p>');
+    return sec;
+  }
+
+  function doklady() {
+    if (location.pathname.indexOf(DOM_HOST) !== 0) return;
+    var inner = $('.content-inner'); if (!inner || $('.m3-doc-sec', inner)) return;
+    document.body.classList.add('m3-doc-page');
+
+    // 1. sekcia: tabuľka, ktorá je na tejto stránke
+    var tab = $('table.table', inner), pag = $('.pagination-wrapper', inner), h4 = $('h4', inner);
+    var prvy;
+    if (tab) {
+      var obal = el('div', 'm3-doc-tab');
+      obal.appendChild(tab);
+      prvy = sekcia(DOKLADY[0][1], obal, DOKLADY[0][0], viacStran(pag));
+    } else {
+      prvy = sekcia(DOKLADY[0][1], el('p', 'm3-doc-prazdne', txt(h4) || 'Zatiaľ tu nič nie je.'), DOKLADY[0][0], false);
+      if (h4) h4.remove();
+    }
+    if (pag) pag.remove();
+    inner.appendChild(prvy);
+
+    // ďalšie štyri sa dotiahnu na pozadí
+    DOKLADY.slice(1).forEach(function (d) {
+      var miesto = sekcia(d[1], el('p', 'm3-doc-prazdne', 'Načítavam…'), d[0], false);
+      inner.appendChild(miesto);
+      fetch(d[0], { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        var ci = doc.querySelector('.content-inner');
+        var t2 = ci && ci.querySelector('table.table');
+        var p2 = ci && ci.querySelector('.pagination-wrapper');
+        var telo;
+        if (t2) { telo = el('div', 'm3-doc-tab'); telo.appendChild(t2); }
+        else { telo = el('p', 'm3-doc-prazdne', txt(ci && ci.querySelector('h4')) || 'Zatiaľ tu nič nie je.'); }
+        var nova = sekcia(d[1], telo, d[0], viacStran(p2));
+        miesto.parentNode.replaceChild(nova, miesto);
+      }).catch(function () {
+        var chyba = sekcia(d[1], el('p', 'm3-doc-prazdne', 'Doklady sa nepodarilo načítať. Otvorte ich na samostatnej stránke.'), d[0], true);
+        if (miesto.parentNode) miesto.parentNode.replaceChild(chyba, miesto);
+      });
+    });
+  }
+
+  function viacStran(pag) {
+    if (!pag) return false;
+    var t = txt(pag).match(/z\s*(\d+)/);
+    return !!(t && parseInt(t[1], 10) > 1);
   }
 
   /* ---- bočné menu účtu podľa prototypu: avatar, ikony, poradie ---- */
@@ -3447,6 +3513,23 @@
     var obj = $('a[href^="/klient/objednavky/"]', ul), nas = $('a[href^="/klient/nastavenie/"]', ul);
     if (obj) ul.insertBefore(obj.closest('li'), prvy.nextSibling);
     if (nas) ul.insertBefore(nas.closest('li'), (obj ? obj.closest('li') : prvy).nextSibling);
+
+    // 5 stránok s dokladmi -> jedna položka Moje doklady
+    var spolu = 0, prvaLi = null;
+    DOKLADY.forEach(function (d) {
+      var a = $('a[href^="' + d[0] + '"]', ul);
+      var li2 = a && a.closest('li');
+      if (!li2) return;
+      var m = txt(a).match(/\((\d+)\)/);
+      if (m) spolu += parseInt(m[1], 10);
+      if (!prvaLi) { prvaLi = li2; } else { li2.remove(); }
+    });
+    if (prvaLi) {
+      var aa = $('a', prvaLi);
+      aa.setAttribute('href', DOM_HOST);
+      aa.innerHTML = svg('doklad') + '<span>Moje doklady' + (spolu ? ' (' + spolu + ')' : '') + '</span>';
+      if (DOKLADY.some(function (d) { return location.pathname.indexOf(d[0]) === 0; })) prvaLi.classList.add('active');
+    }
 
     // vrátenie a reklamácie (stránka e-shopu, prototyp ju má v menu účtu)
     if (!$('a[href="/vratenie-tovaru/"]', ul)) {
@@ -3618,7 +3701,7 @@
   function start() {
     if (!$('.client-center-box a[href*="logout"]') && !$('table.customer-orders') && !$('.table-order-details')) return;
     document.body.classList.add('m3-ac');
-    nadpis(); bok(); orders(); detail(); overview(); udaje();
+    nadpis(); bok(); doklady(); orders(); detail(); overview(); udaje();
   }
   var t2;
   function boot() {

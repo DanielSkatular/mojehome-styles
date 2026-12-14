@@ -5197,6 +5197,41 @@ html body.m3-ac fieldset.box > .form-group:has(> input[type=checkbox][name=doNot
 html body.m3-ac .form-group > input[type=checkbox][name=doNotSendNewsletter] { margin-top: 2px !important; }
 html body.m3-ac .form-group > input[type=checkbox][name=doNotSendNewsletter] + label.whole-width { grid-column: 2; }
 html body.m3-ac .form-group > input[type=checkbox][name=doNotSendNewsletter] ~ .m3-ac-hint { grid-column: 2; margin-top: 0; }
+
+/* =====================================================================
+   v3.53 – Moje doklady: 5 Shoptet zoznamov na jednej stránke
+   ===================================================================== */
+html body.m3-ac .m3-doc-sec {
+  margin: 0 0 24px; padding: 28px;
+  background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg);
+}
+html body.m3-ac .m3-doc-sec > h2 { margin: 0 0 16px !important; font: 700 22px/1.25 var(--font) !important; color: var(--ink) !important; }
+html body.m3-ac .m3-doc-tab { overflow-x: auto; }
+html body.m3-ac .m3-doc-sec table.table { width: 100%; margin: 0 !important; border: 0 !important; }
+html body.m3-ac .m3-doc-sec table.table thead th {
+  padding: 0 12px 10px 0 !important; border: 0 !important; border-bottom: 1px solid var(--line) !important;
+  background: none !important; text-align: left;
+  font: 700 13px/1.3 var(--font) !important; letter-spacing: .06em; text-transform: uppercase; color: var(--muted) !important;
+}
+html body.m3-ac .m3-doc-sec table.table tbody td {
+  padding: 14px 12px 14px 0 !important; border: 0 !important; border-bottom: 1px solid var(--line) !important;
+  background: none !important; font: 400 15px/1.45 var(--font) !important; color: var(--ink) !important; vertical-align: middle;
+}
+html body.m3-ac .m3-doc-sec table.table tbody tr:last-child td { border-bottom: 0 !important; }
+html body.m3-ac .m3-doc-sec table.table a { font-weight: 700; color: var(--plum) !important; }
+html body.m3-ac .m3-doc-sec table.table a:hover { text-decoration: underline; }
+html body.m3-ac .m3-doc-prazdne { margin: 0 !important; color: var(--muted) !important; }
+html body.m3-ac .m3-doc-viac { margin: 16px 0 0 !important; }
+html body.m3-ac .m3-doc-viac a { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--plum) !important; }
+html body.m3-ac.m3-doc-page .content-inner > h4,
+html body.m3-ac.m3-doc-page .content-inner > table.table,
+html body.m3-ac.m3-doc-page .content-inner > .pagination-wrapper { display: none !important; }
+@media (max-width: 560px) {
+  html body.m3-ac .m3-doc-sec { padding: 20px 16px; }
+  html body.m3-ac .m3-doc-sec table.table thead { display: none; }
+  html body.m3-ac .m3-doc-sec table.table tbody tr { display: grid; gap: 2px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  html body.m3-ac .m3-doc-sec table.table tbody td { padding: 0 !important; border: 0 !important; }
+}
 /* =====================================================================
    v3.13 – ďakovacia stránka podľa prototypu (potvrdenie.html)
    ===================================================================== */
