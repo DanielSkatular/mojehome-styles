@@ -327,11 +327,19 @@
       if (/Povinn\u00e9 polia/i.test(txt(e))) e.style.setProperty('display', 'none', 'important');
     });
 
-    // nadpis skupiny ďalších možností
+    // firemné údaje až za adresu, pod vlastným nadpisom
     var firmG = $('#company-shopping') && $('#company-shopping').closest('.form-group');
-    if (firmG && !$('.m3-co-more')) {
-      var hm = el('h2', 'm3-co-more', '\u010eal\u0161ie mo\u017enosti');
-      firmG.parentNode.insertBefore(hm, firmG);
+    var kraG = $('#billCountryId') && $('#billCountryId').closest('.form-group');
+    var firmW = $('.m3-firm');
+    if (firmG && kraG && kraG.parentNode) {
+      var hm = $('.m3-co-more');
+      if (!hm) hm = el('h2', 'm3-co-more', '\u010eal\u0161ie mo\u017enosti');
+      var po = kraG;
+      [hm, firmG, firmW].forEach(function (e) {
+        if (!e) return;
+        po.parentNode.insertBefore(e, po.nextSibling);
+        po = e;
+      });
     }
 
     // súhlasy do vlastnej sekcie v ľavom stĺpci
