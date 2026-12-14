@@ -6728,6 +6728,7 @@ html body.m3-ctp .m3-ct-faq summary::-webkit-details-marker { display: inline-bl
 html body.m3-ctp .m3-ct-faq details p { margin: 8px 0 0 !important; font: 400 14px/1.6 var(--font) !important; color: var(--muted) !important; }
 html body.m3-ctp .m3-ct-company p { margin: 0 !important; font: 400 15px/1.6 var(--font) !important; color: var(--muted) !important; }
 html body.m3-ctp .m3-ct-company b { color: var(--ink) !important; font-weight: 700 !important; }
+html body.m3-ctp #formContact .m3-ct-full :is(select, input, textarea), html body.m3-ctp #formContact select.m3-ct-sel { width: 100% !important; max-width: none !important; }
 
 /* =====================================================================
    v3.44 – Rituály: prehľad a detail (podľa ritualy.html a ritual.html)
