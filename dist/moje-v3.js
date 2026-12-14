@@ -3516,14 +3516,25 @@
     }
 
     // súhlasy do vlastnej sekcie v ľavom stĺpci
-    var cons = $('#order-form .consents') || $('.consents');
-    if (cons && !$('.m3-consents')) {
-      var sc = el('section', 'm3-consents');
-      sc.appendChild(el('h2', '', 'S\u00fahlasy'));
-      sc.appendChild(cons);
-      var bx = $$('.cart-content .co-box');
-      var pb = bx[bx.length - 1];
-      if (pb && pb.parentNode) pb.parentNode.insertBefore(sc, pb.nextSibling);
+    if (!$('.m3-consents')) {
+      var veta = null;
+      $$('#order-form p.label, #order-form .form-group > p').forEach(function (e) {
+        if (!veta && /Odoslan\u00edm objedn\u00e1vky s\u00fahlas/i.test(txt(e))) veta = e;
+      });
+      var cons = $('.consents');
+      if (veta || cons) {
+        var sc = el('section', 'm3-consents');
+        sc.appendChild(el('h2', '', 'S\u00fahlasy'));
+        if (veta) sc.appendChild(veta.closest('.form-group') || veta);
+        if (cons) sc.appendChild(cons);
+        var kde = $('.m3-check');
+        if (kde && kde.parentNode) kde.parentNode.insertBefore(sc, kde);
+        else {
+          var bx = $$('.cart-content .co-box');
+          var pb = bx[bx.length - 1];
+          if (pb && pb.parentNode) pb.parentNode.insertBefore(sc, pb.nextSibling);
+        }
+      }
     }
 
     // kontrola objednávky: doprava a platba s odkazom na úpravu
