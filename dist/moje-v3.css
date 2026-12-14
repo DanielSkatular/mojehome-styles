@@ -4139,7 +4139,7 @@ html body.m3-pd .m3-lead-more {
 html body.m3-pd .m3-lead-more:hover { text-decoration: underline !important; text-underline-offset: 3px; }
 
 /* v pravom stĺpci je len to, čo má prototyp */
-html body.m3-pd :is(.watchdog, .p-detail-tabs ~ .watchdog, .link-icons .watchdog, [class*=watchdog]):not(.m3-pd-act):not(.m3-pd-acts *) { display: none !important; }
+html body.m3-pd :is(.watchdog, .p-detail-tabs ~ .watchdog, .link-icons .watchdog, [class*=watchdog]):not(.m3-pd-act):not(.m3-pd-acts *):not(#colorbox *) { display: none !important; }
 html body.m3-pd .detail-parameters-trigger, html body.m3-pd .p-details .detail-info-trigger { display: none !important; }
 
 /* záložky zarovnané vľavo ako v prototype */
