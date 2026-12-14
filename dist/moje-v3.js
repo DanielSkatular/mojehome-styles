@@ -5007,6 +5007,13 @@
     main.insertBefore(grid, list);
   }
 
+  // farba pásu: najprv z obsahu v administrácii, inak z predvolenej mapy
+  function farbaPas(key) {
+    var band = $('.m3-cat-band'); if (!band) return;
+    var farba = farbaZObsahu($('.jj-brand-page') || $('#content') || document) || FARBY[key];
+    if (farba) band.style.setProperty('--m3-band-bg', farba);
+  }
+
   // detail značky: logo nad názov v páse
   function detail() {
     var hero = $('.m3-cat-band .m3-cat-hero'); if (!hero || $('.m3-bd-logo', hero)) return;
@@ -5016,9 +5023,9 @@
     var lg = logos(), src = lg[location.pathname];
     if (src) hero.insertBefore(el('span', 'm3-bd-logo', '<img src="' + esc(src) + '" alt="' + esc(name) + '">'), h1);
     if (!$('.category-perex', hero) && POPISY[key]) hero.appendChild(el('p', 'm3-bd-text', POPISY[key]));
-    var band = $('.m3-cat-band');
-    var farba = farbaZObsahu($('.jj-brand-page') || $('#content')) || FARBY[key];
-    if (farba && band) band.style.setProperty('--m3-band-bg', farba);
+    farbaPas(key);
+    setTimeout(function () { farbaPas(key); }, 900);
+    setTimeout(function () { farbaPas(key); }, 2600);
     pribeh();
     vyber(name);
     others();
