@@ -246,19 +246,35 @@
         '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';
       w.insertBefore(h, w.firstChild);
       $('.m3-cart-x', h).addEventListener('click', function () {
+        w.m3klik = false;
         w.setAttribute('aria-hidden', 'true');
-        w.classList.add('m3-cart-off');
-        setTimeout(function () { w.classList.remove('m3-cart-off'); }, 600);
+        document.body.classList.remove('m3-cart-open');
       });
     }
     if (!w.getAttribute('data-m3obs')) {
       w.setAttribute('data-m3obs', '1');
+      var otvor = function (ano) {
+        w.m3klik = ano;
+        w.setAttribute('aria-hidden', ano ? 'false' : 'true');
+        document.body.classList.toggle('m3-cart-open', ano);
+      };
+      // panel sa otvára kliknutím na ikonu, nie prejdením myšou
       var syn = function () {
-        document.body.classList.toggle('m3-cart-open',
-          w.getAttribute('aria-hidden') === 'false' && !w.classList.contains('m3-cart-off'));
+        var vidno = w.getAttribute('aria-hidden') === 'false' && !w.classList.contains('m3-cart-off');
+        if (vidno && !w.m3klik) { w.setAttribute('aria-hidden', 'true'); return; }
+        document.body.classList.toggle('m3-cart-open', vidno);
       };
       new MutationObserver(syn).observe(w, { attributes: true, attributeFilter: ['aria-hidden', 'class'] });
       syn();
+      document.addEventListener('click', function (e) {
+        var ikona = e.target.closest && e.target.closest('.cart-widget a.toggle-window, a.toggle-window.cart-count');
+        if (ikona) { e.preventDefault(); otvor(!w.m3klik); return; }
+        if (!w.m3klik) return;
+        if (e.target.closest && (e.target.closest('#cart-widget') || e.target.closest('.m3-cart-x'))) return;
+        otvor(false);
+      }, true);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && w.m3klik) otvor(false); });
+      w.addEventListener('click', function (e) { if (e.target.closest('.m3-cart-x')) otvor(false); });
     }
 
     var vnutro = $('.cart-widget-inner', w);
