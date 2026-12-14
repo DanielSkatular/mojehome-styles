@@ -172,16 +172,16 @@
       '<div class="m3-wrap"><h2 class="m3-ad-title">' + nazov + '</h2><div class="m3-ad-grid" data-carousel></div></div>');
     wrap.parentNode.insertBefore(sec, wrap.nextSibling);
     var grid = $('[data-carousel]', sec);
-    rel.style.display = 'none';
-    if (head) head.style.display = 'none';
+    rel.classList.add('m3-rel-orig');
+    if (head) head.classList.add('m3-rel-orig');
 
     Promise.all(refs.map(function (r) { return M.detail(r[0], r[1]); })).then(function (ps) {
       var seen = {};
       var ok = ps.filter(function (p) { if (!p || seen[p.url]) return false; seen[p.url] = 1; return true; });
-      if (!ok.length) { sec.remove(); rel.style.display = ''; if (head) head.style.display = ''; return; }
+      if (!ok.length) { sec.remove(); rel.classList.remove('m3-rel-orig'); if (head) head.classList.remove('m3-rel-orig'); return; }
       grid.innerHTML = ok.map(function (p) { return M.adCard(p); }).join('');
       if (M.carousels) M.carousels(sec);
-    }).catch(function () { sec.remove(); rel.style.display = ''; if (head) head.style.display = ''; });
+    }).catch(function () { sec.remove(); rel.classList.remove('m3-rel-orig'); if (head) head.classList.remove('m3-rel-orig'); });
   }
 
   var IKO_SRD = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7 3c0 5-7 9.4-7 9.4Z"/></svg>';

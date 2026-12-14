@@ -4333,6 +4333,11 @@ html body.m3-pd section.m3-pd-rel .products-related-header { display: none !impo
   html body.m3-pd section.m3-pd-rel { padding: 44px 0 48px !important; }
 }
 
+/* pôvodný výpis súvisiacich produktov nahradil karusel */
+html body.m3-pd .products-related.m3-rel-orig,
+html body.m3-pd .products-related-header.m3-rel-orig,
+html body.m3-pd .m3-rel-orig { display: none !important; }
+
 /* =====================================================================
    v3.8 – košík podľa prototypu (kosik.html)
    Kroky nákupu, zoznam položiek ako karty a zhrnutie vpravo.
