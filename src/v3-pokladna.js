@@ -275,7 +275,11 @@
     if (kraj) {
       var gk = kraj.closest('.form-group');
       if (gk && !$('.m3-hint', gk)) gk.appendChild(el('small', 'm3-hint', 'Doru\u010dujeme iba na Slovensku.'));
-      if (gk) gk.classList.add('m3-country');
+      if (gk) {
+        gk.classList.add('m3-country');
+        var dupl = gk.querySelectorAll('label.js-location--hidden, .form-control-wrapper.js-location--hidden');
+        for (var di = 0; di < dupl.length; di++) dupl[di].style.setProperty('display', 'none', 'important');
+      }
     }
 
     // poznámka k objednávke je rovno otvorená
