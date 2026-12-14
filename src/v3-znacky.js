@@ -27,6 +27,19 @@
     'dopper': '#dff0f6', '82 book': '#fdeccd', 'barebones': '#eae4dc'
   };
 
+  // farba pásu z popisu značky v administrácii: riadok „Farba: #ffe3ea“
+  function farbaZObsahu(host) {
+    var h = host || document;
+    var uzly = [].slice.call(h.querySelectorAll('p, li, span, div'));
+    for (var i = 0; i < uzly.length; i++) {
+      var e = uzly[i];
+      if (e.children.length) continue;
+      var m = (e.textContent || '').match(/farba\s*[:\-]?\s*(#[0-9a-fA-F]{3,8})/);
+      if (m) { e.style.display = 'none'; return m[1]; }
+    }
+    return '';
+  }
+
   // logá značiek sú v menu Shoptetu
   function logos() {
     var map = {};
@@ -97,7 +110,8 @@
     if (src) hero.insertBefore(el('span', 'm3-bd-logo', '<img src="' + esc(src) + '" alt="' + esc(name) + '">'), h1);
     if (!$('.category-perex', hero) && POPISY[key]) hero.appendChild(el('p', 'm3-bd-text', POPISY[key]));
     var band = $('.m3-cat-band');
-    if (FARBY[key] && band) band.style.setProperty('--m3-band-bg', FARBY[key]);
+    var farba = farbaZObsahu($('.jj-brand-page') || $('#content')) || FARBY[key];
+    if (farba && band) band.style.setProperty('--m3-band-bg', farba);
     pribeh();
     vyber(name);
     others();
