@@ -41,3 +41,10 @@ out = build(v2, tokeny, zaklad) + "".join((ROOT / f).read_text(encoding="utf-8")
 js = (ROOT / "dist/moje-v2.js").read_text(encoding="utf-8") + "".join((ROOT / f).read_text(encoding="utf-8") for f in VRSTVY_JS)
 (ROOT / "dist/moje-v3.js").write_text(js, encoding="utf-8")
 print(len(out), "znakov CSS,", len(js), "znakov JS")
+
+# skúšobná verzia bez vrstvy v2 (dist/moje-v4.*) – na porovnanie pred jej vyhodením
+bez = HLAVICKA + tokeny + zaklad + "".join((ROOT / f).read_text(encoding="utf-8") for f in VRSTVY_CSS)
+(ROOT / "dist/moje-v4.css").write_text(bez, encoding="utf-8")
+bezjs = "".join((ROOT / f).read_text(encoding="utf-8") for f in VRSTVY_JS)
+(ROOT / "dist/moje-v4.js").write_text(bezjs, encoding="utf-8")
+print(len(bez), "znakov CSS bez v2,", len(bezjs), "znakov JS bez v2")
