@@ -80,7 +80,7 @@
       var ch = parseFloat(String(chyba).replace(/\s/g, '').replace(',', '.'));
       if (!isNaN(ch)) pct = Math.max(4, Math.min(100, Math.round((1 - ch / limit) * 100)));
     }
-    n.firstChild.style.width = pct + '%';
+    if (n.firstChild.style.width !== pct + '%') n.firstChild.style.width = pct + '%';
     n.setAttribute('aria-hidden', 'true');
   }
 
@@ -346,6 +346,12 @@
       }, true);
     });
     new MutationObserver(function () { clearTimeout(t); t = setTimeout(start, 60); }).observe(document.body, { childList: true, subtree: true });
+    // vysúvací košík sa prestavuje sám – sledujeme ho zvlášť, aby to nezávisel na odklade start()
+    var w0 = document.getElementById('cart-widget');
+    if (w0) { var tp; new MutationObserver(function () { clearTimeout(tp); tp = setTimeout(panel, 80); }).observe(w0, { childList: true, subtree: true }); }
+    document.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('.cart-widget a.toggle-window, a.toggle-window.cart-count')) setTimeout(panel, 150);
+    }, true);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 0); }); else setTimeout(boot, 0);
 })();
