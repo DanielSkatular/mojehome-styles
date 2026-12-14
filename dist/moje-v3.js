@@ -1449,7 +1449,7 @@
 
   /* Texty pätičky z administrácie – skrytá stránka /nastavenia-paticky/
      (tabuľka Položka | Hodnota). Výsledok sa drží 12 h v localStorage. */
-  var FKEY = 'm3f:v1';
+  var FKEY = 'm3f:v2';
   function kkey(s) {
     return String(s || '').normalize ? String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim()
       : String(s || '').toLowerCase().trim();
