@@ -6838,6 +6838,7 @@ html body .m3-kat-lead:hover .m3-kat-lead-copy .m3-btn { background: var(--plum-
   html body .m3-kat-lead { grid-template-columns: 1fr; gap: 20px; padding: 20px; }
   html body .m3-kat-lead .m3-kat-cover { max-width: 200px; }
 }
+html body.m3-kat-page .m3-pg-meta { display: none !important; }
 /* =====================================================================
    v3.59 – vyskakovacie okná (colorbox) v dizajne v3
    Týka sa okien Opýtať sa, Strážny pes, Pridané do košíka a pod.
