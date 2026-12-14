@@ -2348,6 +2348,136 @@ html body #content-wrapper main:is(.content, #content) { padding-left: 0 !import
 
 /* čiara pod hlavičkou (na úvode a v kategóriách hlavička sedí na farebnom páse) */
 html body #header { border-bottom-color: var(--line) !important; }
+/* =====================================================================
+   Základ hlavičky a hornej lišty – prenesené z vrstvy v2 pri jej vyhadzovaní.
+   Ostatné (karty, kategória, detail, košík…) už plne rieši vrstva v3.
+   ===================================================================== */
+/* ---------- 3. Horná lišta ---------- */
+.top-info-bar {
+  background: var(--m-blue) !important;
+  color: #fff !important;
+  font: 500 16px/20px var(--m-font) !important;
+  min-height: 35px;
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  gap: 32px;
+  padding: 6px 16px 8px !important;
+}
+.top-info-bar span { color: #fff !important; }
+/* Kontaktný riadok nad hlavičkou v návrhu nie je */
+.top-navigation-bar { display: none !important; }
+
+/* ---------- 4. Hlavička ---------- */
+#header,
+#header .navigation-wrapper,
+#header .header-top { background: var(--m-lime) !important; }
+
+#header { border: 0 !important; box-shadow: none !important; }
+
+@media (min-width: 992px) {
+  #header .navigation-wrapper {
+    max-width: none !important;
+    width: 100% !important;
+    padding: 0 56px !important;
+    display: grid !important;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "logo nav tools";
+    align-items: center;
+    column-gap: 33px;
+    min-height: 82px;
+  }
+  #header .header-top { display: contents !important; }
+  #header .site-name-wrapper { grid-area: logo; width: auto !important; flex: none !important; }
+  #header .site-name img { height: 82px !important; width: auto !important; max-height: none !important; }
+  #header nav#navigation { grid-area: nav; position: static !important; background: transparent !important; width: auto !important; }
+  #header .menu-helper { display: none !important; }
+  #header .navigation-in,
+  #header .navigation-in.menu {
+    position: static !important; background: transparent !important; width: auto !important;
+    left: auto !important; top: auto !important; padding: 0 !important; box-shadow: none !important;
+  }
+  #header nav#navigation { height: auto !important; min-height: 0 !important; overflow: visible !important; }
+  #header .site-name-wrapper,
+  #header .site-name { padding: 0 !important; margin: 0 !important; height: auto !important; }
+
+  /* nástroje vpravo: vyhľadávanie + košík */
+  #header .search { grid-area: tools; width: 271px !important; margin-right: 140px; }
+  #header .navigation-buttons { grid-area: tools; justify-self: end; width: auto !important; display: flex; gap: 32px; align-items: center; }
+
+  #header .menu-level-1 { display: flex !important; align-items: center; background: transparent !important; }
+  #header .menu-level-1 > li { border: 0 !important; background: transparent !important; }
+  #header .menu-level-1 > li > a {
+    font: 500 15px/20px var(--m-font) !important;
+    color: #000 !important;
+    padding: 8px 16px 10px !important;
+    background: transparent !important;
+    text-transform: none !important;
+    position: relative;
+  }
+  #header .menu-level-1 > li > a::after {
+    content: "" !important;
+    position: absolute; left: 16px; right: 16px; bottom: 0;
+    height: 2px; border-radius: 50px;
+    background: transparent;
+    transition: background .15s;
+  }
+  #header .menu-level-1 > li > a:hover,
+  #header .menu-level-1 > li.active > a { color: var(--m-wine) !important; }
+  #header .menu-level-1 > li > a:hover::after,
+  #header .menu-level-1 > li.active > a::after { background: var(--m-wine); }
+}
+
+/* Vyhľadávanie – podčiarknuté pole */
+#header .search-form fieldset {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 2px solid #000 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  display: flex; align-items: center;
+}
+#header .search-form input.query-input {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  font: 400 15px/20px var(--m-font) !important;
+  color: #000 !important;
+  padding: 6px 0 !important;
+  height: auto !important;
+}
+#header .search-form input.query-input::placeholder { color: #000; opacity: 1; }
+#header .search-form fieldset button {
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") center/24px no-repeat !important;
+  border: 0 !important;
+  width: 32px !important; min-width: 32px; height: 32px !important;
+  font-size: 0 !important; color: transparent !important;
+  padding: 0 !important;
+}
+
+/* Košík */
+#header .navigation-buttons .btn.cart-count {
+  background: transparent !important;
+  border: 0 !important;
+  color: #000 !important;
+  position: relative;
+}
+#header .navigation-buttons .cart-price { display: none !important; }
+#header .navigation-buttons .btn.cart-count i {
+  background: var(--m-wine) !important;
+  color: #fff !important;
+  border-radius: 50% !important;
+  min-width: 22px; height: 22px; line-height: 22px !important;
+  font: 600 13px/22px var(--m-font) !important;
+  top: -11px !important; right: -11px !important;
+}
+
+/* natívne bloky Shoptetu, ktoré nahrádza v3 */
+#footer .custom-footer { display: none !important; }
+.type-index .before-carousel .next-to-carousel-banners { display: none !important; }
+.type-index .welcome-wrapper.homepage-box { display: none !important; }
+.type-index .middle-banners-wrapper .banners-content::after { display: none !important; }
+.type-posts-listing #newsWrapper::before, .type-posts-listing #newsWrapper::after { display: none !important; }
 
 /* =====================================================================
    v3.1 – horná lišta a hlavička 1:1 podľa prototypu (desktop)
