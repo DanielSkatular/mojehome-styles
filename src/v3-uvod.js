@@ -472,7 +472,7 @@
         return '<a class="m3-wi-corner m3-wi-prod' + (p.tall ? ' m3-is-tall' : '') + '" href="' + esc(p.p[0]) + '"' + (p.size ? ' style="--ps:' + p.size + (p.origin ? ';--po:' + p.origin : '') + '"' : '') +
           '><img src="' + asset(p.img) + '" alt=""><span class="m3-wi-pcard"><span></span><b></b></span></a>';
       }
-      if (s.brand) return '<a class="m3-wi-corner m3-wi-brand" href="' + BRAND_URL[s.brand] + '" title="Všetky produkty značky ' + s.brand + '" aria-label="Všetky produkty značky ' + s.brand + '"><span class="m3-wi-badge">' + logo(s.brand, 'm3-wi-blogo') + '</span></a>';
+      if (s.brand) return '<a class="m3-wi-corner m3-wi-brand" href="' + esc(BRAND_URL[s.brand] || s.href || '/znacky/') + '" title="Všetky produkty značky ' + esc(s.brand) + '" aria-label="Všetky produkty značky ' + esc(s.brand) + '"><span class="m3-wi-badge">' + logo(s.brand, 'm3-wi-blogo') + '</span></a>';
       return '';
     };
     wheel.innerHTML = SLIDES.map(function (s) {
