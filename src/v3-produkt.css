@@ -495,7 +495,10 @@ html body.m3-pd .tab-content .tab-pane > h2.m3-tab-h2 {
 html body.m3-pd .tab-content .tab-pane .m3-tab-dupl { display: none !important; }
 
 /* Podobné produkty – ako sekcia na úvode v prototype */
-html body.m3-pd section.m3-pd-rel { position: relative; overflow: hidden; isolation: isolate; }
+html body.m3-pd section.m3-pd-rel {
+  position: relative; overflow: hidden; isolation: isolate;
+  margin: 48px 0 0 calc(50% - var(--m3-vw, 100vw) / 2) !important;
+}
 html body.m3-pd section.m3-pd-rel .m3-ad-title {
   font: 700 clamp(28px, 3.2vw, 40px)/1.15 var(--font) !important; color: var(--ink) !important;
   text-align: center !important; letter-spacing: -.01em !important; margin: 0 0 36px !important;
