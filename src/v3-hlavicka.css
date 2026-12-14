@@ -125,3 +125,7 @@ html body #header .navigation-buttons .btn.cart-count i {
 
 /* v3.46 – kategoria Darcekove poukazky nema byt v hlavnom menu (prelamuje riadok) */
 html body #navigation ul.menu-level-1 > li.menu-item-1119 { display: none !important; }
+/* horná lišta: ikona + text ako v prototype */
+html body .top-info-bar a, html body .top-info-bar .m3-tb-item { display: inline-flex !important; align-items: center; gap: 9px; color: inherit !important; text-decoration: none !important; }
+html body .top-info-bar a:hover { text-decoration: underline !important; text-underline-offset: 3px; }
+html body .top-info-bar svg { flex: none; }

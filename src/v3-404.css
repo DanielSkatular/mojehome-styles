@@ -32,3 +32,10 @@ html body.m3-nf-page .m3-nf-help a { color: var(--plum) !important; font-weight:
   .m3-nf-media { width: 108px; flex: none; aspect-ratio: 1; }
   .m3-nf-foot { flex: 1; min-width: 0; padding: 14px 16px; }
 }
+/* ozdoba za číslom 404 ako v prototype */
+html body.m3-nf-page .m3-nf::before {
+  content: ""; position: absolute; z-index: -1; left: 50%; top: 10px; width: min(640px, 86vw); height: 520px;
+  transform: translateX(-50%) rotate(-8deg); opacity: .55; background: var(--m3-nf-deco-c, #c4b4f1);
+  -webkit-mask: var(--m3-nf-deco) center / contain no-repeat; mask: var(--m3-nf-deco) center / contain no-repeat;
+  --m3-nf-deco: url("https://cdn.jsdelivr.net/gh/DanielSkatular/mojehome-styles@1cc2d9a2fad7b45fc2144d8372ea98b8f80d5955/assets/p-loops-curl.svg");
+}

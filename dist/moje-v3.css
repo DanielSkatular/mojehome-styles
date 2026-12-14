@@ -2475,6 +2475,10 @@ html body #header .navigation-buttons .btn.cart-count i {
 
 /* v3.46 – kategoria Darcekove poukazky nema byt v hlavnom menu (prelamuje riadok) */
 html body #navigation ul.menu-level-1 > li.menu-item-1119 { display: none !important; }
+/* horná lišta: ikona + text ako v prototype */
+html body .top-info-bar a, html body .top-info-bar .m3-tb-item { display: inline-flex !important; align-items: center; gap: 9px; color: inherit !important; text-decoration: none !important; }
+html body .top-info-bar a:hover { text-decoration: underline !important; text-underline-offset: 3px; }
+html body .top-info-bar svg { flex: none; }
 
 /* =====================================================================
    v3.2 – mega menu „Produkty“ podľa prototypu (#mega): kategórie s okrúhlym náhľadom vľavo,
@@ -3737,9 +3741,11 @@ html body:is(.m3-cat, .m3-sr) .pagination__link--next::after, html body:is(.m3-c
   html body.m3-cat #filters-wrapper > :not(.filters-wrapper) { display: none !important; }
   html body.m3-cat main#content { order: 1; }
   html body.m3-cat.m3-filters-open main#content { order: 3; }
-  html body.m3-cat #category-header { display: grid !important; grid-template-columns: auto minmax(0, auto); justify-content: space-between; row-gap: 10px; }
+  html body.m3-cat #category-header { display: flex !important; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+  html body.m3-cat #category-header .m3-filter-toggle { flex: none; }
+  html body.m3-cat #category-header .m3-sort-sel { margin-left: auto; flex: none; }
   html body.m3-cat #category-header .listSorting { display: none !important; }
-  html body.m3-cat #category-header .listItemsTotal { display: block !important; grid-column: 1 / -1; margin: 0 !important; }
+  html body.m3-cat #category-header .listItemsTotal { display: block !important; order: 3; flex: 1 0 100%; margin: 0 !important; }
   .m3-filter-toggle { display: inline-flex !important; align-items: center; height: 42px; padding: 0 18px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; color: var(--ink); font: 700 15px/1 var(--font); cursor: pointer; }
   body.m3-filters-open .m3-filter-toggle { background: var(--ink); color: #fff; }
   .m3-sort-sel { display: flex !important; align-items: center; gap: 8px; justify-self: end; min-width: 0; font: 400 14px/1.55 var(--font); color: var(--muted); margin: 0; }
@@ -4470,6 +4476,10 @@ html body.m3-pd .m3-thumbs:not(.m3-thumbs-scroll) button.m3-th-arr { display: no
   html body.m3-pd .m3-thumbs { padding: 0 !important; }
   html body.m3-pd .p-thumbnails-inner .p-thumbnail { width: 72px !important; height: 72px !important; }
   html body.m3-pd button.m3-th-arr { display: none !important; }
+}
+/* náhľady ako v prototype (116 px na desktope) */
+@media (min-width: 861px) {
+  html body.m3-pd .p-thumbnail { width: 116px !important; height: 116px !important; }
 }
 
 /* =====================================================================
@@ -5211,6 +5221,12 @@ html body.ordering-process .overall-wrapper { padding-bottom: 72px !important; }
   html body.ordering-process .next-step { margin-bottom: 32px !important; }
   html body.ordering-process .overall-wrapper { padding-bottom: 96px !important; }
 }
+/* hlavička pokladne: len logo a košík (dizajnové pravidlá) */
+html body.ordering-process #navigation, html body.ordering-process .navigation-wrapper,
+html body.ordering-process .search, html body.ordering-process .search-form,
+html body.ordering-process .js-search-main, html body.ordering-process .m3-hd-search,
+html body.ordering-process .user-action-login, html body.ordering-process .m3-hd-user,
+html body.ordering-process .m3-burger, html body.ordering-process .responsive-tools { display: none !important; }
 
 /* =====================================================================
    v3.10 – prihlásenie, zabudnuté heslo a registrácia podľa prototypu
@@ -6377,6 +6393,13 @@ html body.m3-nf-page .m3-nf-help a { color: var(--plum) !important; font-weight:
   .m3-nf-media { width: 108px; flex: none; aspect-ratio: 1; }
   .m3-nf-foot { flex: 1; min-width: 0; padding: 14px 16px; }
 }
+/* ozdoba za číslom 404 ako v prototype */
+html body.m3-nf-page .m3-nf::before {
+  content: ""; position: absolute; z-index: -1; left: 50%; top: 10px; width: min(640px, 86vw); height: 520px;
+  transform: translateX(-50%) rotate(-8deg); opacity: .55; background: var(--m3-nf-deco-c, #c4b4f1);
+  -webkit-mask: var(--m3-nf-deco) center / contain no-repeat; mask: var(--m3-nf-deco) center / contain no-repeat;
+  --m3-nf-deco: url("https://cdn.jsdelivr.net/gh/DanielSkatular/mojehome-styles@1cc2d9a2fad7b45fc2144d8372ea98b8f80d5955/assets/p-loops-curl.svg");
+}
 /* =====================================================================
    v3.18 – značky podľa prototypu (znacky.html, znacka.html)
    ===================================================================== */
@@ -6785,6 +6808,13 @@ html body.m3-rdp .m3-rd-grid { display: grid !important; grid-template-columns: 
 @media (max-width: 640px) { html body.m3-rdp .m3-rd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
 html body.m3-rdp .m3-rd-back { display: inline-flex; align-items: center; gap: 8px; margin-top: 48px; font: 700 15px/1.4 var(--font) !important; color: var(--ink) !important; text-decoration: none !important; }
 html body.m3-rdp .m3-rd-back:hover { color: var(--plum) !important; }
+/* prehľad rituálov: otázka a tlačidlo ako v prototype */
+html body.m3-rtp .m3-rt-copy .m3-rt-q { margin: 2px 0 0 !important; font: 700 19px/1.5 var(--font) !important; color: var(--ink) !important; }
+html body.m3-rtp .m3-rt-copy .m3-rt-cta {
+  display: inline-flex !important; align-items: center; gap: 10px; margin: 10px 0 0 !important; height: 52px; padding: 0 26px;
+  border-radius: 999px; background: var(--plum) !important; color: #fff !important; font: 700 16px/1 var(--font) !important; text-decoration: none !important;
+}
+html body.m3-rtp .m3-rt-copy .m3-rt-cta:hover { background: var(--plum-dark) !important; }
 /* =====================================================================
    v3.50 – Katalógy na stiahnutie
    ===================================================================== */

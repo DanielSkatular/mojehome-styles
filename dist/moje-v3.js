@@ -1477,7 +1477,17 @@
     setTimeout(prepis, 1500); setTimeout(prepis, 4000);
   }
 
-  // texty hornej lišty z nastavení (Lišta 1 – Lišta 3)
+  // texty hornej lišty z nastavení (Lišta 1 – Lišta 3), s ikonami ako v prototype
+  var IKONY = [
+    [/doprav/i, 'M3 7h11v9H3zM14 10h4l3 3v3h-7M7.5 18a1.6 1.6 0 1 0 0-.1M17.5 18a1.6 1.6 0 1 0 0-.1', '/doprava-a-platba/'],
+    [/vr\u00e1ten|vr\u00e1ti|reklam/i, 'M4 10a8 8 0 1 1 1.5 6M4 5v5h5', '/vratenie-tovaru/'],
+    [/eur\u00f3p|dizajn|v\u00fdrob/i, 'M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.2l5.9-.9z', ''],
+    [/kvalit|trv\u00e1c|udr\u017eate/i, 'M20 7l-9 9-5-5', '']
+  ];
+  function ikona(text) {
+    for (var i = 0; i < IKONY.length; i++) if (IKONY[i][0].test(text)) return IKONY[i];
+    return null;
+  }
   function lista(v) {
     var t = [v['lista 1'], v['lista 2'], v['lista 3']].filter(function (x) { return x && x.trim(); });
     if (!t.length) return;
@@ -1485,7 +1495,13 @@
       var bar = document.querySelector('.top-info-bar, .m3-topbar');
       if (!bar || bar.getAttribute('data-m3t') === String(t.length)) return;
       bar.setAttribute('data-m3t', String(t.length));
-      bar.innerHTML = t.map(function (x) { return '<span>' + x.replace(/[&<>]/g, '') + '</span>'; }).join('');
+      bar.innerHTML = t.map(function (x) {
+        var cisty = x.replace(/[&<>]/g, '').replace(/^[\s\u2000-\u3300\uD83C-\uDBFF\uDC00-\uDFFF\u2700-\u27bf\ufe0f]+/, '').trim();
+        var ik = ikona(cisty);
+        var svg = ik ? '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + ik[1] + '"/></svg>' : '';
+        var vnutro = svg + '<span>' + cisty + '</span>';
+        return ik && ik[2] ? '<a href="' + ik[2] + '">' + vnutro + '</a>' : '<span class="m3-tb-item">' + vnutro + '</span>';
+      }).join('');
     };
     uprav();
     var k; new MutationObserver(function () { clearTimeout(k); k = setTimeout(uprav, 200); }).observe(document.documentElement, { childList: true, subtree: true });
@@ -5427,8 +5443,37 @@
     if (crumbs && !h.contains(crumbs)) h.insertBefore(crumbs, h.firstChild);
     var ph = $('.m3-rt-h1', root), h1 = $('.m3-pg-head h1') || $('article.pageArticleDetail h1');
     if (ph && h1) { h1.innerHTML = ph.innerHTML; h1.className = 'm3-rt-h1'; ph.parentNode.replaceChild(h1, ph); }
+    otazkaACta(root);
     vw();
     window.addEventListener('resize', vw);
+  }
+
+  // prehľad rituálov: otázka na vlastnom riadku + tlačidlo ako v prototype
+  function otazkaACta(root) {
+    var copy = $('.m3-rt-copy', root); if (!copy || $('.m3-rt-q', copy)) return;
+    var p = [].slice.call(copy.querySelectorAll('p')).filter(function (x) { return !x.classList.contains('m3-rt-h1'); }).pop();
+    if (p) {
+      var st = p.querySelector('strong');
+      if (st && !st.previousElementSibling && p.lastElementChild === st) {
+        var q = document.createElement('p');
+        q.className = 'm3-rt-q';
+        q.innerHTML = st.innerHTML;
+        st.remove();
+        p.innerHTML = p.innerHTML.replace(/\s+$/, '');
+        p.parentNode.insertBefore(q, p.nextSibling);
+      }
+    }
+    if (!$('.m3-rt-cta', copy)) {
+      var a = document.createElement('a');
+      a.className = 'm3-rt-cta m3-btn m3-btn--primary';
+      a.href = '#m3-rt-karty';
+      a.innerHTML = 'Objavi\u0165 ritu\u00e1ly <span aria-hidden="true">\u2193</span>';
+      a.addEventListener('click', function (e) {
+        var ciel = document.querySelector('.m3-rt-cards, .m3-rt-grid, .m3-rt-list') || document.querySelectorAll('.m3-rt a[href*="ritual"]')[0];
+        if (ciel) { e.preventDefault(); ciel.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      });
+      copy.appendChild(a);
+    }
   }
 
   function start() {

@@ -97,7 +97,17 @@
     setTimeout(prepis, 1500); setTimeout(prepis, 4000);
   }
 
-  // texty hornej lišty z nastavení (Lišta 1 – Lišta 3)
+  // texty hornej lišty z nastavení (Lišta 1 – Lišta 3), s ikonami ako v prototype
+  var IKONY = [
+    [/doprav/i, 'M3 7h11v9H3zM14 10h4l3 3v3h-7M7.5 18a1.6 1.6 0 1 0 0-.1M17.5 18a1.6 1.6 0 1 0 0-.1', '/doprava-a-platba/'],
+    [/vr\u00e1ten|vr\u00e1ti|reklam/i, 'M4 10a8 8 0 1 1 1.5 6M4 5v5h5', '/vratenie-tovaru/'],
+    [/eur\u00f3p|dizajn|v\u00fdrob/i, 'M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.2l5.9-.9z', ''],
+    [/kvalit|trv\u00e1c|udr\u017eate/i, 'M20 7l-9 9-5-5', '']
+  ];
+  function ikona(text) {
+    for (var i = 0; i < IKONY.length; i++) if (IKONY[i][0].test(text)) return IKONY[i];
+    return null;
+  }
   function lista(v) {
     var t = [v['lista 1'], v['lista 2'], v['lista 3']].filter(function (x) { return x && x.trim(); });
     if (!t.length) return;
@@ -105,7 +115,13 @@
       var bar = document.querySelector('.top-info-bar, .m3-topbar');
       if (!bar || bar.getAttribute('data-m3t') === String(t.length)) return;
       bar.setAttribute('data-m3t', String(t.length));
-      bar.innerHTML = t.map(function (x) { return '<span>' + x.replace(/[&<>]/g, '') + '</span>'; }).join('');
+      bar.innerHTML = t.map(function (x) {
+        var cisty = x.replace(/[&<>]/g, '').replace(/^[\s\u2000-\u3300\uD83C-\uDBFF\uDC00-\uDFFF\u2700-\u27bf\ufe0f]+/, '').trim();
+        var ik = ikona(cisty);
+        var svg = ik ? '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + ik[1] + '"/></svg>' : '';
+        var vnutro = svg + '<span>' + cisty + '</span>';
+        return ik && ik[2] ? '<a href="' + ik[2] + '">' + vnutro + '</a>' : '<span class="m3-tb-item">' + vnutro + '</span>';
+      }).join('');
     };
     uprav();
     var k; new MutationObserver(function () { clearTimeout(k); k = setTimeout(uprav, 200); }).observe(document.documentElement, { childList: true, subtree: true });

@@ -563,3 +563,7 @@ html body.m3-pd .m3-thumbs:not(.m3-thumbs-scroll) button.m3-th-arr { display: no
   html body.m3-pd .p-thumbnails-inner .p-thumbnail { width: 72px !important; height: 72px !important; }
   html body.m3-pd button.m3-th-arr { display: none !important; }
 }
+/* náhľady ako v prototype (116 px na desktope) */
+@media (min-width: 861px) {
+  html body.m3-pd .p-thumbnail { width: 116px !important; height: 116px !important; }
+}

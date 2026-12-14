@@ -330,3 +330,9 @@ html body.ordering-process .overall-wrapper { padding-bottom: 72px !important; }
   html body.ordering-process .next-step { margin-bottom: 32px !important; }
   html body.ordering-process .overall-wrapper { padding-bottom: 96px !important; }
 }
+/* hlavička pokladne: len logo a košík (dizajnové pravidlá) */
+html body.ordering-process #navigation, html body.ordering-process .navigation-wrapper,
+html body.ordering-process .search, html body.ordering-process .search-form,
+html body.ordering-process .js-search-main, html body.ordering-process .m3-hd-search,
+html body.ordering-process .user-action-login, html body.ordering-process .m3-hd-user,
+html body.ordering-process .m3-burger, html body.ordering-process .responsive-tools { display: none !important; }
