@@ -5232,7 +5232,11 @@ html body.ordering-process #navigation, html body.ordering-process .navigation-w
 html body.ordering-process .search, html body.ordering-process .search-form,
 html body.ordering-process .js-search-main, html body.ordering-process .m3-hd-search,
 html body.ordering-process .user-action-login, html body.ordering-process .m3-hd-user,
-html body.ordering-process .m3-burger, html body.ordering-process .responsive-tools { display: none !important; }
+html body.ordering-process .m3-burger, html body.ordering-process .m3-ico.m3-acc,
+html body.ordering-process .m3-chev, html body.ordering-process .m3-ico.m3-sea { display: none !important; }
+html body.ordering-process .navigation-buttons { display: flex !important; }
+html body.ordering-process .navigation-buttons .m3-ico.m3-cart, html body.ordering-process #cart-widget,
+html body.ordering-process .cart-count, html body.ordering-process a.toggle-window.cart-count { display: inline-flex !important; }
 
 /* =====================================================================
    v3.10 – prihlásenie, zabudnuté heslo a registrácia podľa prototypu
