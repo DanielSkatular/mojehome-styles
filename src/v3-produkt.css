@@ -470,6 +470,7 @@ html body.m3-pd section.m3-pd-rel .products-related-header { display: none !impo
 }
 
 /* pôvodný výpis súvisiacich produktov nahradil karusel */
-html body.m3-pd .products-related.m3-rel-orig,
-html body.m3-pd .products-related-header.m3-rel-orig,
-html body.m3-pd .m3-rel-orig { display: none !important; }
+html body.m3-pd .products-related.products-block.m3-rel-orig.m3-rel-orig,
+html body.m3-pd .products-related.m3-rel-orig.m3-rel-orig,
+html body.m3-pd .products-related-header.m3-rel-orig.m3-rel-orig,
+html body.m3-pd .m3-rel-orig.m3-rel-orig { display: none !important; }
