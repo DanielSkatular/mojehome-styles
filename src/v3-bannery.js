@@ -27,7 +27,8 @@
   function nacitaj(hotovo) {
     var c = null;
     try { c = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
-    if (c && c.t && (Date.now() - c.t) < 43200000) { hotovo(c.v); return; }
+    if (c && c.v) hotovo(c.v);
+    if (c && c.t && (Date.now() - c.t) < 600000) return;
     fetch('/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (html) {
       var v = zoznam(html);
       try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), v: v })); } catch (e) {}

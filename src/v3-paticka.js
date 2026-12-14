@@ -126,7 +126,8 @@
   function nastavenia() {
     var c = null;
     try { c = JSON.parse(localStorage.getItem(FKEY) || 'null'); } catch (e) {}
-    if (c && c.t && (Date.now() - c.t) < 43200000) { pouzi(c.v); return; }
+    if (c && c.v) pouzi(c.v);                       // hneď z pamäte
+    if (c && c.t && (Date.now() - c.t) < 600000) return; // a najviac raz za 10 minút nanovo
     fetch('/nastavenia-paticky/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (html) {
       var d = new DOMParser().parseFromString(html, 'text/html');
       var v = {};
