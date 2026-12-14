@@ -325,8 +325,8 @@ html body.m3-pd .p-image .m3-badges { flex-direction: row !important; align-item
            jeden štítok, opravená cenovka; odkazy bordovou
    ===================================================================== */
 /* náhľady: žiadne zvýraznenie aktívneho */
-html body.m3-pd .p-thumbnail.highlighted,
-html body.m3-pd .p-thumbnail:hover {
+html body.m3-pd .p-thumbnails-inner .p-thumbnail.highlighted,
+html body.m3-pd .p-thumbnails-inner .p-thumbnail:hover {
   border: 1px solid var(--line) !important; padding: 6px !important;
 }
 /* vnútorný obal náhľadov je jeden blok – spravíme z neho rad */
@@ -355,11 +355,11 @@ html body.m3-pd .m3-brand-mini a:hover { color: var(--plum-dark, #5c002a) !impor
   }
   html body.m3-pd .p-thumbnails-inner::-webkit-scrollbar { display: none; }
   html body.m3-pd .p-thumbnails-inner > div { flex-wrap: nowrap !important; gap: 8px; }
-  html body.m3-pd .p-thumbnail {
+  html body.m3-pd .p-thumbnails-inner .p-thumbnail,
+  html body.m3-pd .p-thumbnails-inner .p-thumbnail.highlighted {
     flex: 0 0 auto !important; width: 72px !important; height: 72px !important;
     padding: 5px !important; border-radius: 10px !important; scroll-snap-align: start;
   }
-  html body.m3-pd .p-thumbnail.highlighted, html body.m3-pd .p-thumbnail:hover { padding: 5px !important; }
   /* cenovka a nákup pod sebou, bez prekrývania */
   html body.m3-pd .m3-buybox .add-to-cart { display: grid !important; grid-template-columns: 1fr; gap: 10px; width: 100%; }
   html body.m3-pd .m3-buybox .quantity { width: 100% !important; justify-content: space-between; }
