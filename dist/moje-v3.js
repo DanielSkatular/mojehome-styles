@@ -2668,8 +2668,12 @@
       if (!ok.length) { sec.remove(); rel.classList.remove('m3-rel-orig'); if (head) head.classList.remove('m3-rel-orig'); return; }
       grid.innerHTML = ok.map(function (p) { return M.adCard(p); }).join('');
       // málo produktov = vyplnia celý riadok, veľa = carousel ako na úvode
-      grid.style.setProperty('--m3-rel-n', Math.min(ok.length, 5));
-      if (ok.length > 5 && M.carousels) M.carousels(sec);
+      if (ok.length <= 5) {
+        grid.classList.add('m3-rel-fill');
+        grid.style.setProperty('--m3-rel-n', ok.length);
+      } else if (M.carousels) {
+        M.carousels(sec);
+      }
     }).catch(function () { sec.remove(); rel.classList.remove('m3-rel-orig'); if (head) head.classList.remove('m3-rel-orig'); });
   }
 
