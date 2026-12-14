@@ -10,6 +10,16 @@
   var el = function (tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   var ARROW = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
+  // Shoptet skladá ukážku z celého textu, takže sa v nej zopakuje nadnadpis aj názov článku
+  function orez(box, nazov) {
+    if (!box || !nazov) return;
+    var uzol = null;
+    [].slice.call(box.childNodes).some(function (n) { if (n.nodeType === 3 && n.nodeValue.trim().length > 20) { uzol = n; return true; } return false; });
+    if (!uzol) return;
+    var v = uzol.nodeValue, i = v.indexOf(nazov);
+    if (i > -1 && i < 120) uzol.nodeValue = v.slice(i + nazov.length).replace(/^[\s:·.,–-]+/, '');
+  }
+
   // výpis článkov
   function listing() {
     var wrap = $('#newsWrapper, .news-wrapper'); if (!wrap) return;
@@ -21,6 +31,7 @@
       if (i === 0) it.classList.add('m3-feat');
       var a = $('a.title', it); if (!a) return;
       var t = $('.text', it);
+      orez(t, txt(a));
       var more = el('span', 'm3-more', (i === 0 ? 'Čítať článok ' : 'Čítať článok ') + ARROW);
       t.appendChild(more);
       // celá karta je odkaz, ako v prototype
