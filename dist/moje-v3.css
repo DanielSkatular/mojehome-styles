@@ -4452,10 +4452,9 @@ html body.m3-pd .p-thumbnails a.thumbnail-next {
   --m3-sip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E");
 }
 html body.m3-pd .p-thumbnails :is(a.thumbnail-prev, a.thumbnail-next):hover { border-color: var(--ink) !important; background: var(--cream) !important; }
-/* šípku ukážeme len vtedy, keď je kam posúvať */
+/* šípky ukážeme, len keď sa náhľady nezmestia do riadku (Shoptet vtedy pridá triedu) */
 html body.m3-pd .p-thumbnails :is(a.thumbnail-prev, a.thumbnail-next) { display: none !important; }
-html body.m3-pd .p-thumbnails.overflow-prev a.thumbnail-prev,
-html body.m3-pd .p-thumbnails.overflow-next a.thumbnail-next { display: block !important; }
+html body.m3-pd .p-thumbnails:is(.overflow-next, .overflow-prev) :is(a.thumbnail-prev, a.thumbnail-next) { display: block !important; }
 @media (max-width: 680px) {
   html body.m3-pd .p-thumbnails { padding: 0 !important; }
   html body.m3-pd .p-thumbnails-inner { overflow-x: auto !important; scrollbar-width: none; }
