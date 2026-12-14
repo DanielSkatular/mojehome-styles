@@ -49,7 +49,7 @@
         return '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener" aria-label="' + s[2] + '">' + SOC[s[0]] + '</a>';
       }).join('') + '</div>' : '') + '</div>' +
       '<div><h4>Nákup</h4><ul>' + li('Darčekové poukážky', '/darcekove-poukazky/') + li('Doprava a platba', '/doprava-a-platba/') + li('Vrátenie tovaru', '/vratenie-tovaru/') +
-        li('Reklamácie', '/reklamacie/') + li('Obchodné podmienky', '/obchodne-podmienky/') + li('Ochrana údajov', '/podmienky-ochrany-osobnych-udajov/') + '</ul></div>' +
+        li('Reklamácie', '/reklamacie/') + li('Obchodné podmienky', '/obchodne-podmienky/') + li('Ochrana údajov', '/podmienky-ochrany-osobnych-udajov/') + '<li><button type="button" class="m3-cookies">Nastavenia cookies</button></li>' + '</ul></div>' +
       '<div><h4>Kategórie</h4><ul>' + cats.map(function (c) { return li(c[0], c[1]); }).join('') + '</ul></div>' +
       '<div><h4>O nás</h4><ul>' + li('Náš príbeh', '/o-nas-2/') + li('Rituály', '/ritualy/') + li('Značky', '/znacka/') + li('Blog a recepty', '/blog/') + li('Katalógy', '/katalogy/') + li('Kontakty', '/kontakty/') + '</ul></div>' +
       '<div><h4>Kontakt</h4><ul>' +
@@ -159,6 +159,18 @@
   }
 
   // moje-v2.js stavia pätičku a newsletter pri DOMContentLoaded – v3 až po ňom
-  function run() { footer(); envelope(); signature(); nastavenia(); }
+  function cookies() {
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('.m3-cookies');
+      if (!b) return;
+      e.preventDefault();
+      var otvor = document.querySelector('.CookiesOK__settings, .cookies-settings, [data-testid=cookiesSettings], a[href*="cookie"]');
+      if (otvor && otvor.click) { otvor.click(); return; }
+      if (window.shoptet && shoptet.cookiesConsent && shoptet.cookiesConsent.showSettings) { shoptet.cookiesConsent.showSettings(); return; }
+      location.href = '/podmienky-ochrany-osobnych-udajov/';
+    });
+  }
+
+  function run() { footer(); envelope(); signature(); nastavenia(); cookies(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(run, 0); }); else setTimeout(run, 0);
 })();

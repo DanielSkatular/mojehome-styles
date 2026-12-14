@@ -64,6 +64,23 @@
     var m = txt(sp).match(/([\d\s.,]+)\s*\u20ac/);
     sp.innerHTML = m ? 'Do dopravy zdarma v\u00e1m ch\u00fdba <b>' + m[1].trim() + ' \u20ac</b>' : 'M\u00e1te dopravu zdarma \uD83C\uDF89';
     if (bar) sp.appendChild(bar);
+    ukazovatel(ex, m ? m[1] : null);
+  }
+
+  // ukazovateľ do dopravy zdarma ako v prototype
+  function ukazovatel(ex, chyba) {
+    var n = ex.querySelector('.m3-free-bar');
+    if (!n) { n = el('div', 'm3-free-bar', '<i></i>'); ex.appendChild(n); }
+    var limit = 0, nas = window.MojeNastavenia || {};
+    var l = (nas['doprava zdarma od'] || '').match(/[\d.,]+/);
+    if (l) limit = parseFloat(l[0].replace(',', '.'));
+    var pct = 100;
+    if (chyba && limit > 0) {
+      var ch = parseFloat(String(chyba).replace(/\s/g, '').replace(',', '.'));
+      if (!isNaN(ch)) pct = Math.max(4, Math.min(100, Math.round((1 - ch / limit) * 100)));
+    }
+    n.firstChild.style.width = pct + '%';
+    n.setAttribute('aria-hidden', 'true');
   }
 
   function head() {

@@ -1429,7 +1429,7 @@
         return '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener" aria-label="' + s[2] + '">' + SOC[s[0]] + '</a>';
       }).join('') + '</div>' : '') + '</div>' +
       '<div><h4>Nákup</h4><ul>' + li('Darčekové poukážky', '/darcekove-poukazky/') + li('Doprava a platba', '/doprava-a-platba/') + li('Vrátenie tovaru', '/vratenie-tovaru/') +
-        li('Reklamácie', '/reklamacie/') + li('Obchodné podmienky', '/obchodne-podmienky/') + li('Ochrana údajov', '/podmienky-ochrany-osobnych-udajov/') + '</ul></div>' +
+        li('Reklamácie', '/reklamacie/') + li('Obchodné podmienky', '/obchodne-podmienky/') + li('Ochrana údajov', '/podmienky-ochrany-osobnych-udajov/') + '<li><button type="button" class="m3-cookies">Nastavenia cookies</button></li>' + '</ul></div>' +
       '<div><h4>Kategórie</h4><ul>' + cats.map(function (c) { return li(c[0], c[1]); }).join('') + '</ul></div>' +
       '<div><h4>O nás</h4><ul>' + li('Náš príbeh', '/o-nas-2/') + li('Rituály', '/ritualy/') + li('Značky', '/znacka/') + li('Blog a recepty', '/blog/') + li('Katalógy', '/katalogy/') + li('Kontakty', '/kontakty/') + '</ul></div>' +
       '<div><h4>Kontakt</h4><ul>' +
@@ -1539,7 +1539,19 @@
   }
 
   // moje-v2.js stavia pätičku a newsletter pri DOMContentLoaded – v3 až po ňom
-  function run() { footer(); envelope(); signature(); nastavenia(); }
+  function cookies() {
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('.m3-cookies');
+      if (!b) return;
+      e.preventDefault();
+      var otvor = document.querySelector('.CookiesOK__settings, .cookies-settings, [data-testid=cookiesSettings], a[href*="cookie"]');
+      if (otvor && otvor.click) { otvor.click(); return; }
+      if (window.shoptet && shoptet.cookiesConsent && shoptet.cookiesConsent.showSettings) { shoptet.cookiesConsent.showSettings(); return; }
+      location.href = '/podmienky-ochrany-osobnych-udajov/';
+    });
+  }
+
+  function run() { footer(); envelope(); signature(); nastavenia(); cookies(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(run, 0); }); else setTimeout(run, 0);
 })();
 
@@ -3031,6 +3043,23 @@
     var m = txt(sp).match(/([\d\s.,]+)\s*\u20ac/);
     sp.innerHTML = m ? 'Do dopravy zdarma v\u00e1m ch\u00fdba <b>' + m[1].trim() + ' \u20ac</b>' : 'M\u00e1te dopravu zdarma \uD83C\uDF89';
     if (bar) sp.appendChild(bar);
+    ukazovatel(ex, m ? m[1] : null);
+  }
+
+  // ukazovateľ do dopravy zdarma ako v prototype
+  function ukazovatel(ex, chyba) {
+    var n = ex.querySelector('.m3-free-bar');
+    if (!n) { n = el('div', 'm3-free-bar', '<i></i>'); ex.appendChild(n); }
+    var limit = 0, nas = window.MojeNastavenia || {};
+    var l = (nas['doprava zdarma od'] || '').match(/[\d.,]+/);
+    if (l) limit = parseFloat(l[0].replace(',', '.'));
+    var pct = 100;
+    if (chyba && limit > 0) {
+      var ch = parseFloat(String(chyba).replace(/\s/g, '').replace(',', '.'));
+      if (!isNaN(ch)) pct = Math.max(4, Math.min(100, Math.round((1 - ch / limit) * 100)));
+    }
+    n.firstChild.style.width = pct + '%';
+    n.setAttribute('aria-hidden', 'true');
   }
 
   function head() {

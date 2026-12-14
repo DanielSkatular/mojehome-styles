@@ -88,3 +88,5 @@ html body #footer .m-footer-mark { position: absolute; right: -28px !important; 
 }
 
 /* v3.69 – rad platieb bez ikony dobierky (logo v rohu pätičky ostáva) */
+html body #footer .m3-cookies { padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; text-align: left; }
+html body #footer .m3-cookies:hover { color: var(--plum) !important; }

@@ -385,3 +385,4 @@ html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .filter-label { font-siz
 /* kampaňový banner v kategórii (z administrácie → Bannery) */
 html body .m3-cat-banner { display: block; margin: 20px 0 0; border-radius: var(--r-lg, 28px); overflow: hidden; line-height: 0; }
 html body .m3-cat-banner img { width: 100%; height: auto; display: block; }
+@media (max-width: 980px) { html body.m3-cat #category-header .listItemsTotal { text-align: left !important; } }
