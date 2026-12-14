@@ -3555,9 +3555,11 @@
             return '<div class="m3-check-card"><div class="m3-check-top"><span>' + esc(x[1].toUpperCase()) +
               '</span><a href="/objednavka/krok-1/">Zmeni\u0165</a></div><b>' + esc(x[0].nazov) + '</b></div>';
           }).join('') + '</div>';
+        var suh = $('.m3-consents');
         var boxy = $$('.cart-content .co-box');
         var posl = boxy[boxy.length - 1];
-        if (posl && posl.parentNode) posl.parentNode.insertBefore(sek, posl.nextSibling);
+        if (suh && suh.parentNode) suh.parentNode.insertBefore(sek, suh.nextSibling);
+        else if (posl && posl.parentNode) posl.parentNode.insertBefore(sek, posl.nextSibling);
         else ($('.cart-content') || $('#order-form')).appendChild(sek);
       }
     }
