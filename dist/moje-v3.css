@@ -5111,7 +5111,7 @@ html body.m3-ac form.registration-form fieldset.box > .form-group {
   html body.m3-ac form.registration-form fieldset.box > .form-legend,
   html body.m3-ac form.registration-form fieldset.box > .sr-only,
   html body.m3-ac form.registration-form fieldset.box > .whole-width,
-  html body.m3-ac form.registration-form fieldset.box > .form-group:first-of-type,
+  html body.m3-ac form.registration-form fieldset.box:not(.m3-ac-pass) > .form-group:first-of-type,
   html body.m3-ac form.registration-form fieldset.box > .checkbox-wrapper,
   html body.m3-ac form.registration-form fieldset.box > .company-fields { grid-column: 1 / -1; }
 }
