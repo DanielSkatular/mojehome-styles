@@ -3541,7 +3541,7 @@
     var tiles = el('div', 'm3-ac-tiles');
     $$('.client-center-box li').forEach(function (li) {
       if (tiles.children.length >= 4) return;
-      if (li.classList.contains('logout') || $('strong', li)) return;
+      if (li.classList.contains('logout') || li.classList.contains('m3-ac-prehlad') || li.classList.contains('m3-ac-extra') || $('strong', li)) return;
       var a = $('a', li); if (!a) return;
       var t = txt(a), m = t.match(/^(.*?)\s*\((\d+)\)\s*$/);
       var tile = el('a', 'm3-ac-tile', '<b>' + (m ? m[1] : t) + '</b><small>' + (m ? m[2] + ' ks' : 'Zobrazi\u0165') + '</small><span class="m3-ac-go">' + GO + '</span>');
