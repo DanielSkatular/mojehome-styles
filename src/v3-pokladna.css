@@ -340,3 +340,5 @@ html body.ordering-process .m3-chev, html body.ordering-process .m3-ico.m3-sea {
 html body.ordering-process .navigation-buttons { display: flex !important; }
 html body.ordering-process .navigation-buttons .m3-ico.m3-cart, html body.ordering-process #cart-widget,
 html body.ordering-process .cart-count, html body.ordering-process a.toggle-window.cart-count { display: inline-flex !important; }
+html body.ordering-process .m3-co-cart { display: inline-flex !important; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--ink) !important; }
+html body.ordering-process .m3-co-cart:hover { color: var(--plum) !important; }

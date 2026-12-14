@@ -3720,10 +3720,28 @@
     }
   }
 
+  // hlavička pokladne: len logo a košík (dizajnové pravidlá)
+  function hlavicka() {
+    var hd = $('#header') || document.querySelector('header'); if (!hd) return;
+    $$('.m3-ico.m3-acc, .m3-ico.m3-sea, .m3-chev, .m3-burger, .search, .js-search-main', hd).forEach(function (e) {
+      e.style.setProperty('display', 'none', 'important');
+    });
+    var box = $('.navigation-buttons', hd) || $('.site-name-wrapper', hd);
+    if (box && !$('.m3-co-cart', hd)) {
+      var a = document.createElement('a');
+      a.className = 'm3-ico m3-co-cart';
+      a.href = '/kosik/';
+      a.setAttribute('aria-label', 'Ko\u0161\u00edk');
+      a.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2l2.2 10.2a2 2 0 0 0 2 1.6h7a2 2 0 0 0 2-1.6L21 8H7"/><circle cx="10.5" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>';
+      box.appendChild(a);
+    }
+  }
+
   function start() {
     if (document.body.classList.contains('in-krok-2')) krok3();
     if (!document.body.classList.contains('ordering-process')) return;
     if ($('#cart-wrapper')) return;
+    hlavicka();
     heads(); logos(); pairs(); company(); hints(); freeBar(); recap(); ctaInBox(); zeroText(); payNote(); trust();
   }
   var t;
