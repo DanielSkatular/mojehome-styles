@@ -3927,7 +3927,7 @@ html body.m3-pd .p-image .flag {
 html body.m3-pd .p-image .flag-discount { background: var(--plum) !important; }
 html body.m3-pd .p-thumbnails-wrapper { margin: 12px 0 0 !important; padding: 0 !important; }
 html body.m3-pd .p-thumbnails { display: block !important; width: 100% !important; height: auto !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; }
-html body.m3-pd .p-thumbnails-inner { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; position: static !important; left: auto !important; width: 100% !important; }
+html body.m3-pd .p-thumbnails-inner { display: flex !important; gap: 10px; width: auto !important; }
 html body.m3-pd .p-thumbnails-inner > div { display: block !important; width: auto !important; margin: 0 !important; padding: 0 !important; float: none !important; }
 html body.m3-pd .p-thumbnail {
   display: grid !important; place-items: center; aspect-ratio: 1; width: 100% !important; height: auto !important; margin: 0 !important; padding: 6px !important;
@@ -4427,7 +4427,7 @@ html body.m3-pd .p-thumbnails {
 html body.m3-pd .p-thumbnails-inner {
   display: flex !important; flex-wrap: nowrap !important; gap: 10px !important;
   overflow: visible !important; position: relative !important; width: auto !important; height: auto !important;
-  transform: none !important; scroll-snap-type: none !important;
+  transform: none !important; scroll-snap-type: none !important; transition: left .25s ease;
 }
 html body.m3-pd .p-thumbnails-inner > div { display: flex !important; flex-wrap: nowrap !important; gap: 10px !important; }
 html body.m3-pd .p-thumbnails-inner .p-thumbnail { flex: 0 0 auto !important; width: 96px !important; height: 96px !important; aspect-ratio: auto !important; }
