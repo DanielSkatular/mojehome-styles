@@ -3495,6 +3495,15 @@ html body .m3-main :is(h1, h2, h3, h4) { font-family: var(--font); font-weight: 
 html body .m3-main .m3-display { font-family: var(--font-display); letter-spacing: 0; line-height: 1.02; }
 html body .m3-main :is(h1, h2, h3, h4):not(.m3-display) { line-height: 1.15; }
 
+/* v3.67 – plné tlačidlá si držia biely text aj pri prejdení myšou
+   (Shoptet pri :hover prefarbuje odkazy na bordovú a text zmizol v pozadí) */
+html body :is(a, button).m3-btn--primary,
+html body :is(a, button).m3-btn--primary:hover,
+html body :is(a, button).m3-btn--primary:focus,
+html body :is(a, button).m3-btn--primary:active { color: #fff !important; }
+html body :is(a, button).m3-btn--ghost:hover,
+html body :is(a, button).m3-btn--ghost:focus { color: #fff !important; }
+
 /* =====================================================================
    v3.6 – stránka kategórie podľa prototypu (kategoria.html)
    1) pás kategórie: pravidlá z prototypu (predpona m3-), 2) prvky Shoptetu v štýle prototypu:

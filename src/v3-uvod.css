@@ -31,3 +31,12 @@ html body.m3-home #header { margin-bottom: 0 !important; }
 html body .m3-main :is(h1, h2, h3, h4) { font-family: var(--font); font-weight: 700; letter-spacing: -.01em; text-transform: none; }
 html body .m3-main .m3-display { font-family: var(--font-display); letter-spacing: 0; line-height: 1.02; }
 html body .m3-main :is(h1, h2, h3, h4):not(.m3-display) { line-height: 1.15; }
+
+/* v3.67 – plné tlačidlá si držia biely text aj pri prejdení myšou
+   (Shoptet pri :hover prefarbuje odkazy na bordovú a text zmizol v pozadí) */
+html body :is(a, button).m3-btn--primary,
+html body :is(a, button).m3-btn--primary:hover,
+html body :is(a, button).m3-btn--primary:focus,
+html body :is(a, button).m3-btn--primary:active { color: #fff !important; }
+html body :is(a, button).m3-btn--ghost:hover,
+html body :is(a, button).m3-btn--ghost:focus { color: #fff !important; }
