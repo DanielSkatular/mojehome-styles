@@ -279,6 +279,7 @@ html body.m3-ac .m3-ac-confirm {
 }
 html body.m3-ac .m3-ac-confirm > .form-group { max-width: 420px; margin: 0 0 16px !important; }
 html body.m3-ac .shipping-addresses.m3-ac-box {
+  max-width: none !important; width: auto !important;
   margin: 0 0 24px !important; padding: 28px !important;
   background: #fff !important; border: 1px solid var(--line) !important; border-radius: var(--r-lg) !important;
 }
