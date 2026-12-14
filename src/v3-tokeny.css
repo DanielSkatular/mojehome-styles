@@ -1,3 +1,13 @@
+/* ---------- 1b. Fonty ----------
+   Doko Sans = písmo prototypu (texty aj nadpisy). Neulis = značkové písmo z brand manuálu.
+   Cesty sú relatívne k dist/moje-v3.css, takže idú z rovnakého commitu na jsDelivr. */
+@font-face { font-family: "DokoSans"; src: url(../fonts/DokoSans-Regular.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "DokoSans"; src: url(../fonts/DokoSans-Bold.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "DokoSans"; src: url(../fonts/DokoSans-Black.woff2) format("woff2"); font-weight: 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Neulis"; src: url(../fonts/Neulis-Bold.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Neulis"; src: url(../fonts/Neulis-SemiBoldItalic.woff2) format("woff2"); font-weight: 600; font-style: italic; font-display: swap; }
+@font-face { font-family: "Neulis Alt"; src: url(../fonts/NeulisAlt-Bold.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
 /* ---------- 2. Tokeny ----------
    v3: hodnoty z prototypu (fintula/mojehome-web, migracia/style-cisty.css, :root).
    Premenné --m-* z v2 ostávajú ako aliasy, aby sa nemuselo prepisovať všetko naraz.
@@ -27,6 +37,7 @@ html:root {
   --field-line: #d9cfd4;
   --check-line: #c9bcc3;
   --error: #b3261e;
+  --font-brand: "Neulis", "Neulis Alt", var(--font);
   --font: "DokoSans", "DokoSans Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Neulis Alt", "DokoSans", "DokoSans Fallback", sans-serif; /* rozhodnutie 11. 12.: Neulis Alt Bold namiesto Neulis Cursive */
   --r-sm: 10px;
