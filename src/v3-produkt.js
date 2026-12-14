@@ -279,7 +279,7 @@
       b.addEventListener('click', function (e) {
         e.preventDefault();
         var krok = (inner.clientWidth * 0.8) * smer;
-        if (inner.scrollBy) inner.scrollBy({ left: krok, behavior: 'smooth' }); else inner.scrollLeft += krok;
+        inner.scrollLeft += krok;
       });
       wrap.appendChild(b);
       return b;

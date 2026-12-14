@@ -4426,7 +4426,7 @@ html body.m3-pd .p-thumbnails-inner {
   display: flex !important; flex-wrap: nowrap !important; gap: 10px !important;
   overflow-x: auto !important; overflow-y: hidden !important; position: static !important;
   width: auto !important; height: auto !important; transform: none !important;
-  scroll-behavior: smooth; scrollbar-width: none; -ms-overflow-style: none;
+  scroll-behavior: auto !important; scrollbar-width: none; -ms-overflow-style: none;
 }
 html body.m3-pd .p-thumbnails-inner::-webkit-scrollbar { display: none; }
 html body.m3-pd .p-thumbnails-inner > div { display: flex !important; flex-wrap: nowrap !important; gap: 10px !important; }
