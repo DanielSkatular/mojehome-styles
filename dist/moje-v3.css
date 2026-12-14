@@ -6681,7 +6681,7 @@ html body.m3-ctp .m3-ct-main h2 { margin: 0 0 20px !important; font: 700 26px/1.
 html body.m3-ctp .m3-ct-main > p:empty, html body.m3-ctp .m3-ct-main > p:has(> br:only-child) { display: none !important; }
 
 /* formulár Shoptetu v šatách prototypu */
-html body.m3-ctp #formContact { margin: 0 !important; padding: 0 !important; max-width: none !important; }
+html body.m3-ctp #formContact, html body.m3-ctp form.contact-form { width: 100% !important; margin: 0 !important; padding: 0 !important; max-width: none !important; float: none !important; }
 html body.m3-ctp #formContact fieldset { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; }
 html body.m3-ctp #formContact .form-group { margin: 0 !important; }
 html body.m3-ctp #formContact .form-group:nth-of-type(n+3), html body.m3-ctp #formContact .m3-ct-full { grid-column: 1 / -1 !important; }
