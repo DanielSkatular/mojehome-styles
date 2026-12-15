@@ -6638,6 +6638,17 @@
       '</ol>';
     obal.parentNode.insertBefore(kroky, obal.nextSibling);
 
+    /* „Podobné produkty“ sú vnútri skrytého detailu – vytiahneme ich pod kroky */
+    function podobne() {
+      var rel = $('.m3-pd-rel');
+      if (!rel || rel.getAttribute('data-m3gv')) return;
+      if (!rel.closest('.m3-gv-hide')) return;
+      rel.setAttribute('data-m3gv', '1');
+      kroky.parentNode.insertBefore(rel, kroky.nextSibling);
+    }
+    podobne();
+    [600, 1500, 3000].forEach(function (ms) { setTimeout(podobne, ms); });
+
     document.body.classList.add('m3-gv-page');
   }
 
