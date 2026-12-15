@@ -2415,6 +2415,14 @@
   function limitFilters() {
     $$('#filters .filter-section').forEach(function (sec) {
       if (sec.getAttribute('data-m3f') || sec.classList.contains('m3-vol')) return;
+      // farby majú vlastnú mriežku a ukazujú sa všetky – tlačidlo sem nepatrí
+      if (sec.classList.contains('m3-fcolors')) {
+        sec.setAttribute('data-m3f', '1');
+        var st = $('.m3-fmore', sec); if (st) st.remove();
+        $$('.m3-fhide', sec).forEach(function (x) { x.classList.remove('m3-fhide'); });
+        sec.classList.remove('m-short');
+        return;
+      }
       var fs = $('fieldset', sec); if (!fs) return;
       var items = [].slice.call(fs.children).filter(function (n) { return n.nodeType === 1 && $('input', n); });
       sec.setAttribute('data-m3f', '1');
@@ -2498,7 +2506,11 @@
     'cervena': '#d6453c', 'oranzova': '#f0883c', 'zlta': '#f2c744', 'zelena': '#5aa469', 'svetlozelena': '#9ccc8f',
     'tmavozelena': '#2f6b43', 'modra': '#4a6fd4', 'svetlomodra': '#a8c4ee', 'tmavomodra': '#27408b',
     'fialova': '#8a6fd4', 'ruzova': '#e58bb0', 'zlata': '#c9a227', 'strieborna': '#c0c0c0', 'medena': '#b87333',
-    'tyrkysova': '#49b6b0', 'kremova': '#f3ead7', 'piskova': '#e3d2b0', 'antracitova': '#3b3b3b'
+    'tyrkysova': '#49b6b0', 'kremova': '#f3ead7', 'piskova': '#e3d2b0', 'antracitova': '#3b3b3b',
+    'seda': '#9a9a9a', 'koralova': '#f47a63', 'bordova': '#81003b', 'bledomodra': '#a8c4ee',
+    'mentolova': '#a6e3c9', 'tmavosiva': '#5a5a5a', 'tmavoseda': '#5a5a5a', 'okrova': '#c9a227',
+    'transparentna': 'linear-gradient(135deg, #ffffff 45%, #dfe7ec 55%)',
+    'priehladna': 'linear-gradient(135deg, #ffffff 45%, #dfe7ec 55%)'
   };
   function key(s) {
     return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]/g, '');
@@ -2507,6 +2519,9 @@
     $$('#filters .filter-section-parametric').forEach(function (sec) {
       if (!/^farba/i.test(txt($('h4', sec)))) return;
       sec.classList.add('m3-fcolors');
+      var fs = $('fieldset', sec);
+      var grid = fs && $('.m3-fsw-grid', fs);
+      if (fs && !grid) { grid = document.createElement('div'); grid.className = 'm3-fsw-grid'; fs.appendChild(grid); }
       $$('fieldset > div', sec).forEach(function (row) {
         var lab = $('.filter-label', row); if (!lab || lab.getAttribute('data-m3c')) return;
         lab.setAttribute('data-m3c', '1');
@@ -2521,6 +2536,7 @@
         t.className = 'm3-fsw-name';
         t.textContent = name;
         lab.appendChild(t);
+        if (grid && row.parentNode !== grid) grid.appendChild(row);
       });
     });
   }
