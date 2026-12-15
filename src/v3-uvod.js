@@ -73,14 +73,20 @@
     }).catch(function () { return []; });
   }
   // detail produktu podľa adresy; keď adresa neexistuje, hľadá sa podľa názvu
-  var SS = 'm3p:';
+  var SS = 'm3p2:';
   function detail(path, name) {
     try { var c = JSON.parse(sessionStorage.getItem(SS + path) || 'null'); if (c) return Promise.resolve(c); } catch (e) {}
     var parse = function (d) {
       if (!d.body || !d.body.classList.contains('type-detail')) return null;
       var offer = $('[data-micro=offer]', d), pid = $('input[name=priceId]', d);
       var h = $('h1', d), app = h && $('.product-appendix', h), crumbs = $$('.breadcrumbs a, #navigation-in .breadcrumbs a, .breadcrumbs-wrapper a', d);
-      var old = num(txt($('.p-final-price-wrapper .price-standard, .price-standard', d))), price = offer ? num(offer.getAttribute('data-micro-price')) : null;
+      // pozor: [data-micro=offer] je na tejto šablóne len pri produktoch v zoznamoch
+      // (podobné, súvisiace), hlavný produkt ho nemá – cenu preto berieme z detailu
+      var mimoZoznam = function (e) { return e && !e.closest('.product'); };
+      var offMain = $$('[data-micro=offer]', d).filter(mimoZoznam)[0];
+      var cenaEl = $('.p-final-price-wrapper .price-final', d) || $$('.price-final', d).filter(mimoZoznam)[0];
+      var starEl = $('.p-final-price-wrapper .price-standard', d) || $$('.price-standard', d).filter(mimoZoznam)[0];
+      var old = num(txt(starEl)), price = offMain ? num(offMain.getAttribute('data-micro-price')) : num(txt(cenaEl));
       var img = $('.p-image img, .p-main-image img', d);
       var cc = crumbs.filter(function (x, k) { return k > 0 && !/\/e-shop\/$/.test(x.getAttribute('href') || ''); })[0];
       var nameT = txt(h), variant = app ? txt(app) : '';
