@@ -1,0 +1,19 @@
+/* Stránka Obľúbené – rozloženie podľa prototypu */
+html body.m3-fav-page #dkLabFavPageWrapper { display: none !important; }
+html body.m3-fav-page .m3-pg-head.m3-fav-head {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+}
+html body.m3-fav-page .m3-pg-head.m3-fav-head .m3-pg-lead { margin: 6px 0 0; }
+html body.m3-fav-page .m3-fav-acts { display: flex; gap: 10px; flex-wrap: wrap; }
+html body.m3-fav-page .m3-fav-grid {
+  display: grid !important; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 20px; margin: 28px 0 0;
+}
+html body.m3-fav-page .m3-fav-note { margin: 28px 0 0; text-align: center; color: var(--muted); font-size: 14px; }
+html body.m3-fav-page .m3-fav-note a { color: var(--plum); font-weight: 700; }
+html body.m3-fav-page .m3-fav-tip { margin-top: 48px; }
+@media (max-width: 640px) {
+  html body.m3-fav-page .m3-pg-head.m3-fav-head { align-items: flex-start; }
+  html body.m3-fav-page .m3-fav-acts { width: 100%; }
+  html body.m3-fav-page .m3-fav-acts .m3-btn { flex: 1 1 auto; justify-content: center; }
+}
