@@ -16,13 +16,11 @@
 
 /* ---------- 1b. Fonty ----------
    Doko Sans = písmo prototypu (texty aj nadpisy). Neulis = značkové písmo z brand manuálu.
-   Cesty sú relatívne k dist/moje-v3.css, takže idú z rovnakého commitu na jsDelivr. */
+   Doko Sans ide z jsDelivr (cesty relatívne k dist/moje-v3.css), Neulis z domény
+   e-shopu – /user/documents/upload/Fonts/ – kvôli licencii; vkladá sa cez <link> v Záhlaví. */
 @font-face { font-family: "DokoSans"; src: url(../fonts/DokoSans-Regular.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "DokoSans"; src: url(../fonts/DokoSans-Bold.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 @font-face { font-family: "DokoSans"; src: url(../fonts/DokoSans-Black.woff2) format("woff2"); font-weight: 900; font-style: normal; font-display: swap; }
-@font-face { font-family: "Neulis"; src: url(../fonts/Neulis-Bold.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
-@font-face { font-family: "Neulis"; src: url(../fonts/Neulis-SemiBoldItalic.woff2) format("woff2"); font-weight: 600; font-style: italic; font-display: swap; }
-@font-face { font-family: "Neulis Alt"; src: url(../fonts/NeulisAlt-Bold.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 
 /* ---------- 2. Tokeny ----------
    v3: hodnoty z prototypu (fintula/mojehome-web, migracia/style-cisty.css, :root).

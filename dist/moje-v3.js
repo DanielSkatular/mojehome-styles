@@ -28,10 +28,12 @@
       '@font-face{font-family:"DokoSans Fallback";src:local("Arial"),local("ArialMT");font-weight:100 500;size-adjust:91.7%;ascent-override:104.7%;descent-override:26.2%;line-gap-override:0%}' +
       '@font-face{font-family:"DokoSans Fallback";src:local("Arial Bold"),local("Arial-BoldMT");font-weight:600 900;size-adjust:88.5%;ascent-override:109.6%;descent-override:26%;line-gap-override:0%}';
     head.appendChild(st);
-    var neulis = document.createElement('link');
-    neulis.rel = 'stylesheet';
-    neulis.href = FONTS + 'moje-neulis.css';
-    head.appendChild(neulis);
+    if (!document.querySelector('link[href*="neulis" i]')) {
+      var neulis = document.createElement('link');
+      neulis.rel = 'stylesheet';
+      neulis.href = FONTS + 'moje-neulis.css';
+      head.appendChild(neulis);
+    }
   }
 
   /* ---------- hlavné CSS z rovnakej verzie ---------- */
