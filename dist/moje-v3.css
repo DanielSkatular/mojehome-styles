@@ -4783,15 +4783,15 @@ html body.m3-pd .m3-varianty + .m3-varianty { margin-top: 0 !important; }
 html body.m3-pd .m3-varianty + .m3-varianty .c-product-interconnection-detail-params__type { margin-bottom: 6px !important; }
 html body.m3-pd .m3-varianty:last-of-type { margin-bottom: 14px !important; }
 
-/* 15. 12.: Súvisiace v záložke – bežná karta ako v prototype, nie hrubý čierny rám */
+/* 15. 12.: Súvisiace v záložke – bežná karta ako v prototype.
+   Pozor: „Podobné produkty“ (section.m3-pd-rel) majú mať hrubý rám, ako v prototype,
+   preto sa ich toto pravidlo zámerne netýka. */
 html body.m3-pd .m3-rel-tabgrid .m3-ad-card,
-html body.m3-pd #m3-suvisiace .m3-ad-card,
-html body.m3-pd section.m3-pd-rel .m3-ad-card {
+html body.m3-pd #m3-suvisiace .m3-ad-card {
   border: 1px solid var(--line) !important; box-shadow: none !important;
 }
 html body.m3-pd .m3-rel-tabgrid .m3-ad-card:hover,
-html body.m3-pd #m3-suvisiace .m3-ad-card:hover,
-html body.m3-pd section.m3-pd-rel .m3-ad-card:hover {
+html body.m3-pd #m3-suvisiace .m3-ad-card:hover {
   transform: translateY(-3px) !important; box-shadow: 0 10px 24px rgba(36, 24, 32, .10) !important;
   border-color: var(--line) !important;
 }
