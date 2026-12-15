@@ -627,7 +627,9 @@ html body.m3-pd .m3-varianty a.is-current .item-type-text {
 /* farebné varianty – štvorček s fotkou */
 html body.m3-pd .m3-varianty .item-type-img {
   display: block !important; width: 56px !important; height: 56px !important; padding: 4px !important;
-  background: #fff !important; border: 1.5px solid var(--line) !important; border-radius: 12px !important;
+  /* background-color, nie skratka background – inak by sme prebili fotku varianta,
+     ktorú doplnok dáva do atribútu style */
+  background-color: #fff !important; border: 1.5px solid var(--line) !important; border-radius: 12px !important;
   overflow: hidden !important; transform: none !important; box-shadow: none !important; transition: border-color .15s;
 }
 html body.m3-pd .m3-varianty .item-type-img {
