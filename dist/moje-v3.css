@@ -4811,7 +4811,9 @@ html body.m3-pd .p-thumbnails-inner .p-thumbnail {
   width: 100% !important; height: auto !important; max-width: none !important;
   aspect-ratio: 1 !important; padding: 6px !important; box-sizing: border-box !important;
 }
-html body.m3-pd .p-thumbnails-inner .p-thumbnail.highlighted { padding: 5px !important; }
+html body.m3-pd .p-thumbnails-inner .p-thumbnail.highlighted {
+  padding: 5px !important; width: 100% !important; height: auto !important; max-width: none !important;
+}
 @media (max-width: 600px) {
   html body.m3-pd .p-thumbnails-inner > div { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 8px !important; }
 }
