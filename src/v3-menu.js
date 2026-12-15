@@ -18,9 +18,11 @@
     'day to day': 'Boxy na jedlo z Belgicka a Švédska',
     'dopper': 'Fľaše na vodu bez jednorazového plastu',
     '82 book': 'Ilustrované knihy pre deti aj dospelých',
-    'barebones': 'Outdoor a varenie na ohni'
+    'barebones': 'Outdoor a varenie na ohni',
+    'gefu': 'Nemecké kuchynské pomôcky z nerezu',
+    'omada': 'Talianske dózy a riad z biokompozitu'
   };
-  var PORADIE = ['koziol', 'tupperware', 'amuse', 'day to day', 'dopper', '82 book', 'barebones'];
+  var PORADIE = ['koziol', 'tupperware', 'amuse', 'day to day', 'dopper', '82 book', 'barebones', 'gefu', 'omada'];
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function cacheGet(href) { try { return (localStorage.getItem('m2sc:' + href) || '').trim(); } catch (e) { return ''; } }

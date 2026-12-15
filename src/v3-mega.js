@@ -79,8 +79,9 @@
       });
       h += '</div></div>';
     }
-    var promoImg = '';
-    for (var k = 0; k < cats.length && !promoImg; k++) promoImg = cats[k].img || cacheGet(cats[k].href);
+    // obrázok pri Rituáloch si vyberá Daniel (16. 12. 2026); keď ho bude chcieť
+    // zmeniť, stačí prepísať túto adresu
+    var promoImg = '/user/documents/upload/Amuse/Desiatnik-RIKKO-azurovy-web-3.jpg';
     h += '</div><a class="m3m-promo" href="' + esc(allHref) + '">' + (promoImg ? '<img src="' + esc(promoImg) + '" alt="" loading="lazy">' : '') +
       '<span><small>Rituály Moje</small><b>Malé rituály, ktoré robia deň krajším</b><em>Objaviť rituály →</em></span></a></div>';
 

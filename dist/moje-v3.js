@@ -1133,8 +1133,9 @@
       });
       h += '</div></div>';
     }
-    var promoImg = '';
-    for (var k = 0; k < cats.length && !promoImg; k++) promoImg = cats[k].img || cacheGet(cats[k].href);
+    // obrázok pri Rituáloch si vyberá Daniel (16. 12. 2026); keď ho bude chcieť
+    // zmeniť, stačí prepísať túto adresu
+    var promoImg = '/user/documents/upload/Amuse/Desiatnik-RIKKO-azurovy-web-3.jpg';
     h += '</div><a class="m3m-promo" href="' + esc(allHref) + '">' + (promoImg ? '<img src="' + esc(promoImg) + '" alt="" loading="lazy">' : '') +
       '<span><small>Rituály Moje</small><b>Malé rituály, ktoré robia deň krajším</b><em>Objaviť rituály →</em></span></a></div>';
 
@@ -1194,9 +1195,11 @@
     'day to day': 'Boxy na jedlo z Belgicka a Švédska',
     'dopper': 'Fľaše na vodu bez jednorazového plastu',
     '82 book': 'Ilustrované knihy pre deti aj dospelých',
-    'barebones': 'Outdoor a varenie na ohni'
+    'barebones': 'Outdoor a varenie na ohni',
+    'gefu': 'Nemecké kuchynské pomôcky z nerezu',
+    'omada': 'Talianske dózy a riad z biokompozitu'
   };
-  var PORADIE = ['koziol', 'tupperware', 'amuse', 'day to day', 'dopper', '82 book', 'barebones'];
+  var PORADIE = ['koziol', 'tupperware', 'amuse', 'day to day', 'dopper', '82 book', 'barebones', 'gefu', 'omada'];
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function cacheGet(href) { try { return (localStorage.getItem('m2sc:' + href) || '').trim(); } catch (e) { return ''; } }
@@ -2250,7 +2253,8 @@
   }
 
   // pomocníci pre ďalšie vrstvy (stránky rituálov)
-  window.MojeHome = { detail: detail, adCard: adCard, listing: listing, nb: nb, eur: eur, carousels: carousels };
+  // pozor: objekt dopĺňame, nie prepisujeme – iné moduly si doň vešajú vlastné funkcie
+  window.MojeHome = Object.assign(window.MojeHome || {}, { detail: detail, adCard: adCard, listing: listing, nb: nb, eur: eur, carousels: carousels });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(build, 0); }); else setTimeout(build, 0);
 })();
