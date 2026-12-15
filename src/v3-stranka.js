@@ -96,8 +96,14 @@
 
   function lead(head) {
     if ($('.m3-pg-lead', head)) return;
-    var m = $('meta[name="description"]');
-    var d = m ? m.content.trim() : '';
+    // vlastný úvodný text v obsahu má prednosť pred meta popisom (ten je pre vyhľadávače)
+    var vl = $('.m3-pg-lead-src');
+    var d = vl ? txt(vl) : '';
+    if (vl) vl.remove();
+    if (!d) {
+      var m = $('meta[name="description"]');
+      d = m ? m.content.trim() : '';
+    }
     if (!d || d.length > 240) return;
     head.appendChild(el('p', 'm3-pg-lead', esc(d)));
   }
