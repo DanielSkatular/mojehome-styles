@@ -26,7 +26,7 @@
     var ulozene;
     try { ulozene = JSON.parse(sessionStorage.getItem(KLUC) || 'null'); } catch (e) { ulozene = null; }
     if (!ulozene || (!ulozene.pre && !ulozene.text)) return;
-    var ta = $('textarea[name="note"], textarea#note, textarea[name="orderNote"]');
+    var ta = $('textarea[name="remark"], textarea#remark, textarea[name="note"], textarea#note');
     if (!ta) return;
     var riadok = 'Darčeková poukážka' + (ulozene.pre ? ' – pre: ' + ulozene.pre : '') + (ulozene.text ? ' – venovanie: ' + ulozene.text : '');
     if (ta.value.indexOf('Darčeková poukážka') >= 0) return;
