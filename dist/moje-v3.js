@@ -5172,5 +5172,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', skus); else skus();
   window.addEventListener('load', odkry);
-  setTimeout(odkry, 1200);
+  setTimeout(odkry, 2500);
 })();
