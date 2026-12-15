@@ -71,6 +71,7 @@
 
   var s = document.createElement('script');
   s.src = ZAKLAD + 'moje-v3.js';
+  s.crossOrigin = 'anonymous';
   s.defer = true;
   h.appendChild(s);
 
