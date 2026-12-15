@@ -588,3 +588,6 @@ html body.m3-pd .m3-blog-post h3 { margin: 12px 0 6px !important; font: 700 18px
 html body.m3-pd .m3-blog-post p { margin: 0 0 8px !important; font: 400 14px/1.55 var(--font) !important; color: var(--muted) !important; }
 html body.m3-pd .m3-blog-more { display: inline-flex; align-items: center; gap: 6px; font: 700 14px/1 var(--font); color: var(--plum); }
 html body.m3-pd .m3-blog-post:hover h3 { color: var(--plum) !important; }
+
+/* Shoptet po kliknutí na záložku zaostrí jej nadpis (tabindex="-1") – rámček okolo neho preč */
+html body [tabindex="-1"]:focus, html body .m3-tab-h2:focus { outline: none !important; box-shadow: none !important; }

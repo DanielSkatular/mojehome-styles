@@ -2547,6 +2547,12 @@ html body :is(.cart-table, .cart-item-name, .p-name, .m3-sum-head, .m3-card, .co
 html body :is(a.main-link, .product-appendix, .cart-item-name, .m3-sum-head, .step) { text-transform: none !important; letter-spacing: 0 !important; }
 html body .cart-summary .step, html body .cart-header .step { text-transform: none !important; }
 
+/* stránka sa nesmie dať posúvať do strán – vysúvací košík a lišta stoja mimo obrazovky */
+html { overflow-x: clip; }
+@supports not (overflow: clip) { html { overflow-x: hidden; } }
+html body { max-width: 100%; }
+html body #cart-widget, html body .top-info-bar { max-width: 100vw; }
+
 /* =====================================================================
    v3.1 – horná lišta a hlavička 1:1 podľa prototypu (desktop)
    Hodnoty z mojehome.vercel.app pri 1 280 px: lišta 40 px modrá, hlavička 84 px,
@@ -4718,6 +4724,9 @@ html body.m3-pd .m3-blog-post h3 { margin: 12px 0 6px !important; font: 700 18px
 html body.m3-pd .m3-blog-post p { margin: 0 0 8px !important; font: 400 14px/1.55 var(--font) !important; color: var(--muted) !important; }
 html body.m3-pd .m3-blog-more { display: inline-flex; align-items: center; gap: 6px; font: 700 14px/1 var(--font); color: var(--plum); }
 html body.m3-pd .m3-blog-post:hover h3 { color: var(--plum) !important; }
+
+/* Shoptet po kliknutí na záložku zaostrí jej nadpis (tabindex="-1") – rámček okolo neho preč */
+html body [tabindex="-1"]:focus, html body .m3-tab-h2:focus { outline: none !important; box-shadow: none !important; }
 
 /* =====================================================================
    v3.8 – košík podľa prototypu (kosik.html)
