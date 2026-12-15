@@ -7601,3 +7601,20 @@ html body.m3-fav-page .m3-fav-empty-ico {
 html body.m3-fav-page .m3-fav-empty h2 { margin: 0; font-size: clamp(24px, 3vw, 32px); }
 html body.m3-fav-page .m3-fav-empty p { margin: 0; color: var(--muted); }
 html body.m3-fav-page .m3-fav-empty .m3-btn { margin-top: 12px; }
+
+/* Sekcia „Mohlo by sa vám páčiť" je vnútri obsahovej stránky Shoptetu,
+   kde platí jeho typografia (Ubuntu) a bordová farba odkazov – prepíšeme
+   ju na rovnakú podobu, akú majú karty na úvodnej stránke. */
+html body.m3-fav-page #m3-fav-tip,
+html body.m3-fav-page #m3-fav-tip * { font-family: var(--font) !important; }
+html body.m3-fav-page #m3-fav-tip .m3-ad-title {
+  font-weight: 700 !important; color: var(--ink) !important; letter-spacing: -.01em !important; text-align: center;
+}
+html body.m3-fav-page #m3-fav-tip .m3-ad-card .m3-ad-name,
+html body.m3-fav-page #m3-fav-tip .m3-ad-card .m3-ad-price b,
+html body.m3-fav-page #m3-fav-tip .m3-ad-card .m3-ad-price { color: var(--ink) !important; text-decoration: none !important; }
+html body.m3-fav-page #m3-fav-tip .m3-ad-card:hover .m3-ad-name { color: var(--plum) !important; }
+html body.m3-fav-page #m3-fav-tip .m3-ad-card .m3-ad-cat { color: #2f66c9 !important; }
+html body.m3-fav-page #m3-fav-tip .m3-ad-card .m3-ad-cat:hover { color: var(--plum) !important; }
+html body.m3-fav-page #m3-fav-tip .m3-ad-card .m3-ad-price b { font-weight: 900 !important; }
+html body.m3-fav-page #m3-fav-tip .m3-ad-card .m3-add { color: #fff !important; }
