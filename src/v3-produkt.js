@@ -421,8 +421,9 @@
     zoznam.forEach(function (w) {
       w.classList.add('m3-varianty');
       if (w.nextElementSibling !== box && !box.contains(w)) info.insertBefore(w, box);
-      /* doplnok si farbí pilulky priamo v atribúte style – preč s tým */
-      $$('.item-type-numbers, .item-type-img, .item-type-colors', w).forEach(function (i) { i.removeAttribute('style'); });
+      /* doplnok si farbí textové pilulky priamo v atribúte style – preč s tým.
+         Fotky variantov majú v style obrázok na pozadí, tie sa nesmú čistiť. */
+      $$('.item-type-numbers, .item-type-text', w).forEach(function (i) { i.removeAttribute('style'); });
     });
     return true;
   }
