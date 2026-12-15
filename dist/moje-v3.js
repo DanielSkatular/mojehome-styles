@@ -5161,6 +5161,7 @@
     if (hotovo) return;
     hotovo = true;
     document.documentElement.classList.add('m3-ready');
+    try { window.M3readyAt = Math.round(performance.now()); } catch (e) {}
   }
   function skus() {
     // ostatné moduly bežia na DOMContentLoaded cez setTimeout(0); pustíme sa až po nich
