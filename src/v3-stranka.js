@@ -27,6 +27,21 @@
     return ICO.truck;
   }
 
+  // logá prepravcov a platobných metód, ktoré má Shoptet na doméne e-shopu
+  var LOGA = [
+    [/dpd/i, '/user/system/885a9cf0_dpd_logo.png', 'DPD'],
+    [/packeta|z\u00e1sielkov/i, '/user/system/packeta.svg', 'Packeta'],
+    [/apple\s*pay/i, '/cms/img/common/payment_logos/shoptetpay-applepay-logo.svg', 'Apple Pay'],
+    [/google\s*pay/i, '/cms/img/common/payment_logos/shoptetpay-googlepay-logo.svg', 'Google Pay'],
+    [/online\s*platba|platba\s*kartou|kartou/i, '/cms/img/common/payment_logos/shoptetpay-cards-logo.svg', 'Platobné karty']
+  ];
+  function logo(name) {
+    for (var i = 0; i < LOGA.length; i++) {
+      if (LOGA[i][0].test(name)) return '<img src="' + LOGA[i][1] + '" alt="' + LOGA[i][2] + '" loading="lazy">';
+    }
+    return '';
+  }
+
   function slug(s) {
     return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
       .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'cast';
@@ -158,7 +173,7 @@
             var dp = next && next.tagName === 'P' && !$('strong, b', next) && txt(next) ? next : null;
             var desc = dp ? txt(dp) : '';
             list.appendChild(el('div', 'm3-inf-card',
-              '<span class="m3-inf-ico">' + icon(name) + '</span>' +
+              '<span class="m3-inf-ico' + (logo(name) ? ' m3-inf-ico--logo' : '') + '">' + (logo(name) || icon(name)) + '</span>' +
               '<span><b>' + esc(name) + '</b>' + (desc ? '<p>' + esc(desc) + '</p>' : '') + '</span>' +
               (price ? '<b class="m3-inf-price">' + esc(price.replace(/^zdarma$/i, 'zadarmo')) + '</b>' : '')));
             if (dp) { next = dp.nextElementSibling; dp.remove(); }
@@ -171,6 +186,43 @@
       if (made) h.insertAdjacentElement('afterend', list);
     });
     $$('p', body).forEach(function (p) { if (!txt(p) && !$('img', p)) p.remove(); });
+  }
+
+  /* pod kartami platieb rad log, ktoré e-shop naozaj prijíma */
+  function prijimame(body) {
+    if ($('.m3-inf-accept', body)) return;
+    var h = $$('h2', body).filter(function (x) { return /platb/i.test(txt(x)); })[0];
+    if (!h) return;
+    var list = h.nextElementSibling;
+    if (!list || !list.classList.contains('m3-inf-cards')) return;
+    var row = el('div', 'm3-inf-accept', '<span>Prijímame</span>' +
+      ['shoptetpay-cards-logo.svg', 'shoptetpay-googlepay-logo.svg', 'shoptetpay-applepay-logo.svg']
+        .map(function (f) { return '<i><img src="/cms/img/common/payment_logos/' + f + '" alt="" loading="lazy"></i>'; }).join(''));
+    list.insertAdjacentElement('afterend', row);
+  }
+
+  /* Časté otázky: dvojice odstavcov otázka/odpoveď na rozbaľovací zoznam */
+  function faq(body) {
+    var h = $$('h2', body).filter(function (x) { return /\u010dast\u00e9 ot\u00e1zky|faq/i.test(txt(x)); })[0];
+    if (!h || h.getAttribute('data-m3faq')) return;
+    h.setAttribute('data-m3faq', '1');
+    var box = el('div', 'm3-faq'), n = h.nextElementSibling, made = 0;
+    while (n && n.tagName !== 'H2') {
+      var next = n.nextElementSibling;
+      if (n.tagName === 'P') {
+        var b = $('strong, b', n), q = txt(b);
+        if (b && q && txt(n) === q) {
+          var ap = next && next.tagName === 'P' && !$('strong, b', next) && txt(next) ? next : null;
+          if (ap) {
+            var d = el('details', 'm3-faq-item', '<summary>' + esc(q) + '</summary><div>' + esc(txt(ap)) + '</div>');
+            box.appendChild(d);
+            next = ap.nextElementSibling; ap.remove(); n.remove(); made++;
+          }
+        }
+      }
+      n = next;
+    }
+    if (made) h.insertAdjacentElement('afterend', box);
   }
 
   function freeBar(body) {
@@ -220,6 +272,8 @@
       promoteHeads(body);
       freeBar(body);
       cards(body);
+      prijimame(body);
+      faq(body);
       promote(body);
       var side = sideBox();
       if (side) {

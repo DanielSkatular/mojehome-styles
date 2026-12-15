@@ -6810,6 +6810,30 @@ html body.m3-pg .m3-ret-addr > div > span { font: 400 15px/1.5 var(--font) !impo
 html body.m3-pg ul.m3-ret-list { list-style: none !important; display: grid; gap: 10px; margin: 14px 0 0 !important; padding: 0 !important; }
 html body.m3-pg .m3-ret-list li { position: relative; margin: 0 !important; padding-left: 30px !important; font: 400 16px/1.55 var(--font) !important; color: var(--ink) !important; }
 html body.m3-pg .m3-ret-list li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 13px; height: 7px; border-left: 2.4px solid var(--ink); border-bottom: 2.4px solid var(--ink); transform: rotate(-45deg); }
+
+/* 15. 12.: Doprava a platba – logá prepravcov a platieb, rad „Prijímame“, Časté otázky */
+html body.m3-inf .m3-inf-ico--logo {
+  background: #fff; border: 1px solid var(--line); border-radius: 12px;
+  display: grid; place-items: center; padding: 6px; box-sizing: border-box;
+}
+html body.m3-inf .m3-inf-ico--logo img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+html body.m3-inf .m3-inf-accept { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; }
+html body.m3-inf .m3-inf-accept > span { font: 400 14px/1.4 var(--font); color: var(--muted); margin-right: 4px; }
+html body.m3-inf .m3-inf-accept i {
+  display: grid; place-items: center; width: 62px; height: 40px; padding: 6px;
+  border: 1px solid var(--line); border-radius: 10px; background: #fff; box-sizing: border-box;
+}
+html body.m3-inf .m3-inf-accept i img { max-width: 100%; max-height: 100%; object-fit: contain; }
+html body.m3-inf .m3-faq { display: grid; margin: 4px 0 0; }
+html body.m3-inf .m3-faq-item { border-bottom: 1px solid var(--line); }
+html body.m3-inf .m3-faq-item > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer;
+  padding: 18px 0; font: 700 17px/1.35 var(--font); color: var(--ink); list-style: none;
+}
+html body.m3-inf .m3-faq-item > summary::-webkit-details-marker { display: none; }
+html body.m3-inf .m3-faq-item > summary::after { content: "+"; font: 400 22px/1 var(--font); color: var(--ink); flex: 0 0 auto; }
+html body.m3-inf .m3-faq-item[open] > summary::after { content: "–"; }
+html body.m3-inf .m3-faq-item > div { padding: 0 0 18px; font: 400 15.5px/1.6 var(--font); color: var(--muted); max-width: 70ch; }
 /* =====================================================================
    v3.16 – výsledky vyhľadávania podľa prototypu (hladat.html)
    ===================================================================== */
