@@ -5539,6 +5539,10 @@ html body.in-krok-2 .m3-country .form-control-wrapper { justify-content: flex-st
 html body.in-krok-2 .m3-country .form-control-wrapper :is(span, p, div) { text-align: left !important; margin: 0 !important; }
 html body.in-krok-2 .m3-country .form-control-wrapper > :is(strong, span, p) { margin-right: auto !important; margin-left: 0 !important; }
 
+/* 15. 12.: 3. krok – tlačidlo „Prihlásiť sa do môjho účtu“ duplikuje odkaz v úvodnej vete */
+html body.in-krok-2 #order-form .form-group:has(a.login-button),
+html body.ordering-process .form-group:has(a.login-button) { display: none !important; }
+
 /* =====================================================================
    v3.10 – prihlásenie, zabudnuté heslo a registrácia podľa prototypu
    Karta s formulárom vľavo, panel s výhodami účtu vpravo; polia podľa prototypu.
@@ -7315,6 +7319,10 @@ html body #colorbox #cboxLoadingGraphic::after {
   border: 3px solid var(--line); border-top-color: var(--plum); border-radius: 50%;
   animation: m3-toc .8s linear infinite;
 }
+
+/* 15. 12.: okno po pridaní do košíka – preč s odkazom „Zobraziť všetky súvisiace produkty“ */
+html body #colorbox .advanced-order a.p-all,
+html body .advanced-order a.p-all { display: none !important; }
 /* cookies lišta: karta vľavo dole ako v prototype */
 html body .siteCookies.siteCookies--bottom {
   position: fixed !important; left: 0 !important; right: 0 !important; bottom: 20px !important; top: auto !important;

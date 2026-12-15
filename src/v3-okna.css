@@ -113,3 +113,7 @@ html body #colorbox #cboxLoadingGraphic::after {
   border: 3px solid var(--line); border-top-color: var(--plum); border-radius: 50%;
   animation: m3-toc .8s linear infinite;
 }
+
+/* 15. 12.: okno po pridaní do košíka – preč s odkazom „Zobraziť všetky súvisiace produkty“ */
+html body #colorbox .advanced-order a.p-all,
+html body .advanced-order a.p-all { display: none !important; }

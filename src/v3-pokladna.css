@@ -379,3 +379,7 @@ html body.m3-co .phone-form-group .form-control-wrapper { display: block !import
 html body.in-krok-2 .m3-country .form-control-wrapper { justify-content: flex-start !important; text-align: left !important; }
 html body.in-krok-2 .m3-country .form-control-wrapper :is(span, p, div) { text-align: left !important; margin: 0 !important; }
 html body.in-krok-2 .m3-country .form-control-wrapper > :is(strong, span, p) { margin-right: auto !important; margin-left: 0 !important; }
+
+/* 15. 12.: 3. krok – tlačidlo „Prihlásiť sa do môjho účtu“ duplikuje odkaz v úvodnej vete */
+html body.in-krok-2 #order-form .form-group:has(a.login-button),
+html body.ordering-process .form-group:has(a.login-button) { display: none !important; }
