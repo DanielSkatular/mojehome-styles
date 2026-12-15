@@ -193,6 +193,7 @@
       li.setAttribute('role', 'none');
       li.innerHTML = '<a href="#m3-blog" class="shp-tab-link" role="tab" data-toggle="tab">Z blogu</a>';
       ul.appendChild(li);
+      tabyH2();
     }).catch(function () {});
   }
 
