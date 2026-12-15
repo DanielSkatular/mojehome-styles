@@ -5153,3 +5153,22 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 0); }); else setTimeout(boot, 0);
   window.MojeCookies = { open: otvor };
 })();
+/* odkrytie stránky, keď majú ostatné moduly v3 hotovo */
+(function () {
+  'use strict';
+  var hotovo = false;
+  function odkry() {
+    if (hotovo) return;
+    hotovo = true;
+    document.documentElement.classList.add('m3-ready');
+  }
+  function skus() {
+    // ostatné moduly bežia na DOMContentLoaded cez setTimeout(0); pustíme sa až po nich
+    setTimeout(function () {
+      requestAnimationFrame(function () { requestAnimationFrame(odkry); });
+    }, 0);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', skus); else skus();
+  window.addEventListener('load', odkry);
+  setTimeout(odkry, 1200);
+})();

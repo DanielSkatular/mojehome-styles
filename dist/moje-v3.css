@@ -203,6 +203,21 @@ html body #content-wrapper main:is(.content, #content) { padding-left: 0 !import
 /* čiara pod hlavičkou (na úvode a v kategóriách hlavička sedí na farebnom páse) */
 html body #header { border-bottom-color: var(--line) !important; }
 /* =====================================================================
+   Kým v3 prestaví stránku, obsah pod hlavičkou sa nekreslí – inak by sa
+   na chvíľu ukázalo pôvodné rozloženie Shoptetu a až potom náš dizajn.
+   Poistka: ak by skript zlyhal, obsah sa odkryje sám po 1,2 s.
+   ===================================================================== */
+@keyframes m3-odkry { to { opacity: 1; } }
+html:not(.m3-ready) body .overall-wrapper > *:not(.top-navigation-bar):not(header):not(#header),
+html:not(.m3-ready) body > #footer,
+html:not(.m3-ready) body > .m-newsletter-wrap {
+  opacity: 0;
+  animation: m3-odkry 0s linear 1.2s forwards;
+}
+html.m3-ready body .overall-wrapper > *,
+html.m3-ready body > #footer,
+html.m3-ready body > .m-newsletter-wrap { transition: opacity .14s linear; }
+/* =====================================================================
    Základ hlavičky a hornej lišty – prenesené z vrstvy v2 pri jej vyhadzovaní.
    Ostatné (karty, kategória, detail, košík…) už plne rieši vrstva v3.
    ===================================================================== */
