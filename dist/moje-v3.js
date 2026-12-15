@@ -2656,7 +2656,12 @@
     var price = $('.p-final-price-wrapper', info), cart = $('.add-to-cart', info);
     if (!price || !cart) return;
     var box = el('div', 'm3-buybox');
-    info.insertBefore(box, price);
+    /* cena nemusí byť priamym dieťaťom .p-info-wrapper – doplnok ju môže zabaliť;
+       nájdeme teda toho predka, ktorý priamym dieťaťom je */
+    var kotva = price;
+    while (kotva.parentNode && kotva.parentNode !== info) kotva = kotva.parentNode;
+    if (!kotva.parentNode) return;
+    info.insertBefore(box, kotva);
     box.appendChild(price);
 
     // zľava: cena v „cenovke“ s pásikom Ušetríte (ako v prototype)
