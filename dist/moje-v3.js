@@ -3820,6 +3820,17 @@
     var moj = $('#m3-firm-cb');
     if (moj) { var gm = moj.closest('.form-group'); if (gm) gm.remove(); }
 
+    // 16. 12.: nákup na firmu je dočasne skrytý (Daniel). Keď sa bude vracať,
+    // stačí zmazať tento blok a pravidlá v CSS; polia ostávajú v DOM prázdne.
+    var firmSw = $('#company-shopping');
+    if (firmSw) {
+      if (firmSw.checked) { firmSw.checked = false; firmSw.dispatchEvent(new Event('change', { bubbles: true })); }
+      var gfs = firmSw.closest('.form-group');
+      if (gfs) gfs.style.setProperty('display', 'none', 'important');
+      var cinfo = $('#company-info');
+      if (cinfo) cinfo.style.setProperty('display', 'none', 'important');
+    }
+
     // krajina: vysvetlivka ako v prototype
     var kraj = $('#billCountryId');
     if (kraj) {
