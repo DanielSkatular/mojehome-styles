@@ -383,3 +383,19 @@ html body.in-krok-2 .m3-country .form-control-wrapper > :is(strong, span, p) { m
 /* 15. 12.: 3. krok – tlačidlo „Prihlásiť sa do môjho účtu“ duplikuje odkaz v úvodnej vete */
 html body.in-krok-2 #order-form .form-group:has(a.login-button),
 html body.ordering-process .form-group:has(a.login-button) { display: none !important; }
+
+/* 15. 12. večer – 2. krok: krajina doručenia preč (doručujeme len na SK;
+   select ostáva v DOM, aby sa odoslala hodnota) */
+html body.in-krok-1 .co-box.co-basic-information { display: none !important; }
+/* 3. krok: v poli krajiny len hodnota, bez odkazu na predchádzajúci krok */
+html body.in-krok-2 .m3-country .form-control-wrapper .js-location-change,
+html body.in-krok-2 .m3-country .form-control-wrapper em,
+html body.in-krok-2 .m3-country .form-control-wrapper i,
+html body.in-krok-2 .m3-country .form-control-wrapper a { display: none !important; }
+html body.in-krok-2 .m3-country .form-control-wrapper {
+  padding: 0 16px !important; justify-content: flex-start !important;
+}
+html body.in-krok-2 .m3-country .form-control-wrapper > * { margin: 0 !important; }
+html body.in-krok-2 .m3-country .m3-hint { display: none !important; }
+/* rekapituláciu v 3. kroku nepoužívame */
+html body.in-krok-2 .m3-check { display: none !important; }

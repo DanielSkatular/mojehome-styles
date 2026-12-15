@@ -274,13 +274,15 @@
     var kraj = $('#billCountryId');
     if (kraj) {
       var gk = kraj.closest('.form-group');
-      if (gk && !$('.m3-hint', gk)) gk.appendChild(el('small', 'm3-hint', 'Doru\u010dujeme iba na Slovensku.'));
       if (gk) {
+        var st = $('.m3-hint', gk); if (st) st.remove();
         gk.classList.add('m3-country');
         var pk = gk.querySelector('p.label.js-location');
         if (pk && !/Krajina/.test(pk.textContent)) pk.textContent = 'Krajina';
         var dupl = gk.querySelectorAll('label.js-location--hidden, .form-control-wrapper.js-location--hidden');
         for (var di = 0; di < dupl.length; di++) dupl[di].style.setProperty('display', 'none', 'important');
+        $$('.form-control-wrapper .js-location-change, .form-control-wrapper a, .form-control-wrapper em, .form-control-wrapper i', gk)
+          .forEach(function (x) { x.style.setProperty('display', 'none', 'important'); });
       }
     }
 
@@ -414,32 +416,7 @@
     }
   }
 
-  // kontrola objednávky: doprava a platba s odkazom na úpravu
-    var zdroj = $$('.order-summary-inner .recapitulation-single');
-    if (zdroj.length >= 2 && !$('.m3-check')) {
-      var udaj = function (i) {
-        var e = zdroj[i]; if (!e) return null;
-        var st = $('strong', e); if (!st) return null;
-        var cena = $('span[data-testid="recapItemPrice"]', st);
-        var nazov = st.textContent.replace(cena ? cena.textContent : '', '').replace(/\s+/g, ' ').trim();
-        return { popis: txt($('span', e)), nazov: nazov };
-      };
-      var d1 = udaj(0), d2 = udaj(1);
-      if (d1 && d2) {
-        var sek = el('section', 'm3-check');
-        sek.innerHTML = '<h2>Kontrola objedn\u00e1vky</h2><div class="m3-check-grid">' +
-          [[d1, 'Doprava'], [d2, 'Platba']].map(function (x) {
-            return '<div class="m3-check-card"><div class="m3-check-top"><span>' + esc(x[1].toUpperCase()) +
-              '</span><a href="/objednavka/krok-1/">Zmeni\u0165</a></div><b>' + esc(x[0].nazov) + '</b></div>';
-          }).join('') + '</div>';
-        var suh = $('.m3-consents');
-        var boxy = $$('.cart-content .co-box');
-        var posl = boxy[boxy.length - 1];
-        if (suh && suh.parentNode) suh.parentNode.insertBefore(sek, suh.nextSibling);
-        else if (posl && posl.parentNode) posl.parentNode.insertBefore(sek, posl.nextSibling);
-        else ($('.cart-content') || $('#order-form')).appendChild(sek);
-      }
-    }
+  // kontrola objednávky v 3. kroku sme odstránili – súhrn je v pravom stĺpci
 
     checkboxKlik();
     consentsSide();
