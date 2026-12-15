@@ -212,7 +212,7 @@ html:not(.m3-ready) body .overall-wrapper > *:not(.top-navigation-bar):not(heade
 html:not(.m3-ready) body > #footer,
 html:not(.m3-ready) body > .m-newsletter-wrap {
   opacity: 0;
-  animation: m3-odkry 0s linear 1.2s forwards;
+  animation: m3-odkry 0s linear 2.5s forwards;
 }
 html.m3-ready body .overall-wrapper > *,
 html.m3-ready body > #footer,
