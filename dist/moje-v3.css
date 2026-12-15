@@ -6743,6 +6743,8 @@ html body.m3-pg .m3-inf-nav a:any-link[aria-current] { font-weight: 700 !importa
 }
 @media (max-width: 560px) {
   .m3-inf-card { grid-template-columns: 44px minmax(0, 1fr); row-gap: 8px; }
+  html body.m3-inf .m3-inf-card:has(.m3-inf-ico--logo) { grid-template-columns: 68px minmax(0, 1fr); }
+  html body.m3-inf .m3-inf-ico--logo { width: 68px !important; height: 44px !important; }
   .m3-inf-ico { width: 44px; height: 44px; }
   html body.m3-inf .m3-inf-price { grid-column: 2; justify-self: start; }
 }
@@ -6812,9 +6814,12 @@ html body.m3-pg .m3-ret-list li { position: relative; margin: 0 !important; padd
 html body.m3-pg .m3-ret-list li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 13px; height: 7px; border-left: 2.4px solid var(--ink); border-bottom: 2.4px solid var(--ink); transform: rotate(-45deg); }
 
 /* 15. 12.: Doprava a platba – logá prepravcov a platieb, rad „Prijímame“, Časté otázky */
+/* logo je širšie než ikona, preto má karta s logom širší prvý stĺpec */
+html body.m3-inf .m3-inf-card:has(.m3-inf-ico--logo) { grid-template-columns: 76px minmax(0, 1fr) auto; }
 html body.m3-inf .m3-inf-ico--logo {
-  background: #fff; border: 1px solid var(--line); border-radius: 12px;
-  display: grid; place-items: center; padding: 6px; box-sizing: border-box;
+  width: 76px !important; height: 48px !important; border-radius: 10px;
+  background: #fff; border: 1px solid var(--line);
+  display: grid; place-items: center; padding: 7px 9px; box-sizing: border-box;
 }
 html body.m3-inf .m3-inf-ico--logo img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
 html body.m3-inf .m3-inf-accept { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; }
