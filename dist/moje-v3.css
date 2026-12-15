@@ -4726,6 +4726,47 @@ html body.m3-pd .m3-blog-post:hover h3 { color: var(--plum) !important; }
 /* Shoptet po kliknutí na záložku zaostrí jej nadpis (tabindex="-1") – rámček okolo neho preč */
 html body [tabindex="-1"]:focus, html body .m3-tab-h2:focus { outline: none !important; box-shadow: none !important; }
 
+
+/* 15. 12.: prepojenie variantov (Objem, Farba) – vzhľad podľa prototypu.
+   Doplnok má vlastné farby a limetkové pilulky od nás; prepisujeme oboje. */
+html body.m3-pd .m3-varianty { margin: 0 0 18px !important; width: 100% !important; }
+html body.m3-pd .m3-varianty .c-product-interconnection-detail-params__type {
+  display: block !important; margin: 0 0 8px !important;
+  font: 700 14px/1.4 var(--font) !important; color: var(--ink) !important; text-transform: none !important;
+}
+html body.m3-pd .m3-varianty .c-product-interconnection-detail-params__products {
+  display: flex !important; flex-wrap: wrap !important; gap: 8px !important; margin: 0 !important; padding: 0 !important;
+}
+html body.m3-pd .m3-varianty a { text-decoration: none !important; display: inline-flex !important; }
+
+/* textové varianty (objem, rozmer) – obrysová pilulka */
+html body.m3-pd .m3-varianty .item-type-numbers,
+html body.m3-pd .m3-varianty .item-type-text {
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  min-width: 0 !important; height: 40px !important; padding: 0 18px !important;
+  background: #fff !important; color: var(--ink) !important;
+  border: 1.5px solid var(--line) !important; border-radius: 999px !important;
+  font: 600 15px/1 var(--font) !important; box-shadow: none !important; transition: border-color .15s, background .15s;
+}
+html body.m3-pd .m3-varianty a:hover .item-type-numbers,
+html body.m3-pd .m3-varianty a:hover .item-type-text { border-color: var(--ink) !important; background: #fff !important; }
+html body.m3-pd .m3-varianty a.is-current .item-type-numbers,
+html body.m3-pd .m3-varianty a.is-current .item-type-text {
+  border: 2px solid var(--ink) !important; background: #fff !important; color: var(--ink) !important;
+}
+
+/* farebné varianty – štvorček s fotkou */
+html body.m3-pd .m3-varianty .item-type-img {
+  display: block !important; width: 56px !important; height: 56px !important; padding: 4px !important;
+  background: #fff !important; border: 1.5px solid var(--line) !important; border-radius: 12px !important;
+  overflow: hidden !important; transform: none !important; box-shadow: none !important; transition: border-color .15s;
+}
+html body.m3-pd .m3-varianty .item-type-img img { width: 100% !important; height: 100% !important; object-fit: contain !important; }
+html body.m3-pd .m3-varianty a:hover .item-type-img { border-color: var(--ink) !important; transform: none !important; box-shadow: none !important; }
+html body.m3-pd .m3-varianty a.is-current .item-type-img { border: 2px solid var(--ink) !important; }
+html body.m3-pd .m3-varianty .item-type-img::before { content: none !important; }
+html body.m3-pd .m3-varianty .item-label { display: none !important; }
+
 /* =====================================================================
    v3.8 – košík podľa prototypu (kosik.html)
    Kroky nákupu, zoznam položiek ako karty a zhrnutie vpravo.

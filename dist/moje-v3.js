@@ -3050,10 +3050,28 @@
     });
   }
 
+
+  /* prepojenie variantov (doplnok webotvurci): patrí nad cenu, nie pod ňu.
+     Doplnok dokresľuje blok až po načítaní, preto sa skúša aj neskôr. */
+  function varianty() {
+    var info = $('.p-info-wrapper'); if (!info) return;
+    var box = $('.m3-buybox', info); if (!box) return;
+    var zoznam = $$('.c-product-interconnection-detail-params', info);
+    if (!zoznam.length) return false;
+    zoznam.forEach(function (w) {
+      w.classList.add('m3-varianty');
+      if (w.nextElementSibling !== box && !box.contains(w)) info.insertBefore(w, box);
+      /* doplnok si farbí pilulky priamo v atribúte style – preč s tým */
+      $$('.item-type-numbers, .item-type-img, .item-type-colors', w).forEach(function (i) { i.removeAttribute('style'); });
+    });
+    return true;
+  }
+
   function start() {
     if (!document.body.classList.contains('type-detail')) return;
     document.body.classList.add('m3-pd');
     nazov(); buybox(); colors(); extras(); lead(); tabs(); related(); badges(); actions(); thumbs(); tabyH2();
+    if (!varianty()) [400, 1000, 2000, 3500].forEach(function (ms) { setTimeout(varianty, ms); });
     try {
       var host = $('.p-detail-tabs-wrapper') || $('#p-detail-tabs');
       if (host && !host.getAttribute('data-m3obs')) {
