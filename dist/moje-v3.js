@@ -5101,9 +5101,9 @@
       document.body.classList.add('m3-inf');
       promoteHeads(body);
       freeBar(body);
+      faq(body);        // skôr než cards(), inak by otázky skončili ako karty
       cards(body);
       prijimame(body);
-      faq(body);
       promote(body);
       var side = sideBox();
       if (side) {
