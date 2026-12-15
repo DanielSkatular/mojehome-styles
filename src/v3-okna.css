@@ -103,3 +103,13 @@ html body #colorbox .advanced-order #products .product { width: auto !important;
   html body #colorbox .advanced-order .h1 { font-size: 23px !important; }
   html body #colorbox .advancedOrder__buttons .btn { flex: 1 1 160px; padding: 0 16px !important; }
 }
+
+/* kým sa obsah okna načítava, nech je vidno, že sa niečo deje */
+@keyframes m3-toc { to { transform: rotate(360deg); } }
+html body #colorbox #cboxLoadingOverlay { background: #fff !important; }
+html body #colorbox #cboxLoadingGraphic { display: block !important; background: none !important; }
+html body #colorbox #cboxLoadingGraphic::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px;
+  border: 3px solid var(--line); border-top-color: var(--plum); border-radius: 50%;
+  animation: m3-toc .8s linear infinite;
+}

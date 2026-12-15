@@ -3414,6 +3414,24 @@
     document.addEventListener('click', function (e) {
       if (e.target.closest && e.target.closest('.cart-widget a.toggle-window, a.toggle-window.cart-count')) setTimeout(panel, 150);
     }, true);
+
+    // okno „Pridané do košíka“ sa do stránky vkladá až po kliknutí – sledujeme ho zvlášť
+    new MutationObserver(function (zmeny) {
+      for (var i = 0; i < zmeny.length; i++) {
+        var pridane = zmeny[i].addedNodes;
+        for (var j = 0; j < pridane.length; j++) {
+          var n = pridane[j];
+          if (n.nodeType !== 1) continue;
+          if (n.id === 'colorbox' || (n.querySelector && n.querySelector('.advanced-order'))) { setTimeout(popupFree, 40); return; }
+        }
+      }
+    }).observe(document.body, { childList: true, subtree: true });
+
+    document.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('.add-to-cart-button, .btn-cart')) {
+        [300, 900, 1800].forEach(function (ms) { setTimeout(popupFree, ms); });
+      }
+    }, true);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 0); }); else setTimeout(boot, 0);
 })();
