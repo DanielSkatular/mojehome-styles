@@ -215,27 +215,29 @@ html body.m3-lg-doc .m3-lg-ol { counter-reset: lg1; }
 html body.m3-lg-doc .m3-lg-ol > li { counter-increment: lg1; margin: 0 0 8px !important; padding: 34px 0 0 !important; border-top: 1px solid var(--line); }
 html body.m3-lg-doc .m3-lg-ol > li:first-child { border-top: 0; padding-top: 8px !important; }
 html body.m3-lg-doc .m3-lg-ol > li > .m3-doc-h {
-  display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: baseline; gap: 0;
+  display: block; position: relative; padding-left: 56px;
   margin: 0 0 18px !important; font: 700 26px/1.25 var(--font) !important; color: var(--ink) !important;
   text-transform: lowercase;
 }
 html body.m3-lg-doc .m3-lg-ol > li > .m3-doc-h::first-letter { text-transform: uppercase; }
 html body.m3-lg-doc .m3-lg-ol > li > .m3-doc-h::before {
-  content: counter(lg1); color: var(--plum); font-weight: 800; text-transform: none;
+  content: counter(lg1); position: absolute; left: 0; top: 0;
+  color: var(--plum); font-weight: 800; text-transform: none;
 }
 html body.m3-lg-doc .m3-lg-ol > li > ol { counter-reset: lg2; margin: 0 0 30px !important; }
 html body.m3-lg-doc .m3-lg-ol > li > ol > li {
-  counter-increment: lg2; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 0;
+  counter-increment: lg2; position: relative; display: block; padding-left: 56px;
   margin: 0 0 14px !important; font: 400 15.5px/1.65 var(--font) !important; color: var(--ink) !important;
 }
 html body.m3-lg-doc .m3-lg-ol > li > ol > li::before {
-  content: counter(lg1) "." counter(lg2); color: var(--ink); font-weight: 700; font-size: 14px; padding-top: 1px;
+  content: counter(lg1) "." counter(lg2); position: absolute; left: 0; top: 0;
+  color: var(--ink); font-weight: 700; font-size: 14px; line-height: 1.85;
 }
-html body.m3-lg-doc .m3-lg-ol > li > ol > li > ol { grid-column: 2; margin: 10px 0 0 !important; }
+html body.m3-lg-doc .m3-lg-ol > li > ol > li > ol { margin: 10px 0 0 !important; }
 html body.m3-lg-doc .m3-lg-ol strong { font-weight: 400 !important; }
 html body.m3-lg-doc .m3-lg-ol a { color: var(--plum) !important; font-weight: 700; }
 @media (max-width: 640px) {
   html body.m3-lg-doc .m3-lg-ol > li > .m3-doc-h,
-  html body.m3-lg-doc .m3-lg-ol > li > ol > li { grid-template-columns: 42px minmax(0, 1fr); }
+  html body.m3-lg-doc .m3-lg-ol > li > ol > li { padding-left: 42px; }
   html body.m3-lg-doc .m3-lg-ol > li > .m3-doc-h { font-size: 22px !important; }
 }
