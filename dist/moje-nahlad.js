@@ -25,6 +25,13 @@
   if (!stav) return;
   var bezCarbonu = stav[1] === '1';
 
+  /* zber chýb pre ladenie náhľadu */
+  window.__m3err = [];
+  window.addEventListener('error', function (e) {
+    window.__m3err.push({ sprava: e.message, zdroj: (e.filename || '').split('/').pop(), riadok: e.lineno, stlpec: e.colno,
+      stopa: (e.error && e.error.stack ? String(e.error.stack) : '').slice(0, 500) });
+  });
+
   var h = document.head || document.documentElement;
   function css(href) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; h.appendChild(l); }
 
