@@ -378,3 +378,4 @@ html body.m3-co .phone-combined-input { max-width: none !important; flex: 1 1 au
 html body.m3-co .phone-form-group .form-control-wrapper { display: block !important; }
 html body.in-krok-2 .m3-country .form-control-wrapper { justify-content: flex-start !important; text-align: left !important; }
 html body.in-krok-2 .m3-country .form-control-wrapper :is(span, p, div) { text-align: left !important; margin: 0 !important; }
+html body.in-krok-2 .m3-country .form-control-wrapper > :is(strong, span, p) { margin-right: auto !important; margin-left: 0 !important; }

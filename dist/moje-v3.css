@@ -5134,6 +5134,21 @@ html body #cart-widget .cart-free-shipping .m3-free-txt { font: 400 14px/1.45 va
 html body #cart-widget .cart-free-shipping .m3-free-txt b { font-weight: 700 !important; }
 html body #cart-widget .cart-free-shipping .m3-free-bar { margin-top: 8px; background: #fff; }
 
+/* plus/mínus: zarovnané na stred a sivý hover (nie limetkový) */
+html body :is(#cart-widget, .cart-table, .add-to-cart, .quantity-form) .quantity :is(.increase, .decrease) {
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  padding: 0 !important; line-height: 1 !important; text-align: center !important;
+}
+html body :is(#cart-widget, .cart-table, .add-to-cart, .quantity-form) .quantity :is(.increase, .decrease)::before {
+  display: block !important; line-height: 1 !important; margin: 0 !important; padding: 0 !important; transform: translateY(-.5px) !important;
+}
+html body :is(#cart-widget, .cart-table, .add-to-cart, .quantity-form) .quantity :is(.increase, .decrease) :is(.increase__sign, .decrease__sign) {
+  display: block !important; line-height: 1 !important;
+}
+html body :is(#cart-widget, .cart-table, .add-to-cart, .quantity-form) .quantity :is(.increase, .decrease):hover {
+  background: #e9e3e6 !important; color: var(--ink) !important;
+}
+
 /* =====================================================================
    v3.9 – pokladňa podľa prototypu (pokladna.html), kroky Doprava a platba / Údaje o vás
    Spôsoby dopravy a platby Shoptetu dostávajú vzhľad kariet s prepínačom,
@@ -5513,6 +5528,7 @@ html body.m3-co .phone-combined-input { max-width: none !important; flex: 1 1 au
 html body.m3-co .phone-form-group .form-control-wrapper { display: block !important; }
 html body.in-krok-2 .m3-country .form-control-wrapper { justify-content: flex-start !important; text-align: left !important; }
 html body.in-krok-2 .m3-country .form-control-wrapper :is(span, p, div) { text-align: left !important; margin: 0 !important; }
+html body.in-krok-2 .m3-country .form-control-wrapper > :is(strong, span, p) { margin-right: auto !important; margin-left: 0 !important; }
 
 /* =====================================================================
    v3.10 – prihlásenie, zabudnuté heslo a registrácia podľa prototypu
