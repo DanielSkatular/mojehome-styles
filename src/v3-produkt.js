@@ -287,6 +287,31 @@
   var IKO_ZVON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6"/><path d="M10.5 19a2 2 0 0 0 3 0"/></svg>';
   var IKO_CHAT = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a7.5 7.5 0 0 1-7.5 7.5c-1.3 0-2.6-.3-3.7-.9L4 20l1.4-4.2A7.5 7.5 0 1 1 21 12Z"/></svg>';
 
+  // Obľúbené z doplnku dkLab presunieme do nášho riadku akcií a dáme mu náš vzhľad
+  function favDoRiadku(row) {
+    row = row || $('.m3-pd-acts');
+    var favDiv = document.getElementById('dkLabFavouriteDiv');
+    if (!row || !favDiv) return false;
+    favDiv.classList.add('m3-pd-act', 'm3-pd-fav');
+    var favSpan = favDiv.querySelector('span.dkLabFavDetailSpan') || favDiv;
+    var ikonu = function () {
+      var lab = favSpan.querySelector('span');
+      if (lab && /Pridať k obľúbeným/i.test(lab.textContent)) lab.textContent = 'Do obľúbených';
+      if (!favSpan.querySelector('svg')) favSpan.insertAdjacentHTML('afterbegin', IKO_SRD);
+    };
+    ikonu();
+    if (!favDiv.getAttribute('data-m3fav')) {
+      favDiv.setAttribute('data-m3fav', '1');
+      if (window.MutationObserver) {
+        var mo = new MutationObserver(function () { mo.takeRecords(); ikonu(); });
+        mo.observe(favSpan, { childList: true, subtree: true, characterData: true });
+      }
+      favDiv.addEventListener('click', function () { [120, 400, 900, 1800].forEach(function (ms) { setTimeout(ikonu, ms); }); });
+    }
+    if (favDiv.parentNode !== row || row.firstElementChild !== favDiv) row.insertBefore(favDiv, row.firstChild);
+    return true;
+  }
+
   // obľúbené (zatiaľ len vzhľad), strážny pes a opýtať sa pod cenovkou
   function actions() {
     var sb = $('.social-buttons-wrapper'); if (!sb || sb.getAttribute('data-m3a')) return;
@@ -294,26 +319,10 @@
     sb.setAttribute('data-m3a', '1');
     var row = el('div', 'm3-pd-acts');
 
-    // Obľúbené: použijeme prvok doplnku dkLab aj s jeho obsluhou, len mu dáme náš vzhľad.
-    // Doplnok si pri prepnutí prepíše obsah, preto sa ikona vkladá znova cez pozorovateľa.
-    var favDiv = document.getElementById('dkLabFavouriteDiv');
-    if (favDiv) {
-      favDiv.classList.add('m3-pd-act', 'm3-pd-fav');
-      var favSpan = favDiv.querySelector('span.dkLabFavDetailSpan') || favDiv;
-      var ikonu = function () {
-        // doplnok si pri prepnutí prepíše obsah – vrátime ikonu a znenie z prototypu
-        var lab = favSpan.querySelector('span');
-        if (lab && /Pridať k obľúbeným/i.test(lab.textContent)) lab.textContent = 'Do obľúbených';
-        if (!favSpan.querySelector('svg')) favSpan.insertAdjacentHTML('afterbegin', IKO_SRD);
-      };
-      ikonu();
-      if (window.MutationObserver) {
-        var mo = new MutationObserver(function () { mo.takeRecords(); ikonu(); });
-        mo.observe(favSpan, { childList: true, subtree: true, characterData: true });
-      }
-      favDiv.addEventListener('click', function () { [120, 400, 900, 1800].forEach(function (ms) { setTimeout(ikonu, ms); }); });
-      row.appendChild(favDiv);
-    }
+    // Obľúbené rieši doplnok dkLab. Prihlásenému zákazníkovi vkladá svoj prvok
+    // neskôr, takže ho nestihneme zachytiť a zostane mimo nášho riadku – preto
+    // ho dopĺňame opakovane aj cez pozorovateľa (pozri favDoRiadku nižšie).
+    favDoRiadku(row);
 
     // triedy Shoptetu nechávame (visí na nich otvorenie okna), len pridáme svoje
     var watch = $('a.link-icon.watchdog', icons);
@@ -449,6 +458,13 @@
     document.body.classList.add('m3-pd');
     nazov(); buybox(); colors(); extras(); lead(); tabs(); related(); badges(); actions(); thumbs(); tabyH2();
     if (!varianty()) [400, 1000, 2000, 3500].forEach(function (ms) { setTimeout(varianty, ms); });
+    // doplnok dkLab vkladá Obľúbené neskôr (najmä prihlásenému zákazníkovi)
+    [300, 900, 2000, 4000].forEach(function (ms) { setTimeout(function () { favDoRiadku(); }, ms); });
+    if (window.MutationObserver) {
+      var tf;
+      new MutationObserver(function () { clearTimeout(tf); tf = setTimeout(function () { favDoRiadku(); }, 80); })
+        .observe(document.body, { childList: true, subtree: true });
+    }
     try {
       var host = $('.p-detail-tabs-wrapper') || $('#p-detail-tabs');
       if (host && !host.getAttribute('data-m3obs')) {
