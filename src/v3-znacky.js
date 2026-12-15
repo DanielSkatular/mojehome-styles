@@ -5,6 +5,10 @@
    ===================================================================== */
 (function () {
   'use strict';
+  /* Shoptet má obrázky kategórií v dvoch veľkostiach: thumb je vždy 140x100,
+     orig je to, čo sa nahralo. Karty ich zväčšujú, preto berieme orig. */
+  function ostry(u) { return (u || '').replace('/user/categories/thumb/', '/user/categories/orig/'); }
+
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var txt = function (n) { return n ? n.textContent.replace(/\s+/g, ' ').trim() : ''; };
@@ -46,7 +50,7 @@
     $$('#navigation .nav-manufacturers a').forEach(function (a) {
       var img = $('img', a), href = a.getAttribute('href') || '';
       if (!img || !href) return;
-      map[href.replace(/^https?:\/\/[^/]+/, '')] = (img.getAttribute('data-src') || img.getAttribute('src') || '').trim();
+      map[href.replace(/^https?:\/\/[^/]+/, '')] = ostry((img.getAttribute('data-src') || img.getAttribute('src') || '').trim());
     });
     return map;
   }

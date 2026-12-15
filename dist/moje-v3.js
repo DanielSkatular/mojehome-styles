@@ -1015,6 +1015,10 @@
    ===================================================================== */
 (function () {
   'use strict';
+  /* Shoptet má obrázky kategórií v dvoch veľkostiach: thumb je vždy 140x100,
+     orig je to, čo sa nahralo. Karty ich zväčšujú, preto berieme orig. */
+  function ostry(u) { return (u || '').replace('/user/categories/thumb/', '/user/categories/orig/'); }
+
   if (window.matchMedia && !window.matchMedia('(min-width: 992px)').matches) return;
   var CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
   var SALE = /akci|zľav|zlav/i, SKIP = /výpredaj|vypredaj/i;
@@ -1046,7 +1050,7 @@
       if (SALE.test(name)) { if (!sale) sale = { name: name, href: href }; return; }
       if (SKIP.test(name)) return;
       var img = it.querySelector('img');
-      var src = img && (img.getAttribute('data-src') || img.getAttribute('src')) || '';
+      var src = ostry(img && (img.getAttribute('data-src') || img.getAttribute('src')) || '');
       var subs = [].map.call(it.querySelectorAll('ul.menu-level-3 > li > a'), function (s) {
         return { name: s.textContent.replace(/\s+/g, ' ').trim(), href: s.getAttribute('href') };
       });
@@ -1058,7 +1062,7 @@
       var img = a.querySelector('img');
       var name = (a.getAttribute('title') || a.textContent).replace(/\s+/g, ' ').trim();
       name = name.replace(/^(.+)\1$/, '$1');
-      return { name: name, href: a.getAttribute('href'), logo: img ? img.getAttribute('src') : '' };
+      return { name: name, href: a.getAttribute('href'), logo: img ? ostry(img.getAttribute('src')) : '' };
     }).filter(function (b) { return !/\/znacka\/?$/.test(b.href); });
 
     var h = '<div class="m3m-in"><ul class="m3m-cats">';
@@ -1131,6 +1135,10 @@
    ===================================================================== */
 (function () {
   'use strict';
+  /* Shoptet má obrázky kategórií v dvoch veľkostiach: thumb je vždy 140x100,
+     orig je to, čo sa nahralo. Karty ich zväčšujú, preto berieme orig. */
+  function ostry(u) { return (u || '').replace('/user/categories/thumb/', '/user/categories/orig/'); }
+
   if (window.matchMedia && !window.matchMedia('(min-width: 992px)').matches) return;
   var POPISY = {
     'koziol': 'Nemecký dizajn z recyklovateľných materiálov',
@@ -1171,7 +1179,7 @@
     var list = [].map.call(li.querySelectorAll('ul > li > a'), function (a) {
       var img = a.querySelector('img');
       var name = a.textContent.replace(/\s+/g, ' ').trim().replace(/^(.+)\1$/, '$1');
-      return { name: name, key: name.toLowerCase(), href: a.getAttribute('href'), logo: img ? img.getAttribute('src') : '' };
+      return { name: name, key: name.toLowerCase(), href: a.getAttribute('href'), logo: img ? ostry(img.getAttribute('src')) : '' };
     }).filter(function (b) { return !/\/znacka\/?$/.test(b.href); });
     if (!list.length) return;
     list.sort(function (a, b) {
@@ -5160,6 +5168,10 @@
    ===================================================================== */
 (function () {
   'use strict';
+  /* Shoptet má obrázky kategórií v dvoch veľkostiach: thumb je vždy 140x100,
+     orig je to, čo sa nahralo. Karty ich zväčšujú, preto berieme orig. */
+  function ostry(u) { return (u || '').replace('/user/categories/thumb/', '/user/categories/orig/'); }
+
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var txt = function (n) { return n ? n.textContent.replace(/\s+/g, ' ').trim() : ''; };
@@ -5201,7 +5213,7 @@
     $$('#navigation .nav-manufacturers a').forEach(function (a) {
       var img = $('img', a), href = a.getAttribute('href') || '';
       if (!img || !href) return;
-      map[href.replace(/^https?:\/\/[^/]+/, '')] = (img.getAttribute('data-src') || img.getAttribute('src') || '').trim();
+      map[href.replace(/^https?:\/\/[^/]+/, '')] = ostry((img.getAttribute('data-src') || img.getAttribute('src') || '').trim());
     });
     return map;
   }

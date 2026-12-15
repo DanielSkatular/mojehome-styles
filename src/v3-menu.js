@@ -6,6 +6,10 @@
    ===================================================================== */
 (function () {
   'use strict';
+  /* Shoptet má obrázky kategórií v dvoch veľkostiach: thumb je vždy 140x100,
+     orig je to, čo sa nahralo. Karty ich zväčšujú, preto berieme orig. */
+  function ostry(u) { return (u || '').replace('/user/categories/thumb/', '/user/categories/orig/'); }
+
   if (window.matchMedia && !window.matchMedia('(min-width: 992px)').matches) return;
   var POPISY = {
     'koziol': 'Nemecký dizajn z recyklovateľných materiálov',
@@ -46,7 +50,7 @@
     var list = [].map.call(li.querySelectorAll('ul > li > a'), function (a) {
       var img = a.querySelector('img');
       var name = a.textContent.replace(/\s+/g, ' ').trim().replace(/^(.+)\1$/, '$1');
-      return { name: name, key: name.toLowerCase(), href: a.getAttribute('href'), logo: img ? img.getAttribute('src') : '' };
+      return { name: name, key: name.toLowerCase(), href: a.getAttribute('href'), logo: img ? ostry(img.getAttribute('src')) : '' };
     }).filter(function (b) { return !/\/znacka\/?$/.test(b.href); });
     if (!list.length) return;
     list.sort(function (a, b) {
