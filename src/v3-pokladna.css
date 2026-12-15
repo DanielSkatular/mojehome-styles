@@ -399,3 +399,13 @@ html body.in-krok-2 .m3-country .form-control-wrapper > * { margin: 0 !important
 html body.in-krok-2 .m3-country .m3-hint { display: none !important; }
 /* rekapituláciu v 3. kroku nepoužívame */
 html body.in-krok-2 .m3-check { display: none !important; }
+/* krajina v 3. kroku: text zarovnaný s ostatnými poliami (16 px ako input) */
+html body.in-krok-2 #order-form .m3-country .form-control-wrapper--with-note,
+html body.in-krok-2 .m3-country .form-control-wrapper--with-note {
+  padding: 0 16px !important; display: flex !important; align-items: center !important;
+  height: 50px !important; justify-content: flex-start !important;
+}
+html body.in-krok-2 .m3-country .form-control-wrapper--with-note > strong {
+  font: 400 16px/1.5 var(--font) !important; color: var(--muted) !important; margin: 0 !important;
+}
+html body.in-krok-2 .m3-country .form-control-wrapper--with-note .helpNote { display: none !important; }
