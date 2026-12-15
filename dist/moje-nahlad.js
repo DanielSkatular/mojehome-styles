@@ -1,8 +1,9 @@
 /* Moje – náhľad nového dizajnu na ostrom webe.
    Bez príznaku nerobí nič: zákazník vidí pôvodný web.
 
-   ?moje=v3   zapne náhľad a zároveň vypne vrstvu Carbon a custom.css
-              (ukazuje stav, aký bude po odstránení Carbonu)
+   ?moje=v3   zapne náhľad, vypne Carbon a custom.css a doplní CSS Classicu
+              (stav po odstránení Carbonu = Classic + náš dizajn)
+   ?moje=v3b  to isté, ale bez CSS Classicu (simuluje blank mode = iba náš dizajn)
    ?moje=v3c  zapne náhľad, Carbon ponechá (na porovnanie)
    ?moje=0    vypne náhľad
 
@@ -18,12 +19,14 @@
     try { document.cookie = 'moje_v3=' + v + ';path=/;max-age=' + (v ? 31536000 : 0) + ';samesite=lax'; } catch (e) {}
   }
   if (/[?&]moje=v3c\b/.test(q)) nastav('2');
+  else if (/[?&]moje=v3b\b/.test(q)) nastav('3');
   else if (/[?&]moje=v3\b/.test(q)) nastav('1');
   else if (/[?&]moje=0\b/.test(q)) nastav('');
 
-  var stav = (document.cookie || '').match(/(?:^|;\s*)moje_v3=([12])/);
+  var stav = (document.cookie || '').match(/(?:^|;\s*)moje_v3=([123])/);
   if (!stav) return;
-  var bezCarbonu = stav[1] === '1';
+  var bezCarbonu = stav[1] === '1' || stav[1] === '3';
+  var sClassicom = stav[1] === '1';
 
   /* zber chýb pre ladenie náhľadu */
   window.__m3err = [];
@@ -62,7 +65,7 @@
     window.addEventListener('load', preplach);
   }
 
-  if (bezCarbonu) for (var k = 0; k < CLASSIC.length; k++) css(CLASSIC[k]);
+  if (sClassicom) for (var k = 0; k < CLASSIC.length; k++) css(CLASSIC[k]);
 
   css('https://use.typekit.net/wpj0cmb.css');
   css(FONTY + 'moje-neulis.css');
@@ -76,4 +79,5 @@
   h.appendChild(s);
 
   document.documentElement.classList.add('m3-nahlad');
+  if (!sClassicom && bezCarbonu) document.documentElement.classList.add('m3-blank');
 })();
