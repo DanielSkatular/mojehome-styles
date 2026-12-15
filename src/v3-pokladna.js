@@ -312,11 +312,19 @@
       }
     }
 
-    // podnadpis s prihlásením ako v prototype
+    // podnadpis s prihlásením ako v prototype – len pre neprihláseného zákazníka.
+    // Shoptet vykresľuje svoje tlačidlo „Prihlásiť sa do môjho účtu“ iba vtedy,
+    // keď zákazník prihlásený nie je, a jeho odkaz už vracia späť na 3. krok.
     var hl = $('.m3-sh-head h1');
-    if (hl && !$('.m3-co-login')) {
+    var lb = $('#order-form a.login-button') || $('a.login-button');
+    var stary = $('.m3-co-login');
+    if (!lb) {
+      if (stary) stary.remove();
+    } else if (stary) {
+      var sa = $('a', stary); if (sa) sa.setAttribute('href', lb.getAttribute('href') || '/login/');
+    } else if (hl) {
       var pl = el('p', 'm3-co-login');
-      pl.innerHTML = 'M\u00e1te \u00fa\u010det? <a href="/login/">Prihl\u00e1ste sa</a> a \u00fadaje vypln\u00edme za v\u00e1s.';
+      pl.innerHTML = 'M\u00e1te \u00fa\u010det? <a href="' + esc(lb.getAttribute('href') || '/login/') + '">Prihl\u00e1ste sa</a> a \u00fadaje vypln\u00edme za v\u00e1s.';
       hl.parentNode.insertBefore(pl, hl.nextSibling);
     }
 
