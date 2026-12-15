@@ -4805,7 +4805,13 @@ html body.m3-pd .p-thumbnails-inner > div {
   width: 100% !important; transform: none !important; position: static !important; left: auto !important;
 }
 html body.m3-pd .p-thumbnails-inner > div > a.cbox-gal { display: none !important; }
-html body.m3-pd .p-thumbnail { width: 100% !important; height: auto !important; max-width: none !important; }
+/* vrstva v2 má .type-detail .p-thumbnails-inner .p-thumbnail s pevnou veľkosťou
+   a vyššou váhou, preto sem treba rovnako dlhý selektor */
+html body.m3-pd .p-thumbnails-inner .p-thumbnail {
+  width: 100% !important; height: auto !important; max-width: none !important;
+  aspect-ratio: 1 !important; padding: 6px !important; box-sizing: border-box !important;
+}
+html body.m3-pd .p-thumbnails-inner .p-thumbnail.highlighted { padding: 5px !important; }
 @media (max-width: 600px) {
   html body.m3-pd .p-thumbnails-inner > div { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 8px !important; }
 }
