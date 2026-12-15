@@ -10,7 +10,8 @@
   function skus() {
     // ostatné moduly bežia na DOMContentLoaded cez setTimeout(0); pustíme sa až po nich
     setTimeout(function () {
-      requestAnimationFrame(function () { requestAnimationFrame(odkry); });
+      setTimeout(odkry, 0);
+      if (window.requestAnimationFrame) requestAnimationFrame(function () { requestAnimationFrame(odkry); });
     }, 0);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', skus); else skus();
