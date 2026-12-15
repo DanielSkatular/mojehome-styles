@@ -2805,7 +2805,6 @@
       if (!items.length) return;
       var pane = el('div', 'tab-pane m3-blog-pane');
       pane.id = 'm3-blog';
-      pane.innerHTML = '<h2>Z blogu</h2>';
       var grid = el('div', 'm3-blog-posts');
       items.forEach(function (it) {
         var a = $('a.title', it), img = $('img', it), per = $('.text p, .text', it);

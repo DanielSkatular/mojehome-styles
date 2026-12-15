@@ -7300,7 +7300,8 @@ html body #colorbox .advanced-order #products .product { width: auto !important;
 }
 /* cookies lišta: karta vľavo dole ako v prototype */
 html body .siteCookies.siteCookies--bottom {
-  position: fixed !important; left: 20px !important; right: auto !important; bottom: 20px !important; top: auto !important;
+  position: fixed !important; left: 50% !important; right: auto !important; bottom: 20px !important; top: auto !important;
+  transform: translateX(-50%) !important;
   width: min(440px, calc(100vw - 40px)) !important; max-width: none !important; z-index: 150 !important;
   background: #fff !important; border: 1px solid var(--line) !important; border-radius: var(--r, 18px) !important;
   box-shadow: 0 18px 50px rgba(36, 24, 32, .16) !important; padding: 22px 22px 18px !important;
@@ -7330,7 +7331,7 @@ html body .siteCookies .siteCookies__link.m3-ck-set {
 }
 @media (max-width: 560px) {
   html body .siteCookies.siteCookies--bottom {
-    left: 12px !important; right: 12px !important; bottom: 12px !important;
+    left: 50% !important; right: auto !important; bottom: 12px !important; transform: translateX(-50%) !important;
     width: calc(100vw - 24px) !important; max-width: calc(100vw - 24px) !important; padding: 18px !important;
   }
   html body .siteCookies .siteCookies__form, html body .siteCookies .siteCookies__content { width: 100% !important; max-width: 100% !important; }
