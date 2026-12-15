@@ -409,3 +409,5 @@ html body.in-krok-2 .m3-country .form-control-wrapper--with-note > strong {
   font: 400 16px/1.5 var(--font) !important; color: var(--muted) !important; margin: 0 !important;
 }
 html body.in-krok-2 .m3-country .form-control-wrapper--with-note .helpNote { display: none !important; }
+html body.in-krok-2 #order-form .m3-country .form-control-wrapper--with-note,
+html body.in-krok-2 .m3-country .form-control-wrapper--with-note { flex-direction: row !important; align-items: center !important; }
