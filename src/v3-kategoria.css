@@ -407,7 +407,7 @@ html body .m3-pages svg { display: block; }
    zoznamy filtrov (.m-short fieldset > div:nth-of-type(n+7) a pod.),
    ktoré ich pri výbere naťahovali do pásov pod sebou. */
 html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .m3-fcolors fieldset > .m3-fsw-grid {
-  display: grid !important; grid-template-columns: repeat(7, 30px) !important;
+  display: grid !important; grid-template-columns: repeat(6, 30px) !important;
   gap: 10px !important; justify-content: start !important;
   width: 100% !important; margin: 0 !important; padding: 0 !important;
 }

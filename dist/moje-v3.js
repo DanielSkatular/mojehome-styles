@@ -1631,6 +1631,8 @@
   'use strict';
   // trieda in-index sa číta až v build(): Záhlavie Shoptetu beží skôr, než má <body> svoje triedy
   var A = 'https://cdn.jsdelivr.net/gh/DanielSkatular/mojehome-styles@1cc2d9a2fad7b45fc2144d8372ea98b8f80d5955/assets/p-';
+  // fotky dlaždíc kategórií pribudli neskôr, preto vlastný pripnutý odkaz
+  var AK = 'https://cdn.jsdelivr.net/gh/DanielSkatular/mojehome-styles@b45b4f3918f3a30aca5865961974f6303fbcdd96/assets/';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -1950,6 +1952,16 @@
       '<div class="m3-hero-stage"><div class="m3-wheel"></div><span class="m3-price-tag" hidden><span><b></b><small></small></span></span></div></div>' +
       '<div class="m3-wrap m3-hero-values"><div class="m3-values m3-values--hero">' + vals.map(function (v) { return '<span>' + I.check + v + '</span>'; }).join('') + '</div></div></section>';
   }
+  /* 15. 12.: dlaždice „Vyhľadajte podľa kategórie“ sú pevné a majú vlastné fotky
+     (predtým sa brali z menu a fotka z prvého produktu kategórie). */
+  var DLAZDICE = [
+    { name: 'Skladovanie', url: '/skladovanie-potravin/', img: 'kat-skladovanie.webp' },
+    { name: 'Pečenie', url: '/pomocnici-na-pecenie/', img: 'kat-pecenie.webp' },
+    { name: 'Servírovanie', url: '/servirovanie/', img: 'kat-servirovanie.webp' },
+    { name: 'Pre deti', url: '/pre-deti/', img: 'kat-pre-deti.webp' },
+    { name: 'Na cesty', url: '/na-cesty/', img: 'kat-na-cesty.webp' }
+  ];
+
   function build() {
     if (!document.body.classList.contains('in-index')) return;
     var host = $('.overall-wrapper > .content-wrapper'); if (!host || $('.m3-main')) return;
@@ -1981,8 +1993,8 @@
       usp.slice(0, 4).map(function (u, i) { return '<div class="m3-usp-item">' + USP_ICO[i % 4] + '<h3 class="m3-display">' + esc(u.t) + '</h3><p>' + esc(u.d) + '</p></div>'; }).join('') +
       '</div></div></section>' +
       '<section class="m3-ad-section">' + deco('m3-ad-deco m3-ad-deco--right', 'swoosh') + '<div class="m3-wrap"><h2 class="m3-ad-title">Vyhľadajte podľa kategórie</h2><div class="m3-ad-grid m3-ad-grid--cats" data-carousel>' +
-      mainCats.concat(akcia ? [akcia] : [], [{ name: 'Značky', url: '/znacka/' }]).map(function (c) {
-        return '<a class="m3-ad-cat-card" href="' + esc(c.url) + '"><div class="m3-ad-media"><img src="" data-cat="' + esc(c.url) + '" alt="" loading="lazy"></div><div class="m3-ad-cat-foot"><div><b>' + esc(c.name) + '</b><small></small></div><span class="m3-go">' + I.go + '</span></div></a>';
+      DLAZDICE.map(function (c) {
+        return '<a class="m3-ad-cat-card" href="' + esc(c.url) + '"><div class="m3-ad-media"><img src="' + AK + c.img + '" data-cat="' + esc(c.url) + '" data-m3fix="1" alt="' + esc(c.name) + '" loading="lazy"></div><div class="m3-ad-cat-foot"><div><b>' + esc(c.name) + '</b><small></small></div><span class="m3-go">' + I.go + '</span></div></a>';
       }).join('') + '</div></div></section>' +
       (akcia ? '<section class="m3-section" id="m3-akcie"><div class="m3-wrap"><div class="m3-section-head"><div><h2 class="m3-h-section">Akciová ponuka</h2></div><a class="m3-link-arrow" href="' + esc(akcia.url) + '">Všetky akcie ' + I.arrow + '</a></div><div class="m3-products"></div></div></section>' : '') +
       '<section class="m3-section"><div class="m3-wrap"><div class="m3-why"><div class="m3-why-art" data-loop="#ffffff|0"><img class="m3-why-p m3-why-p1" src="' + A + 'hero-aroma-blue.webp" alt=""><img class="m3-why-p m3-why-p2" src="' + A + 'hero-tylla-3x200.webp" alt=""><img class="m3-why-p m3-why-p3" src="' + A + 'hero-tylla-700.webp" alt="">' +
@@ -2023,7 +2035,7 @@
     Promise.all(mainCats.concat([{ name: '', url: '/e-shop/' }]).map(function (c) {
       return listing(c.url, c.name).then(function (list) {
         if (c.name) list.forEach(function (p) { if (!catOf[p.url]) catOf[p.url] = c; });
-        var img = $('img[data-cat="' + c.url + '"]', main); if (img && list[0]) img.src = list[0].img;
+        var img = $('img[data-cat="' + c.url + '"]', main); if (img && !img.getAttribute('data-m3fix') && list[0]) img.src = list[0].img;
         return list;
       });
     })).then(function (all) {
@@ -2036,10 +2048,10 @@
     });
     if (akcia) listing(akcia.url, akcia.name).then(function (l) {
       var el = $('#m3-akcie .m3-products', main); if (el) { el.innerHTML = l.slice(0, 10).map(card).join(''); old(el, l.slice(0, 10)); }
-      var img = $('img[data-cat="' + akcia.url + '"]', main); if (img && l[0]) img.src = l[0].img;
+      var img = $('img[data-cat="' + akcia.url + '"]', main); if (img && !img.getAttribute('data-m3fix') && l[0]) img.src = l[0].img;
     });
     $$('img[data-cat]', main).forEach(function (img) {
-      var u = img.getAttribute('data-cat'); if (/\/znacka\//.test(u)) img.src = A + 'figma-dopper-lifestyle-up.jpg';
+      var u = img.getAttribute('data-cat'); if (!img.getAttribute('data-m3fix') && /\/znacka\//.test(u)) img.src = A + 'figma-dopper-lifestyle-up.jpg';
     });
     listing(BRAND_URL.Dopper, 'Dopper').then(function (l) { var dp = $('#m3-dopper', main); dp.innerHTML = l.slice(0, 6).map(card).join(''); old(dp, l.slice(0, 6)); });
 
