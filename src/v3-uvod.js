@@ -482,7 +482,7 @@
     var heroEl = $('#m3-hero', main), root = document.documentElement;
     var copy = $('.m3-hero-copy', heroEl), wheel = $('.m3-wheel', heroEl), tag = $('.m3-price-tag', heroEl), lp = $('.m3-hero-loop', heroEl);
     var prog = $('.m3-hero-progress', heroEl), count = $('.m3-hero-count', heroEl);
-    var TIME = 5200, STEP = 42, n = SLIDES.length;
+    var TIME = 8000, STEP = 42, n = SLIDES.length;
     heroEl.style.setProperty('--hero-time', TIME + 'ms');
     var logo = function (b, cls) {
       if (/^(https?:)?\/\//.test(b) || String(b).charAt(0) === '/') return '<img class="' + cls + '" src="' + esc(b) + '" alt="">';

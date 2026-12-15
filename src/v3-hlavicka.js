@@ -43,6 +43,21 @@
     });
   }
 
+  /* Shoptet nemá na tele triedu pre prihláseného zákazníka. Spoľahlivý príznak:
+     prihlásenému nevykresľuje prihlasovací formulár v hlavičke a window.shoptet.customer
+     má údaje. Pozor: admin-logged je prihlásenie do administrácie, nie zákazník. */
+  function prihlaseny() {
+    try {
+      var c = window.shoptet && window.shoptet.customer;
+      if (c && (c.email || c.guid || c.customerId || c.id)) return true;
+    } catch (e) {}
+    if (document.querySelector('a[data-testid="headerSignout"], a[href="/logout/"]')) return true;
+    if (document.querySelector('#login form.login-form, .user-action-login form')) return false;
+    return document.body.classList.contains('logged-in') || document.body.classList.contains('user-logged');
+  }
+  window.MojeHome = window.MojeHome || {};
+  window.MojeHome.prihlaseny = prihlaseny;
+
   function headerTools() {
     var box = document.querySelector('#header .navigation-buttons');
     if (!box) return;
@@ -50,7 +65,7 @@
     if (!box.querySelector('.m3-acc')) {
       var acc = document.createElement('a');
       acc.className = 'm3-ico m3-acc';
-      acc.href = document.body.classList.contains('logged-in') ? '/klient/' : '/login/';
+      acc.href = prihlaseny() ? '/klient/' : '/login/';
       acc.setAttribute('aria-label', 'Účet');
       acc.title = 'Účet';
       acc.innerHTML = SVG.user + '<span class="m3-chev">' + SVG.chev + '</span>';

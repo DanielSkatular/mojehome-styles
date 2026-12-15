@@ -2698,6 +2698,18 @@ html body #header .m3-fav-pocet[data-n="0"], html body #header .m3-fav-pocet:emp
 html body #header a.dkLabFavHeaderIconBtn.m3-ico.is-on { color: var(--plum) !important; }
 html body #header a.dkLabFavHeaderIconBtn.m3-ico.is-on svg path { fill: currentColor !important; }
 
+/* 16. 12. – horná lišta: ikony limetkové ako v prototype (.topbar svg { color: var(--lime) }) */
+html body .top-info-bar svg,
+html body .top-info-bar .m3-ti-ico,
+html body .top-info-bar a svg,
+html body .top-info-bar .m3-tb-item svg { color: var(--lime) !important; }
+html body .top-info-bar > :first-child svg { width: 19px !important; height: 19px !important; }
+/* na mobile necháme len informáciu o doprave */
+@media (max-width: 760px) {
+  html body .top-info-bar > :not(:first-child) { display: none !important; }
+  html body .top-info-bar { gap: 0 !important; justify-content: center !important; }
+}
+
 /* =====================================================================
    v3.2 – mega menu „Produkty“ podľa prototypu (#mega): kategórie s okrúhlym náhľadom vľavo,
    podkategórie v dvoch stĺpcoch + značky v strede, propagačná dlaždica vpravo.
@@ -4877,6 +4889,37 @@ html body.m3-pd .m3-pd-acts .m3-pd-fav:hover .dkLabFavDetailSpan { color: var(--
 /* zapnutý stav: vyplnené srdce v plum ako v prototype */
 html body.m3-pd .m3-pd-acts .m3-pd-fav .dkLabFavouriteDetailLinkRemove { color: var(--plum) !important; }
 html body.m3-pd .m3-pd-acts .m3-pd-fav .dkLabFavouriteDetailLinkRemove svg path { fill: currentColor !important; }
+
+/* 16. 12. – Obľúbené na detaile: rovnaký vzhľad ako Strážny pes a Opýtať sa,
+   a to aj pre prihláseného zákazníka, kde doplnok vykreslí odkaz (nie span) */
+html body.m3-pd .m3-pd-acts .m3-pd-fav {
+  display: inline-flex !important; align-items: center !important;
+  padding: 0 !important; margin: 0 !important; width: auto !important;
+  font: 700 14px/1.2 var(--font) !important; color: var(--muted) !important;
+}
+html body.m3-pd .m3-pd-acts .m3-pd-fav > *,
+html body.m3-pd .m3-pd-acts .m3-pd-fav .dkLabFavDetailSpan,
+html body.m3-pd .m3-pd-acts .m3-pd-fav a,
+html body.m3-pd .m3-pd-acts .m3-pd-fav span {
+  display: inline-flex !important; align-items: center !important; gap: 8px !important;
+  margin: 0 !important; border: 0 !important; background: none !important;
+  font: 700 14px/1.2 var(--font) !important; color: var(--muted) !important;
+  text-decoration: none !important; text-transform: none !important; cursor: pointer;
+  vertical-align: middle !important; float: none !important; line-height: 1.2 !important;
+}
+html body.m3-pd .m3-pd-acts .m3-pd-fav > :is(a, span) {
+  padding: 8px 12px !important; border-radius: 999px !important;
+  transition: background-color .15s, color .15s;
+}
+html body.m3-pd .m3-pd-acts .m3-pd-fav > :is(a, span) :is(a, span) { padding: 0 !important; }
+html body.m3-pd .m3-pd-acts .m3-pd-fav > :is(a, span):hover {
+  background: var(--hover-grey, #f4f0f2) !important; color: var(--ink) !important;
+}
+html body.m3-pd .m3-pd-acts .m3-pd-fav svg {
+  flex: 0 0 auto !important; width: 18px !important; height: 18px !important;
+  margin: 0 !important; vertical-align: middle !important;
+}
+html body.m3-pd .m3-pd-acts .m3-pd-fav :is(br, hr) { display: none !important; }
 
 /* =====================================================================
    v3.8 – košík podľa prototypu (kosik.html)
@@ -7811,6 +7854,30 @@ html body.m3-fav-page #m3-fav-tip .m3-ad-card .m3-ad-cat { color: #2f66c9 !impor
 html body.m3-fav-page #m3-fav-tip .m3-ad-card .m3-ad-cat:hover { color: var(--plum) !important; }
 html body.m3-fav-page #m3-fav-tip .m3-ad-card .m3-ad-price b { font-weight: 900 !important; }
 html body.m3-fav-page #m3-fav-tip .m3-ad-card .m3-add { color: #fff !important; }
+
+/* 16. 12. – karty v zozname obľúbených: text v základnej čiernej, nie bordovej
+   (stránka je obsahová, takže na odkazy padá Shoptetova bordová) */
+html body.m3-fav-page .m3-fav-grid .m3-ad-card a,
+html body.m3-fav-page .m3-fav-grid .m3-ad-card .m3-ad-name,
+html body.m3-fav-page .m3-fav-grid .m3-ad-card .m3-ad-price,
+html body.m3-fav-page .m3-fav-grid .m3-ad-card .m3-ad-price b,
+html body.m3-fav-page .m3-fav-grid .m3-ad-card s { color: var(--ink) !important; text-decoration: none !important; }
+html body.m3-fav-page .m3-fav-grid .m3-ad-card .m3-ad-cat { color: var(--muted) !important; }
+html body.m3-fav-page .m3-fav-grid .m3-ad-card:hover .m3-ad-name,
+html body.m3-fav-page .m3-fav-grid .m3-ad-card .m3-ad-cat:hover { color: var(--plum) !important; }
+html body.m3-fav-page .m3-fav-grid .m3-ad-card .m3-add,
+html body.m3-fav-page .m3-fav-grid .m3-ad-card .m3-ptag { color: #fff !important; }
+html body.m3-fav-page .m3-fav-grid .m3-ad-card .m3-ptag b,
+html body.m3-fav-page .m3-fav-grid .m3-ad-card .m3-ptag small { color: #fff !important; }
+
+/* sekcia „Mohlo by sa vám páčiť“ cez celú šírku okna */
+html body.m3-fav-page #m3-fav-tip {
+  width: var(--m3-vw, 100vw);
+  margin-left: calc(50% - var(--m3-vw, 100vw) / 2);
+  padding: 56px 24px 64px;
+  background: var(--cream);
+}
+html body.m3-fav-page #m3-fav-tip > * { max-width: 1280px; margin-left: auto; margin-right: auto; }
 /* Darčeková poukážka – detail */
 html body .m3-gv-hide { display: none !important; }
 html body .m3-gv {

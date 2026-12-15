@@ -84,13 +84,13 @@
   function account(header) {
     var trg = document.querySelector('#header .m3-acc');
     if (!trg || document.getElementById('m3-acc')) return;
-    var logged = document.body.classList.contains('logged-in');
+    var logged = window.MojeHome && window.MojeHome.prihlaseny ? window.MojeHome.prihlaseny() : false;
     var h = '<div class="acc-in">' + (logged
       ? '<p class="acc-h">Môj účet</p><a class="acc-btn" href="/klient/">Prehľad účtu</a>'
       : '<p class="acc-h">Vitajte v Moje</p><p class="acc-p">Prihláste sa a majte prehľad o objednávkach, obľúbených produktoch a vrátení tovaru.</p>' +
         '<a class="acc-btn" href="/login/">Prihlásiť sa</a><p class="acc-reg">Ešte nemáte účet? <a href="/registracia/">Zaregistrujte sa</a></p>') +
       '<ul class="acc-links"><li><a href="/klient/objednavky/">Moje objednávky</a></li><li><a href="/klient/">Adresy a osobné údaje</a></li>' +
-      '<li><a href="/obchodne-podmienky/">Vrátenie a reklamácie</a></li>' + (logged ? '<li><a href="/logout/">Odhlásiť sa</a></li>' : '') + '</ul></div>';
+      '<li><a href="/oblubene/">Obľúbené</a></li>' + (logged ? '<li><a href="/logout/" rel="nofollow">Odhlásiť sa</a></li>' : '') + '</ul></div>';
     var panel = document.createElement('div');
     panel.id = 'm3-acc'; panel.setAttribute('role', 'region'); panel.setAttribute('aria-label', 'Môj účet'); panel.hidden = true;
     panel.innerHTML = h;

@@ -974,6 +974,21 @@
     });
   }
 
+  /* Shoptet nemá na tele triedu pre prihláseného zákazníka. Spoľahlivý príznak:
+     prihlásenému nevykresľuje prihlasovací formulár v hlavičke a window.shoptet.customer
+     má údaje. Pozor: admin-logged je prihlásenie do administrácie, nie zákazník. */
+  function prihlaseny() {
+    try {
+      var c = window.shoptet && window.shoptet.customer;
+      if (c && (c.email || c.guid || c.customerId || c.id)) return true;
+    } catch (e) {}
+    if (document.querySelector('a[data-testid="headerSignout"], a[href="/logout/"]')) return true;
+    if (document.querySelector('#login form.login-form, .user-action-login form')) return false;
+    return document.body.classList.contains('logged-in') || document.body.classList.contains('user-logged');
+  }
+  window.MojeHome = window.MojeHome || {};
+  window.MojeHome.prihlaseny = prihlaseny;
+
   function headerTools() {
     var box = document.querySelector('#header .navigation-buttons');
     if (!box) return;
@@ -981,7 +996,7 @@
     if (!box.querySelector('.m3-acc')) {
       var acc = document.createElement('a');
       acc.className = 'm3-ico m3-acc';
-      acc.href = document.body.classList.contains('logged-in') ? '/klient/' : '/login/';
+      acc.href = prihlaseny() ? '/klient/' : '/login/';
       acc.setAttribute('aria-label', 'Účet');
       acc.title = 'Účet';
       acc.innerHTML = SVG.user + '<span class="m3-chev">' + SVG.chev + '</span>';
@@ -1245,13 +1260,13 @@
   function account(header) {
     var trg = document.querySelector('#header .m3-acc');
     if (!trg || document.getElementById('m3-acc')) return;
-    var logged = document.body.classList.contains('logged-in');
+    var logged = window.MojeHome && window.MojeHome.prihlaseny ? window.MojeHome.prihlaseny() : false;
     var h = '<div class="acc-in">' + (logged
       ? '<p class="acc-h">Môj účet</p><a class="acc-btn" href="/klient/">Prehľad účtu</a>'
       : '<p class="acc-h">Vitajte v Moje</p><p class="acc-p">Prihláste sa a majte prehľad o objednávkach, obľúbených produktoch a vrátení tovaru.</p>' +
         '<a class="acc-btn" href="/login/">Prihlásiť sa</a><p class="acc-reg">Ešte nemáte účet? <a href="/registracia/">Zaregistrujte sa</a></p>') +
       '<ul class="acc-links"><li><a href="/klient/objednavky/">Moje objednávky</a></li><li><a href="/klient/">Adresy a osobné údaje</a></li>' +
-      '<li><a href="/obchodne-podmienky/">Vrátenie a reklamácie</a></li>' + (logged ? '<li><a href="/logout/">Odhlásiť sa</a></li>' : '') + '</ul></div>';
+      '<li><a href="/oblubene/">Obľúbené</a></li>' + (logged ? '<li><a href="/logout/" rel="nofollow">Odhlásiť sa</a></li>' : '') + '</ul></div>';
     var panel = document.createElement('div');
     panel.id = 'm3-acc'; panel.setAttribute('role', 'region'); panel.setAttribute('aria-label', 'Môj účet'); panel.hidden = true;
     panel.innerHTML = h;
@@ -2100,7 +2115,7 @@
     var heroEl = $('#m3-hero', main), root = document.documentElement;
     var copy = $('.m3-hero-copy', heroEl), wheel = $('.m3-wheel', heroEl), tag = $('.m3-price-tag', heroEl), lp = $('.m3-hero-loop', heroEl);
     var prog = $('.m3-hero-progress', heroEl), count = $('.m3-hero-count', heroEl);
-    var TIME = 5200, STEP = 42, n = SLIDES.length;
+    var TIME = 8000, STEP = 42, n = SLIDES.length;
     heroEl.style.setProperty('--hero-time', TIME + 'ms');
     var logo = function (b, cls) {
       if (/^(https?:)?\/\//.test(b) || String(b).charAt(0) === '/') return '<img class="' + cls + '" src="' + esc(b) + '" alt="">';
@@ -6261,6 +6276,12 @@
    ===================================================================== */
 (function () {
   'use strict';
+  function sirkaOkna() {
+    document.documentElement.style.setProperty('--m3-vw', document.documentElement.clientWidth + 'px');
+  }
+  sirkaOkna();
+  addEventListener('resize', sirkaOkna);
+
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
   function txt(e) { return e ? (e.textContent || '').replace(/\s+/g, ' ').trim() : ''; }

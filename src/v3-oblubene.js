@@ -7,6 +7,12 @@
    ===================================================================== */
 (function () {
   'use strict';
+  function sirkaOkna() {
+    document.documentElement.style.setProperty('--m3-vw', document.documentElement.clientWidth + 'px');
+  }
+  sirkaOkna();
+  addEventListener('resize', sirkaOkna);
+
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
   function txt(e) { return e ? (e.textContent || '').replace(/\s+/g, ' ').trim() : ''; }

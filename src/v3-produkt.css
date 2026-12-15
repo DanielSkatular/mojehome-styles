@@ -676,3 +676,34 @@ html body.m3-pd .m3-pd-acts .m3-pd-fav:hover .dkLabFavDetailSpan { color: var(--
 /* zapnutý stav: vyplnené srdce v plum ako v prototype */
 html body.m3-pd .m3-pd-acts .m3-pd-fav .dkLabFavouriteDetailLinkRemove { color: var(--plum) !important; }
 html body.m3-pd .m3-pd-acts .m3-pd-fav .dkLabFavouriteDetailLinkRemove svg path { fill: currentColor !important; }
+
+/* 16. 12. – Obľúbené na detaile: rovnaký vzhľad ako Strážny pes a Opýtať sa,
+   a to aj pre prihláseného zákazníka, kde doplnok vykreslí odkaz (nie span) */
+html body.m3-pd .m3-pd-acts .m3-pd-fav {
+  display: inline-flex !important; align-items: center !important;
+  padding: 0 !important; margin: 0 !important; width: auto !important;
+  font: 700 14px/1.2 var(--font) !important; color: var(--muted) !important;
+}
+html body.m3-pd .m3-pd-acts .m3-pd-fav > *,
+html body.m3-pd .m3-pd-acts .m3-pd-fav .dkLabFavDetailSpan,
+html body.m3-pd .m3-pd-acts .m3-pd-fav a,
+html body.m3-pd .m3-pd-acts .m3-pd-fav span {
+  display: inline-flex !important; align-items: center !important; gap: 8px !important;
+  margin: 0 !important; border: 0 !important; background: none !important;
+  font: 700 14px/1.2 var(--font) !important; color: var(--muted) !important;
+  text-decoration: none !important; text-transform: none !important; cursor: pointer;
+  vertical-align: middle !important; float: none !important; line-height: 1.2 !important;
+}
+html body.m3-pd .m3-pd-acts .m3-pd-fav > :is(a, span) {
+  padding: 8px 12px !important; border-radius: 999px !important;
+  transition: background-color .15s, color .15s;
+}
+html body.m3-pd .m3-pd-acts .m3-pd-fav > :is(a, span) :is(a, span) { padding: 0 !important; }
+html body.m3-pd .m3-pd-acts .m3-pd-fav > :is(a, span):hover {
+  background: var(--hover-grey, #f4f0f2) !important; color: var(--ink) !important;
+}
+html body.m3-pd .m3-pd-acts .m3-pd-fav svg {
+  flex: 0 0 auto !important; width: 18px !important; height: 18px !important;
+  margin: 0 !important; vertical-align: middle !important;
+}
+html body.m3-pd .m3-pd-acts .m3-pd-fav :is(br, hr) { display: none !important; }

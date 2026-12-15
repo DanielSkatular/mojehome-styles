@@ -48,3 +48,27 @@ html body.m3-fav-page #m3-fav-tip .m3-ad-card .m3-ad-cat { color: #2f66c9 !impor
 html body.m3-fav-page #m3-fav-tip .m3-ad-card .m3-ad-cat:hover { color: var(--plum) !important; }
 html body.m3-fav-page #m3-fav-tip .m3-ad-card .m3-ad-price b { font-weight: 900 !important; }
 html body.m3-fav-page #m3-fav-tip .m3-ad-card .m3-add { color: #fff !important; }
+
+/* 16. 12. – karty v zozname obľúbených: text v základnej čiernej, nie bordovej
+   (stránka je obsahová, takže na odkazy padá Shoptetova bordová) */
+html body.m3-fav-page .m3-fav-grid .m3-ad-card a,
+html body.m3-fav-page .m3-fav-grid .m3-ad-card .m3-ad-name,
+html body.m3-fav-page .m3-fav-grid .m3-ad-card .m3-ad-price,
+html body.m3-fav-page .m3-fav-grid .m3-ad-card .m3-ad-price b,
+html body.m3-fav-page .m3-fav-grid .m3-ad-card s { color: var(--ink) !important; text-decoration: none !important; }
+html body.m3-fav-page .m3-fav-grid .m3-ad-card .m3-ad-cat { color: var(--muted) !important; }
+html body.m3-fav-page .m3-fav-grid .m3-ad-card:hover .m3-ad-name,
+html body.m3-fav-page .m3-fav-grid .m3-ad-card .m3-ad-cat:hover { color: var(--plum) !important; }
+html body.m3-fav-page .m3-fav-grid .m3-ad-card .m3-add,
+html body.m3-fav-page .m3-fav-grid .m3-ad-card .m3-ptag { color: #fff !important; }
+html body.m3-fav-page .m3-fav-grid .m3-ad-card .m3-ptag b,
+html body.m3-fav-page .m3-fav-grid .m3-ad-card .m3-ptag small { color: #fff !important; }
+
+/* sekcia „Mohlo by sa vám páčiť“ cez celú šírku okna */
+html body.m3-fav-page #m3-fav-tip {
+  width: var(--m3-vw, 100vw);
+  margin-left: calc(50% - var(--m3-vw, 100vw) / 2);
+  padding: 56px 24px 64px;
+  background: var(--cream);
+}
+html body.m3-fav-page #m3-fav-tip > * { max-width: 1280px; margin-left: auto; margin-right: auto; }

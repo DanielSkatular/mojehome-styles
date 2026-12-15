@@ -145,3 +145,15 @@ html body #header .m3-fav-pocet[data-n="0"], html body #header .m3-fav-pocet:emp
 /* zapnutý stav srdca v hlavičke: vyplnené v plum ako v prototype */
 html body #header a.dkLabFavHeaderIconBtn.m3-ico.is-on { color: var(--plum) !important; }
 html body #header a.dkLabFavHeaderIconBtn.m3-ico.is-on svg path { fill: currentColor !important; }
+
+/* 16. 12. – horná lišta: ikony limetkové ako v prototype (.topbar svg { color: var(--lime) }) */
+html body .top-info-bar svg,
+html body .top-info-bar .m3-ti-ico,
+html body .top-info-bar a svg,
+html body .top-info-bar .m3-tb-item svg { color: var(--lime) !important; }
+html body .top-info-bar > :first-child svg { width: 19px !important; height: 19px !important; }
+/* na mobile necháme len informáciu o doprave */
+@media (max-width: 760px) {
+  html body .top-info-bar > :not(:first-child) { display: none !important; }
+  html body .top-info-bar { gap: 0 !important; justify-content: center !important; }
+}
