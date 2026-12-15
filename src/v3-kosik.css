@@ -407,8 +407,8 @@ html body #cart-widget :is(.cart-widget-products, .cart-widget-products-inner) {
   html body #cart-widget .cart-widget-button { padding: 16px 18px 20px !important; }
 }
 /* ukazovateľ do dopravy zdarma */
-html body .m3-free-bar { display: block; height: 8px; margin: 12px 0 0; border-radius: 999px; background: #e7e0e3; overflow: hidden; }
-html body .m3-free-bar > i { display: block; height: 100%; border-radius: 999px; background: var(--blue, #78aaff); transition: width .3s; }
+html body .m3-free-bar { display: block !important; height: 8px !important; margin: 12px 0 0 !important; padding: 0 !important; border: 0 !important; border-radius: 999px !important; background: #e7e0e3; overflow: hidden; }
+html body .m3-free-bar > i { display: block !important; height: 100% !important; margin: 0 !important; padding: 0 !important; border-radius: 999px; background: var(--blue, #78aaff); transition: width .3s; }
 /* vysúvací košík: pás dopravy zdarma ako v prototype */
 html body #cart-widget .cart-free-shipping .m3-free-txt { font: 400 14px/1.45 var(--font) !important; color: var(--ink) !important; }
 html body #cart-widget .cart-free-shipping .m3-free-txt b { font-weight: 700 !important; }
