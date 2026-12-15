@@ -307,7 +307,11 @@
         if (!favSpan.querySelector('svg')) favSpan.insertAdjacentHTML('afterbegin', IKO_SRD);
       };
       ikonu();
-      if (window.MutationObserver) new MutationObserver(ikonu).observe(favSpan, { childList: true });
+      if (window.MutationObserver) {
+        var mo = new MutationObserver(function () { mo.takeRecords(); ikonu(); });
+        mo.observe(favSpan, { childList: true, subtree: true, characterData: true });
+      }
+      favDiv.addEventListener('click', function () { [120, 400, 900, 1800].forEach(function (ms) { setTimeout(ikonu, ms); }); });
       row.appendChild(favDiv);
     }
 
