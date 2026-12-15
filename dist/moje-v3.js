@@ -2701,10 +2701,49 @@
     if (more && txt(more) !== 'Zobraziť ďalšie produkty') more.textContent = 'Zobraziť ďalšie produkty';
   }
 
+  /* Spodný text kategórie môže mať FAQ (h2 „Časté otázky…“ + h3/p alebo p+strong).
+     Prerobíme ho na rozbaľovačku v samostatnej sekcii ako na stránke Kontakt. */
+  function faq() {
+    var box = $('.category__secondDescription, .category-description');
+    if (!box) return;
+    var h = $$('h2, h3', box).filter(function (x) { return /\u010dast\u00e9 ot\u00e1zky|faq/i.test(txt(x)); })[0];
+    if (!h || h.getAttribute('data-m3faq')) return;
+    h.setAttribute('data-m3faq', '1');
+    var sek = document.createElement('section');
+    sek.className = 'm3-cat-faq';
+    var in_ = document.createElement('div');
+    in_.className = 'm3-cat-faq-in';
+    var nadpis = document.createElement('h2');
+    nadpis.textContent = txt(h);
+    in_.appendChild(nadpis);
+    var n = h.nextElementSibling, made = 0;
+    while (n) {
+      var next = n.nextElementSibling;
+      var q = '';
+      if (/^H[34]$/.test(n.tagName)) q = txt(n);
+      else if (n.tagName === 'P') { var b2 = $('strong, b', n); if (b2 && txt(b2) && txt(n) === txt(b2)) q = txt(b2); }
+      if (!q) { if (n.tagName === 'H2') break; n = next; continue; }
+      var odp = next && next.tagName === 'P' ? next : null;
+      if (!odp) { n = next; continue; }
+      var d = document.createElement('details');
+      d.className = 'm3-faq-item';
+      d.innerHTML = '<summary>' + esc(q) + '</summary><div>' + odp.innerHTML + '</div>';
+      in_.appendChild(d);
+      next = odp.nextElementSibling;
+      odp.remove(); n.remove(); made++;
+      n = next;
+    }
+    if (!made) return;
+    sek.appendChild(in_);
+    h.parentNode.insertBefore(sek, h.nextSibling);
+    h.remove();
+    document.body.classList.add('m3-cat-hasfaq');
+  }
+
   function start() {
     var b = document.body.classList;
     if (!b.contains('type-category') && !b.contains('type-manufacturer-detail')) return;
-    band(); header(); tools();
+    band(); header(); tools(); faq();
     var t;
     var mo = new MutationObserver(function () { clearTimeout(t); t = setTimeout(tools, 50); });
     mo.observe($('#content') || document.body, { childList: true, subtree: true });
@@ -2713,6 +2752,7 @@
     if (fw) mo.observe(fw, { childList: true, subtree: true });
     // posuvník ceny stavia Shoptet neskôr, preto sa ešte pár ráz vrátime
     [300, 900, 2000, 4000].forEach(function (ms) { setTimeout(tools, ms); });
+    [400, 1500].forEach(function (ms) { setTimeout(faq, ms); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(start, 0); }); else setTimeout(start, 0);
 })();
