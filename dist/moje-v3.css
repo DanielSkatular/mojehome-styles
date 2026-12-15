@@ -5768,6 +5768,11 @@ html body.in-krok-2 #order-form .form-group.company-shopping,
 html body.in-krok-2 #order-form #company-info,
 html body.ordering-process .form-group.company-shopping,
 html body.ordering-process #company-info { display: none !important; }
+/* poznámka: text nech nelipne na hornom okraji */
+html body.m3-co #order-form textarea.form-control,
+html body.ordering-process #order-form textarea#remark {
+  padding: 14px 16px !important; line-height: 1.6 !important;
+}
 
 /* =====================================================================
    v3.10 – prihlásenie, zabudnuté heslo a registrácia podľa prototypu
