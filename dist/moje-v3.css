@@ -6834,6 +6834,39 @@ html body.m3-inf .m3-faq-item > summary::-webkit-details-marker { display: none;
 html body.m3-inf .m3-faq-item > summary::after { content: "+"; font: 400 22px/1 var(--font); color: var(--ink); flex: 0 0 auto; }
 html body.m3-inf .m3-faq-item[open] > summary::after { content: "–"; }
 html body.m3-inf .m3-faq-item > div { padding: 0 0 18px; font: 400 15.5px/1.6 var(--font); color: var(--muted); max-width: 70ch; }
+
+/* 15. 12.: VOP a podobné právne dokumenty vo forme vnoreného zoznamu –
+   číslovanie 1 / 1.1 cez CSS počítadlá, čísla v ľavom stĺpci ako v prototype */
+html body.m3-lg-doc .m3-lg-ol,
+html body.m3-lg-doc .m3-lg-ol ol { list-style: none !important; margin: 0 !important; padding: 0 !important; }
+html body.m3-lg-doc .m3-lg-ol { counter-reset: lg1; }
+html body.m3-lg-doc .m3-lg-ol > li { counter-increment: lg1; margin: 0 0 8px !important; padding: 34px 0 0 !important; border-top: 1px solid var(--line); }
+html body.m3-lg-doc .m3-lg-ol > li:first-child { border-top: 0; padding-top: 8px !important; }
+html body.m3-lg-doc .m3-lg-ol > li > .m3-doc-h {
+  display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: baseline; gap: 0;
+  margin: 0 0 18px !important; font: 700 26px/1.25 var(--font) !important; color: var(--ink) !important;
+  text-transform: lowercase;
+}
+html body.m3-lg-doc .m3-lg-ol > li > .m3-doc-h::first-letter { text-transform: uppercase; }
+html body.m3-lg-doc .m3-lg-ol > li > .m3-doc-h::before {
+  content: counter(lg1); color: var(--plum); font-weight: 800; text-transform: none;
+}
+html body.m3-lg-doc .m3-lg-ol > li > ol { counter-reset: lg2; margin: 0 0 30px !important; }
+html body.m3-lg-doc .m3-lg-ol > li > ol > li {
+  counter-increment: lg2; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 0;
+  margin: 0 0 14px !important; font: 400 15.5px/1.65 var(--font) !important; color: var(--ink) !important;
+}
+html body.m3-lg-doc .m3-lg-ol > li > ol > li::before {
+  content: counter(lg1) "." counter(lg2); color: var(--ink); font-weight: 700; font-size: 14px; padding-top: 1px;
+}
+html body.m3-lg-doc .m3-lg-ol > li > ol > li > ol { grid-column: 2; margin: 10px 0 0 !important; }
+html body.m3-lg-doc .m3-lg-ol strong { font-weight: 400 !important; }
+html body.m3-lg-doc .m3-lg-ol a { color: var(--plum) !important; font-weight: 700; }
+@media (max-width: 640px) {
+  html body.m3-lg-doc .m3-lg-ol > li > .m3-doc-h,
+  html body.m3-lg-doc .m3-lg-ol > li > ol > li { grid-template-columns: 42px minmax(0, 1fr); }
+  html body.m3-lg-doc .m3-lg-ol > li > .m3-doc-h { font-size: 22px !important; }
+}
 /* =====================================================================
    v3.16 – výsledky vyhľadávania podľa prototypu (hladat.html)
    ===================================================================== */

@@ -5117,6 +5117,9 @@
 
     if (!isDoc) return;
     document.body.classList.add('m3-doc');
+    // právny dokument v podobe vnoreného zoznamu (VOP): číslovanie 1, 1.1 … robí CSS
+    var prvy = $('ol', body);
+    if (prvy && $('.m3-doc-h', prvy)) { prvy.classList.add('m3-lg-ol'); document.body.classList.add('m3-lg-doc'); }
     if (head) metaRow(head);
     var grid2 = el('div', 'm3-lg-grid');
     body.parentNode.insertBefore(grid2, body);
