@@ -3187,10 +3187,20 @@
       var wrap = el('div', 'm3-sh-code', '<label for="discountCouponCode">Zľavový kód alebo poukážka</label>');
       wrap.appendChild(coupon);
       box.insertBefore(wrap, box.children[1] || null);
-      var inp = $('#discountCouponCode', coupon) || $('input[type=text]', coupon);
-      if (inp) inp.placeholder = 'Napr. VITAJ10';
-      var cb = $('button[type=submit], input[type=submit]', coupon);
-      if (cb) { if (cb.tagName === 'INPUT') cb.value = 'Pou\u017ei\u0165'; else cb.textContent = 'Pou\u017ei\u0165'; }
+      var applied = $('.applied-coupon', coupon);
+      if (applied) {
+        /* kupón je už vložený: Shoptet tu má text a tlačidlo na odstránenie,
+           nie pole na zadanie – náš vlastný popis preč a tlačidlo pomenovať pravdivo */
+        wrap.classList.add('m3-sh-code--vlozeny');
+        var lb = $('label', wrap); if (lb) lb.remove();
+        var rb = $('button[type=submit], input[type=submit]', applied);
+        if (rb) { if (rb.tagName === 'INPUT') rb.value = 'Odstr\u00e1ni\u0165'; else rb.textContent = 'Odstr\u00e1ni\u0165'; }
+      } else {
+        var inp = $('#discountCouponCode', coupon) || $('input[type=text]', coupon);
+        if (inp) inp.placeholder = 'Napr. VITAJ10';
+        var cb = $('button[type=submit], input[type=submit]', coupon);
+        if (cb) { if (cb.tagName === 'INPUT') cb.value = 'Pou\u017ei\u0165'; else cb.textContent = 'Pou\u017ei\u0165'; }
+      }
       var gifts = $('.cart-summary h2, .cart-summary .h4');
       var ec = $('.extras-col .discount-coupon') ? null : $('.extras-col');
       if (gifts && !$('.extras-col .extra')) gifts.classList.add('m3-moved');

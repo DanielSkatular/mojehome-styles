@@ -430,3 +430,28 @@ html body :is(#cart-widget, .cart-table, .add-to-cart, .quantity-form) .quantity
 html body :is(#cart-widget, .cart-table, .add-to-cart, .quantity-form) .quantity :is(.increase, .decrease):hover {
   background: #e9e3e6 !important; color: var(--ink) !important;
 }
+
+
+/* 15. 12.: vložený zľavový kupón – Shoptet namiesto poľa vykreslí text a tlačidlo
+   na odstránenie; bez týchto pravidiel sa text prekrýval s tlačidlom a vzadu
+   svietila ikona percent z jeho ikonového fontu */
+html body.m3-cart .m3-sh-code .discount-coupon::before { content: none !important; }
+html body.m3-cart .m3-sh-code .applied-coupon__heading {
+  font: 700 14px/1.5 var(--font) !important; color: var(--ink) !important; margin: 0 0 8px !important;
+}
+html body.m3-cart .m3-sh-code .applied-coupon {
+  display: flex !important; align-items: center !important; justify-content: space-between !important;
+  gap: 12px !important; flex-wrap: wrap !important; margin: 0 !important; padding: 0 !important;
+  background: none !important; border: 0 !important;
+}
+html body.m3-cart .m3-sh-code .applied-coupon strong {
+  font: 400 14px/1.5 var(--font) !important; color: var(--ink) !important; flex: 1 1 180px; min-width: 0;
+}
+html body.m3-cart .m3-sh-code .applied-coupon form,
+html body.m3-cart .m3-sh-code .applied-coupon fieldset { margin: 0 !important; padding: 0 !important; border: 0 !important; }
+html body.m3-cart .m3-sh-code .applied-coupon button {
+  height: 38px !important; min-height: 0 !important; padding: 0 18px !important; flex: none !important;
+  background: #fff !important; color: var(--ink) !important; border: 1.5px solid var(--line) !important;
+  border-radius: 999px !important; font: 600 14px/1 var(--font) !important; box-shadow: none !important;
+}
+html body.m3-cart .m3-sh-code .applied-coupon button:hover { background: var(--hover-grey, #f2eef0) !important; }
