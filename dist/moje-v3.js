@@ -3794,7 +3794,31 @@
       }
     }
 
-    // súhlasy: na desktope do súhrnu nad tlačidlo, na úzkom späť do ľavého stĺpca
+    // Shoptet niekedy zruší kliknutie priamo na štvorček (funguje len klik na text) – doklikneme to sami
+  function checkboxKlik() {
+    var h = document.documentElement;
+    if (h.getAttribute('data-m3cb')) return;
+    h.setAttribute('data-m3cb', '1');
+    var pred = null, cbPred = null;
+    document.addEventListener('mousedown', function (e) {
+      var cb = e.target.closest && e.target.closest('#order-form input[type=checkbox]');
+      cbPred = cb; pred = cb ? cb.checked : null;
+    }, true);
+    document.addEventListener('click', function (e) {
+      var cb = e.target.closest && e.target.closest('#order-form input[type=checkbox]');
+      if (!cb || cb !== cbPred || pred === null) return;
+      var bolo = pred;
+      setTimeout(function () {
+        if (cb.checked === bolo) {
+          cb.checked = !bolo;
+          cb.dispatchEvent(new Event('change', { bubbles: true }));
+          cb.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      }, 0);
+    }, true);
+  }
+
+  // súhlasy: na desktope do súhrnu nad tlačidlo, na úzkom späť do ľavého stĺpca
   function consentsSide() {
     var sc = $('.m3-consents'); if (!sc) return;
     var step = $('#summary-box .next-step, .order-summary-inner .next-step');
@@ -3836,6 +3860,7 @@
       }
     }
 
+    checkboxKlik();
     consentsSide();
 
     // tlačidlo so sumou na jednom riadku
