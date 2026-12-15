@@ -5758,6 +5758,9 @@ html body.in-krok-2 #order-form #note .form-group { margin-bottom: 0 !important;
 /* súhrn vpravo: vzduch medzi „Ušetrili ste“ a súhlasmi */
 html body.m3-co .m3-consents.m3-consents-side { margin-top: 18px !important; }
 html body.m3-co .m3-sum .m3-save { padding-bottom: 4px; }
+/* firemné polia sú skryté, kým nie je zapnuté „Objednávam na firmu“ */
+html body.in-krok-2 #order-form #company-info.js-hidden:not(.visible),
+html body.ordering-process #company-info.js-hidden:not(.visible) { display: none !important; }
 
 /* =====================================================================
    v3.10 – prihlásenie, zabudnuté heslo a registrácia podľa prototypu
