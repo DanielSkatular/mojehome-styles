@@ -28,6 +28,14 @@
   var h = document.head || document.documentElement;
   function css(href) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; h.appendChild(l); }
 
+  /* Shoptet beží v režime blank-mode: vlastné CSS šablóny Classic sa nenačítava,
+     nahrádza ho Carbon. Na náhľad ho teda musíme doložiť sami. */
+  var CLASSIC = [
+    'https://cdn.myshoptet.com/prj/dist/master/shop/dist/font-shoptet-11.css.62c94c7785ff2cea73b2.css',
+    'https://cdn.myshoptet.com/prj/dist/master/shop/dist/main-11.less.a5b6130dbfbdd2f3e708.css',
+    'https://cdn.myshoptet.com/prj/dist/master/shop/dist/flags-extra-simple-11.less.1892d7dce1b8bc0e4bd2.css'
+  ];
+
   /* stará vrstva preč, nech je vidno čistý Classic + náš dizajn */
   if (bezCarbonu) {
     var preplach = function () {
@@ -46,6 +54,8 @@
     document.addEventListener('DOMContentLoaded', preplach);
     window.addEventListener('load', preplach);
   }
+
+  if (bezCarbonu) for (var k = 0; k < CLASSIC.length; k++) css(CLASSIC[k]);
 
   css('https://use.typekit.net/wpj0cmb.css');
   css(FONTY + 'moje-neulis.css');
