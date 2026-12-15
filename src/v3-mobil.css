@@ -41,16 +41,26 @@
   html body #header.m3-search-open .m3-stoggle { color: var(--plum) !important; }
   /* 15. 12.: samotné odkrytie .search nestačilo – Shoptet má na mobile skrytý aj
      formulár, pole a našepkávač, takže po ťuknutí na lupu sa nestalo nič. */
-  html body #header.m3-search-open .search { background: #fff !important; padding: 0 0 12px !important; }
+  /* hlavička je priehľadná nad hero, ktorý mení farbu – pole hľadania musí
+     splynúť s ňou, nie sedieť na bielom páse */
+  html body #header.m3-search-open .search { background: transparent !important; padding: 0 0 12px !important; }
   html body #header.m3-search-open .container.navigation-wrapper {
-    background: #fff !important; height: auto !important; flex-wrap: wrap !important; padding-bottom: 0 !important;
+    background: transparent !important; height: auto !important; flex-wrap: wrap !important; padding-bottom: 0 !important;
   }
   html body #header.m3-search-open .search .search-form { display: block !important; position: relative !important; width: 100% !important; max-width: none !important; }
-  html body #header.m3-search-open .search .search-form fieldset { display: flex !important; width: 100% !important; align-items: center; }
+  html body #header.m3-search-open .search .search-form fieldset {
+    display: flex !important; width: 100% !important; align-items: center;
+    border-bottom: 1.5px solid var(--ink) !important; padding: 0 0 4px !important; gap: 8px;
+  }
   html body #header.m3-search-open .search input.query-input {
     display: block !important; width: 100% !important; height: 44px !important; opacity: 1 !important; visibility: visible !important;
+    background: transparent !important; border: 0 !important; padding: 0 !important;
+    color: var(--ink) !important; font-size: 16px !important;   /* 16 px, inak iOS pri písaní priblíži stránku */
   }
-  html body #header.m3-search-open .search .search-form button { display: inline-flex !important; }
+  html body #header.m3-search-open .search input.query-input::placeholder { color: var(--ink) !important; opacity: .6; }
+  /* vlastné tlačidlo Shoptetu je bez ikony a 20 px široké – na mobile ho netreba,
+     hľadá sa cez našepkávač alebo klávesou Enter */
+  html body #header.m3-search-open .search .search-form button { display: none !important; }
   html body #header.m3-search-open .search-whisperer {
     display: block !important; position: absolute !important; left: 0 !important; right: 0 !important;
     top: calc(100% + 6px) !important; width: 100% !important; max-height: 70vh; overflow: auto; z-index: 1200;
