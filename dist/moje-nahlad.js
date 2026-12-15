@@ -10,7 +10,7 @@
    Príznak sa drží v cookie moje_v3, len v tomto prehliadači. */
 (function () {
   'use strict';
-  var HASH = 'ed012449da3c7e599c78de7115ea19516fb2f1ff';
+  var HASH = '1b95d050cea35854132fe875ee666209fb977235';
   var ZAKLAD = 'https://cdn.jsdelivr.net/gh/DanielSkatular/mojehome-styles@' + HASH + '/dist/';
   var FONTY = '/user/documents/upload/Fonts/Neulis/';
   var q = location.search || '';
