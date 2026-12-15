@@ -332,9 +332,26 @@
       } else {
         n = String(i + 1);
       }
+      // v obsahu veľké začiatočné písmeno; pri VOP sa zhoduje s nadpisom v texte,
+      // ktorý CSS zobrazuje malými písmenami s veľkým prvým
+      if (document.body.classList.contains('m3-lg-doc')) label = label.toLowerCase();
+      label = label.charAt(0).toUpperCase() + label.slice(1);
       a.innerHTML = (n ? '<span>' + esc(n) + '.</span>' : '') + esc(label);
       toc.appendChild(a);
     });
+    // dokument členený nadpismi (ochrana osobných údajov): rovnaké číslovanie ako VOP
+    if (!document.body.classList.contains('m3-lg-doc') && hs.length >= 4) {
+      document.body.classList.add('m3-lg-head');
+      hs.forEach(function (h, i) {
+        h.setAttribute('data-lgn', String(i + 1));
+        var n = h.nextElementSibling, k = 0;
+        while (n && !n.classList.contains('m3-doc-h')) {
+          if (n.tagName === 'P' && txt(n)) { k++; n.classList.add('m3-lg-p'); n.setAttribute('data-lgn', (i + 1) + '.' + k); }
+          n = n.nextElementSibling;
+        }
+      });
+    }
+
     try {
       var links = $$('a', toc);
       var io = new IntersectionObserver(function (es) {

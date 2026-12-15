@@ -6874,6 +6874,36 @@ html body.m3-lg-doc .m3-lg-ol a { color: var(--plum) !important; font-weight: 70
   html body.m3-lg-doc .m3-lg-ol > li > ol > li { padding-left: 42px; }
   html body.m3-lg-doc .m3-lg-ol > li > .m3-doc-h { font-size: 22px !important; }
 }
+
+/* 15. 12.: dokument členený nadpismi (Ochrana osobných údajov) – rovnaké
+   číslovanie ako VOP: číslo kapitoly v bordovej, odseky N.1, N.2 v ľavom stĺpci */
+html body.m3-lg-head .m3-pg-body .m3-doc-h {
+  position: relative; padding-left: 56px; margin: 0 0 18px !important;
+  padding-top: 34px; border-top: 1px solid var(--line);
+  font: 700 26px/1.25 var(--font) !important; color: var(--ink) !important;
+}
+html body.m3-lg-head .m3-pg-body .m3-doc-h::before {
+  content: attr(data-lgn); position: absolute; left: 0; top: 34px;
+  color: var(--plum); font-weight: 800;
+}
+html body.m3-lg-head .m3-pg-body .m3-lg-p {
+  position: relative; padding-left: 56px; margin: 0 0 14px !important;
+  font: 400 15.5px/1.65 var(--font) !important; color: var(--ink) !important;
+}
+html body.m3-lg-head .m3-pg-body .m3-lg-p::before {
+  content: attr(data-lgn); position: absolute; left: 0; top: 0;
+  color: var(--ink); font-weight: 700; font-size: 14px; line-height: 1.85;
+}
+html body.m3-lg-head .m3-pg-body :is(ul, ol) { padding-left: 56px !important; margin: 0 0 16px !important; }
+html body.m3-lg-head .m3-pg-body :is(ul, ol) li { margin: 0 0 8px !important; }
+@media (max-width: 640px) {
+  html body.m3-lg-head .m3-pg-body .m3-doc-h,
+  html body.m3-lg-head .m3-pg-body .m3-lg-p { padding-left: 42px; }
+  html body.m3-lg-head .m3-pg-body :is(ul, ol) { padding-left: 42px !important; }
+  html body.m3-lg-head .m3-pg-body .m3-doc-h { font-size: 22px !important; }
+}
+/* VOP: aj prvá kapitola má oddeľovaciu linku */
+html body.m3-lg-doc .m3-lg-ol > li:first-child { border-top: 1px solid var(--line); padding-top: 34px !important; }
 /* =====================================================================
    v3.16 – výsledky vyhľadávania podľa prototypu (hladat.html)
    ===================================================================== */
