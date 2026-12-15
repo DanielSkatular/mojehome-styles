@@ -5142,6 +5142,9 @@ html body :is(#cart-widget, .cart-table, .add-to-cart, .quantity-form) .quantity
 html body :is(#cart-widget, .cart-table, .add-to-cart, .quantity-form) .quantity :is(.increase, .decrease)::before {
   display: block !important; line-height: 1 !important; margin: 0 !important; padding: 0 !important; transform: translateY(-.5px) !important;
 }
+/* Shoptet kreslí znamienko vlastným spanom – vtedy náš pseudo-prvok preč, nech tam nie je dvakrát */
+html body .quantity .increase:has(.increase__sign)::before,
+html body .quantity .decrease:has(.decrease__sign)::before { content: none !important; }
 html body :is(#cart-widget, .cart-table, .add-to-cart, .quantity-form) .quantity :is(.increase, .decrease) :is(.increase__sign, .decrease__sign) {
   display: block !important; line-height: 1 !important;
 }
