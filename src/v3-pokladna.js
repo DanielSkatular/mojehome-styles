@@ -317,8 +317,9 @@
     // keď zákazník prihlásený nie je, a jeho odkaz už vracia späť na 3. krok.
     var hl = $('.m3-sh-head h1');
     var lb = $('#order-form a.login-button') || $('a.login-button');
+    var odhlasenie = $('a[href*="odhlas"], a[href*="logout"], a[href*="action=logout"]');
     var stary = $('.m3-co-login');
-    if (!lb) {
+    if (!lb || odhlasenie) {
       if (stary) stary.remove();
     } else if (stary) {
       var sa = $('a', stary); if (sa) sa.setAttribute('href', lb.getAttribute('href') || '/login/');
