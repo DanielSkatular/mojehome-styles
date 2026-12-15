@@ -36,8 +36,9 @@ def build(v2, tokeny, zaklad):
     css = re.sub(r"#(?:e3ddc8|e4e4e4)\b", "var(--line)", css, flags=re.I)
     return HLAVICKA + css + zaklad
 
-out = HLAVICKA + tokeny + zaklad + "".join((ROOT / f).read_text(encoding="utf-8") for f in VRSTVY_CSS)
+v2 = (ROOT / "dist/moje-v2.css").read_text(encoding="utf-8")
+out = build(v2, tokeny, zaklad) + "".join((ROOT / f).read_text(encoding="utf-8") for f in VRSTVY_CSS)
 (ROOT / "dist/moje-v3.css").write_text(out, encoding="utf-8")
-js = "".join((ROOT / f).read_text(encoding="utf-8") for f in VRSTVY_JS)
+js = (ROOT / "dist/moje-v2.js").read_text(encoding="utf-8") + "".join((ROOT / f).read_text(encoding="utf-8") for f in VRSTVY_JS)
 (ROOT / "dist/moje-v3.js").write_text(js, encoding="utf-8")
-print(len(out), "znakov CSS,", len(js), "znakov JS (bez vrstvy v2)")
+print(len(out), "znakov CSS,", len(js), "znakov JS")
