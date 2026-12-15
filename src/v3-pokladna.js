@@ -48,8 +48,11 @@
     });
   }
 
-  // firemné údaje schované pod prepínačom „Nakupujem na firmu“
-  function company() {
+  // Firemné údaje si Shoptet prepína sám cez data-unveil="company-info".
+  // Keď sme polia vyberali do vlastného bloku, prepínač sa správal nespoľahlivo,
+  // tak ho necháme tak a iba ho presunieme na správne miesto (pozri krok3).
+  function company() { return; }
+  function companyStary() {
     var ids = ['companyId', 'vatId', 'billCompany'], gs = [];
     ids.forEach(function (id) { var f = $('#' + id); if (f) { var g = f.closest('.form-group'); if (g) gs.push([f, g]); } });
     if (gs.length < 2 || $('.m3-firm')) return;
@@ -257,18 +260,9 @@
       if (ge && gn && ge.parentNode === gn.parentNode && gn.previousElementSibling !== ge) ge.parentNode.insertBefore(ge, gn);
     }
 
-    // jeden prepínač pre firmu – Shoptetov, náš zrušíme
-    var shop = $('#company-shopping'), moj = $('#m3-firm-cb'), firma = $('.m3-firm');
-    if (shop && firma) {
-      var gs = shop.closest('.form-group');
-      var lb = gs && $('label[for="company-shopping"]', gs);
-      if (lb && txt(lb) !== 'Nakupujem na firmu') lb.textContent = 'Nakupujem na firmu';
-      if (moj) { var gm = moj.closest('.form-group'); if (gm) gm.remove(); }
-      if (gs && firma.previousElementSibling !== gs) firma.parentNode.insertBefore(gs, firma);
-      var syn = function () { firma.hidden = !shop.checked; };
-      if (!shop.getAttribute('data-m3')) { shop.setAttribute('data-m3', '1'); shop.addEventListener('change', syn); }
-      syn();
-    }
+    // prepínač „Objednávam na firmu“ necháme celý na Shoptete
+    var moj = $('#m3-firm-cb');
+    if (moj) { var gm = moj.closest('.form-group'); if (gm) gm.remove(); }
 
     // krajina: vysvetlivka ako v prototype
     var kraj = $('#billCountryId');
@@ -331,29 +325,22 @@
       if (/Povinn\u00e9 polia/i.test(txt(e))) e.style.setProperty('display', 'none', 'important');
     });
 
-    // firemné údaje až za adresu, pod vlastným nadpisom
+    // poradie za adresou: firma → firemné polia → registrácia → poznámka
     var firmG = $('#company-shopping') && $('#company-shopping').closest('.form-group');
     var kraG = $('#billCountryId') && $('#billCountryId').closest('.form-group');
-    var firmW = $('.m3-firm');
+    var firmW = $('#company-info');
+    var regG = $('#set-registration') && $('#set-registration').closest('.form-group');
+    var noteW = $('#note');
     if (firmG && kraG && kraG.parentNode) {
       var hm = $('.m3-co-more'); if (hm) hm.remove();
       var po = kraG;
-      [firmG, firmW].forEach(function (e) {
-        if (!e) return;
+      [firmG, firmW, regG, noteW].forEach(function (e) {
+        if (!e || !e.parentNode) return;
         po.parentNode.insertBefore(e, po.nextSibling);
         po = e;
       });
     }
 
-    // „Nakupujem na firmu“ necháme vypnuté, kým nie sú firemné údaje vyplnené
-    var fsw = $('#company-shopping');
-    if (fsw && fsw.checked && !fsw.getAttribute('data-m3f')) {
-      fsw.setAttribute('data-m3f', '1');
-      var prazdne = ['companyId', 'company', 'vatId', 'taxId'].every(function (id) {
-        var e = $('#' + id); return !e || !String(e.value || '').trim();
-      });
-      if (prazdne) { fsw.checked = false; fsw.dispatchEvent(new Event('change', { bubbles: true })); }
-    }
 
     // súhlasy do vlastnej sekcie v ľavom stĺpci
     if (!$('.m3-consents')) {

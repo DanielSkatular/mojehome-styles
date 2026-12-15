@@ -5748,6 +5748,17 @@ html body.in-krok-2 .m3-country .form-control-wrapper--with-note .helpNote { dis
 html body.in-krok-2 #order-form .m3-country .form-control-wrapper--with-note,
 html body.in-krok-2 .m3-country .form-control-wrapper--with-note { flex-direction: row !important; align-items: center !important; }
 
+/* 16. 12. – 3. krok: kompaktnejší formulár a Shoptetov prepínač firmy */
+html body.in-krok-2 #order-form .form-group.company-shopping { margin: 18px 0 10px !important; }
+html body.in-krok-2 #order-form #company-info { margin: 0 0 10px !important; }
+html body.in-krok-2 #order-form #company-info > .form-group { margin-bottom: 12px !important; }
+html body.in-krok-2 #order-form .form-group:has(> #set-registration) { margin: 0 0 18px !important; }
+html body.in-krok-2 #order-form #note { margin-top: 4px !important; }
+html body.in-krok-2 #order-form #note .form-group { margin-bottom: 0 !important; }
+/* súhrn vpravo: vzduch medzi „Ušetrili ste“ a súhlasmi */
+html body.m3-co .m3-consents.m3-consents-side { margin-top: 18px !important; }
+html body.m3-co .m3-sum .m3-save { padding-bottom: 4px; }
+
 /* =====================================================================
    v3.10 – prihlásenie, zabudnuté heslo a registrácia podľa prototypu
    Karta s formulárom vľavo, panel s výhodami účtu vpravo; polia podľa prototypu.
