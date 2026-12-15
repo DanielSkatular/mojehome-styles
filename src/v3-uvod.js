@@ -345,14 +345,9 @@
       { t: '25 rokov sk\u00fasenost\u00ed', d: 'D\u00f4vera budovan\u00e1 rokmi a spokojnos\u0165ou z\u00e1kazn\u00edkov.' },
       { t: 'Overen\u00e9 a kvalitn\u00e9 zna\u010dky', d: 'Vyber\u00e1me iba produkty, ktor\u00fdm sami d\u00f4verujeme.' }
     ];
-    var videne = {};
-    var usp = $$('.benefitBanner__item').map(function (it) {
-      return { t: txt($('.benefitBanner__title, strong, h3, h4', it)), d: txt($('.benefitBanner__data, p', it)) };
-    }).filter(function (u) {
-      if (!u.t || videne[u.t]) return false;
-      videne[u.t] = 1; return true;
-    });
-    USP_DEF.forEach(function (d) { if (usp.length < 4 && !videne[d.t]) { videne[d.t] = 1; usp.push(d); } });
+    /* 15. 12.: Daniel rozhodol, že sa vždy ukazujú len tieto štyri dohodnuté výhody,
+       benefit banner Shoptetu sa na úvode neberie. */
+    var usp = USP_DEF;
     var blog = $$('.middle-banners-wrapper .banner-wrapper a').map(function (a) {
       var img = $('img', a);
       return { url: a.getAttribute('href'), img: img ? (img.getAttribute('data-src') || img.getAttribute('src')) : '', t: txt($('.extended-banner-title', a)) || (img && img.alt) || '', d: txt($('.extended-banner-text', a)) };

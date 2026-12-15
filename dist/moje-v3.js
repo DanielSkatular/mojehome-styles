@@ -944,6 +944,7 @@
     check: '<svg class="m3-ti-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>',
     user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
     chev: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+    srdce: '<svg class="m3-ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7 3c0 5-7 9.4-7 9.4Z"/></svg>',
     cart: '<svg class="m3-ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6"/><circle cx="9.5" cy="20" r="1.2"/><circle cx="17.5" cy="20" r="1.2"/></svg>'
   };
 
@@ -987,6 +988,35 @@
       box.insertBefore(acc, cart || null);
     }
     if (cart && !cart.querySelector('.m3-ico-svg')) cart.insertAdjacentHTML('afterbegin', SVG.cart);
+    oblubene(box);
+  }
+
+  /* Obľúbené: doplnok dkLab si do .navigation-buttons vloží vlastný odkaz bez ikony.
+     Necháme jeho prvok aj jeho obsluhu, len mu dáme vzhľad ostatných ikon hlavičky
+     a počítadlo ako v prototype. Poradie: obľúbené → účet → košík. */
+  function oblubene(box) {
+    var a = box.querySelector('#dkLabFavHeaderIconBtn, .dkLabFavHeaderIconBtn');
+    if (!a) return;
+    if (!a.querySelector('.m3-ico-svg')) {
+      var pocet = a.textContent.trim();
+      a.innerHTML = SVG.srdce + '<span class="m3-fav-pocet" data-n="' + (pocet || '0') + '">' + (pocet || '0') + '</span>';
+    }
+    a.classList.add('m3-ico', 'm3-fav');
+    a.title = 'Obľúbené';
+    var wrap = a.closest('.dkLabFavHeaderWrapper') || a;
+    var acc = box.querySelector('.m3-acc');
+    if (acc && wrap.nextElementSibling !== acc) box.insertBefore(wrap, acc);
+  }
+
+  /* doplnok prepisuje počet do odkazu ako holý text – prepíšeme ho späť do bublinky */
+  function pocetObnov() {
+    var a = document.querySelector('#dkLabFavHeaderIconBtn');
+    if (!a) return;
+    var b = a.querySelector('.m3-fav-pocet');
+    if (!b) return;
+    var holy = '';
+    [].forEach.call(a.childNodes, function (n) { if (n.nodeType === 3) { holy += n.nodeValue.trim(); n.nodeValue = ''; } });
+    if (holy) { b.textContent = holy; b.setAttribute('data-n', holy); }
   }
 
   // marketingové písmo Neulis Alt Bold (data URI CSS v Správcovi súborov, nie vo verejnom repozitári – licencia)
@@ -1001,7 +1031,8 @@
     topBar(); headerTools();
     var box = document.querySelector('#header .navigation-buttons');
     // Shoptet po zmene košíka prekreslí odkaz košíka – ikonu a účet doplniť znova
-    if (box && window.MutationObserver) new MutationObserver(headerTools).observe(box, { childList: true, subtree: true });
+    if (box && window.MutationObserver) new MutationObserver(function () { headerTools(); pocetObnov(); }).observe(box, { childList: true, subtree: true });
+    [300, 1200, 3000].forEach(function (ms) { setTimeout(function () { headerTools(); pocetObnov(); }, ms); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
@@ -1931,14 +1962,9 @@
       { t: '25 rokov sk\u00fasenost\u00ed', d: 'D\u00f4vera budovan\u00e1 rokmi a spokojnos\u0165ou z\u00e1kazn\u00edkov.' },
       { t: 'Overen\u00e9 a kvalitn\u00e9 zna\u010dky', d: 'Vyber\u00e1me iba produkty, ktor\u00fdm sami d\u00f4verujeme.' }
     ];
-    var videne = {};
-    var usp = $$('.benefitBanner__item').map(function (it) {
-      return { t: txt($('.benefitBanner__title, strong, h3, h4', it)), d: txt($('.benefitBanner__data, p', it)) };
-    }).filter(function (u) {
-      if (!u.t || videne[u.t]) return false;
-      videne[u.t] = 1; return true;
-    });
-    USP_DEF.forEach(function (d) { if (usp.length < 4 && !videne[d.t]) { videne[d.t] = 1; usp.push(d); } });
+    /* 15. 12.: Daniel rozhodol, že sa vždy ukazujú len tieto štyri dohodnuté výhody,
+       benefit banner Shoptetu sa na úvode neberie. */
+    var usp = USP_DEF;
     var blog = $$('.middle-banners-wrapper .banner-wrapper a').map(function (a) {
       var img = $('img', a);
       return { url: a.getAttribute('href'), img: img ? (img.getAttribute('data-src') || img.getAttribute('src')) : '', t: txt($('.extended-banner-title', a)) || (img && img.alt) || '', d: txt($('.extended-banner-text', a)) };
@@ -2934,10 +2960,19 @@
     sb.setAttribute('data-m3a', '1');
     var row = el('div', 'm3-pd-acts');
 
-    var fav = el('button', 'm3-pd-act m3-pd-fav', IKO_SRD + '<span>Do obľúbených</span>');
-    fav.type = 'button';
-    fav.setAttribute('title', 'Obľúbené pripravujeme');
-    row.appendChild(fav);
+    // Obľúbené: použijeme prvok doplnku dkLab aj s jeho obsluhou, len mu dáme náš vzhľad.
+    // Doplnok si pri prepnutí prepíše obsah, preto sa ikona vkladá znova cez pozorovateľa.
+    var favDiv = document.getElementById('dkLabFavouriteDiv');
+    if (favDiv) {
+      favDiv.classList.add('m3-pd-act', 'm3-pd-fav');
+      var favSpan = favDiv.querySelector('span.dkLabFavDetailSpan') || favDiv;
+      var ikonu = function () {
+        if (!favSpan.querySelector('svg')) favSpan.insertAdjacentHTML('afterbegin', IKO_SRD);
+      };
+      ikonu();
+      if (window.MutationObserver) new MutationObserver(ikonu).observe(favSpan, { childList: true });
+      row.appendChild(favDiv);
+    }
 
     // triedy Shoptetu nechávame (visí na nich otvorenie okna), len pridáme svoje
     var watch = $('a.link-icon.watchdog', icons);

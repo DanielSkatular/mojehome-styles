@@ -661,3 +661,16 @@ html body.m3-pd #m3-suvisiace .m3-ad-card:hover {
   transform: translateY(-3px) !important; box-shadow: 0 10px 24px rgba(36, 24, 32, .10) !important;
   border-color: var(--line) !important;
 }
+
+/* 15. 12.: Obľúbené na detaile – prvok doplnku dkLab v našom riadku akcií */
+html body.m3-pd .m3-pd-acts .m3-pd-fav { display: inline-flex !important; margin: 0 !important; padding: 0 !important; width: auto !important; }
+html body.m3-pd .m3-pd-acts .m3-pd-fav .dkLabFavDetailSpan {
+  display: inline-flex !important; align-items: center; gap: 8px; cursor: pointer;
+  background: none !important; border: 0 !important; padding: 0 !important;
+  font: inherit !important; color: inherit !important; text-decoration: none !important;
+}
+html body.m3-pd .m3-pd-acts .m3-pd-fav .dkLabFavDetailSpan::before,
+html body.m3-pd .m3-pd-acts .m3-pd-fav .dkLabFavDetailSpan::after { content: none !important; }
+html body.m3-pd .m3-pd-acts .m3-pd-fav .dkLabFavDetailSpan svg { flex: 0 0 auto; }
+html body.m3-pd .m3-pd-acts .m3-pd-fav:hover .dkLabFavDetailSpan { color: var(--plum) !important; }
+html body.m3-pd .m3-pd-acts .m3-pd-fav .dkLabFavouriteDetailLinkRemove svg { fill: var(--plum) !important; stroke: var(--plum) !important; }

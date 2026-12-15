@@ -294,10 +294,19 @@
     sb.setAttribute('data-m3a', '1');
     var row = el('div', 'm3-pd-acts');
 
-    var fav = el('button', 'm3-pd-act m3-pd-fav', IKO_SRD + '<span>Do obľúbených</span>');
-    fav.type = 'button';
-    fav.setAttribute('title', 'Obľúbené pripravujeme');
-    row.appendChild(fav);
+    // Obľúbené: použijeme prvok doplnku dkLab aj s jeho obsluhou, len mu dáme náš vzhľad.
+    // Doplnok si pri prepnutí prepíše obsah, preto sa ikona vkladá znova cez pozorovateľa.
+    var favDiv = document.getElementById('dkLabFavouriteDiv');
+    if (favDiv) {
+      favDiv.classList.add('m3-pd-act', 'm3-pd-fav');
+      var favSpan = favDiv.querySelector('span.dkLabFavDetailSpan') || favDiv;
+      var ikonu = function () {
+        if (!favSpan.querySelector('svg')) favSpan.insertAdjacentHTML('afterbegin', IKO_SRD);
+      };
+      ikonu();
+      if (window.MutationObserver) new MutationObserver(ikonu).observe(favSpan, { childList: true });
+      row.appendChild(favDiv);
+    }
 
     // triedy Shoptetu nechávame (visí na nich otvorenie okna), len pridáme svoje
     var watch = $('a.link-icon.watchdog', icons);
