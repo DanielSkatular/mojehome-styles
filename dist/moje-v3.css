@@ -5142,11 +5142,10 @@ html body :is(#cart-widget, .cart-table, .add-to-cart, .quantity-form) .quantity
 html body :is(#cart-widget, .cart-table, .add-to-cart, .quantity-form) .quantity :is(.increase, .decrease)::before {
   display: block !important; line-height: 1 !important; margin: 0 !important; padding: 0 !important; transform: translateY(-.5px) !important;
 }
-/* Shoptet kreslí znamienko vlastným spanom – vtedy náš pseudo-prvok preč, nech tam nie je dvakrát */
-html body .quantity .increase:has(.increase__sign)::before,
-html body .quantity .decrease:has(.decrease__sign)::before { content: none !important; }
-html body :is(#cart-widget, .cart-table, .add-to-cart, .quantity-form) .quantity :is(.increase, .decrease) :is(.increase__sign, .decrease__sign) {
-  display: block !important; line-height: 1 !important;
+
+/* znamienko kreslí náš pseudo-prvok, pôvodný span Shoptetu ostáva skrytý */
+html body :is(#cart-widget, .cart-table, .add-to-cart, .quantity-form) .quantity :is(.increase__sign, .decrease__sign) {
+  position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important;
 }
 html body :is(#cart-widget, .cart-table, .add-to-cart, .quantity-form) .quantity :is(.increase, .decrease):hover {
   background: #e9e3e6 !important; color: var(--ink) !important;
