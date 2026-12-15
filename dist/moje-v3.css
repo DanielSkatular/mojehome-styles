@@ -4775,6 +4775,10 @@ html body.m3-pd .m3-varianty a.is-current .item-type-img { border: 2px solid var
 html body.m3-pd .m3-varianty .item-type-img::before { content: none !important; }
 html body.m3-pd .m3-varianty .item-label { display: none !important; }
 
+/* 15. 12.: odsadiť prvý prepínač variantov od odkazu „Celý popis“ */
+html body.m3-pd .m3-lead-more + .m3-varianty,
+html body.m3-pd .p-short-description + .m3-varianty { margin-top: 30px !important; }
+
 /* =====================================================================
    v3.8 – košík podľa prototypu (kosik.html)
    Kroky nákupu, zoznam položiek ako karty a zhrnutie vpravo.
