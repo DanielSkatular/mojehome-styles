@@ -141,3 +141,7 @@ html body #header .m3-fav-pocet {
   display: grid; place-items: center; border: 2px solid #fff; line-height: 1;
 }
 html body #header .m3-fav-pocet[data-n="0"], html body #header .m3-fav-pocet:empty { display: none; }
+
+/* zapnutý stav srdca v hlavičke: vyplnené v plum ako v prototype */
+html body #header a.dkLabFavHeaderIconBtn.m3-ico.is-on { color: var(--plum) !important; }
+html body #header a.dkLabFavHeaderIconBtn.m3-ico.is-on svg path { fill: currentColor !important; }

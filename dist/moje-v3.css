@@ -2694,6 +2694,10 @@ html body #header .m3-fav-pocet {
 }
 html body #header .m3-fav-pocet[data-n="0"], html body #header .m3-fav-pocet:empty { display: none; }
 
+/* zapnutý stav srdca v hlavičke: vyplnené v plum ako v prototype */
+html body #header a.dkLabFavHeaderIconBtn.m3-ico.is-on { color: var(--plum) !important; }
+html body #header a.dkLabFavHeaderIconBtn.m3-ico.is-on svg path { fill: currentColor !important; }
+
 /* =====================================================================
    v3.2 – mega menu „Produkty“ podľa prototypu (#mega): kategórie s okrúhlym náhľadom vľavo,
    podkategórie v dvoch stĺpcoch + značky v strede, propagačná dlaždica vpravo.
@@ -4819,7 +4823,9 @@ html body.m3-pd .m3-pd-acts .m3-pd-fav .dkLabFavDetailSpan::before,
 html body.m3-pd .m3-pd-acts .m3-pd-fav .dkLabFavDetailSpan::after { content: none !important; }
 html body.m3-pd .m3-pd-acts .m3-pd-fav .dkLabFavDetailSpan svg { flex: 0 0 auto; }
 html body.m3-pd .m3-pd-acts .m3-pd-fav:hover .dkLabFavDetailSpan { color: var(--plum) !important; }
-html body.m3-pd .m3-pd-acts .m3-pd-fav .dkLabFavouriteDetailLinkRemove svg { fill: var(--plum) !important; stroke: var(--plum) !important; }
+/* zapnutý stav: vyplnené srdce v plum ako v prototype */
+html body.m3-pd .m3-pd-acts .m3-pd-fav .dkLabFavouriteDetailLinkRemove { color: var(--plum) !important; }
+html body.m3-pd .m3-pd-acts .m3-pd-fav .dkLabFavouriteDetailLinkRemove svg path { fill: currentColor !important; }
 
 /* =====================================================================
    v3.8 – košík podľa prototypu (kosik.html)

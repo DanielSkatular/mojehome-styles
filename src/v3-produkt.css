@@ -673,4 +673,6 @@ html body.m3-pd .m3-pd-acts .m3-pd-fav .dkLabFavDetailSpan::before,
 html body.m3-pd .m3-pd-acts .m3-pd-fav .dkLabFavDetailSpan::after { content: none !important; }
 html body.m3-pd .m3-pd-acts .m3-pd-fav .dkLabFavDetailSpan svg { flex: 0 0 auto; }
 html body.m3-pd .m3-pd-acts .m3-pd-fav:hover .dkLabFavDetailSpan { color: var(--plum) !important; }
-html body.m3-pd .m3-pd-acts .m3-pd-fav .dkLabFavouriteDetailLinkRemove svg { fill: var(--plum) !important; stroke: var(--plum) !important; }
+/* zapnutý stav: vyplnené srdce v plum ako v prototype */
+html body.m3-pd .m3-pd-acts .m3-pd-fav .dkLabFavouriteDetailLinkRemove { color: var(--plum) !important; }
+html body.m3-pd .m3-pd-acts .m3-pd-fav .dkLabFavouriteDetailLinkRemove svg path { fill: currentColor !important; }
