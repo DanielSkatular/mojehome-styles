@@ -161,6 +161,40 @@
   function tabs() {
     var ul = $('#p-detail-tabs'); if (!ul) return;
     tabNames();
+    blogTab();
+  }
+
+  // záložka „Z blogu“ s článkami, ako v prototype
+  function blogTab() {
+    var ul = $('#p-detail-tabs'); if (!ul || $('#m3-blog') || ul.getAttribute('data-m3blog')) return;
+    var cont = $('.tab-content'); if (!cont) return;
+    ul.setAttribute('data-m3blog', '1');
+    fetch('/blog/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (html) {
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      var items = $$('.news-item', doc).slice(0, 2);
+      if (!items.length) return;
+      var pane = el('div', 'tab-pane m3-blog-pane');
+      pane.id = 'm3-blog';
+      pane.innerHTML = '<h2>Z blogu</h2>';
+      var grid = el('div', 'm3-blog-posts');
+      items.forEach(function (it) {
+        var a = $('a.title', it), img = $('img', it), per = $('.text p, .text', it);
+        if (!a) return;
+        var src = img ? (img.getAttribute('data-src') || img.getAttribute('src') || '') : '';
+        grid.appendChild(el('a', 'm3-blog-post',
+          (src ? '<span class="m3-blog-img"><img src="' + esc(src.trim()) + '" alt="" loading="lazy"></span>' : '') +
+          '<h3>' + esc(txt(a)) + '</h3>' +
+          (per ? '<p>' + esc(txt(per).slice(0, 110)) + '</p>' : '') +
+          '<span class="m3-blog-more">\u010c\u00edta\u0165 viac ' + ARROW + '</span>'));
+        grid.lastChild.href = a.getAttribute('href');
+      });
+      pane.appendChild(grid);
+      cont.appendChild(pane);
+      var li = el('li', 'shp-tab');
+      li.setAttribute('role', 'none');
+      li.innerHTML = '<a href="#m3-blog" class="shp-tab-link" role="tab" data-toggle="tab">Z blogu</a>';
+      ul.appendChild(li);
+    }).catch(function () {});
   }
 
   // šírka bez posuvníka pre pás cez celú stránku

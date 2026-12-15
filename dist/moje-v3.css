@@ -4709,6 +4709,16 @@ html body.m3-pd .p-info-wrapper h1.m3-pd-name .product-appendix {
 html body.m3-pd .p-detail-inner-header.m3-moved { display: none !important; }
 @media (max-width: 860px) { html body.m3-pd .p-info-wrapper h1.m3-pd-name { font-size: 26px !important; } }
 
+/* záložka Z blogu */
+html body.m3-pd #m3-blog .m3-blog-posts { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 320px)); gap: 24px; margin-top: 18px; }
+html body.m3-pd .m3-blog-post { display: block; color: inherit !important; text-decoration: none !important; }
+html body.m3-pd .m3-blog-post .m3-blog-img { display: block; aspect-ratio: 16 / 10; border-radius: var(--r, 18px); overflow: hidden; background: var(--cream); }
+html body.m3-pd .m3-blog-post .m3-blog-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+html body.m3-pd .m3-blog-post h3 { margin: 12px 0 6px !important; font: 700 18px/1.3 var(--font) !important; color: var(--ink) !important; }
+html body.m3-pd .m3-blog-post p { margin: 0 0 8px !important; font: 400 14px/1.55 var(--font) !important; color: var(--muted) !important; }
+html body.m3-pd .m3-blog-more { display: inline-flex; align-items: center; gap: 6px; font: 700 14px/1 var(--font); color: var(--plum); }
+html body.m3-pd .m3-blog-post:hover h3 { color: var(--plum) !important; }
+
 /* =====================================================================
    v3.8 – košík podľa prototypu (kosik.html)
    Kroky nákupu, zoznam položiek ako karty a zhrnutie vpravo.
