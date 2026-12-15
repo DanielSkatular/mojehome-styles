@@ -7556,7 +7556,9 @@ html body.m3-fav-page #dkLabFavPageWrapper { display: none !important; }
 html body.m3-fav-page .m3-pg-head.m3-fav-head {
   display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap;
 }
-html body.m3-fav-page .m3-pg-head.m3-fav-head .m3-pg-lead { margin: 6px 0 0; }
+html body.m3-fav-page .m3-fav-title { min-width: 0; }
+html body.m3-fav-page .m3-fav-title h1 { margin: 0; }
+html body.m3-fav-page .m3-pg-head.m3-fav-head .m3-pg-lead { margin: 8px 0 0; }
 html body.m3-fav-page .m3-fav-acts { display: flex; gap: 10px; flex-wrap: wrap; }
 html body.m3-fav-page .m3-fav-grid {
   display: grid !important; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));

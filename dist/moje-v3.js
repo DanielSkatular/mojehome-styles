@@ -6203,6 +6203,14 @@
     var head = $('.m3-pg-head'); if (!head) return;
     head.classList.add('m3-fav-head');
     var lead = $('.m3-pg-lead', head);
+    // nadpis a riadok s počtom patria k sebe vľavo, tlačidlá vpravo
+    if (!$('.m3-fav-title', head)) {
+      var ttl = document.createElement('div');
+      ttl.className = 'm3-fav-title';
+      head.insertBefore(ttl, head.firstChild);
+      var h1 = $('h1', head); if (h1) ttl.appendChild(h1);
+      if (lead) ttl.appendChild(lead);
+    }
     var slovo = pocet === 1 ? 'produkt' : (pocet < 5 ? 'produkty' : 'produktov');
     var text = pocet ? pocet + ' ' + slovo + (suma ? ' · spolu ' + M.eur(suma) : '') : '';
     if (lead) { if (text) lead.textContent = text; else lead.remove(); }
