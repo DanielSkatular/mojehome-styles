@@ -4698,6 +4698,17 @@ html body.m3-pd .m3-thumbs:not(.m3-thumbs-scroll) button.m3-th-arr { display: no
   html body.m3-pd .p-thumbnail { width: 116px !important; height: 116px !important; }
 }
 
+/* názov produktu v pravom stĺpci (ako v prototype) */
+html body.m3-pd .p-info-wrapper h1.m3-pd-name {
+  margin: 0 0 6px !important; padding: 0 !important;
+  font: 700 32px/1.15 var(--font) !important; color: var(--ink) !important; text-transform: none !important; letter-spacing: 0 !important;
+}
+html body.m3-pd .p-info-wrapper h1.m3-pd-name .product-appendix {
+  display: block; margin-top: 4px; font: 400 16px/1.4 var(--font) !important; color: var(--muted) !important;
+}
+html body.m3-pd .p-detail-inner-header.m3-moved { display: none !important; }
+@media (max-width: 860px) { html body.m3-pd .p-info-wrapper h1.m3-pd-name { font-size: 26px !important; } }
+
 /* =====================================================================
    v3.8 – košík podľa prototypu (kosik.html)
    Kroky nákupu, zoznam položiek ako karty a zhrnutie vpravo.
@@ -5468,10 +5479,12 @@ html body.m3-co .phone-combined-input .country-flags {
   padding: 0 10px 0 12px !important; border: 1.5px solid #d9cfd4 !important; border-right: 0 !important;
   border-radius: 12px 0 0 12px !important; background: #f6f3f4 !important; font-weight: 700 !important;
 }
-html body.m3-co .phone-combined-input input.form-control {
+html body.m3-co .phone-combined-input input.form-control.form-control {
   flex: 1 1 auto !important; width: auto !important; min-width: 0 !important;
   border-radius: 0 12px 12px 0 !important; border-left-width: 1.5px !important;
+  border-left-color: #d9cfd4 !important;
 }
+html body.m3-co .phone-combined-input .country-flags { border: 1.5px solid #d9cfd4 !important; border-right: 0 !important; }
 /* krajina: zablokované pole ako v prototype */
 html body.in-krok-2 .m3-country .form-control-wrapper {
   display: flex !important; align-items: center !important; height: 50px !important;

@@ -2747,6 +2747,17 @@
     if (ben) ben.classList.add('m3-usp-band');
   }
 
+  // názov produktu patrí do pravého stĺpca nad krátky popis (ako v prototype)
+  function nazov() {
+    var info = $('.p-info-wrapper'); if (!info || $('.m3-pd-name', info)) return;
+    var h1 = $('.p-detail-inner-header h1') || $('h1');
+    if (!h1 || info.contains(h1)) return;
+    h1.classList.add('m3-pd-name');
+    var hlava = h1.closest('.p-detail-inner-header');
+    info.insertBefore(h1, info.firstChild);
+    if (hlava && !hlava.querySelector('h1, h2')) hlava.classList.add('m3-moved');
+  }
+
   // krátky popis skrátime a doplníme odkaz na celý popis, ako v prototype
   function lead() {
     var sd = $('.p-short-description'); if (!sd || sd.getAttribute('data-m3')) return;
@@ -2993,7 +3004,7 @@
   function start() {
     if (!document.body.classList.contains('type-detail')) return;
     document.body.classList.add('m3-pd');
-    buybox(); colors(); extras(); lead(); tabs(); related(); badges(); actions(); thumbs(); tabyH2();
+    nazov(); buybox(); colors(); extras(); lead(); tabs(); related(); badges(); actions(); thumbs(); tabyH2();
     try {
       var host = $('.p-detail-tabs-wrapper') || $('#p-detail-tabs');
       if (host && !host.getAttribute('data-m3obs')) {

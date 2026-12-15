@@ -567,3 +567,14 @@ html body.m3-pd .m3-thumbs:not(.m3-thumbs-scroll) button.m3-th-arr { display: no
 @media (min-width: 861px) {
   html body.m3-pd .p-thumbnail { width: 116px !important; height: 116px !important; }
 }
+
+/* názov produktu v pravom stĺpci (ako v prototype) */
+html body.m3-pd .p-info-wrapper h1.m3-pd-name {
+  margin: 0 0 6px !important; padding: 0 !important;
+  font: 700 32px/1.15 var(--font) !important; color: var(--ink) !important; text-transform: none !important; letter-spacing: 0 !important;
+}
+html body.m3-pd .p-info-wrapper h1.m3-pd-name .product-appendix {
+  display: block; margin-top: 4px; font: 400 16px/1.4 var(--font) !important; color: var(--muted) !important;
+}
+html body.m3-pd .p-detail-inner-header.m3-moved { display: none !important; }
+@media (max-width: 860px) { html body.m3-pd .p-info-wrapper h1.m3-pd-name { font-size: 26px !important; } }
