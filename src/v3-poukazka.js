@@ -62,8 +62,8 @@
       '<b class="m3-gv-amount">' + esc(hod) + ' €</b>' +
       '<span class="m3-gv-for"></span>' +
       '<span class="m3-gv-msg"></span>' +
-      '<span class="m3-gv-code">Kód doplníme pri odoslaní</span>' +
-      '</div><p class="m3-gv-cap">Náhľad poukážky.</p></div>' +
+      '<span class="m3-gv-code">Kód: MOJE-XXXX-XXXX</span>' +
+      '</div><p class="m3-gv-cap">Náhľad poukážky. Do e-mailu doplníme kód a platnosť.</p></div>' +
       '<div class="m3-gv-side">' +
       '<h1 class="m3-gv-h1">Darčeková poukážka Moje</h1>' +
       '<p class="m3-gv-lead">' + esc(kratky) + '</p>' +
@@ -81,9 +81,9 @@
       '<div class="m3-gv-buy"><div class="m3-gv-price">' + esc(cena) + '</div>' +
       '<div class="m3-gv-btn"></div>' +
       '<ul class="m3-gv-facts">' +
-      '<li>Poukážku pošleme e-mailom, bez poštovného.</li>' +
+      '<li>Elektronickú poukážku pošleme e-mailom približne do hodiny od prijatia platby.</li>' +
+      '<li>Bez poštovného – doprava poukážky je zadarmo.</li>' +
       '<li>Kód sa zadá v košíku do poľa „Zľavový kód alebo poukážka“.</li>' +
-      '<li>Obdarovaný si vyberie čokoľvek z našej ponuky.</li>' +
       '</ul></div></div>';
 
     var pre = $('#m3-gv-to', obal), text = $('#m3-gv-text', obal);
@@ -105,9 +105,13 @@
 
     /* živý náhľad */
     var cFor = $('.m3-gv-for', obal), cMsg = $('.m3-gv-msg', obal), left = $('#m3-gv-left', obal);
+    var VZOR_PRE = 'Pre teba', VZOR_TEXT = 'Nech sa ti doma dobre varí aj odpočíva.';
     function nahlad() {
-      cFor.textContent = pre.value.trim();
-      cMsg.textContent = text.value.trim();
+      var p1 = pre.value.trim(), p2 = text.value.trim();
+      cFor.textContent = p1 || VZOR_PRE;
+      cMsg.textContent = p2 || VZOR_TEXT;
+      cFor.classList.toggle('m3-gv-vzor', !p1);
+      cMsg.classList.toggle('m3-gv-vzor', !p2);
       left.textContent = String(120 - text.value.length);
       try { sessionStorage.setItem(KLUC, JSON.stringify({ pre: pre.value.trim(), text: text.value.trim() })); } catch (e) {}
     }
@@ -122,10 +126,10 @@
     /* kroky pod detailom */
     var kroky = document.createElement('section');
     kroky.className = 'm3-gv-steps-wrap';
-    kroky.innerHTML = '<h2 class="m3-gv-h2">Ako poukážka funguje</h2><ol class="m3-ret-steps">' +
-      '<li><span class="ar-num">01</span><div><b>Vyberte hodnotu</b><p>Pridajte venovanie a poukážku objednajte ako bežný nákup.</p></div></li>' +
-      '<li><span class="ar-num">02</span><div><b>Pošleme vám ju e-mailom</b><p>Dostanete ju aj s kódom. Vytlačte ju alebo prepošlite ďalej.</p></div></li>' +
-      '<li><span class="ar-num">03</span><div><b>Obdarovaný si vyberie</b><p>Kód zadá v košíku a hodnota poukážky sa odpočíta z nákupu.</p></div></li>' +
+    kroky.innerHTML = '<h2 class="m3-gv-h2">Ako poukážka funguje</h2><ol class="m3-gv-steps">' +
+      '<li><span class="m3-gv-num">01</span><div><b>Vyberte hodnotu</b><p>Pridajte venovanie a poukážku zaplaťte ako bežný nákup.</p></div></li>' +
+      '<li><span class="m3-gv-num">02</span><div><b>Príde vám e-mailom</b><p>Poukážku s kódom pošleme približne do hodiny od prijatia platby. Vytlačte ju alebo prepošlite ďalej.</p></div></li>' +
+      '<li><span class="m3-gv-num">03</span><div><b>Obdarovaný si vyberie</b><p>Kód zadá v košíku a hodnota poukážky sa odpočíta z nákupu.</p></div></li>' +
       '</ol>';
     obal.parentNode.insertBefore(kroky, obal.nextSibling);
 

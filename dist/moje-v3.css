@@ -7856,3 +7856,27 @@ html body .m3-gv-h2 { font: 700 clamp(26px, 2.6vw, 34px)/1.2 var(--font-head, va
   html body .m3-gv { grid-template-columns: 1fr; gap: 32px; }
   html body .m3-gv-visual { position: static; padding: 36px 20px; }
 }
+
+/* vzorový text na karte, kým zákazník nič nenapíše */
+html body .m3-gv-card .m3-gv-vzor { color: rgba(255, 255, 255, .55) !important; }
+
+/* Ako poukážka funguje – 1:1 s prototypom (.ret-steps.gv-steps) */
+html body .m3-gv-steps-wrap { margin: 0 0 80px; padding-top: 48px; }
+html body ol.m3-gv-steps {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px;
+  list-style: none; margin: 0; padding: 0; counter-reset: none;
+}
+html body ol.m3-gv-steps > li {
+  display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px;
+  margin: 0; padding: 0; border: 0; background: none; list-style: none;
+}
+html body ol.m3-gv-steps > li::marker { content: none; }
+html body ol.m3-gv-steps .m3-gv-num {
+  display: block; font: 400 34px/1 neulis-cursive, var(--font-head, var(--font)); color: var(--plum);
+}
+html body ol.m3-gv-steps b { display: block; font: 700 18px/1.55 var(--font); color: var(--ink); }
+html body ol.m3-gv-steps p { margin: 4px 0 0; font: 400 16px/1.6 var(--font); color: var(--muted); }
+html body .m3-gv-h2 { font: 700 32px/1.15 var(--font-head, var(--font)); color: var(--ink); margin: 0 0 24px; }
+@media (max-width: 860px) {
+  html body ol.m3-gv-steps { grid-template-columns: 1fr; gap: 22px; }
+}
