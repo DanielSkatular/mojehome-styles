@@ -44,6 +44,20 @@
     head.appendChild(box);
   }
 
+  var SRDCE = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20Z"/></svg>';
+
+  /* prázdny zoznam – ako v prototype */
+  function prazdne(host, pred) {
+    if ($('.m3-fav-empty')) return;
+    var box = document.createElement('div');
+    box.className = 'm3-fav-empty';
+    box.innerHTML = '<span class="m3-fav-empty-ico">' + SRDCE + '</span>' +
+      '<h2 class="m3-display">Zatiaľ tu nič nemáte</h2>' +
+      '<p>Kliknite na srdiečko pri produkte a uložte si ho sem na neskôr.</p>' +
+      '<a class="m3-btn m3-btn--primary" href="/e-shop/">Pozrieť produkty <span aria-hidden="true">→</span></a>';
+    host.insertBefore(box, pred || null);
+  }
+
   function odporucame(main, M) {
     if ($('#m3-fav-tip')) return;
     var sec = document.createElement('section');
@@ -54,7 +68,9 @@
     M.listing('/akciova-ponuka/', 'Akcia').then(function (l) {
       var g = $('.m3-ad-grid', sec);
       if (!l || !l.length) { sec.remove(); return; }
-      g.innerHTML = l.slice(0, 5).map(function (p) { return M.adCard(p); }).join('');
+      var zor = l.slice().sort(function (a, b) { return (b.old ? 1 : 0) - (a.old ? 1 : 0); });
+      zor.forEach(function (p) { p.catUrl = '/akciova-ponuka/'; });
+      g.innerHTML = zor.slice(0, 5).map(function (p) { return M.adCard(p); }).join('');
       if (M.carousels) M.carousels(sec);
     }).catch(function () { sec.remove(); });
   }
@@ -79,6 +95,7 @@
     if (!it.length) {
       grid.remove();
       hlavicka(0, 0, M);
+      prazdne(host, pozn);
       odporucame(host, M);
       return;
     }
