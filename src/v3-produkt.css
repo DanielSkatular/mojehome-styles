@@ -644,3 +644,7 @@ html body.m3-pd .m3-varianty .item-label { display: none !important; }
 /* 15. 12.: odsadiť prvý prepínač variantov od odkazu „Celý popis“ */
 html body.m3-pd .m3-lead-more + .m3-varianty,
 html body.m3-pd .p-short-description + .m3-varianty { margin-top: 30px !important; }
+/* a farbu držať tesnejšie pri objeme */
+html body.m3-pd .m3-varianty + .m3-varianty { margin-top: 0 !important; }
+html body.m3-pd .m3-varianty + .m3-varianty .c-product-interconnection-detail-params__type { margin-bottom: 6px !important; }
+html body.m3-pd .m3-varianty:last-of-type { margin-bottom: 14px !important; }
