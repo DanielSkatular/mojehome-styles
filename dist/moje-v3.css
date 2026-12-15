@@ -2684,7 +2684,7 @@ html body .top-info-bar svg { flex: none; }
 
 /* 15. 12.: Obľúbené (doplnok dkLab) – ikona v hlavičke ako v prototype */
 html body #header .dkLabFavHeaderWrapper { display: flex !important; align-items: center; margin: 0 !important; padding: 0 !important; }
-html body #header a.dkLabFavHeaderIconBtn.m3-ico { position: relative; text-decoration: none !important; }
+html body #header a.dkLabFavHeaderIconBtn.m3-ico { position: relative; text-decoration: none !important; opacity: 1 !important; visibility: visible !important; }
 html body #header a.dkLabFavHeaderIconBtn.m3-ico::before,
 html body #header a.dkLabFavHeaderIconBtn.m3-ico::after { content: none !important; }
 html body #header .m3-fav-pocet {
