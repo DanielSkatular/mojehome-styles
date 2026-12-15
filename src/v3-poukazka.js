@@ -96,6 +96,7 @@
     kup.type = 'button';
     kup.className = 'btn btn-primary m3-gv-add';
     kup.textContent = 'Pridať do košíka';
+    kup.setAttribute('data-m3-name', 'Darčeková poukážka ' + hod + ' €');
     kup.addEventListener('click', function () {
       try { sessionStorage.setItem(KLUC, JSON.stringify({ pre: pre.value.trim(), text: text.value.trim() })); } catch (e) {}
       btn.click();

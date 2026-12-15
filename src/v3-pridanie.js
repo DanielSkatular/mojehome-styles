@@ -17,6 +17,11 @@
 
   /* z prvku, na ktorý sa kliklo, vytiahni názov a fotku */
   function udaje(ciel) {
+    var vlastne = ciel.getAttribute && ciel.getAttribute('data-m3-name');
+    if (vlastne) {
+      var io = $('.m3-gv-card img') || $('.p-image img');
+      return { name: vlastne, img: io ? io.getAttribute('src') : '' };
+    }
     var karta = ciel.closest('.m3-ad-card, .product, .p, .m3-pd-rel article');
     if (karta) {
       var a = $('.m3-ad-name, a.name', karta), im = $('img', karta);
