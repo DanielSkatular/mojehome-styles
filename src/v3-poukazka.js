@@ -86,16 +86,23 @@
       '<li>Obdarovaný si vyberie čokoľvek z našej ponuky.</li>' +
       '</ul></div></div>';
 
+    var pre = $('#m3-gv-to', obal), text = $('#m3-gv-text', obal);
     var detailBox = $('.p-detail') || $('#content') || form.parentNode;
     detailBox.parentNode.insertBefore(obal, detailBox);
     detailBox.classList.add('m3-gv-hide');
 
-    /* skutočné tlačidlo presunieme do nášho buyboxu, aby fungoval Shoptet */
-    $('.m3-gv-btn', obal).appendChild(form);
-    form.classList.add('m3-gv-form');
+    /* vlastné tlačidlo, ktoré spustí Shoptetove (formulár ostáva skrytý na mieste) */
+    var kup = document.createElement('button');
+    kup.type = 'button';
+    kup.className = 'btn btn-primary m3-gv-add';
+    kup.textContent = 'Pridať do košíka';
+    kup.addEventListener('click', function () {
+      try { sessionStorage.setItem(KLUC, JSON.stringify({ pre: pre.value.trim(), text: text.value.trim() })); } catch (e) {}
+      btn.click();
+    });
+    $('.m3-gv-btn', obal).appendChild(kup);
 
     /* živý náhľad */
-    var pre = $('#m3-gv-to', obal), text = $('#m3-gv-text', obal);
     var cFor = $('.m3-gv-for', obal), cMsg = $('.m3-gv-msg', obal), left = $('#m3-gv-left', obal);
     function nahlad() {
       cFor.textContent = pre.value.trim();

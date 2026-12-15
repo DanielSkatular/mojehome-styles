@@ -49,16 +49,13 @@ html body .m3-gv-fld small { font: 400 13px/1.4 var(--font); color: var(--muted)
 
 html body .m3-gv-buy { border-top: 1px solid var(--line); padding-top: 22px; display: grid; gap: 14px; }
 html body .m3-gv-price { font: 900 32px/1.1 var(--font); color: var(--ink); }
-html body .m3-gv-btn .m3-gv-form { margin: 0; }
-html body .m3-gv-btn .add-to-cart-button,
-html body .m3-gv-btn button[type="submit"] { width: 100%; height: 56px; font-size: 17px; }
-html body .m3-gv-btn .p-final-price-wrapper,
-html body .m3-gv-btn .price-final,
-html body .m3-gv-btn .availability-label,
-html body .m3-gv-btn .p-short-description,
-html body .m3-gv-btn .social-buttons,
-html body .m3-gv-btn .p-info-wrapper,
-html body .m3-gv-btn .quantity { display: none !important; }
+html body button.m3-gv-add {
+  width: 100%; height: 56px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--plum); color: #fff !important; font: 700 17px/1 var(--font);
+  transition: background .18s, transform .18s;
+}
+html body button.m3-gv-add:hover { background: var(--plum-dark, #5c002a); }
+html body button.m3-gv-add:active { transform: scale(.99); }
 html body .m3-gv-facts { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 8px; }
 html body .m3-gv-facts li { position: relative; padding-left: 26px; font: 400 14px/1.5 var(--font); color: var(--muted); }
 html body .m3-gv-facts li::before {
