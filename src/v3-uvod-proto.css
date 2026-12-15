@@ -73,7 +73,6 @@ html:root { --shadow-lift: 0 2px 4px rgba(36, 24, 32, .05), 0 16px 36px rgba(36,
 html body :is(a, button).m3-add, html body :is(a, button).m3-add:hover, html body :is(a, button).m3-add:focus { color: #fff !important; }
 html body a.m3-go, html body a.m3-go:hover { color: #fff !important; }
 .m3-add svg { width: 21px; height: 21px; }
-.m3-add.m3-is-done { background: rgb(63, 122, 31); }
 @media (max-width: 680px) { .m3-card-body { padding: 2px 12px 12px; } }
 @media (max-width: 680px) { .m3-card-name { font-size: 14.5px; } }
 @media (max-width: 680px) { .m3-price { font-size: 17px; } }

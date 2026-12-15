@@ -1759,7 +1759,6 @@
     if (window.shoptet && shoptet.cartShared && shoptet.cartShared.addToCart) {
       shoptet.cartShared.addToCart({ priceId: b.getAttribute('data-add'), amount: 1 });
       var add = b.classList.contains('m3-add') ? b : b.parentNode.querySelector('.m3-add');
-      if (add) { add.classList.add('m3-is-done'); setTimeout(function () { add.classList.remove('m3-is-done'); }, 1600); }
     }
   });
 
@@ -2348,7 +2347,6 @@
     if (window.shoptet && shoptet.cartShared && shoptet.cartShared.addToCart) {
       shoptet.cartShared.addToCart({ priceId: b.getAttribute('data-add'), amount: 1 });
       var add = b.classList.contains('m3-add') ? b : b.parentNode.querySelector('.m3-add');
-      if (add) { add.classList.add('m3-is-done'); setTimeout(function () { add.classList.remove('m3-is-done'); }, 1600); }
     }
   });
   window.M3K = { fromCard: fromCard, card: card, eur: eur, nb: nb, esc: esc, txt: txt, num: num, watchOld: watchOld, render: render };
@@ -6388,6 +6386,7 @@
   var FAJKA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
   var posledny = null;   // údaje o naposledy pridanom produkte
   var skryt = null;
+  var ticho = null;
 
   /* z prvku, na ktorý sa kliklo, vytiahni názov a fotku */
   function udaje(ciel) {
@@ -6476,6 +6475,9 @@
       }
       var u = udaje(b);
       if (u) posledny = u;
+      document.body.classList.add('m3-adding');
+      clearTimeout(ticho);
+      ticho = setTimeout(function () { document.body.classList.remove('m3-adding'); }, 3000);
       [400, 900, 1800].forEach(function (ms) { setTimeout(nahrad, ms); });
     }, true);
 

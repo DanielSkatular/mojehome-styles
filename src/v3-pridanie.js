@@ -13,6 +13,7 @@
   var FAJKA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
   var posledny = null;   // údaje o naposledy pridanom produkte
   var skryt = null;
+  var ticho = null;
 
   /* z prvku, na ktorý sa kliklo, vytiahni názov a fotku */
   function udaje(ciel) {
@@ -101,6 +102,9 @@
       }
       var u = udaje(b);
       if (u) posledny = u;
+      document.body.classList.add('m3-adding');
+      clearTimeout(ticho);
+      ticho = setTimeout(function () { document.body.classList.remove('m3-adding'); }, 3000);
       [400, 900, 1800].forEach(function (ms) { setTimeout(nahrad, ms); });
     }, true);
 

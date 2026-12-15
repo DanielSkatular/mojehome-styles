@@ -145,3 +145,11 @@ html body .m3-addpop b {
 }
 html body .m3-addpop a { font: 700 13px/1.4 var(--font); color: var(--plum) !important; text-decoration: none !important; }
 html body .m3-addpop a:hover { text-decoration: underline !important; text-underline-offset: 3px; }
+/* počas pridávania do košíka neukazujeme Shoptetove okno ani jeho načítavanie */
+html body.m3-adding #colorbox,
+html body.m3-adding #cboxOverlay,
+html body.m3-adding #cboxWrapper,
+html body.m3-adding #cboxLoadingOverlay,
+html body.m3-adding #cboxLoadingGraphic {
+  opacity: 0 !important; visibility: hidden !important; pointer-events: none !important;
+}

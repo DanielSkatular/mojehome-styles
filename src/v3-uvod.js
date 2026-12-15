@@ -141,7 +141,6 @@
     if (window.shoptet && shoptet.cartShared && shoptet.cartShared.addToCart) {
       shoptet.cartShared.addToCart({ priceId: b.getAttribute('data-add'), amount: 1 });
       var add = b.classList.contains('m3-add') ? b : b.parentNode.querySelector('.m3-add');
-      if (add) { add.classList.add('m3-is-done'); setTimeout(function () { add.classList.remove('m3-is-done'); }, 1600); }
     }
   });
 
