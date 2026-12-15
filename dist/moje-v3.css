@@ -5763,6 +5763,11 @@ html body.in-krok-2 #order-form #company-info.js-hidden:not(.visible),
 html body.ordering-process #company-info.js-hidden:not(.visible) { display: none !important; }
 /* popisky polí nech sú klikateľné len na svojom texte, nie cez celý riadok */
 html body.in-krok-2 #order-form .form-group > label[for]:not(.whole-width) { width: fit-content; }
+/* 16. 12. – nákup na firmu dočasne skrytý (Daniel), polia ostávajú v DOM prázdne */
+html body.in-krok-2 #order-form .form-group.company-shopping,
+html body.in-krok-2 #order-form #company-info,
+html body.ordering-process .form-group.company-shopping,
+html body.ordering-process #company-info { display: none !important; }
 
 /* =====================================================================
    v3.10 – prihlásenie, zabudnuté heslo a registrácia podľa prototypu

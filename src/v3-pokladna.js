@@ -339,12 +339,17 @@
     var firmW = $('#company-info');
     var regG = $('#set-registration') && $('#set-registration').closest('.form-group');
     var noteW = $('#note');
-    if (firmG && kraG && kraG.parentNode) {
+    if (kraG && kraG.parentNode) {
       var hm = $('.m3-co-more'); if (hm) hm.remove();
       var po = kraG;
       [firmG, firmW, regG, noteW].forEach(function (e) {
         if (!e || !e.parentNode) return;
-        po.parentNode.insertBefore(e, po.nextSibling);
+        // presúvame len keď to treba – presun v DOM zruší fokus, takže by sa
+        // v poznámke nedalo písať a prepínače by „nereagovali“
+        var naMieste = e.previousElementSibling === po && e.parentNode === po.parentNode;
+        if (!naMieste && !e.contains(document.activeElement)) {
+          po.parentNode.insertBefore(e, po.nextSibling);
+        }
         po = e;
       });
     }
