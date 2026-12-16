@@ -167,7 +167,19 @@
     var dl = el('dl', 'm3-sum');
     var row = function (dt, dd, cls) { var d = el('div', cls || ''); d.appendChild(el('dt', '', dt)); d.appendChild(el('dd', '', dd)); dl.appendChild(d); };
     var goods = txt($('[data-testid="recapItemTotalPrice"]', box));
-    if (goods) row('Medzisúčet (' + qty + ' ' + ks(qty) + ')', goods);
+    /* zľava z košíka (kupón, množstevná, vernostná) – Shoptet ju v pokladni
+       nevypisuje, berieme ju z košíka a ukazujeme, len ak sedí na haliere */
+    var zl = 0, zlKod = '', zlPred = 0;
+    try {
+      zl = parseFloat(sessionStorage.getItem('m3-zlava') || '0') || 0;
+      zlKod = sessionStorage.getItem('m3-zlava-kod') || '';
+      zlPred = parseFloat(sessionStorage.getItem('m3-pred') || '0') || 0;
+    } catch (e) {}
+    var cisto = function (x) { return parseFloat(String(x || '').replace(/[^\d,.-]/g, '').replace(/\.(?=\d{3}\b)/g, '').replace(',', '.')) || 0; };
+    var sedi = zl > 0.005 && zlPred > 0 && Math.abs(cisto(goods) - (zlPred - zl)) < 0.02;
+    var ciastka = function (n) { return n.toFixed(2).replace('.', ',') + ' \u20ac'; };
+    if (goods) row('Medzisúčet (' + qty + ' ' + ks(qty) + ')', sedi ? ciastka(zlPred) : goods);
+    if (sedi) row(zlKod ? 'Z\u013eavov\u00fd k\u00f3d ' + zlKod : 'Z\u013eava', '\u2212' + ciastka(zl), 'm3-disc');
     // riadky dopravy a platby, ktoré Shoptet pridá po výbere
     $$('.recapitulation-single').forEach(function (r) {
       var info = $('.recapitulation-shipping-billing-info', r) || $('strong', r); if (!info) return;
@@ -180,7 +192,7 @@
     $$('.order-summary-item', box).forEach(function (r) {
       if (r.classList.contains('price') || r.classList.contains('helper')) return;
       var c = r.children, dt = txt(c[0]).replace(/:$/, ''), dd = txt(c[1]);
-      if (dt && dd) { row(dt, dd); r.classList.add('m3-hid'); }
+      if (dt && dd) { row(dt, dd, /z\u013eav|kup[\u00f3o]n|pouk[\u00e1a][\u017ez]/i.test(dt) ? 'm3-disc' : ''); r.classList.add('m3-hid'); }
     });
     var helper = $('.order-summary-item.helper', box); if (helper) helper.classList.add('m3-hid');
     row('Spolu s DPH', total, 'm3-total');

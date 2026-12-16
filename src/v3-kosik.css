@@ -461,3 +461,7 @@ html body.m3-cart .m3-sh-code .applied-coupon button:hover { background: var(--h
 /* vložený kupón nech je vidieť */
 html body .m3-sh-code--vlozeny .applied-coupon strong { color: var(--blue-ink) !important; font-weight: 700 !important; }
 html body .m3-sh-code--vlozeny .applied-coupon__heading { color: var(--ink) !important; font-weight: 700 !important; }
+
+/* percento zľavy pri položke tiež modré */
+html body.m3-cart .cart-table .p-discount .show-tooltip,
+html body.m3-cart .cart-table .p-discount .acronym { color: var(--blue-ink) !important; font-weight: 700 !important; }

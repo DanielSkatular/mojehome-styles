@@ -216,6 +216,11 @@
       var pb = $('.m3-cart-free .price-range > div');
       sessionStorage.setItem('m3-free-pct', pb ? (pb.style.width || '') : '');
       sessionStorage.setItem('m3-saved', saved > 0 ? eur(saved) : '');
+      /* zľavu z riadkov (kupón, množstevná, vernostná) si odovzdáme do pokladne –
+         Shoptet ju tam nevypisuje vôbec */
+      sessionStorage.setItem('m3-zlava', zlava > 0.005 ? String(zlava) : '');
+      sessionStorage.setItem('m3-zlava-kod', zlava > 0.005 ? kod : '');
+      sessionStorage.setItem('m3-pred', zlava > 0.005 ? String(pred) : '');
     } catch (e) {}
     pw.innerHTML = '';
     pw.appendChild(dl);

@@ -437,3 +437,6 @@ html body.m3-co #order-form textarea.form-control,
 html body.ordering-process #order-form textarea#remark {
   padding: 14px 16px !important; line-height: 1.6 !important;
 }
+
+/* zľavy v zhrnutí objednávky sú modré, rovnako ako v košíku */
+.m3-sum .m3-disc :is(dt, dd) { color: var(--blue-ink) !important; font-weight: 700 !important; }
