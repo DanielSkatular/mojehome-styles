@@ -2758,7 +2758,7 @@ html body .top-info-bar > :first-child svg { width: 19px !important; height: 19p
 
 /* Užšie obrazovky: stiahnuť medzery, písmo a vyhľadávanie, aby sa do
    riadku zmestilo čo najviac položiek a zvyšok šiel do „Viac“. */
-@media (min-width: 992px) and (max-width: 1320px) {
+@media (min-width: 992px) and (max-width: 1480px) {
   html body #header .navigation-wrapper { gap: 20px !important; }
   html body #header .menu-level-1 { gap: 12px !important; }
   html body #header .menu-level-1 > li > a, html body #header .menu-level-1 > li > a b { font-size: 14px !important; }
