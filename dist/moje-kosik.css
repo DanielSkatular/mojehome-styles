@@ -975,7 +975,7 @@ html body.m3-ty .co-payment-method h4 { margin: 0 0 12px !important; font: 700 1
 /* Shoptet dáva popisku a hodnotu do plávajúcich stĺpcov – pri dlhej adrese sa
    prekrývali. Dva stĺpce v gride a statická pozícia to držia vedľa seba. */
 html body.m3-ty .co-payment-method .row {
-  display: grid !important; grid-template-columns: minmax(0, 1fr) auto !important;
+  display: grid !important; grid-template-columns: max-content minmax(0, 1fr) !important;
   align-items: start; gap: 6px 16px; margin: 0 0 10px !important;
 }
 html body.m3-ty .co-payment-method .row:last-child { margin-bottom: 0 !important; }

@@ -1012,10 +1012,11 @@
     var links = $('.order-complete-links');
     if (links && !$('.m3-ty-help', links)) {
       links.classList.add('m3-ty-links');
-      // Shoptet dáva medzi odkazy zvislú čiaru priamo v texte – nahradíme ju medzerou
-      [].slice.call(links.childNodes).forEach(function (n) {
-        if (n.nodeType === 3 && n.nodeValue.indexOf('|') > -1) n.nodeValue = n.nodeValue.replace(/\|/g, ' ');
-      });
+      // Shoptet dáva medzi odkazy zvislú čiaru priamo v texte, aj vo vnorených uzloch
+      var w = document.createTreeWalker(links, NodeFilter.SHOW_TEXT, null);
+      var uzly = [];
+      while (w.nextNode()) uzly.push(w.currentNode);
+      uzly.forEach(function (n) { if (n.nodeValue.indexOf('|') > -1) n.nodeValue = n.nodeValue.replace(/\|/g, ' '); });
       var a = $('a.btn-primary', links) || $('a.btn', links);
       var hrefUcet = a ? (a.getAttribute('href') || '') : '';
       $$('a', links).forEach(function (x) { if (/sp[äa]ť do obchodu/i.test(txt(x))) x.classList.add('m3-hid3'); });
@@ -1026,7 +1027,11 @@
         if (hrefUcet && hrefUcet !== '/' && !$('.m3-ty-acc', links)) {
           var mo = el('a', 'm3-ty-acc', 'Moje objedn\u00e1vky');
           mo.setAttribute('href', hrefUcet);
-          links.appendChild(mo);
+          // k ostatným odkazom do účtu, nie na samostatný riadok
+          var iny = $$('a', links).filter(function (x) { return x !== a && !x.classList.contains('m3-hid3'); })[0];
+          if (iny && iny.parentNode) iny.parentNode.insertBefore(mo, iny);
+          else links.appendChild(mo);
+          if (iny) mo.insertAdjacentText('afterend', ' \u00b7 ');
         }
       }
       var back = el('p', 'm3-ty-help',
