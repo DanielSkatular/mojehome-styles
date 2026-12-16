@@ -1060,14 +1060,16 @@
       var a = li.querySelector('a'), h = a && a.getAttribute('href');
       if (h && !prepadnute[h]) { prepadnute[h] = 1; pocet++; }
     }
-    [].forEach.call(riadok.children, function (li) { if (li.classList.contains('splitted')) pridaj(li); });
+    /* Shoptetovu triedu .splitted berieme do úvahy len vtedy, keď je „Viac“
+       zapnuté – pri rozšírení okna ju totiž neodoberá. */
+    var aktivne = pomoc.classList.contains('visible');
+    function uzSkryta(li) { return (aktivne && li.classList.contains('splitted')) || li.classList.contains('m3-row-skryt'); }
+    if (aktivne) [].forEach.call(riadok.children, function (li) { if (li.classList.contains('splitted')) pridaj(li); });
 
     // dorovnanie: kým riadok preteká, posledná viditeľná položka ide do „Viac“
     var strop = 8;
     while (riadok.scrollWidth > riadok.clientWidth + 1 && strop--) {
-      var vidne = [].filter.call(riadok.children, function (li) {
-        return !li.classList.contains('splitted') && !li.classList.contains('m3-row-skryt');
-      });
+      var vidne = [].filter.call(riadok.children, function (li) { return !uzSkryta(li); });
       if (vidne.length <= 1) break;
       var posledna = vidne[vidne.length - 1];
       posledna.classList.add('m3-row-skryt');
@@ -1092,7 +1094,10 @@
     var nav = document.querySelector('#header nav#navigation .menu-level-1');
     if (nav && window.MutationObserver) new MutationObserver(function () { if (Date.now() - poslednyBeh > 300) viac(); }).observe(nav, { attributes: true, attributeFilter: ['class'], subtree: true });
     var cas = null;
-    window.addEventListener('resize', function () { clearTimeout(cas); cas = setTimeout(viac, 150); });
+    window.addEventListener('resize', function () {
+      clearTimeout(cas);
+      cas = setTimeout(function () { viac(); setTimeout(viac, 400); }, 150);
+    });
     var pomoc = document.querySelector('#header .menu-helper');
     if (pomoc) {
       // Shoptet si pri otvorení ponuku prekresľuje – po každom dotyku prefiltrovať znova
