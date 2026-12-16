@@ -2776,6 +2776,12 @@ html body .top-info-bar > :first-child svg { width: 19px !important; height: 19p
   html body #header .menu-helper > ul.menu-level-1 > li.m3-viac-skryt { display: none !important; }
 }
 
+/* položky, ktoré sme do „Viac“ presunuli my (Shoptetov výpočet nesedí s naším rozložením) */
+@media (min-width: 992px) {
+  html body #header nav#navigation .menu-level-1 > li.m3-row-skryt { display: none !important; }
+  html body #header .menu-helper:not(.m3-viac-prazdne) { visibility: visible !important; }
+}
+
 /* =====================================================================
    v3.2 – mega menu „Produkty“ podľa prototypu (#mega): kategórie s okrúhlym náhľadom vľavo,
    podkategórie v dvoch stĺpcoch + značky v strede, propagačná dlaždica vpravo.

@@ -1043,26 +1043,44 @@
     (document.head || document.documentElement).appendChild(l);
   })();
 
-  /* Ponuka „Viac“: Shoptet do nej skopíruje celé menu, aj keď sa do riadku
-     nezmestili len posledné položky. Necháme v nej len tie, ktoré sú naozaj
-     prepadnuté (v hlavnom riadku majú triedu .splitted). */
+  /* Ponuka „Viac“: Shoptet do nej skopíruje celé menu a jeho výpočet, čo sa
+     do riadku zmestí, nesedí s naším rozložením hlavičky. Necháme teda v nej
+     len položky, ktoré sa naozaj nezmestili, a riadok dorovnáme sami. */
+  var poslednyBeh = 0;
   function viac() {
     var riadok = document.querySelector('#header nav#navigation .menu-level-1');
     var pomoc = document.querySelector('#header .menu-helper');
     var zoznam = pomoc && pomoc.querySelector('ul');
     if (!riadok || !zoznam) return;
+
+    [].forEach.call(riadok.children, function (li) { li.classList.remove('m3-row-skryt'); });
+
     var prepadnute = {}, pocet = 0;
-    [].forEach.call(riadok.children, function (li) {
-      if (!li.classList.contains('splitted')) return;
+    function pridaj(li) {
       var a = li.querySelector('a'), h = a && a.getAttribute('href');
-      if (h) { prepadnute[h] = 1; pocet++; }
-    });
+      if (h && !prepadnute[h]) { prepadnute[h] = 1; pocet++; }
+    }
+    [].forEach.call(riadok.children, function (li) { if (li.classList.contains('splitted')) pridaj(li); });
+
+    // dorovnanie: kým riadok preteká, posledná viditeľná položka ide do „Viac“
+    var strop = 8;
+    while (riadok.scrollWidth > riadok.clientWidth + 1 && strop--) {
+      var vidne = [].filter.call(riadok.children, function (li) {
+        return !li.classList.contains('splitted') && !li.classList.contains('m3-row-skryt');
+      });
+      if (vidne.length <= 1) break;
+      var posledna = vidne[vidne.length - 1];
+      posledna.classList.add('m3-row-skryt');
+      pridaj(posledna);
+    }
+
     [].forEach.call(zoznam.children, function (li) {
       var a = li.querySelector('a'), h = a && a.getAttribute('href');
       li.style.display = '';
       li.classList.toggle('m3-viac-skryt', !(h && prepadnute[h]));
     });
     pomoc.classList.toggle('m3-viac-prazdne', pocet === 0);
+    poslednyBeh = Date.now();
   }
 
   function run() {
@@ -1072,7 +1090,7 @@
     if (box && window.MutationObserver) new MutationObserver(function () { headerTools(); pocetObnov(); }).observe(box, { childList: true, subtree: true });
     [300, 1200, 3000].forEach(function (ms) { setTimeout(function () { headerTools(); pocetObnov(); viac(); }, ms); });
     var nav = document.querySelector('#header nav#navigation .menu-level-1');
-    if (nav && window.MutationObserver) new MutationObserver(viac).observe(nav, { attributes: true, attributeFilter: ['class'], subtree: true });
+    if (nav && window.MutationObserver) new MutationObserver(function () { if (Date.now() - poslednyBeh > 300) viac(); }).observe(nav, { attributes: true, attributeFilter: ['class'], subtree: true });
     var cas = null;
     window.addEventListener('resize', function () { clearTimeout(cas); cas = setTimeout(viac, 150); });
     var pomoc = document.querySelector('#header .menu-helper');
