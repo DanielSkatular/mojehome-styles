@@ -73,12 +73,22 @@
     panel.innerHTML = h;
     header.appendChild(panel);
     li.classList.add('m3-has-brands');
+    /* Fotka dlaždice „Značka mesiaca“ je daná (Daniel, 16. 12. 2026). Predtým sa
+       brala prvá fotka produktu z kategórie, čo vyzeralo náhodne. Keď sa značka
+       mesiaca zmení, stačí prepísať PROMO_FOTO (alebo ju nastaviť cez banner,
+       ktorý to vie prepísať – pozri v3-bannery.js). */
+    var PROMO_FOTO = 'https://cdn.jsdelivr.net/gh/DanielSkatular/mojehome-styles@10ed3757d16ec6544e4baa949f34c51964c2926d/assets/mega-dopper.jpg';
     var loaded = false;
     hover(li, panel, function () {
       if (loaded) return; loaded = true;
+      var promo = panel.querySelector('.m3m-promo');
+      if (!promo || $('img', promo)) return;
+      if (month.key === 'dopper') {
+        promo.insertAdjacentHTML('afterbegin', '<img src="' + esc(PROMO_FOTO) + '" alt="" loading="lazy" decoding="async">');
+        return;
+      }
       firstImage(month.href, function (src) {
-        var promo = panel.querySelector('.m3m-promo');
-        promo.insertAdjacentHTML('afterbegin', '<img src="' + esc(src) + '" alt="" loading="lazy">');
+        if (!$('img', promo)) promo.insertAdjacentHTML('afterbegin', '<img src="' + esc(src) + '" alt="" loading="lazy">');
       });
     });
   }
