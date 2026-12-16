@@ -72,12 +72,33 @@
       if (payBox) side.appendChild(payBox);
     }
 
-    // odkazy dole
+    // spodok podľa prototypu (potvrdenie.html): kontakt, hlavné tlačidlo a pod ním
+    // drobné odkazy do účtu. Shoptetove „Rekapituláciu…“ a „Ďakujeme!“ sú duplicitné
+    // s našou hlavičkou, tak ich skryjeme.
+    $$('.order-summary-item, .summary-thx').forEach(function (e) { e.classList.add('m3-hid3'); });
     var links = $('.order-complete-links');
-    if (links) {
-      var a = $('a.btn-primary', links);
-      if (a) { a.classList.add('m3-ty-btn'); a.textContent = 'Moje objednávky'; }
-      var back = el('p', 'm3-ty-help', 'Otázka k objednávke? Napíšte nám a uveďte číslo objednávky.'.replace('Napí', 'Napí'));
+    if (links && !$('.m3-ty-help', links)) {
+      links.classList.add('m3-ty-links');
+      // Shoptet dáva medzi odkazy zvislú čiaru priamo v texte – nahradíme ju medzerou
+      [].slice.call(links.childNodes).forEach(function (n) {
+        if (n.nodeType === 3 && n.nodeValue.indexOf('|') > -1) n.nodeValue = n.nodeValue.replace(/\|/g, ' ');
+      });
+      var a = $('a.btn-primary', links) || $('a.btn', links);
+      var hrefUcet = a ? (a.getAttribute('href') || '') : '';
+      $$('a', links).forEach(function (x) { if (/sp[äa]ť do obchodu/i.test(txt(x))) x.classList.add('m3-hid3'); });
+      if (a) {
+        a.classList.add('m3-ty-btn');
+        a.innerHTML = 'Pokra\u010dova\u0165 v n\u00e1kupe <span aria-hidden="true">\u2192</span>';
+        a.setAttribute('href', '/');
+        if (hrefUcet && hrefUcet !== '/' && !$('.m3-ty-acc', links)) {
+          var mo = el('a', 'm3-ty-acc', 'Moje objedn\u00e1vky');
+          mo.setAttribute('href', hrefUcet);
+          links.appendChild(mo);
+        }
+      }
+      var back = el('p', 'm3-ty-help',
+        'M\u00e1te ot\u00e1zku k objedn\u00e1vke? Nap\u00edšte n\u00e1m na <a href="mailto:ahoj@mojehome.sk">ahoj@mojehome.sk</a>' +
+        ' alebo volajte <a href="tel:+421911449187">+421 911 449 187</a> (Po\u2013Pi 10:00\u201317:00).');
       links.insertBefore(back, links.firstChild);
     }
   }
