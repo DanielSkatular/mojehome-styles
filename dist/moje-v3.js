@@ -1696,21 +1696,49 @@
       stock: txt($('.availability', p)), priceId: pid ? pid.value : null, cat: cat || null
     };
   }
+  /* Karty si doťahujeme z HTML stránok e-shopu. Aby to nebrzdilo prvé vykreslenie,
+     sťahovanie čaká na dokreslenie stránky a beží najviac po troch naraz.
+     Čo je nad ohybom (produkt v hero), si vyžiada prednosť cez hned = true. */
   var pageCache = {};
-  function getDoc(url) {
-    if (!pageCache[url]) pageCache[url] = fetch(url, { credentials: 'same-origin' })
-      .then(function (r) { return r.ok ? r.text() : ''; })
-      .then(function (t) { return new DOMParser().parseFromString(t, 'text/html'); });
+  var fronta = [], bezi = 0, LIMIT = 3, otvorene = false;
+  function spusti() {
+    while (otvorene && bezi < LIMIT && fronta.length) { bezi++; fronta.shift()(); }
+  }
+  function otvor() { if (otvorene) return; otvorene = true; spusti(); }
+  if (document.readyState === 'complete') setTimeout(otvor, 0);
+  else addEventListener('load', function () { setTimeout(otvor, 0); });
+  setTimeout(otvor, 2500);   // poistka, keby sa load nedočkal
+
+  function getDoc(url, hned) {
+    if (!pageCache[url]) {
+      pageCache[url] = new Promise(function (hotovo) {
+        var prazdny = function () { return new DOMParser().parseFromString('', 'text/html'); };
+        var job = function () {
+          fetch(url, { credentials: 'same-origin' })
+            .then(function (r) { return r.ok ? r.text() : ''; })
+            .then(function (t) { hotovo(new DOMParser().parseFromString(t, 'text/html')); })
+            .catch(function () { hotovo(prazdny()); })
+            .then(function () { bezi--; spusti(); });
+        };
+        if (hned) { bezi++; job(); } else { fronta.push(job); spusti(); }
+      });
+    }
     return pageCache[url];
   }
+
+  var SL = 'm3l2:';
   function listing(url, cat) {
+    var kluc = SL + url + '|' + (cat || '');
+    try { var c = JSON.parse(sessionStorage.getItem(kluc) || 'null'); if (c && c.length) return Promise.resolve(c); } catch (e) {}
     return getDoc(url).then(function (d) {
-      return $$('.product .p[data-micro=product]', d).map(function (p) { return fromCard(p, cat); }).filter(Boolean);
+      var l = $$('.product .p[data-micro=product]', d).map(function (p) { return fromCard(p, cat); }).filter(Boolean);
+      if (l.length) { try { sessionStorage.setItem(kluc, JSON.stringify(l)); } catch (e) {} }
+      return l;
     }).catch(function () { return []; });
   }
   // detail produktu podľa adresy; keď adresa neexistuje, hľadá sa podľa názvu
   var SS = 'm3p2:';
-  function detail(path, name) {
+  function detail(path, name, hned) {
     try { var c = JSON.parse(sessionStorage.getItem(SS + path) || 'null'); if (c) return Promise.resolve(c); } catch (e) {}
     var parse = function (d) {
       if (!d.body || !d.body.classList.contains('type-detail')) return null;
@@ -1735,7 +1763,7 @@
         priceId: pid ? pid.value : null, cat: cc ? txt(cc) : null, catUrl: cc ? cc.getAttribute('href') : null
       };
     };
-    return getDoc(path).then(function (d) {
+    return getDoc(path, hned).then(function (d) {
       var p = parse(d); if (p || !name) return p;
       return getDoc('/vyhladavanie/?string=' + encodeURIComponent(name)).then(function (s) {
         var a = $('.product a.name', s); return a ? getDoc(a.getAttribute('href')).then(parse) : null;
@@ -2163,7 +2191,8 @@
     var live = function (i) {
       var s = SLIDES[i], ref = s.p || (s.product && s.product.p); if (!ref || s._live) return;
       s._live = 1;
-      detail(ref[0], ref[1]).then(function (p) {
+      // hero je nad ohybom – jeho produkt má prednosť pred ostatnými sekciami
+      detail(ref[0], ref[1], true).then(function (p) {
         if (!p) return;
         if (s.p) s.href = p.url;
         if (!s.img && p.img) {
