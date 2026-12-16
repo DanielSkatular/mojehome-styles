@@ -49,6 +49,10 @@ html body.m3-ty .co-payment-method .row {
   align-items: start; gap: 6px 16px; margin: 0 0 10px !important;
 }
 html body.m3-ty .co-payment-method .row:last-child { margin-bottom: 0 !important; }
+/* .row má z Bootstrapu ::before a ::after (clearfix). V gride sa z nich stanú
+   bunky a vytlačia popisku do posledného stĺpca – preto ich vypíname. */
+html body.m3-ty .co-payment-method .row::before,
+html body.m3-ty .co-payment-method .row::after { content: none !important; display: none !important; }
 html body.m3-ty .co-payment-method .row > * {
   position: static !important; float: none !important; width: auto !important; max-width: 100% !important;
   padding: 0 !important; margin: 0 !important; overflow-wrap: anywhere; font: 400 14px/1.5 var(--font) !important; color: var(--muted) !important;
