@@ -347,7 +347,9 @@
   /* ---------- zostavenie stránky ---------- */
   function post(b) {
     var d = b.d.length > 120 ? b.d.slice(0, 117).replace(/\s+\S*$/, '') + '…' : b.d;
-    return '<a class="m3-post" href="' + esc(b.url) + '"><div class="m3-post-img"><img src="' + esc(b.img) + '" alt="" loading="lazy"></div><span class="m3-eyebrow">Blog</span><h3>' + esc(b.t) + '</h3>' + (d ? '<p>' + esc(d) + '</p>' : '') + '<span class="m3-link-arrow">Čítať viac →</span></a>';
+    // bez fotky nevkladáme prázdny <img> (ťahal by rozbitý obrázok)
+    var obr = b.img ? '<img src="' + esc(b.img) + '" alt="" loading="lazy" decoding="async">' : '';
+    return '<a class="m3-post" href="' + esc(b.url) + '"><div class="m3-post-img' + (obr ? '' : ' m3-is-empty') + '">' + obr + '</div><span class="m3-eyebrow">Blog</span><h3>' + esc(b.t) + '</h3>' + (d ? '<p>' + esc(d) + '</p>' : '') + '<span class="m3-link-arrow">Čítať viac →</span></a>';
   }
   function navCats() {
     return $$('#navigation .menu-level-1 > li:not(.ext) > a').map(function (a) { return { name: txt(a), url: a.getAttribute('href') }; })
@@ -474,7 +476,19 @@
     getDoc('/blog/').then(function (d) {
       var posts = $$('.news-item', d).slice(0, 4).map(function (it) {
         var a = $('a.title', it), img = $('.image img', it);
-        return a ? { url: a.getAttribute('href'), img: img ? img.getAttribute('src') : '', t: txt(a), d: txt($('.description', it)) } : null;
+        // Shoptet obrázky v zozname odkladá: v src má prázdne SVG a skutočnú
+        // adresu v data-src. Bez toho zostali karty bez fotky.
+        var src = '';
+        if (img) {
+          src = img.getAttribute('data-src') || img.getAttribute('data-original') || img.getAttribute('src') || '';
+          if (/^data:/.test(src)) src = img.getAttribute('data-src') || img.getAttribute('data-original') || '';
+          var ss = img.getAttribute('data-srcset') || img.getAttribute('srcset') || '';
+          if (!src && ss) src = ss.split(',')[0].trim().split(' ')[0];
+        }
+        // odkazy v zozname bývajú relatívne voči /blog/
+        var href = a ? a.getAttribute('href') || '' : '';
+        if (href && !/^(https?:)?\/\//.test(href) && href.charAt(0) !== '/') href = '/blog/' + href.replace(/^\.?\//, '');
+        return a ? { url: href, img: src, t: txt(a), d: txt($('.description', it)) } : null;
       }).filter(Boolean);
       var box = $('.m3-posts', main); if (!posts.length || !box) return;
       box.innerHTML = posts.map(post).join('');
