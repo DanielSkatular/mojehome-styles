@@ -82,13 +82,13 @@
     hover(li, panel, function () {
       if (loaded) return; loaded = true;
       var promo = panel.querySelector('.m3m-promo');
-      if (!promo || $('img', promo)) return;
+      if (!promo || promo.querySelector('img')) return;
       if (month.key === 'dopper') {
         promo.insertAdjacentHTML('afterbegin', '<img src="' + esc(PROMO_FOTO) + '" alt="" loading="lazy" decoding="async">');
         return;
       }
       firstImage(month.href, function (src) {
-        if (!$('img', promo)) promo.insertAdjacentHTML('afterbegin', '<img src="' + esc(src) + '" alt="" loading="lazy">');
+        if (!promo.querySelector('img')) promo.insertAdjacentHTML('afterbegin', '<img src="' + esc(src) + '" alt="" loading="lazy">');
       });
     });
   }
