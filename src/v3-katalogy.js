@@ -80,7 +80,7 @@
     var sec = el('section', 'm3-kat');
     if (letak) {
       var lead = el('a', 'm3-kat-lead',
-        '<span class="m3-kat-cover"><img src="' + esc(letak.img) + '" alt="' + esc(letak.nazov) + '"></span>' +
+        '<span class="m3-kat-cover"><img src="' + esc(letak.img) + '" alt="' + esc(letak.nazov) + '" loading="lazy" decoding="async"></span>' +
         '<span class="m3-kat-lead-copy"><span class="m3-chip">Aktu\u00e1lna ponuka</span>' +
         '<b class="m3-display">' + esc(letak.nazov) + '</b>' +
         '<span>' + esc(letak.popis || 'Najlep\u0161ie ponuky mesiaca na jednom mieste. Stiahnite si let\u00e1k v PDF.') + '</span>' +

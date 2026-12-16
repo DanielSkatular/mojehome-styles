@@ -112,8 +112,8 @@
       var src = shop && (shop.getAttribute('data-src') || shop.getAttribute('src'));
       var logo = BRAND_LOGO[slug];
       var mini = el('div', 'm3-brand-mini',
-        (logo ? '<img class="m3-bm-logo" src="' + A + logo + '" alt="' + esc(txt(b)) + '">'
-              : (src ? '<img class="m3-bm-logo m3-bm-shop" src="' + esc(src) + '" alt="' + esc(txt(b)) + '">' : '<b>' + esc(txt(b)) + '</b>')) +
+        (logo ? '<img class="m3-bm-logo" src="' + A + logo + '" alt="' + esc(txt(b)) + '" loading="lazy" decoding="async">'
+              : (src ? '<img class="m3-bm-logo m3-bm-shop" src="' + esc(src) + '" alt="' + esc(txt(b)) + '" loading="lazy" decoding="async">' : '<b>' + esc(txt(b)) + '</b>')) +
         '<small>Oficiálny predajca</small><a class="m3-link-arrow" href="' + esc(b.getAttribute('href')) + '">Viac od značky ' + ARROW + '</a>');
       info.appendChild(mini);
     }

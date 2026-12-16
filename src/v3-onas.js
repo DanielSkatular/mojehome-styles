@@ -47,7 +47,7 @@
       if (!href || /\/znacka\/?$/.test(href) || seen[href]) return;
       seen[href] = 1;
       var img = $('img', a), src = img && (img.getAttribute('data-src') || img.getAttribute('src'));
-      html += '<a href="' + esc(href) + '">' + (src ? '<img src="' + esc(src) + '" alt="' + esc(name) + '">' : '<b>' + esc(name) + '</b>') + '</a>';
+      html += '<a href="' + esc(href) + '">' + (src ? '<img src="' + esc(src) + '" alt="' + esc(name) + '" loading="lazy" decoding="async">' : '<b>' + esc(name) + '</b>') + '</a>';
     });
     if (html) box.innerHTML = html; else box.remove();
   }

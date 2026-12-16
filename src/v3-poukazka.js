@@ -57,7 +57,7 @@
     obal.className = 'm3-gv';
     obal.innerHTML =
       '<div class="m3-gv-visual"><div class="m3-gv-card">' +
-      (logo ? '<span class="m3-gv-logo"><img src="' + esc(logo) + '" alt=""></span>' : '<span class="m3-gv-logo"></span>') +
+      (logo ? '<span class="m3-gv-logo"><img src="' + esc(logo) + '" alt="" decoding="async"></span>' : '<span class="m3-gv-logo"></span>') +
       '<span class="m3-gv-kicker">Darčeková poukážka</span>' +
       '<b class="m3-gv-amount">' + esc(hod) + ' €</b>' +
       '<span class="m3-gv-for"></span>' +

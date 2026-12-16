@@ -45,6 +45,16 @@
   }
 
   // logá značiek sú v menu Shoptetu
+  /* Logá značiek, ktoré Shoptet v menu nemá (nemajú nahratý obrázok). Držíme
+     ich pri sebe v assets, rovnako ako logá Koziol, Tupperware či Amuse. */
+  var NASE_LOGA = {
+    '/znacka/gefu/': 'brands-gefu.png',
+    '/gefu/': 'brands-gefu.png',
+    '/znacka/omada/': 'brands-omada.png',
+    '/omada/': 'brands-omada.png'
+  };
+  var LOGA_URL = 'https://cdn.jsdelivr.net/gh/DanielSkatular/mojehome-styles@ea9c6441f95b3d412539f6c09c9945121c39c4ac/assets/';
+
   function logos() {
     var map = {};
     $$('#navigation .nav-manufacturers a').forEach(function (a) {
@@ -52,6 +62,7 @@
       if (!img || !href) return;
       map[href.replace(/^https?:\/\/[^/]+/, '')] = ostry((img.getAttribute('data-src') || img.getAttribute('src') || '').trim());
     });
+    Object.keys(NASE_LOGA).forEach(function (k) { if (!map[k]) map[k] = LOGA_URL + NASE_LOGA[k]; });
     return map;
   }
 
@@ -118,7 +129,7 @@
     var h1 = $('h1', hero), name = txt(h1);
     var key = name.toLowerCase();
     var lg = logos(), src = lg[location.pathname];
-    if (src) hero.insertBefore(el('span', 'm3-bd-logo', '<img src="' + esc(src) + '" alt="' + esc(name) + '">'), h1);
+    if (src) hero.insertBefore(el('span', 'm3-bd-logo', '<img src="' + esc(src) + '" alt="' + esc(name) + '" decoding="async">'), h1);
     if (!$('.category-perex', hero) && POPISY[key]) hero.appendChild(el('p', 'm3-bd-text', POPISY[key]));
     farbaPas(key);
     setTimeout(function () { farbaPas(key); }, 900);

@@ -26,7 +26,7 @@
     var subs = $$('#content ul.subcategories > li > a').map(function (a) {
       var img = $('img', a), cnt = $('.m-sc-count', a), n = cnt ? parseInt(txt(cnt), 10) : NaN;
       return '<a class="m3-subcat m3-subcat--text m3-subcat--img" href="' + esc(a.getAttribute('href')) + '">' +
-        (img ? '<img src="' + esc((img.getAttribute('data-src') || img.getAttribute('src') || '').trim()) + '" alt="">' : '') +
+        (img ? '<img src="' + esc((img.getAttribute('data-src') || img.getAttribute('src') || '').trim()) + '" alt="" loading="lazy" decoding="async">' : '') +
         esc(txt($('.text', a)) || txt(a)) + (isNaN(n) ? '' : '<small>' + n + '</small>') + '</a>';
     });
     var b = document.createElement('div');
