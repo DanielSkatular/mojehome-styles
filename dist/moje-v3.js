@@ -1731,11 +1731,13 @@
     var price = offer ? num(offer.getAttribute('data-micro-price')) : num(txt($('.price-final', p)));
     var old = num(txt($('.price-standard', p) || $('.m-price-old', p)));
     if (old && price && old <= price) old = null;
+    var fd = $('.flag-discount', p), pct = 0;
+    if (fd) { var mp = txt(fd).match(/(\d+(?:[.,]\d+)?)\s*%/); if (mp) pct = Math.round(parseFloat(mp[1].replace(',', '.'))); }
     var pid = $('input[name=priceId]', p);
     return {
       url: a.getAttribute('href'), name: name, variant: variant,
       img: img ? (img.getAttribute('data-src') || img.getAttribute('src') || '').trim() : '',
-      price: price, old: old, isNew: !!$('.flag-new', p), isAction: !!$('.flag-action', p) || !!$('.flag-discount', p),
+      price: price, old: old, pct: pct, isNew: !!$('.flag-new', p), isAction: !!$('.flag-action', p) || !!$('.flag-discount', p),
       stock: txt($('.availability', p)), priceId: pid ? pid.value : null, cat: cat || null
     };
   }
@@ -1840,7 +1842,7 @@
   // bežná karta (Akciová ponuka, Dopper)
   function card(p) {
     return '<article class="m3-card"' + (p.isAction && !p.old ? ' data-m3old="' + esc(p.url) + '"' : '') + '><a href="' + esc(p.url) + '" class="m3-card-media"><div class="m3-badges">' +
-      (p.old ? '<span class="m3-badge m3-badge--sale">−' + disc(p) + ' %</span>' : '') + (p.isNew ? '<span class="m3-badge m3-badge--new">Novinka</span>' : '') +
+      (p.old ? '<span class="m3-badge m3-badge--sale">−' + disc(p) + ' %</span>' : p.pct ? '<span class="m3-badge m3-badge--sale">−' + p.pct + ' %</span>' : '') + (p.isNew ? '<span class="m3-badge m3-badge--new">Novinka</span>' : '') +
       '</div>' + (p.img ? '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy">' : '') + '</a><div class="m3-card-body">' +
       '<a href="' + esc(p.url) + '" class="m3-card-name">' + esc(nb(p.name)) + '</a>' + (p.variant ? '<span class="m3-card-var">' + esc(p.variant) + '</span>' : '') +
       (p.stock ? '<span class="m3-stock">' + esc(p.stock) + '</span>' : '') +
