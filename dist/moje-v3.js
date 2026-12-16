@@ -2617,7 +2617,12 @@
       PORADIE.forEach(function (re, j) { if (k < 0 && re.test(nazov)) k = j; });
       sec.style.order = k >= 0 ? String(3 + k) : String(20 + (i++));
     });
-    $$('.filter-section-boolean', wrap).forEach(function (sec) { sec.style.order = '80'; });
+    // dostupnosť hore (rozhodnutie Daniela 16. 12.), ostatné áno/nie filtre dole
+    $$('.filter-section-boolean, .filter-section', wrap).forEach(function (sec) {
+      var nazov = txt($('h4', sec)) || '';
+      if (/dostupn/i.test(nazov)) sec.style.order = '0';
+      else if (sec.classList.contains('filter-section-boolean')) sec.style.order = '80';
+    });
   }
 
   // vo filtri ukáž najviac desať skupín, zvyšok pod tlačidlom
