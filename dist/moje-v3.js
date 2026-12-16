@@ -2609,44 +2609,11 @@
   }
 
   // vo filtri ukáž najviac desať skupín, zvyšok pod tlačidlom
+  // vsetky skupiny filtrov su vidiet stale (rozhodnutie Daniela 16. 12.)
   function limitGroups() {
     var wrap = $('#filters'); if (!wrap) return;
-    var all = $$('.filter-section', wrap).filter(function (x) { return $('input', x); });
-    var keep = $('.slider-wrapper', wrap) ? 9 : 10;
-    var btn = $('.m3-fgroups', wrap);
-    if (all.length <= keep) {
-      all.forEach(function (x) { x.classList.remove('m3-fhide'); });
-      if (btn) btn.remove();
-      return;
-    }
-    // poradie na obrazovke (sekcie majú rôzne CSS order)
-    var pos = {};
-    all.forEach(function (x, i) { pos[i] = i; x.setAttribute('data-m3i', i); });
-    var sorted = all.slice().sort(function (a, b) {
-      var oa = parseFloat(getComputedStyle(a).order) || 0, ob = parseFloat(getComputedStyle(b).order) || 0;
-      if (oa !== ob) return oa - ob;
-      return (+a.getAttribute('data-m3i')) - (+b.getAttribute('data-m3i'));
-    });
-    var rest = sorted.slice(keep).filter(function (x) { return !$('input:checked', x); });
-    if (!btn) {
-      btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'm3-fgroups';
-      btn.setAttribute('aria-expanded', 'false');
-      btn.addEventListener('click', function () {
-        var open = btn.getAttribute('aria-expanded') !== 'true';
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        poradieFiltrov(); limitGroups();
-      });
-      wrap.appendChild(btn);
-    } else if (btn.parentNode !== wrap) {
-      wrap.appendChild(btn);
-    }
-    var open = btn.getAttribute('aria-expanded') === 'true';
-    sorted.forEach(function (x) { x.classList.remove('m3-fhide'); });
-    if (!open) rest.forEach(function (x) { x.classList.add('m3-fhide'); });
-    var t2 = open ? 'Menej filtrov' : '\u010eal\u0161ie filtre (' + rest.length + ')';
-    if (btn.textContent !== t2) btn.textContent = t2;
+    $$('.filter-section', wrap).forEach(function (x) { x.classList.remove('m3-fhide'); });
+    var btn = $('.m3-fgroups', wrap); if (btn) btn.remove();
   }
 
   // hodnoty cenového posuvníka patria pod lištu, nie na jazdce
