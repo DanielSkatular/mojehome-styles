@@ -2717,7 +2717,8 @@ html body .top-info-bar > :first-child svg { width: 19px !important; height: 19p
    celá ponuka je dostupná v megamenu pod „Kompletná ponuka“.
    ─────────────────────────────────────────────────────────────── */
 @media (min-width: 992px) {
-  html body #header .menu-helper { display: none !important; }
+  html body #header .menu-helper,
+  html body #header .navigation-wrapper > .menu-helper.menu-helper { display: none !important; }
 
   /* Shoptetovu vlastnú logiku skrývania ignorujeme – triedu .splitted pri
      rozšírení okna neodoberá, takže by položky zmizli natrvalo. */
