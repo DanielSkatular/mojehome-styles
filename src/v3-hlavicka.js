@@ -112,45 +112,22 @@
     (document.head || document.documentElement).appendChild(l);
   })();
 
-  /* Ponuka „Viac“: Shoptet do nej skopíruje celé menu a jeho výpočet, čo sa
-     do riadku zmestí, nesedí s naším rozložením hlavičky. Necháme teda v nej
-     len položky, ktoré sa naozaj nezmestili, a riadok dorovnáme sami. */
+  /* Pri užšej obrazovke sa do riadku nezmestia všetky položky menu.
+     Shoptetovo „Viac“ nepoužívame (skryté v CSS) – položky, ktoré sa
+     nezmestia, skryjeme; celá ponuka je v megamenu. */
   var poslednyBeh = 0;
   function viac() {
     var riadok = document.querySelector('#header nav#navigation .menu-level-1');
-    var pomoc = document.querySelector('#header .menu-helper');
-    var zoznam = pomoc && pomoc.querySelector('ul');
-    if (!riadok || !zoznam) return;
+    if (!riadok || window.innerWidth < 992) return;
 
     [].forEach.call(riadok.children, function (li) { li.classList.remove('m3-row-skryt'); });
 
-    var prepadnute = {}, pocet = 0;
-    function pridaj(li) {
-      var a = li.querySelector('a'), h = a && a.getAttribute('href');
-      if (h && !prepadnute[h]) { prepadnute[h] = 1; pocet++; }
-    }
-    /* Shoptetovu triedu .splitted berieme do úvahy len vtedy, keď je „Viac“
-       zapnuté – pri rozšírení okna ju totiž neodoberá. */
-    var aktivne = pomoc.classList.contains('visible');
-    function uzSkryta(li) { return (aktivne && li.classList.contains('splitted')) || li.classList.contains('m3-row-skryt'); }
-    if (aktivne) [].forEach.call(riadok.children, function (li) { if (li.classList.contains('splitted')) pridaj(li); });
-
-    // dorovnanie: kým riadok preteká, posledná viditeľná položka ide do „Viac“
-    var strop = 8;
+    var strop = 10;
     while (riadok.scrollWidth > riadok.clientWidth + 1 && strop--) {
-      var vidne = [].filter.call(riadok.children, function (li) { return !uzSkryta(li); });
+      var vidne = [].filter.call(riadok.children, function (li) { return !li.classList.contains('m3-row-skryt'); });
       if (vidne.length <= 1) break;
-      var posledna = vidne[vidne.length - 1];
-      posledna.classList.add('m3-row-skryt');
-      pridaj(posledna);
+      vidne[vidne.length - 1].classList.add('m3-row-skryt');
     }
-
-    [].forEach.call(zoznam.children, function (li) {
-      var a = li.querySelector('a'), h = a && a.getAttribute('href');
-      li.style.display = '';
-      li.classList.toggle('m3-viac-skryt', !(h && prepadnute[h]));
-    });
-    pomoc.classList.toggle('m3-viac-prazdne', pocet === 0);
     poslednyBeh = Date.now();
   }
 
@@ -167,13 +144,6 @@
       clearTimeout(cas);
       cas = setTimeout(function () { viac(); setTimeout(viac, 400); }, 150);
     });
-    var pomoc = document.querySelector('#header .menu-helper');
-    if (pomoc) {
-      // Shoptet si pri otvorení ponuku prekresľuje – po každom dotyku prefiltrovať znova
-      ['mouseenter', 'click', 'focusin'].forEach(function (ev) { pomoc.addEventListener(ev, function () { setTimeout(viac, 0); }); });
-      var zo = pomoc.querySelector('ul');
-      if (zo && window.MutationObserver) new MutationObserver(function () { setTimeout(viac, 0); }).observe(zo, { childList: true });
-    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();

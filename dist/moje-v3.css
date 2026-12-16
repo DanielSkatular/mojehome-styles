@@ -2711,75 +2711,30 @@ html body .top-info-bar > :first-child svg { width: 19px !important; height: 19p
 }
 
 /* ───────────────────────────────────────────────────────────────
-   „Viac“ – položky menu, ktoré sa pri užšej obrazovke nezmestia.
-   Shoptet ich presúva do .menu-helper. Naše pravidlo
-   `.menu-level-1 { display: flex }` ale platilo aj na jeho vnútorné
-   <ul>, takže sa zobrazovalo stále otvorené ako vodorovný pás so
-   scrollbarom pod menu. Tu ho zatvárame a robíme z neho bežnú
-   zvislú ponuku.
+   Pri užšej obrazovke sa do riadku nezmestia všetky položky menu.
+   Shoptetovo „Viac“ (.menu-helper) nepoužívame – rozbíjalo sa a
+   duplikovalo menu. Položky, ktoré sa nezmestia, jednoducho skryjeme;
+   celá ponuka je dostupná v megamenu pod „Kompletná ponuka“.
    ─────────────────────────────────────────────────────────────── */
 @media (min-width: 992px) {
-  html body #header .menu-helper { position: relative !important; width: auto !important; background: none !important; }
-  html body #header .menu-helper::before, html body #header .menu-helper::after { display: none !important; content: none !important; background: none !important; }
-  html body #header .menu-helper > span {
-    display: inline-flex !important; align-items: center; gap: 6px; width: auto !important; height: auto !important;
-    background: none !important; color: var(--ink) !important; border-radius: 0 !important; cursor: pointer;
-    font: 500 14.5px/20px var(--font) !important; padding: 8px 12px 10px !important;
-  }
-  html body #header .menu-helper > span::after {
-    content: ""; width: 14px; height: 14px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23241820' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / 14px no-repeat;
-  }
-  html body #header .menu-helper > span:hover { color: var(--plum) !important; }
+  html body #header .menu-helper { display: none !important; }
 
-  html body #header .menu-helper > ul.menu-level-1 { display: none !important; }
-  html body #header .menu-helper:hover > ul.menu-level-1,
-  html body #header .menu-helper:focus-within > ul.menu-level-1,
-  html body #header .menu-helper.active > ul.menu-level-1,
-  html body #header .menu-helper.open > ul.menu-level-1,
-  html body #header .menu-helper.exp > ul.menu-level-1 {
-    display: block !important; position: absolute !important; top: 100% !important; right: 0 !important; left: auto !important;
-    width: 264px !important; height: auto !important; max-height: none !important; overflow: visible !important;
-    margin: 0 !important; padding: 8px !important; background: #fff !important;
-    border: 1.5px solid var(--ink) !important; border-radius: 16px !important;
-    box-shadow: 0 16px 40px rgba(36, 24, 32, .14) !important; z-index: 60 !important;
-  }
-  html body #header .menu-helper > ul.menu-level-1 > li { display: block !important; width: 100% !important; visibility: visible !important; background: none !important; }
-  html body #header .menu-helper > ul.menu-level-1 > li > a { display: flex !important; align-items: center; justify-content: space-between; width: 100% !important; padding: 10px 12px !important; }
-  html body #header .menu-helper > ul.menu-level-1 > li > a::after { display: none !important; }
-}
-
-/* Shoptet neodoberá triedu .splitted, keď sa položky zase zmestia –
-   skrývame ich preto len vtedy, keď je „Viac“ naozaj zapnuté. */
-@media (min-width: 992px) {
+  /* Shoptetovu vlastnú logiku skrývania ignorujeme – triedu .splitted pri
+     rozšírení okna neodoberá, takže by položky zmizli natrvalo. */
   html body #header nav#navigation .menu-level-1 > li.splitted { display: block !important; visibility: visible !important; }
-  html body #header .navigation-wrapper:has(> .menu-helper.visible) nav#navigation .menu-level-1 > li.splitted { display: none !important; }
+
+  /* skrývame len to, čo sme sami vyhodnotili ako nezmestené */
+  html body #header nav#navigation .menu-level-1 > li.m3-row-skryt { display: none !important; }
 }
 
 /* Užšie obrazovky: stiahnuť medzery, písmo a vyhľadávanie, aby sa do
-   riadku zmestilo čo najviac položiek a zvyšok šiel do „Viac“. */
+   riadku zmestilo čo najviac položiek. */
 @media (min-width: 992px) and (max-width: 1480px) {
   html body #header .navigation-wrapper { gap: 20px !important; }
   html body #header .menu-level-1 { gap: 12px !important; }
   html body #header .menu-level-1 > li > a, html body #header .menu-level-1 > li > a b { font-size: 14px !important; }
   html body #header .search { flex: 0 1 150px !important; max-width: 150px !important; }
   html body #header nav#navigation { overflow: hidden !important; }
-}
-
-/* keď nič neprepadlo, „Viac“ nezobrazujeme */
-@media (min-width: 992px) {
-  html body #header .menu-helper.m3-viac-prazdne { visibility: hidden !important; }
-}
-
-/* v „Viac“ necháme len položky, ktoré sa do riadku nezmestili */
-@media (min-width: 992px) {
-  html body #header .menu-helper > ul.menu-level-1 > li.m3-viac-skryt { display: none !important; }
-}
-
-/* položky, ktoré sme do „Viac“ presunuli my (Shoptetov výpočet nesedí s naším rozložením) */
-@media (min-width: 992px) {
-  html body #header nav#navigation .menu-level-1 > li.m3-row-skryt { display: none !important; }
-  html body #header .menu-helper:not(.m3-viac-prazdne) { visibility: visible !important; }
 }
 
 /* =====================================================================
