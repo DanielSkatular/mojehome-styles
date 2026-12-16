@@ -15,7 +15,7 @@
     'koziol': 'Nemecký dizajn z recyklovateľných materiálov',
     'tupperware': 'Dózy a pomocníci do kuchyne',
     'amuse': 'Obedáre a misy na každý deň',
-    'day to day': 'Boxy na jedlo z Belgicka a Švédska',
+    'day to day': 'Belgické dózy do chladničky a mrazničky',
     'dopper': 'Fľaše na vodu bez jednorazového plastu',
     '82 book': 'Ilustrované knihy pre deti aj dospelých',
     'barebones': 'Outdoor a varenie na ohni',
