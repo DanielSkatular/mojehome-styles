@@ -550,17 +550,21 @@
     /* Hero má 14 snímok. Načítavať všetky fotky hneď je zbytočné – vidno len prvú,
        ostatné dostanú loading="lazy" a prehliadač si ich vypýta, keď na ne príde rad. */
     var lazy = function (i) { return i === 0 ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'; };
+    /* loading="lazy" tu nestačí – všetky snímky sú blízko obrazovky, takže si ich
+       prehliadač vypýta hneď (7 fotiek, ~320 kB). Zdroj dáme len prvej snímke,
+       ostatné do data-m3src a doťahujeme ich až keď na ne príde rad. */
+    var zdroj = function (u, i) { return (i === 0 ? ' src="' : ' data-m3src="') + esc(u) + '"'; };
     var corner = function (s, i) {
       if (s.product && s.product.p) {
         var p = s.product;
         return '<a class="m3-wi-corner m3-wi-prod' + (p.tall ? ' m3-is-tall' : '') + '" href="' + esc(p.p[0]) + '"' + (p.size ? ' style="--ps:' + p.size + (p.origin ? ';--po:' + p.origin : '') + '"' : '') +
-          '><img src="' + asset(p.img) + '" alt=""' + lazy(i) + '><span class="m3-wi-pcard"><span></span><b></b></span></a>';
+          '><img' + zdroj(asset(p.img), i) + ' alt=""' + lazy(i) + '><span class="m3-wi-pcard"><span></span><b></b></span></a>';
       }
       if (s.brand) return '<a class="m3-wi-corner m3-wi-brand" href="' + esc(BRAND_URL[s.brand] || s.href || '/znacky/') + '" title="Všetky produkty značky ' + esc(s.brand) + '" aria-label="Všetky produkty značky ' + esc(s.brand) + '"><span class="m3-wi-badge">' + logo(s.brand, 'm3-wi-blogo', i) + '</span></a>';
       return '';
     };
     wheel.innerHTML = SLIDES.map(function (s, i) {
-      return '<div class="m3-wheel-item' + (s.photo ? ' m3-is-photo' : '') + (s.product || s.brand ? ' m3-has-corner' : '') + '"><div class="m3-float"><img src="' + asset(s.img) + '" alt="' + esc(s.alt) + '"' + (s.pos ? ' style="object-position:' + s.pos + '"' : '') + lazy(i) + '></div>' + corner(s, i) + '</div>';
+      return '<div class="m3-wheel-item' + (s.photo ? ' m3-is-photo' : '') + (s.product || s.brand ? ' m3-has-corner' : '') + '"><div class="m3-float"><img' + zdroj(asset(s.img), i) + ' alt="' + esc(s.alt) + '"' + (s.pos ? ' style="object-position:' + s.pos + '"' : '') + lazy(i) + '></div>' + corner(s, i) + '</div>';
     }).join('');
     var items = [].slice.call(wheel.children);
     prog.innerHTML = SLIDES.map(function (_, i) { return '<button type="button" aria-label="Produkt ' + (i + 1) + '"><i></i></button>'; }).join('');
@@ -626,12 +630,20 @@
       var c = $('[data-f=cta]', copy); c.innerHTML = esc(s.cta) + ' <span aria-hidden="true">→</span>'; c.href = linkOf(s);
       showTag(s);
     };
+    var doplnFotky = function (i) {
+      var it = items[i]; if (!it) return;
+      [].slice.call(it.querySelectorAll('img[data-m3src]')).forEach(function (im) {
+        var u = im.getAttribute('data-m3src'); im.removeAttribute('data-m3src');
+        if (u) im.src = u;
+      });
+    };
     var go = function (target) {
       pos = target; var i = cur(), s = SLIDES[i];
       root.style.setProperty('--hero-bg', s.bg); root.style.setProperty('--hero-loop', s.loop);
       lp.style.setProperty('--loop-rot', s.loopRot + 'deg'); lp.style.setProperty('--loop-s', [1, 1.06, .96, 1.08, 1.02, .98, 1.05][i % 7]);
       if (!first) { lp.classList.remove('m3-orbit'); void lp.offsetWidth; lp.classList.add('m3-orbit'); }
       place(); live(i); live((i + 1) % n);
+      doplnFotky(i); doplnFotky((i + 1) % n); doplnFotky((i + n - 1) % n);
       if (first) { fillCopy(s); first = false; }
       else {
         copy.classList.add('m3-is-out'); tag.classList.add('m3-is-out');
