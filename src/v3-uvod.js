@@ -95,7 +95,9 @@
     var kluc = SL + url + '|' + (cat || '');
     try { var c = JSON.parse(sessionStorage.getItem(kluc) || 'null'); if (c && c.length) return Promise.resolve(c); } catch (e) {}
     return getDoc(url).then(function (d) {
-      var l = $$('.product .p[data-micro=product]', d).map(function (p) { return fromCard(p, cat); }).filter(Boolean);
+      var l = $$('.product .p[data-micro=product]', d)
+        .filter(function (p) { return !p.closest('.products-top'); })
+        .map(function (p) { return fromCard(p, cat); }).filter(Boolean);
       if (l.length) { try { sessionStorage.setItem(kluc, JSON.stringify(l)); } catch (e) {} }
       return l;
     }).catch(function () { return []; });
@@ -160,7 +162,7 @@
   function card(p) {
     return '<article class="m3-card"' + (p.isAction && !p.old ? ' data-m3old="' + esc(p.url) + '"' : '') + '><a href="' + esc(p.url) + '" class="m3-card-media"><div class="m3-badges">' +
       (p.old ? '<span class="m3-badge m3-badge--sale">−' + disc(p) + ' %</span>' : '') + (p.isNew ? '<span class="m3-badge m3-badge--new">Novinka</span>' : '') +
-      '</div><img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy"></a><div class="m3-card-body">' +
+      '</div>' + (p.img ? '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy">' : '') + '</a><div class="m3-card-body">' +
       '<a href="' + esc(p.url) + '" class="m3-card-name">' + esc(nb(p.name)) + '</a>' + (p.variant ? '<span class="m3-card-var">' + esc(p.variant) + '</span>' : '') +
       (p.stock ? '<span class="m3-stock">' + esc(p.stock) + '</span>' : '') +
       '<div class="m3-card-foot">' + (p.old ? '<s class="m3-foot-old">' + eur(p.old) + '</s>' + saleTag(p) : '<div><span class="m3-price">' + eur(p.price) + '</span></div>') +
@@ -358,7 +360,9 @@
   function homeBlock(re) {
     var t = $$('.homepage-group-title, h4').filter(function (h) { return re.test(txt(h)); })[0];
     var list = t && (t.nextElementSibling && t.nextElementSibling.classList.contains('products-block') ? t.nextElementSibling : t.parentNode.querySelector('.products-block'));
-    return list ? $$('.product .p[data-micro=product]', list).map(function (p) { return fromCard(p); }).filter(Boolean) : [];
+    return list ? $$('.product .p[data-micro=product]', list)
+      .filter(function (p) { return !p.closest('.products-top'); })
+      .map(function (p) { return fromCard(p); }).filter(Boolean) : [];
   }
   function heroHTML() {
     var vals = ['Kvalitné', 'Praktické', 'Udržateľné', 'Vizuálne čisté', 'Premyslené', 'Dlhotrvácne'];
