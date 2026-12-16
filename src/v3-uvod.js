@@ -56,7 +56,7 @@
     return {
       url: a.getAttribute('href'), name: name, variant: variant,
       img: img ? (img.getAttribute('data-src') || img.getAttribute('src') || '').trim() : '',
-      price: price, old: old, isNew: !!$('.flag-new', p), isAction: !!$('.flag-action', p),
+      price: price, old: old, isNew: !!$('.flag-new', p), isAction: !!$('.flag-action', p) || !!$('.flag-discount', p),
       stock: txt($('.availability', p)), priceId: pid ? pid.value : null, cat: cat || null
     };
   }
@@ -467,10 +467,20 @@
       ['#m3-odporucame', '#m3-novinky'].forEach(function (s) { var g = $(s + ' [data-carousel]', main), w = g && g.closest('.m3-carousel'); if (w) { w.parentNode.insertBefore(g, w); w.parentNode.removeChild(w); g.removeAttribute('data-ready'); g.style.transform = ''; } });
       fill();
     });
-    if (akcia) listing(akcia.url, akcia.name).then(function (l) {
-      var el = $('#m3-akcie .m3-products', main); if (el) { el.innerHTML = l.slice(0, 10).map(card).join(''); old(el, l.slice(0, 10)); }
-      var img = $('img[data-cat="' + akcia.url + '"]', main); if (img && !img.getAttribute('data-m3fix') && l[0]) img.src = l[0].img;
-    });
+    if (akcia) {
+      /* Shoptet má na úvodnej stránke vlastný blok „Akciová ponuka“ – berieme
+         z neho len produkty, ktoré naozaj majú zľavu (vlajka –X %). Keď blok
+         nič nedá, padáme späť na výpis kategórie. */
+      var zBloku = homeBlock(/akciov|akcia|v\u00fdpred|z\u013eav/i).filter(function (x) { return x.isAction; });
+      var vykresli = function (l) {
+        var el = $('#m3-akcie .m3-products', main);
+        if (el) { el.innerHTML = l.slice(0, 10).map(card).join(''); old(el, l.slice(0, 10)); }
+        var img = $('img[data-cat="' + akcia.url + '"]', main);
+        if (img && !img.getAttribute('data-m3fix') && l[0] && l[0].img) img.src = l[0].img;
+      };
+      if (zBloku.length) vykresli(zBloku);
+      else listing(akcia.url, akcia.name).then(vykresli);
+    }
     $$('img[data-cat]', main).forEach(function (img) {
       var u = img.getAttribute('data-cat'); if (!img.getAttribute('data-m3fix') && /\/znacka\//.test(u)) img.src = A + 'figma-dopper-lifestyle-up.jpg';
     });
