@@ -2,3 +2,6 @@
 html body.m3-gv-page .m3-pd-watch,
 html body.m3-gv-page a.link-icon.watchdog,
 html body.m3-gv-page [class*=watchdog] { display: none !important; }
+/* štítky „dodávka“ a „ZADARMO“ pri poukážkach – na detaile aj v kartách */
+html body.m3-gv-page .p-image .flag-freeshipping { display: none !important; }
+html body.m3-gv-page .p-image .m3-badges:not(:has(.flag:not(.flag-freeshipping))) { display: none !important; }

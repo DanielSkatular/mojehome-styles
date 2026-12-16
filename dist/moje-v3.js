@@ -6795,7 +6795,8 @@
 /* =====================================================================
    Darčeková poukážka – detail (4 produkty: 20/30/50/100)
    Od 16. 12. 2026 klasický detail produktu ako pri ostatnom tovare,
-   len bez strážneho psa a s doručením „ihneď e-mailom“.
+   len bez strážneho psa, bez štítkov dopravy zadarmo, s doručením
+   „ihneď e-mailom“ a s riadkom „Doprava zadarmo“ bez podmienky 50 €.
    ===================================================================== */
 (function () {
   'use strict';
@@ -6807,6 +6808,9 @@
   }
 
   function uprav() {
+    [].forEach.call(document.querySelectorAll('.m3-free-ship-line > span'), function (e) {
+      if (e.textContent !== 'Doprava zadarmo') e.textContent = 'Doprava zadarmo';
+    });
     [].forEach.call(document.querySelectorAll('.m3-eta'), function (e) {
       if (e.textContent !== ETA) e.textContent = ETA;
     });

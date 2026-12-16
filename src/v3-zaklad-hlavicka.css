@@ -187,3 +187,5 @@ html { overflow-x: clip; }
 @supports not (overflow: clip) { html { overflow-x: hidden; } }
 html body { max-width: 100%; }
 html body #cart-widget, html body .top-info-bar { max-width: 100vw; }
+/* darčekové poukážky v kartách: bez štítkov dopravy zadarmo (detail: v3-poukazka.css) */
+html body :is(.product, .p, .m3-card, [class*=product-card]):has(a[href*="/darcekova-poukazka-"]) .flag-freeshipping { display: none !important; }
