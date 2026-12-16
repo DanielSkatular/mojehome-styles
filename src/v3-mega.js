@@ -51,11 +51,18 @@
     });
     if (!cats.length) return;
 
+    /* značky, ktoré nemajú v Shoptete nahraté logo – berieme ho z našich assets */
+    var NASE_LOGA = { '/znacka/gefu/': 'brands-gefu.png', '/znacka/omada/': 'brands-omada.png' };
+    var LOGA_URL = 'https://cdn.jsdelivr.net/gh/DanielSkatular/mojehome-styles@ea9c6441f95b3d412539f6c09c9945121c39c4ac/assets/';
     var brands = [].map.call(document.querySelectorAll('#navigation li.nav-manufacturers ul > li > a'), function (a) {
       var img = a.querySelector('img');
       var name = (a.getAttribute('title') || a.textContent).replace(/\s+/g, ' ').trim();
       name = name.replace(/^(.+)\1$/, '$1');
-      return { name: name, href: a.getAttribute('href'), logo: img ? ostry(img.getAttribute('src')) : '' };
+      var href = a.getAttribute('href') || '';
+      var cesta = href.replace(/^https?:\/\/[^/]+/, '');
+      var logo = img ? ostry(img.getAttribute('data-src') || img.getAttribute('src')) : '';
+      if (!logo && NASE_LOGA[cesta]) logo = LOGA_URL + NASE_LOGA[cesta];
+      return { name: name, href: href, logo: logo };
     }).filter(function (b) { return !/\/znacka\/?$/.test(b.href); });
 
     var h = '<div class="m3m-in"><ul class="m3m-cats">';

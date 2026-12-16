@@ -24,11 +24,14 @@
     'day to day': 'Boxy na jedlo z Belgicka a Švédska',
     'dopper': 'Fľaše na vodu bez jednorazového plastu',
     '82 book': 'Ilustrované knihy pre deti aj dospelých',
-    'barebones': 'Outdoor a varenie na ohni'
+    'barebones': 'Outdoor a varenie na ohni',
+    'gefu': 'Nemeck\u00e9 kuchynsk\u00e9 pom\u00f4cky z nerezu',
+    'omada': 'Talianske d\u00f3zy a riad z biokompozitu'
   };
   var FARBY = {
     'koziol': '#ffe3ea', 'tupperware': '#dbe9ff', 'amuse': '#e7e0ff', 'day to day': '#e3f1e4',
-    'dopper': '#dff0f6', '82 book': '#fdeccd', 'barebones': '#eae4dc'
+    'dopper': '#dff0f6', '82 book': '#fdeccd', 'barebones': '#eae4dc',
+    'gefu': '#eef1f4', 'omada': '#f4ece4'
   };
 
   // farba pásu z popisu značky v administrácii: riadok „Farba: #ffe3ea“

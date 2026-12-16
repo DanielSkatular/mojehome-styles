@@ -1043,12 +1043,37 @@
     (document.head || document.documentElement).appendChild(l);
   })();
 
+  /* Ponuka „Viac“: Shoptet do nej skopíruje celé menu, aj keď sa do riadku
+     nezmestili len posledné položky. Necháme v nej len tie, ktoré sú naozaj
+     prepadnuté (v hlavnom riadku majú triedu .splitted). */
+  function viac() {
+    var riadok = document.querySelector('#header nav#navigation .menu-level-1');
+    var pomoc = document.querySelector('#header .menu-helper');
+    var zoznam = pomoc && pomoc.querySelector('ul');
+    if (!riadok || !zoznam) return;
+    var prepadnute = {}, pocet = 0;
+    [].forEach.call(riadok.children, function (li) {
+      if (!li.classList.contains('splitted')) return;
+      var a = li.querySelector('a'), h = a && a.getAttribute('href');
+      if (h) { prepadnute[h] = 1; pocet++; }
+    });
+    [].forEach.call(zoznam.children, function (li) {
+      var a = li.querySelector('a'), h = a && a.getAttribute('href');
+      li.style.display = (h && prepadnute[h]) ? '' : 'none';
+    });
+    pomoc.classList.toggle('m3-viac-prazdne', pocet === 0);
+  }
+
   function run() {
-    topBar(); headerTools();
+    topBar(); headerTools(); viac();
     var box = document.querySelector('#header .navigation-buttons');
     // Shoptet po zmene košíka prekreslí odkaz košíka – ikonu a účet doplniť znova
     if (box && window.MutationObserver) new MutationObserver(function () { headerTools(); pocetObnov(); }).observe(box, { childList: true, subtree: true });
-    [300, 1200, 3000].forEach(function (ms) { setTimeout(function () { headerTools(); pocetObnov(); }, ms); });
+    [300, 1200, 3000].forEach(function (ms) { setTimeout(function () { headerTools(); pocetObnov(); viac(); }, ms); });
+    var nav = document.querySelector('#header nav#navigation .menu-level-1');
+    if (nav && window.MutationObserver) new MutationObserver(viac).observe(nav, { attributes: true, attributeFilter: ['class'], subtree: true });
+    var cas = null;
+    window.addEventListener('resize', function () { clearTimeout(cas); cas = setTimeout(viac, 150); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
@@ -1105,11 +1130,18 @@
     });
     if (!cats.length) return;
 
+    /* značky, ktoré nemajú v Shoptete nahraté logo – berieme ho z našich assets */
+    var NASE_LOGA = { '/znacka/gefu/': 'brands-gefu.png', '/znacka/omada/': 'brands-omada.png' };
+    var LOGA_URL = 'https://cdn.jsdelivr.net/gh/DanielSkatular/mojehome-styles@ea9c6441f95b3d412539f6c09c9945121c39c4ac/assets/';
     var brands = [].map.call(document.querySelectorAll('#navigation li.nav-manufacturers ul > li > a'), function (a) {
       var img = a.querySelector('img');
       var name = (a.getAttribute('title') || a.textContent).replace(/\s+/g, ' ').trim();
       name = name.replace(/^(.+)\1$/, '$1');
-      return { name: name, href: a.getAttribute('href'), logo: img ? ostry(img.getAttribute('src')) : '' };
+      var href = a.getAttribute('href') || '';
+      var cesta = href.replace(/^https?:\/\/[^/]+/, '');
+      var logo = img ? ostry(img.getAttribute('data-src') || img.getAttribute('src')) : '';
+      if (!logo && NASE_LOGA[cesta]) logo = LOGA_URL + NASE_LOGA[cesta];
+      return { name: name, href: href, logo: logo };
     }).filter(function (b) { return !/\/znacka\/?$/.test(b.href); });
 
     var h = '<div class="m3m-in"><ul class="m3m-cats">';
@@ -5495,11 +5527,14 @@
     'day to day': 'Boxy na jedlo z Belgicka a Švédska',
     'dopper': 'Fľaše na vodu bez jednorazového plastu',
     '82 book': 'Ilustrované knihy pre deti aj dospelých',
-    'barebones': 'Outdoor a varenie na ohni'
+    'barebones': 'Outdoor a varenie na ohni',
+    'gefu': 'Nemeck\u00e9 kuchynsk\u00e9 pom\u00f4cky z nerezu',
+    'omada': 'Talianske d\u00f3zy a riad z biokompozitu'
   };
   var FARBY = {
     'koziol': '#ffe3ea', 'tupperware': '#dbe9ff', 'amuse': '#e7e0ff', 'day to day': '#e3f1e4',
-    'dopper': '#dff0f6', '82 book': '#fdeccd', 'barebones': '#eae4dc'
+    'dopper': '#dff0f6', '82 book': '#fdeccd', 'barebones': '#eae4dc',
+    'gefu': '#eef1f4', 'omada': '#f4ece4'
   };
 
   // farba pásu z popisu značky v administrácii: riadok „Farba: #ffe3ea“
