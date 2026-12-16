@@ -60,13 +60,14 @@
 
   /* Fotka do úvodného pásu pre značky, ktoré ju nemajú v popise v administrácii.
      Len záloha – akonáhle sa do popisu značky vloží obrázok, použije sa ten. */
-  var FOTO_URL = 'https://cdn.jsdelivr.net/gh/DanielSkatular/mojehome-styles@da526c2318ca30def619c5f454f2e36d5daacc2c/assets/';
+  var FOTO_URL = 'https://cdn.jsdelivr.net/gh/DanielSkatular/mojehome-styles@HASH/assets/';
   var NASE_FOTO = {
-    '/znacka/dopper/': FOTO_URL + 'p-kat-dopper.jpg',
-    '/znacka/day-to-day/': FOTO_URL + 'p-kat-daytoday.jpg',
-    '/znacka/82-book/': FOTO_URL + 'p-brands-82-book-shop.jpg',
-    '/znacka/gefu/': '/user/shop/big/5067_gefu-darioso-pizza-kamen.jpg',
-    '/znacka/omada/': '/user/shop/big/5223_omada-pull-box-sada-okruhlych-doz-2-ks-bezova--hneda.jpg'
+    '/znacka/amuse/': FOTO_URL + 'brand-amuse.jpg',
+    '/znacka/dopper/': FOTO_URL + 'brand-dopper.jpg',
+    '/znacka/day-to-day/': FOTO_URL + 'brand-day-to-day.jpg',
+    '/znacka/gefu/': FOTO_URL + 'brand-gefu.jpg',
+    '/znacka/omada/': FOTO_URL + 'brand-omada.jpg',
+    '/znacka/82-book/': FOTO_URL + 'p-brands-82-book-shop.jpg'
   };
 
   function logos() {
@@ -214,7 +215,7 @@
     var bannerHotovy = false;
     if (band && !$('.m3-bd-photo', band)) {
       var prvyObr = $('.hero img', box) || $(':scope > .hover-media img', box) || $('img', box);
-      var fotoSrc = prvyObr ? (prvyObr.getAttribute('src') || '') : (NASE_FOTO[location.pathname] || '');
+      var fotoSrc = NASE_FOTO[location.pathname] || (prvyObr ? (prvyObr.getAttribute('src') || '') : '');
       var fotoAlt = (prvyObr && prvyObr.getAttribute('alt')) || name;
       if (fotoSrc) {
         var copy = $('.m3-bd-copy', band);
