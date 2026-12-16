@@ -477,12 +477,24 @@
     }
   }
 
+  /* Doprava alebo platba, ktorá sa so zvolenou kombináciou nedá použiť:
+     Shoptet pri nej odkryje poznámku .not-possible-info, ale možnosť vyzerá
+     rovnako ako ostatné. Zašedíme ju. */
+  function nedostupne() {
+    $$('.radio-wrapper').forEach(function (w) {
+      var nota = w.querySelector('.not-possible-info');
+      var inp = w.querySelector('input');
+      var zle = !!(nota && getComputedStyle(nota).display !== 'none') || !!(inp && inp.disabled);
+      w.classList.toggle('m3-nedostupne', zle);
+    });
+  }
+
   function start() {
     if (document.body.classList.contains('in-krok-2')) krok3();
     if (!document.body.classList.contains('ordering-process')) return;
     if ($('#cart-wrapper')) return;
     hlavicka();
-    heads(); logos(); pairs(); company(); hints(); freeBar(); recap(); ctaInBox(); zeroText(); payNote(); trust();
+    heads(); logos(); pairs(); company(); hints(); freeBar(); recap(); ctaInBox(); zeroText(); payNote(); trust(); nedostupne();
   }
   var t;
   function boot() {

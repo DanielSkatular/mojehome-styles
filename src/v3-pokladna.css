@@ -440,3 +440,14 @@ html body.ordering-process #order-form textarea#remark {
 
 /* zľavy v zhrnutí objednávky sú modré, rovnako ako v košíku */
 .m3-sum .m3-disc :is(dt, dd) { color: var(--blue-ink) !important; font-weight: 700 !important; }
+
+/* nedostupná doprava alebo platba – zašedená, ale čitateľná */
+html body.m3-co .radio-wrapper.m3-nedostupne {
+  opacity: .5; background: var(--hover-grey, #f6f6f6) !important; border-color: var(--line) !important;
+}
+html body.m3-co .radio-wrapper.m3-nedostupne:hover { border-color: var(--line) !important; }
+html body.m3-co .radio-wrapper.m3-nedostupne > label { cursor: not-allowed !important; }
+html body.m3-co .radio-wrapper.m3-nedostupne :is(img, svg, .m3-pay-logo, .m3-ship-logo) { filter: grayscale(1); }
+html body.m3-co .radio-wrapper.m3-nedostupne .not-possible-info {
+  font-style: normal !important; color: var(--muted) !important; font-weight: 400 !important;
+}

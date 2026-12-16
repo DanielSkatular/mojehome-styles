@@ -3379,6 +3379,14 @@
           if (tot && !$('.m3-line-save', tot)) tot.appendChild(el('small', 'm3-line-save', 'U\u0161etr\u00edte ' + eur((oldP - newP) * qty)));
         }
       }
+      /* pri percente zľavy nechceme bublinu s otáznikom – atribúty tooltipu
+         čítame vyššie, tu ich odstránime, aby ju Shoptet nemal z čoho postaviť */
+      if (disc) {
+        disc.removeAttribute('data-original-title');
+        disc.removeAttribute('title');
+        disc.removeAttribute('data-toggle');
+        disc.classList.remove('show-tooltip', 'acronym');
+      }
       var rm = $('.p-total form.inline, .p-total form', tr);
       if (rm) { var cell = el('td', 'm3-acts'); cell.appendChild(rm); tr.appendChild(cell); }
     });
@@ -4220,12 +4228,24 @@
     }
   }
 
+  /* Doprava alebo platba, ktorá sa so zvolenou kombináciou nedá použiť:
+     Shoptet pri nej odkryje poznámku .not-possible-info, ale možnosť vyzerá
+     rovnako ako ostatné. Zašedíme ju. */
+  function nedostupne() {
+    $$('.radio-wrapper').forEach(function (w) {
+      var nota = w.querySelector('.not-possible-info');
+      var inp = w.querySelector('input');
+      var zle = !!(nota && getComputedStyle(nota).display !== 'none') || !!(inp && inp.disabled);
+      w.classList.toggle('m3-nedostupne', zle);
+    });
+  }
+
   function start() {
     if (document.body.classList.contains('in-krok-2')) krok3();
     if (!document.body.classList.contains('ordering-process')) return;
     if ($('#cart-wrapper')) return;
     hlavicka();
-    heads(); logos(); pairs(); company(); hints(); freeBar(); recap(); ctaInBox(); zeroText(); payNote(); trust();
+    heads(); logos(); pairs(); company(); hints(); freeBar(); recap(); ctaInBox(); zeroText(); payNote(); trust(); nedostupne();
   }
   var t;
   function boot() {

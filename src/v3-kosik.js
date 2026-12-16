@@ -51,6 +51,14 @@
           if (tot && !$('.m3-line-save', tot)) tot.appendChild(el('small', 'm3-line-save', 'U\u0161etr\u00edte ' + eur((oldP - newP) * qty)));
         }
       }
+      /* pri percente zľavy nechceme bublinu s otáznikom – atribúty tooltipu
+         čítame vyššie, tu ich odstránime, aby ju Shoptet nemal z čoho postaviť */
+      if (disc) {
+        disc.removeAttribute('data-original-title');
+        disc.removeAttribute('title');
+        disc.removeAttribute('data-toggle');
+        disc.classList.remove('show-tooltip', 'acronym');
+      }
       var rm = $('.p-total form.inline, .p-total form', tr);
       if (rm) { var cell = el('td', 'm3-acts'); cell.appendChild(rm); tr.appendChild(cell); }
     });
