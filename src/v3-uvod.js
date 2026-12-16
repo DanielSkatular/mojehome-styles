@@ -643,7 +643,7 @@
       lp.style.setProperty('--loop-rot', s.loopRot + 'deg'); lp.style.setProperty('--loop-s', [1, 1.06, .96, 1.08, 1.02, .98, 1.05][i % 7]);
       if (!first) { lp.classList.remove('m3-orbit'); void lp.offsetWidth; lp.classList.add('m3-orbit'); }
       place(); live(i); live((i + 1) % n);
-      doplnFotky(i); doplnFotky((i + 1) % n); doplnFotky((i + n - 1) % n);
+      doplnFotky(i); doplnFotky((i + 1) % n); doplnFotky((i + 2) % n); doplnFotky((i + n - 1) % n);
       if (first) { fillCopy(s); first = false; }
       else {
         copy.classList.add('m3-is-out'); tag.classList.add('m3-is-out');
