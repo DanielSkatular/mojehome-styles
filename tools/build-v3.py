@@ -50,6 +50,8 @@ print(len(out), "znakov CSS,", len(js), "znakov JS")
 # celý moje-v3, aby sa nikdy nestalo, že stránka ostane bez štýlov.
 # Malé vrstvy, ktoré môžu zasahovať do viacerých stránok (okná, cookies,
 # vyhľadávanie, obľúbené, rituály), sú zámerne v jadre.
+# v3-kategoria.js je aj v "ostatne": beží aj na type-manufacturer-detail a
+# stavia .m3-cat-band, z ktorého vychádza v3-znacky.js (stránky značiek).
 # ---------------------------------------------------------------------
 BALIKY_CSS = {
     "jadro": ["src/v3-ready.css", "src/v3-zaklad-hlavicka.css", "src/v3-hlavicka.css", "src/v3-mega.css",
@@ -73,7 +75,7 @@ BALIKY_JS = {
     "kategoria": ["src/v3-kategoria.js"],
     "produkt": ["src/v3-produkt.js", "src/v3-poukazka.js"],
     "kosik": ["src/v3-kosik.js", "src/v3-pokladna.js", "src/v3-dakujeme.js"],
-    "ostatne": ["src/v3-stranka.js", "src/v3-blog.js", "src/v3-znacky.js", "src/v3-onas.js",
+    "ostatne": ["src/v3-kategoria.js", "src/v3-stranka.js", "src/v3-blog.js", "src/v3-znacky.js", "src/v3-onas.js",
                 "src/v3-kontakt.js", "src/v3-katalogy.js", "src/v3-404.js", "src/v3-ucet.js",
                 "src/v3-klient.js"],
 }
