@@ -2573,11 +2573,30 @@
     });
   }
 
-  // vo filtri ukáž najviac päť skupín, zvyšok pod tlačidlom
+  /* Poradie filtrov: cena, značka, farba, objem, materiál, vhodnosť, zvyšok.
+     Sekcie sa nedajú vybrať v CSS podľa názvu, tak ich zoradíme tu. */
+  function poradieFiltrov() {
+    var wrap = $('#filters'); if (!wrap) return;
+    var PORADIE = [/^farb/i, /^objem/i, /^materi/i, /^vhodn/i];
+    var sl = $('.slider-wrapper:not(.filter-section-count)', wrap);
+    if (sl) sl.style.order = '1';
+    var vyr = $('.filter-section-manufacturer', wrap);
+    if (vyr) vyr.style.order = '2';
+    var i = 0;
+    $$('.filter-section-parametric', wrap).forEach(function (sec) {
+      var nazov = txt($('h4', sec)) || '';
+      var k = -1;
+      PORADIE.forEach(function (re, j) { if (k < 0 && re.test(nazov)) k = j; });
+      sec.style.order = k >= 0 ? String(3 + k) : String(20 + (i++));
+    });
+    $$('.filter-section-boolean', wrap).forEach(function (sec) { sec.style.order = '80'; });
+  }
+
+  // vo filtri ukáž najviac desať skupín, zvyšok pod tlačidlom
   function limitGroups() {
     var wrap = $('#filters'); if (!wrap) return;
     var all = $$('.filter-section', wrap).filter(function (x) { return $('input', x); });
-    var keep = $('.slider-wrapper', wrap) ? 4 : 5;
+    var keep = $('.slider-wrapper', wrap) ? 9 : 10;
     var btn = $('.m3-fgroups', wrap);
     if (all.length <= keep) {
       all.forEach(function (x) { x.classList.remove('m3-fhide'); });
@@ -2601,7 +2620,7 @@
       btn.addEventListener('click', function () {
         var open = btn.getAttribute('aria-expanded') !== 'true';
         btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        limitGroups();
+        poradieFiltrov(); limitGroups();
       });
       wrap.appendChild(btn);
     } else if (btn.parentNode !== wrap) {
@@ -2764,7 +2783,7 @@
   }
 
   function tools() {
-    colorFilter(); volumeSlider(); limitFilters(); limitGroups(); sliderVals();
+    colorFilter(); volumeSlider(); limitFilters(); poradieFiltrov(); limitGroups(); sliderVals();
     var bool = $('#filters .filter-section-boolean');
     if (bool && !$('h4', bool)) bool.insertAdjacentHTML('afterbegin', '<h4><span>Dostupnosť</span></h4>');
     var head = $('#category-header'); if (!head) return;

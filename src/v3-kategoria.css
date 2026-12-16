@@ -450,3 +450,6 @@ html body .m3-cat-faq .m3-faq-item > div a { color: var(--plum) !important; text
 @media (max-width: 640px) {
   html body .m3-cat-faq-in { padding: 18px 18px; }
 }
+
+/* na stránke značky je filter Značka zbytočný */
+html body.m3-bd #content-wrapper #filters .filter-section-manufacturer { display: none !important; }
