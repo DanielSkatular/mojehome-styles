@@ -128,7 +128,8 @@
     });
     [].forEach.call(zoznam.children, function (li) {
       var a = li.querySelector('a'), h = a && a.getAttribute('href');
-      li.style.display = (h && prepadnute[h]) ? '' : 'none';
+      li.style.display = '';
+      li.classList.toggle('m3-viac-skryt', !(h && prepadnute[h]));
     });
     pomoc.classList.toggle('m3-viac-prazdne', pocet === 0);
   }
@@ -143,6 +144,13 @@
     if (nav && window.MutationObserver) new MutationObserver(viac).observe(nav, { attributes: true, attributeFilter: ['class'], subtree: true });
     var cas = null;
     window.addEventListener('resize', function () { clearTimeout(cas); cas = setTimeout(viac, 150); });
+    var pomoc = document.querySelector('#header .menu-helper');
+    if (pomoc) {
+      // Shoptet si pri otvorení ponuku prekresľuje – po každom dotyku prefiltrovať znova
+      ['mouseenter', 'click', 'focusin'].forEach(function (ev) { pomoc.addEventListener(ev, function () { setTimeout(viac, 0); }); });
+      var zo = pomoc.querySelector('ul');
+      if (zo && window.MutationObserver) new MutationObserver(function () { setTimeout(viac, 0); }).observe(zo, { childList: true });
+    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
