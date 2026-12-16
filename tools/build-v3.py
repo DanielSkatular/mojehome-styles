@@ -99,6 +99,8 @@ print("jadro: %d kB CSS, %d kB JS" % (len(jadro_css) // 1024, len(jadro_js) // 1
 for meno in ["uvod", "kategoria", "produkt", "kosik", "ostatne"]:
     c = "".join((ROOT / f).read_text(encoding="utf-8") for f in BALIKY_CSS[meno])
     j = "".join((ROOT / f).read_text(encoding="utf-8") for f in BALIKY_JS[meno])
+    # vrstva sa na konci ohlási, aby ju v3-ready.js počkal (inak preblik)
+    j = j + "\n;window.M3HOTOVE = (window.M3HOTOVE || 0) + 1;\n"
     (ROOT / ("dist/moje-%s.css" % meno)).write_text(c, encoding="utf-8")
     (ROOT / ("dist/moje-%s.js" % meno)).write_text(j, encoding="utf-8")
     print("%-10s %4d kB CSS, %4d kB JS  (spolu so jadrom %d kB)"

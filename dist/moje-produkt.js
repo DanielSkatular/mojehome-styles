@@ -523,3 +523,5 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 60); });
   else setTimeout(boot, 60);
 })();
+
+;window.M3HOTOVE = (window.M3HOTOVE || 0) + 1;

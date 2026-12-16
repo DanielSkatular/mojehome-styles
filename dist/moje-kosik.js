@@ -1021,3 +1021,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 0); }); else setTimeout(boot, 0);
 })();
+
+;window.M3HOTOVE = (window.M3HOTOVE || 0) + 1;
