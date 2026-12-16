@@ -60,7 +60,7 @@
 
   /* Fotka do úvodného pásu pre značky, ktoré ju nemajú v popise v administrácii.
      Len záloha – akonáhle sa do popisu značky vloží obrázok, použije sa ten. */
-  var FOTO_URL = 'https://cdn.jsdelivr.net/gh/DanielSkatular/mojehome-styles@HASH/assets/';
+  var FOTO_URL = 'https://cdn.jsdelivr.net/gh/DanielSkatular/mojehome-styles@83ab5c2d2c97ab1b6fbcaff55fc7b464505bcc38/assets/';
   var NASE_FOTO = {
     '/znacka/amuse/': FOTO_URL + 'brand-amuse.jpg',
     '/znacka/dopper/': FOTO_URL + 'brand-dopper.jpg',
