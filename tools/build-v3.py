@@ -42,3 +42,62 @@ out = build(v2, tokeny, zaklad) + "".join((ROOT / f).read_text(encoding="utf-8")
 js = (ROOT / "dist/moje-v2.js").read_text(encoding="utf-8") + "".join((ROOT / f).read_text(encoding="utf-8") for f in VRSTVY_JS)
 (ROOT / "dist/moje-v3.js").write_text(js, encoding="utf-8")
 print(len(out), "znakov CSS,", len(js), "znakov JS")
+
+# ---------------------------------------------------------------------
+# Rozdelenie podľa typu stránky (16. 12. 2026)
+# Každá stránka načíta jadro + jednu vrstvu. Typ sa berie z dataLayeru
+# Shoptetu (shoptet.pageType) už v záhlaví; keď ho nepoznáme, načíta sa
+# celý moje-v3, aby sa nikdy nestalo, že stránka ostane bez štýlov.
+# Malé vrstvy, ktoré môžu zasahovať do viacerých stránok (okná, cookies,
+# vyhľadávanie, obľúbené, rituály), sú zámerne v jadre.
+# ---------------------------------------------------------------------
+BALIKY_CSS = {
+    "jadro": ["src/v3-ready.css", "src/v3-zaklad-hlavicka.css", "src/v3-hlavicka.css", "src/v3-mega.css",
+              "src/v3-menu.css", "src/v3-mobil.css", "src/v3-paticka.css", "src/v3-okna.css",
+              "src/v3-cookies.css", "src/v3-hladanie.css", "src/v3-oblubene.css", "src/v3-ritual.css",
+              "src/v3-uvod-proto.css"],
+    "uvod": ["src/v3-uvod-proto2.css", "src/v3-uvod.css"],
+    "kategoria": ["src/v3-kategoria.css"],
+    "produkt": ["src/v3-produkt.css", "src/v3-poukazka.css"],
+    "kosik": ["src/v3-kosik.css", "src/v3-pokladna.css", "src/v3-dakujeme.css"],
+    "ostatne": ["src/v3-kategoria.css", "src/v3-stranka.css", "src/v3-blog.css", "src/v3-znacky.css",
+                "src/v3-onas.css", "src/v3-kontakt.css", "src/v3-katalogy.css", "src/v3-404.css",
+                "src/v3-ucet.css", "src/v3-klient.css"],
+}
+BALIKY_JS = {
+    "jadro": ["src/v3-obsah.js", "src/v3-hlavicka.js", "src/v3-mega.js", "src/v3-menu.js", "src/v3-mobil.js",
+              "src/v3-paticka.js", "src/v3-karty.js", "src/v3-pridanie.js", "src/v3-bannery.js",
+              "src/v3-stranky.js", "src/v3-cookies.js", "src/v3-hladanie.js", "src/v3-oblubene.js",
+              "src/v3-ritual.js", "src/v3-ready.js"],
+    "uvod": ["src/v3-uvod.js"],
+    "kategoria": ["src/v3-kategoria.js"],
+    "produkt": ["src/v3-produkt.js", "src/v3-poukazka.js"],
+    "kosik": ["src/v3-kosik.js", "src/v3-pokladna.js", "src/v3-dakujeme.js"],
+    "ostatne": ["src/v3-stranka.js", "src/v3-blog.js", "src/v3-znacky.js", "src/v3-onas.js",
+                "src/v3-kontakt.js", "src/v3-katalogy.js", "src/v3-404.js", "src/v3-ucet.js",
+                "src/v3-klient.js"],
+}
+
+# kontrola, že sa na nič nezabudlo
+vsetky_css = {f for zoz in BALIKY_CSS.values() for f in zoz}
+vsetky_js = {f for zoz in BALIKY_JS.values() for f in zoz}
+chyba_css = [f for f in VRSTVY_CSS if f not in vsetky_css]
+chyba_js = [f for f in VRSTVY_JS if f not in vsetky_js]
+if chyba_css or chyba_js:
+    raise SystemExit("Chýba v balíkoch: %s %s" % (chyba_css, chyba_js))
+
+jadro_css = HLAVICKA + build(v2, tokeny, zaklad)[len(HLAVICKA):] + "".join(
+    (ROOT / f).read_text(encoding="utf-8") for f in BALIKY_CSS["jadro"])
+(ROOT / "dist/moje-jadro.css").write_text(jadro_css, encoding="utf-8")
+jadro_js = (ROOT / "dist/moje-v2.js").read_text(encoding="utf-8") + "".join(
+    (ROOT / f).read_text(encoding="utf-8") for f in BALIKY_JS["jadro"])
+(ROOT / "dist/moje-jadro.js").write_text(jadro_js, encoding="utf-8")
+print("jadro: %d kB CSS, %d kB JS" % (len(jadro_css) // 1024, len(jadro_js) // 1024))
+
+for meno in ["uvod", "kategoria", "produkt", "kosik", "ostatne"]:
+    c = "".join((ROOT / f).read_text(encoding="utf-8") for f in BALIKY_CSS[meno])
+    j = "".join((ROOT / f).read_text(encoding="utf-8") for f in BALIKY_JS[meno])
+    (ROOT / ("dist/moje-%s.css" % meno)).write_text(c, encoding="utf-8")
+    (ROOT / ("dist/moje-%s.js" % meno)).write_text(j, encoding="utf-8")
+    print("%-10s %4d kB CSS, %4d kB JS  (spolu so jadrom %d kB)"
+          % (meno, len(c) // 1024, len(j) // 1024, (len(jadro_css) + len(c)) // 1024))
