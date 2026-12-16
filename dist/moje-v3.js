@@ -3507,18 +3507,35 @@
     var pw = $('.summary-wrapper .price-wrapper'); if (!pw || pw.getAttribute('data-m3')) return;
     var total = txt($('[data-testid="recapFullPrice"]', pw)); if (!total) return;
     pw.setAttribute('data-m3', '1');
-    var qty = 0, saved = 0;
+    var qty = 0, saved = 0, pred = 0, po = 0;
     $$('.cart-table tbody tr.removeable').forEach(function (tr) {
-      qty += +(($('input.amount', tr) || {}).value || 1);
+      var n = +(($('input.amount', tr) || {}).value || 1);
+      qty += n;
       var sv = $('.m3-line-save', tr); if (sv) saved += num(txt(sv));
+      /* cena za kus pred riadkovou zľavou (kupón, množstevná, vernostná)
+         a súčet riadku po nej – rozdiel je zľava, ktorú Shoptet v zhrnutí
+         vôbec nevypisuje */
+      var jedn = num(txt($('[data-testid="cartItemDiscount"] .price-final', tr)) || txt($('.m3-line-unit', tr)));
+      var bunka = $('.p-total', tr), sucet = 0;
+      if (bunka) {
+        var k = bunka.cloneNode(true);
+        $$('.m3-line-save, .p-label', k).forEach(function (x) { x.remove(); });
+        sucet = num(txt(k));
+      }
+      if (jedn && sucet) { pred += jedn * n; po += sucet; }
     });
+    var zlava = Math.round((pred - po) * 100) / 100;
+    var kod = '';
+    var kupon = $('.applied-coupon strong');
+    if (kupon) { var mk = txt(kupon).match(/\u010d\u00edslo\s+(\S+)/i); kod = mk ? mk[1] : ''; }
     var free = /zadarmo|zdarma/i.test(txt($('.m3-cart-free')));
     var dl = el('dl', 'm3-sum');
     var row = function (dt, dd, cls) {
       var d = el('div', cls || '');
       d.appendChild(el('dt', '', dt)); d.appendChild(el('dd', '', dd)); dl.appendChild(d);
     };
-    row('Medzis\u00fa\u010det (' + qty + ' ' + ks(qty) + ')', total);
+    row('Medzis\u00fa\u010det (' + qty + ' ' + ks(qty) + ')', eur(zlava > 0.005 ? pred : num(total)));
+    if (zlava > 0.005) row(kod ? 'Z\u013eavov\u00fd k\u00f3d ' + kod : 'Z\u013eava', '\u2212' + eur(zlava), 'm3-disc');
     row('Doprava', free ? 'zdarma' : 'vypo\u010d\u00edtame v \u010fal\u0161om kroku');
     row('Spolu s DPH', total, 'm3-total');
     if (saved > 0) row('U\u0161etrili ste na akci\u00e1ch', eur(saved), 'm3-save');

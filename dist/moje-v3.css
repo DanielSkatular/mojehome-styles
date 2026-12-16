@@ -5430,6 +5430,12 @@ html body.m3-cart .m3-sh-code .applied-coupon button {
 }
 html body.m3-cart .m3-sh-code .applied-coupon button:hover { background: var(--hover-grey, #f2eef0) !important; }
 
+/* zľavy v zhrnutí sú modré a tučné – rovnako ako úspora na akciách */
+.m3-sum .m3-disc :is(dt, dd) { color: var(--blue-ink) !important; font-weight: 700 !important; }
+/* vložený kupón nech je vidieť */
+html body .m3-sh-code--vlozeny .applied-coupon strong { color: var(--blue-ink) !important; font-weight: 700 !important; }
+html body .m3-sh-code--vlozeny .applied-coupon__heading { color: var(--ink) !important; font-weight: 700 !important; }
+
 /* =====================================================================
    v3.9 – pokladňa podľa prototypu (pokladna.html), kroky Doprava a platba / Údaje o vás
    Spôsoby dopravy a platby Shoptetu dostávajú vzhľad kariet s prepínačom,
