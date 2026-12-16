@@ -4247,10 +4247,15 @@
     hlavicka();
     heads(); logos(); pairs(); company(); hints(); freeBar(); recap(); ctaInBox(); zeroText(); payNote(); trust(); nedostupne();
   }
-  var t;
+  var t, t2;
   function boot() {
     start();
     new MutationObserver(function () { clearTimeout(t); t = setTimeout(start, 80); }).observe(document.body, { childList: true, subtree: true });
+    /* Shoptet odkrýva poznámku o nemožnej kombinácii cez inline štýl –
+       to je zmena atribútu, ktorú pozorovateľ vyššie nezachytí */
+    new MutationObserver(function () { clearTimeout(t2); t2 = setTimeout(nedostupne, 60); })
+      .observe(document.body, { attributes: true, attributeFilter: ['style', 'class', 'disabled'], subtree: true });
+    document.addEventListener('change', function () { setTimeout(nedostupne, 120); setTimeout(nedostupne, 900); }, true);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 0); }); else setTimeout(boot, 0);
 })();
