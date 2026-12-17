@@ -1930,7 +1930,7 @@
     { img: 'hero-foto-vylet.jpg', photo: true, pos: 'center 92%', alt: 'Darčekový set na výlet: termofľaša s pútkom, obedár a smaltovaný hrnček', bg: '#f8cfae', loop: '#a3c3f5', loopRot: -10,
       chip: 'Darčekové sety', title: 'Darček pre toho, kto rád chodí von', text: 'Fľaša s pútkom, obedár a hrnček na kávu pod holým nebom. Zostavili sme sety, ktoré potešia na výlete aj pod stromčekom.',
       cta: 'Pozrieť ponuku', href: '/e-shop/', tag: ['Tip', 'na darček'], scale: 1.12, tilt: -3 },
-    { brand: 'Koziol', img: 'hero-eggs.webp', alt: 'Koziol EGGS TO GO box na vajíčka', bg: '#f6b6d3', loop: '#a3c3f5', loopRot: 24,
+    { off: true, brand: 'Koziol', img: 'hero-eggs.webp', alt: 'Koziol EGGS TO GO box na vajíčka', bg: '#f6b6d3', loop: '#a3c3f5', loopRot: 24,
       chip: 'Koziol · Made in Germany', title: 'Raňajky, ktoré prežijú cestu', text: 'Box na vajíčka EGGS TO GO. Žiadne rozbité škrupiny v batohu.',
       cta: 'Pozrieť produkt', p: ['/koziol-box-na-vajicka/', 'Koziol EGGS TO GO box na vajíčka'], tagT: 'len teraz', scale: .95, tilt: -8 },
     { brand: 'Koziol', img: 'hero-aroma-blue.webp', alt: 'Koziol AROMA TO GO hrnček', bg: '#a3c3f5', loop: '#fdf0f6', loopRot: -18,
@@ -1939,28 +1939,28 @@
     { brand: 'Koziol', img: 'hero-bibo.webp', alt: 'Koziol BIBO nádoba na bioodpad', bg: '#f8cfae', loop: '#c4b4f1', loopRot: 40,
       chip: 'Nová kategória', title: 'Upratovanie, ktoré vyzerá dobre', text: 'Nádoba na bioodpad BIBO a ďalšie dizajnové pomocníky na upratovanie.',
       cta: 'Pozrieť produkt', p: ['/koziol-bibo-nadoba-na-bioodpad-3/', 'Koziol BIBO nádoba na bioodpad'], scale: .92, tilt: -4 },
-    { brand: 'Amuse', img: 'hero-tylla-3x200.webp', alt: 'Amuse Tylla misky 3 × 200 ml', bg: '#f5e39a', loop: '#ffffff', loopRot: -30,
+    { off: true, brand: 'Amuse', img: 'hero-tylla-3x200.webp', alt: 'Amuse Tylla misky 3 × 200 ml', bg: '#f5e39a', loop: '#ffffff', loopRot: -30,
       chip: 'Amuse Tylla', title: 'Malé porcie, veľká radosť', text: 'Sada troch misiek po 200 ml na desiaty, dipy aj zvyšky z večere.',
       cta: 'Pozrieť produkt', p: ['/misa-tylla-set-3-x-200-ml-fialova/', 'Amuse Tylla misky 3 × 200 ml'], tagT: 'sada 3 ks', scale: .95, tilt: -4 },
     { img: 'hero-foto-pecenie.jpg', photo: true, alt: 'Rituál pečenia – cesto v mise Tupperware', bg: '#f8cfae', loop: '#81003b', loopRot: 12,
       chip: 'Rituály Moje', title: 'Rituál pečenia', text: 'Piatok doma a niečo dobré z rúry. Cesto vykysne samo v mise Tupperware, vy si zatiaľ oddýchnete.',
       cta: 'Pozrieť produkty', ritual: 'pecenie', product: { brand: 'Tupperware', img: 'hero-kysnutie.webp', p: ['/vyhladavanie/?string=kysnutie', 'Tupperware misa na rýchle kysnutie'] }, scale: 1.12, tilt: -3 },
-    { img: 'hero-foto-dopper.jpg', photo: true, alt: 'Žena s fľašou Dopper na lavičke', bg: '#a3c3f5', loop: '#fdf0f6', loopRot: -12,
+    { off: true, img: 'hero-foto-dopper.jpg', photo: true, alt: 'Žena s fľašou Dopper na lavičke', bg: '#a3c3f5', loop: '#fdf0f6', loopRot: -12,
       chip: 'Rituály Moje', title: 'Rituál prechádzky', text: 'Pár minút vonku a doúšok čerstvej vody. Nerezový Dopper s karabínou ide všade s vami.',
       cta: 'Pozrieť produkt', product: { tall: true, brand: 'Dopper', img: 'hero-dopper-steel-blue.webp', p: ['/dopper-nerezova-flasa-490-ml-modra/', 'Dopper nerezová fľaša 490 ml modrá'] }, scale: 1.12, tilt: -3 },
-    { img: 'ritualy-upratovanie.jpg', photo: true, pos: '60% center', alt: 'Rituál upratovania', bg: '#a3c3f5', loop: '#ffffff', loopRot: 20,
+    { off: true, img: 'ritualy-upratovanie.jpg', photo: true, pos: '60% center', alt: 'Rituál upratovania', bg: '#a3c3f5', loop: '#ffffff', loopRot: 20,
       chip: 'Rituály Moje', title: 'Rituál upratovania', text: 'Pár minút denne a doma je hneď ľahšie. Pomocníci, ktorí vyzerajú dobre aj na linke.',
       cta: 'Pozrieť produkty', ritual: 'upratovanie', product: { brand: 'Koziol', img: 'hero-bibo.webp', p: ['/koziol-bibo-nadoba-na-bioodpad-3/', 'Koziol BIBO nádoba na bioodpad'] }, scale: 1.12, tilt: -3 },
     { img: 'brands-82-book-shop.jpg', photo: true, pos: 'center 45%', alt: 'Rituál čítania – police plné kníh', bg: '#f6b6d3', loop: '#c4b4f1', loopRot: -12,
       chip: 'Rituály Moje', title: 'Rituál čítania', text: 'Šálka čaju, deka a pár strán dobrej knihy. Ilustrované knihy 82 Book pre deti aj dospelých.',
       cta: 'Pozrieť knihy', href: '/znacka/82-book/', product: { brand: '82 Book', img: 'hero-kniha-navzdy.webp', p: ['/navzdy/', 'Navždy Christian Demilly'] }, scale: 1.05, tilt: 4 },
-    { img: 'ritualy-chladnicka.jpg', photo: true, pos: 'center 40%', alt: 'Rituál čistej chladničky – jedlo v priehľadných dózach', bg: '#f8cfae', loop: '#a3c3f5', loopRot: 8,
+    { off: true, img: 'ritualy-chladnicka.jpg', photo: true, pos: 'center 40%', alt: 'Rituál čistej chladničky – jedlo v priehľadných dózach', bg: '#f8cfae', loop: '#a3c3f5', loopRot: 8,
       chip: 'Rituály Moje', title: 'Rituál čistej chladničky', text: 'Raz týždenne prejsť chladničku a jedlo mať v priehľadných dózach. Menej vyhodeného jedla aj peňazí.',
       cta: 'Pozrieť produkty', ritual: 'chladnicka', product: { brand: 'Tupperware', img: 'hero-kocka.webp', p: ['/tupperware-nadoba-kocka-1-l/', 'Tupperware nádoba Kocka 1 L'] }, scale: 1.05, tilt: -3 },
-    { img: 'ritualy-kava.jpg', photo: true, pos: 'center 55%', alt: 'Rituál rannej kávy', bg: '#c4b4f1', loop: '#f6b6d3', loopRot: -20,
+    { off: true, img: 'ritualy-kava.jpg', photo: true, pos: 'center 55%', alt: 'Rituál rannej kávy', bg: '#c4b4f1', loop: '#f6b6d3', loopRot: -20,
       chip: 'Rituály Moje', title: 'Rituál rannej kávy', text: 'Kávu si pripravte doma a vychutnajte cestou. O pár minút spánku navyše a bez jednorazových kelímkov.',
       cta: 'Pozrieť produkty', ritual: 'kava', product: { tall: true, brand: 'Dopper', img: 'hero-dopper-mug-hneda.webp', p: ['/dopper-cestovny-hrncek-300-ml-2/', 'Dopper cestovný hrnček 300 ml hnedá'] }, scale: 1.12, tilt: -3 },
-    { img: 'ritualy-desiata.jpg', photo: true, pos: 'center', alt: 'Rituál desiaty – obedáre Amuse', bg: '#f5e39a', loop: '#81003b', loopRot: 8,
+    { off: true, img: 'ritualy-desiata.jpg', photo: true, pos: 'center', alt: 'Rituál desiaty – obedáre Amuse', bg: '#f5e39a', loop: '#81003b', loopRot: 8,
       chip: 'Rituály Moje', title: 'Rituál desiaty', text: 'Meal prep na celý týždeň za jedno popoludnie. Farebné obedáre, ktoré sa tešia na každú prestávku.',
       cta: 'Pozrieť produkty', ritual: 'desiata', product: { size: 1.35, origin: '90% 100%', brand: 'Day To Day', img: 'hero-obedar.webp', p: ['/day-to-day-obedar-750-ml-bledomodra/', 'Day To Day obedár 750 ml'] }, scale: 1.12, tilt: -3 }
   ];
@@ -2018,6 +2018,9 @@
     return rows.map(function (r, i) { return merge(defs[i] || {}, r, i); });
   }
   if (ADMIN.hero && ADMIN.hero.length) SLIDES = overlay(SLIDES, ADMIN.hero);
+  /* Hero ukazuje len snímky bez off: true (rozhodnutie Daniela 17. 12. – max 7).
+     Definície ostatných sme nechali, zapnutie je otázka jedného slova. */
+  SLIDES = SLIDES.filter(function (s) { return !s.off; });
   if (ADMIN.ritualy && ADMIN.ritualy.length) RITUALS = overlay(RITUALS, ADMIN.ritualy);
   if (ADMIN.preco && ADMIN.preco.length) WHY = ADMIN.preco;
   var USP_ICO = [
