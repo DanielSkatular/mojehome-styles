@@ -4102,3 +4102,111 @@ body:not([data-page="home"]) .m3-main > :has(+ .m3-ad-section) { padding-bottom:
 .m3-ptag .m3-pt-m { display: none; }
 .m3-card-foot:has(.m3-ptag), .m3-ad-foot:has(.m3-ptag) { column-gap: 6px; }
 #f-brand label.m3-is-empty { opacity: 0.45; }
+/* =====================================================================
+   Spoločné pravidlá, ktoré musia byť v jadre: produktové karty a
+   vysúvací košík sú na každej stránke, nielen v kategórii či v košíku.
+   ===================================================================== */
+
+/* Karty produktov – spoločné pre všetky stránky (presunuté 17. 12. z vrstvy kategórie). */
+
+html body .products-block .product.m3-product { display: flex !important; width: auto !important; max-width: none !important; float: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; }
+html body .products-block .product.m3-product > .p { display: none !important; }
+html body .products-block .product.m3-product > .m3-card { flex: 1; min-width: 0; }
+.m3-card a { color: inherit; text-decoration: none; }
+.m3-card :is(img) { max-width: 100%; display: block; }
+.m3-card button { font: inherit; cursor: pointer; border: 0; }
+.m3-card .m3-add svg { width: 21px; height: 21px; }
+.m3-product .m3-add { color: #fff !important; }
+
+/* Vysúvací košík v hlavičke – je na každej stránke (presunuté 17. 12. z vrstvy košíka). */
+
+
+/* =====================================================================
+   v3.70 – košík sa vysúva sprava ako panel (prototyp), nie ako okno
+   ===================================================================== */
+html body #cart-widget.cart-widget {
+  position: fixed !important; top: 0 !important; right: 0 !important; bottom: 0 !important; left: auto !important;
+  width: min(440px, 92vw) !important; max-width: none !important; height: 100vh !important; max-height: none !important;
+  margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important;
+  background: #fff !important; box-shadow: -18px 0 60px rgba(36, 24, 32, .18) !important; z-index: 10000 !important;
+  display: flex !important; flex-direction: column !important; overflow: visible !important;
+  transform: translateX(100%); visibility: hidden; opacity: 1 !important;
+  transition: transform .3s ease, visibility .3s;
+}
+html body #cart-widget.cart-widget[aria-hidden="false"]:not(.m3-cart-off) { transform: none; visibility: visible; }
+html body #cart-widget .m3-cart-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex: none;
+  padding: 22px 24px; border-bottom: 1px solid var(--line);
+}
+html body #cart-widget .m3-cart-head > span { font: 700 22px/1.2 var(--font); color: var(--ink); letter-spacing: -.01em; }
+html body #cart-widget button.m3-cart-x {
+  display: grid; place-items: center; width: 36px; height: 36px; padding: 0;
+  border: 0; border-radius: 50%; background: none; color: var(--ink); cursor: pointer;
+}
+html body #cart-widget button.m3-cart-x:hover { background: var(--cream); }
+html body #cart-widget .cart-widget-inner {
+  flex: 1 1 auto !important; min-height: 0 !important; width: auto !important; max-height: none !important;
+  overflow-y: auto !important; overflow-x: hidden !important; padding: 8px 24px !important; margin: 0 !important;
+}
+html body #cart-widget .cart-widget-button {
+  flex: none !important; display: block !important; padding: 20px 24px 24px !important; margin: 0 !important;
+  border-top: 1px solid var(--line) !important; background: #fff !important;
+}
+html body #cart-widget .m3-cart-sum {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 14px;
+  font: 700 17px/1.3 var(--font); color: var(--ink);
+}
+html body #cart-widget .m3-cart-sum b { font-size: 22px; font-weight: 900; }
+html body #cart-widget .cart-widget-button a#continue-order-button {
+  display: flex !important; align-items: center; justify-content: center; width: 100% !important; height: 54px !important;
+  padding: 0 24px !important; border: 0 !important; border-radius: 999px !important;
+  background: var(--plum) !important; color: #fff !important; font: 700 16px/1 var(--font) !important; text-decoration: none !important;
+}
+html body #cart-widget .cart-widget-button a#continue-order-button:hover { background: var(--plum-dark, #5c002a) !important; }
+html body #cart-widget a.m3-cart-all {
+  display: flex; align-items: center; justify-content: center; width: 100%; height: 50px; margin-top: 10px;
+  border: 2px solid var(--ink); border-radius: 999px; background: #fff;
+  font: 700 15px/1 var(--font); color: var(--ink) !important; text-decoration: none !important;
+}
+html body #cart-widget a.m3-cart-all:hover { background: var(--ink); color: #fff !important; }
+html body #cart-widget .cart-widget-product { padding: 16px 0 !important; border-bottom: 1px solid var(--line) !important; }
+html body #cart-widget .cart-widget-product:last-child { border-bottom: 0 !important; }
+html body.m3-cartbox #cart-widget .loader-overlay { background: rgba(255, 255, 255, .7) !important; }
+
+html body #cart-widget .cart-free-shipping {
+  position: static !important; display: block !important; width: auto !important; margin: 10px 0 4px !important;
+  padding: 14px 16px !important; border: 0 !important; border-radius: var(--r, 18px) !important;
+  background: var(--cream) !important; color: var(--ink) !important; font: 700 14px/1.45 var(--font) !important; text-align: left !important;
+}
+html body #cart-widget .cart-free-shipping :is(span, strong, b) { color: inherit !important; font: inherit !important; }
+html body #cart-widget .cart-widget-product-name a { font: 700 15px/1.35 var(--font) !important; color: var(--ink) !important; }
+html body #cart-widget .cart-widget-product-price { font: 700 15px/1.3 var(--font) !important; color: var(--plum) !important; }
+html body #cart-widget :is(.cart-widget-products, .cart-widget-products-inner) {
+  max-height: none !important; height: auto !important; overflow: visible !important; border: 0 !important; box-shadow: none !important;
+}@media (max-width: 560px) {
+  html body #cart-widget.cart-widget { width: 100vw !important; }
+  html body #cart-widget .m3-cart-head { padding: 18px 18px; }
+  html body #cart-widget .cart-widget-inner { padding: 8px 18px !important; }
+  html body #cart-widget .cart-widget-button { padding: 16px 18px 20px !important; }
+}
+/* vysúvací košík: pás dopravy zdarma ako v prototype */
+html body #cart-widget .cart-free-shipping .m3-free-txt { font: 400 14px/1.45 var(--font) !important; color: var(--ink) !important; }
+html body #cart-widget .cart-free-shipping .m3-free-txt b { font-weight: 700 !important; }
+html body #cart-widget .cart-free-shipping .m3-free-bar { margin-top: 8px; background: #fff; }
+
+/* plus/mínus: zarovnané na stred a sivý hover (nie limetkový) */
+html body :is(#cart-widget, .cart-table, .add-to-cart, .quantity-form) .quantity :is(.increase, .decrease) {
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  padding: 0 !important; line-height: 1 !important; text-align: center !important;
+}
+html body :is(#cart-widget, .cart-table, .add-to-cart, .quantity-form) .quantity :is(.increase, .decrease)::before {
+  display: block !important; line-height: 1 !important; margin: 0 !important; padding: 0 !important; transform: translateY(-.5px) !important;
+}
+
+/* znamienko kreslí náš pseudo-prvok, pôvodný span Shoptetu ostáva skrytý */
+html body :is(#cart-widget, .cart-table, .add-to-cart, .quantity-form) .quantity :is(.increase__sign, .decrease__sign) {
+  position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important;
+}
+html body :is(#cart-widget, .cart-table, .add-to-cart, .quantity-form) .quantity :is(.increase, .decrease):hover {
+  background: #e9e3e6 !important; color: var(--ink) !important;
+}
