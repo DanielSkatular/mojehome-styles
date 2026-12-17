@@ -139,3 +139,10 @@ html body :is(a, button).m3-btn--ghost:hover,
 html body :is(a, button).m3-btn--ghost:focus { color: #fff !important; }
 /* rožná kartička bez obsahu (nenašiel sa produkt alebo logo značky) sa nezobrazuje */
 html body .m3-wi-corner.m3-wi-off { display: none !important; }
+
+/* Mobil a tablet (do 860 px): hore obrázok, pod ním text – rozhodnutie Daniela 17. 12.
+   Ovládanie kolotoča ostáva v textovej časti pod popisom. */
+@media (max-width: 860px) {
+  html body.m3-home .m3-hero-stage { order: -1; margin-top: 0 !important; margin-bottom: 14px; }
+  html body.m3-home .m3-hero-copy { order: 1; }
+}
