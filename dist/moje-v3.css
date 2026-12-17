@@ -3439,6 +3439,14 @@ html.m3-blank .skip-link:not(:focus) {
   position: absolute !important; width: 1px !important; height: 1px !important;
   overflow: hidden !important; clip-path: inset(50%) !important;
 }
+
+/* Predvoľba telefónu v 2. kroku objednávky: Shoptet vloží do stránky 217
+   vlajok a jeho CSS z nich ukazuje len vybranú. Bez neho sa vysypali všetky
+   aj s názvami krajín. Samotnú predvoľbu si vyberá zákazník v rozbaľovacom
+   poli vedľa (select.js-phone-code), takže vlajky skrývame celé. */
+html.m3-blank .phone-combined-input .country-flags,
+html.m3-blank .country-flag .shp-flag-label { display: none !important; }
+html.m3-blank .phone-combined-input select.js-phone-code { display: block !important; }
 /* Len úvodná stránka: hero, prečo Moje, rituály, akciová ponuka, značka mesiaca,
    blog. Spoločné pravidlá sú v src/v3-karty-proto.css. */
 .m3-h-section { font-size: clamp(26px, 3vw, 36px); }
