@@ -24,8 +24,14 @@
     var st = document.createElement('style');
     st.id = 'm2-fonts';
     /* 17. 12.: Light a Medium preč – nepoužíval ich žiadny prvok, 136 kB navyše.
-       Váhu 900 (Black) deklaruje v3-tokeny.css, preto je tu Bold len 600–700. */
-    st.textContent = ff(400, 'DokoSans-Regular') + ff('600 700', 'DokoSans-Bold') +
+       Ubuntu zo šablóny Shoptetu prepisujeme na už stiahnutý Doko Sans, aby sa jeho dva
+       súbory (204 kB) nesťahovali vôbec. Všetko musí byť tu, nie v CSS z jsDelivr –
+       adresy /user/documents/… sa vyhodnocujú voči stránke, ktorá blok vkladá. */
+    var ffU = function (w, file) {
+      return '@font-face{font-family:"Ubuntu";src:url(' + FONTS + 'DokoSans/' + file + '.woff2) format("woff2");font-weight:' + w + ';font-display:swap}';
+    };
+    st.textContent = ff(400, 'DokoSans-Regular') + ff('600 700', 'DokoSans-Bold') + ff(900, 'DokoSans-Black') +
+      ffU(400, 'DokoSans-Regular') + ffU('500 900', 'DokoSans-Bold') +
       '@font-face{font-family:"DokoSans Fallback";src:local("Arial"),local("ArialMT");font-weight:100 500;size-adjust:91.7%;ascent-override:104.7%;descent-override:26.2%;line-gap-override:0%}' +
       '@font-face{font-family:"DokoSans Fallback";src:local("Arial Bold"),local("Arial-BoldMT");font-weight:600 900;size-adjust:88.5%;ascent-override:109.6%;descent-override:26%;line-gap-override:0%}';
     head.appendChild(st);
