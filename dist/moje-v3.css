@@ -3473,6 +3473,102 @@ html.m3-blank .admin-bar {
 html.m3-blank .admin-bar a, html.m3-blank .admin-bar span { color: #fff !important; font-size: 12px !important; }
 html.m3-blank .admin-bar ul { display: flex !important; gap: 12px !important; margin: 0 !important; padding: 0 !important; list-style: none !important; }
 html.m3-blank .admin-bar img { max-height: 20px !important; width: auto !important; }
+/* =====================================================================
+   Karty „reklamky“ (.m3-ad-card), kolotoč a sekcia .m3-ad-section mimo úvodnej
+   stránky – súvisiace na detaile, Obľúbené, „Často kupované spolu“ v košíku.
+   Vybraté z v3-uvod-proto.css (17. 12.), ktoré je len vo vrstve úvodu.
+   ===================================================================== */
+.m3-ad-section { position: relative; overflow: hidden; isolation: isolate; background: var(--cream); padding: 72px 0px 80px; margin: 24px 0px; }
+.m3-ad-deco { position: absolute; z-index: -1; left: -40px; top: 40px; width: 300px; height: 520px; }
+.m3-ad-deco--slash { left: 0px; top: 20px; width: 260px; height: 460px; }
+.m3-ad-title { text-align: center; font-size: clamp(28px, 3.2vw, 40px); margin-bottom: 36px; }
+.m3-ad-grid { display: grid; grid-template-columns: repeat(5, minmax(0px, 1fr)); gap: 20px; }
+.m3-ad-card { position: relative; display: flex; flex-direction: column; background: rgb(255, 255, 255); border: 2.5px solid var(--ink); border-radius: 18px; overflow: hidden; transition: transform 0.25s, box-shadow 0.25s; }
+.m3-ad-card:hover { transform: translateY(-4px); box-shadow: 6px 6px 0 var(--ink); }
+.m3-ad-media { position: relative; aspect-ratio: 1 / 1; background: rgb(255, 255, 255); display: grid; place-items: center; padding: 18px; }
+.m3-ad-media img { width: 100%; height: 100%; object-fit: contain; }
+.m3-ad-badge { position: absolute; top: 10px; right: 10px; z-index: 1; display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0px 10px; border-radius: 999px; background: var(--plum); color: rgb(255, 255, 255); font-size: 12px; font-weight: 700; }
+.m3-ad-badge b { font-weight: 900; }
+.m3-ad-body { padding: 4px 16px 16px; display: flex; flex-direction: column; flex: 1 1 0%; }
+.m3-ad-cat { align-self: start; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 3px; color: var(--ink); margin-bottom: 10px; }
+.m3-ad-cat:hover { color: var(--plum); }
+.m3-ad-name { font-weight: 700; font-size: 16px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.6em; }
+.m3-ad-foot { margin-top: auto; padding-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.m3-ad-price { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.m3-ad-price s { color: var(--muted); font-size: 14px; }
+.m3-ad-price b { font-size: 18px; font-weight: 900; }
+@media (max-width: 1180px) {.m3-ad-grid { grid-template-columns: repeat(4, minmax(0px, 1fr)); }}
+@media (max-width: 1180px) {.m3-ad-grid > :nth-child(5) { display: none; }}
+@media (max-width: 920px) {.m3-ad-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 42%; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 10px; scrollbar-width: none; }}
+@media (max-width: 920px) {.m3-ad-grid::-webkit-scrollbar { display: none; }}
+@media (max-width: 920px) {.m3-ad-grid > * { scroll-snap-align: start; }}
+@media (max-width: 920px) {.m3-ad-grid > :nth-child(5) { display: flex; }}
+@media (max-width: 560px) {.m3-ad-section { padding: 48px 0px 56px; }}
+@media (max-width: 560px) {.m3-ad-grid { grid-auto-columns: 64%; gap: 12px; }}
+@media (max-width: 560px) {.m3-ad-deco { width: 200px; height: 340px; left: -60px; }}
+@media (max-width: 560px) {.m3-ad-deco--slash { width: 170px; height: 300px; left: -20px; }}
+.m3-ad-grid { gap: clamp(14px, 1.6vw, 28px); }
+.m3-ad-media { padding: 22px; }
+.m3-ad-badge { top: 14px; right: 14px; height: 28px; padding: 0px 12px; font-size: 13px; }
+.m3-ad-body { padding: 6px 20px 20px; }
+.m3-ad-cat { font-size: 11.5px; }
+.m3-ad-name { font-size: 18px; }
+.m3-ad-price s { font-size: 15px; }
+.m3-ad-price b { font-size: 21px; }
+.m3-ad-title { margin-bottom: 44px; }
+.m3-ad-deco { left: -70px; }
+@media (max-width: 920px) {.m3-ad-grid { grid-auto-columns: 46%; }}
+@media (max-width: 560px) {.m3-ad-grid { grid-auto-columns: 78%; }}
+@media (max-width: 560px) {.m3-ad-name { font-size: 17px; }}
+.m3-ad-cat-card { position: relative; display: flex; flex-direction: column; background: rgb(255, 255, 255); border: 3.5px solid var(--ink); border-radius: 18px; overflow: hidden; transition: transform 0.25s, box-shadow 0.25s; }
+.m3-ad-cat-card:hover { transform: translateY(-4px); box-shadow: 6px 6px 0 var(--ink); }
+.m3-ad-cat-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 20px 20px; }
+.m3-ad-cat-foot b { display: block; font-size: 19px; }
+.m3-ad-cat-foot small { color: var(--muted); font-size: 13.5px; }
+.m3-ad-deco--right { inset: auto -90px -40px auto; width: 420px; height: 310px; }
+@media (max-width: 560px) {.m3-ad-deco--right { width: 260px; height: 190px; right: -70px; }}
+.m3-ad-card { border-width: 3.5px; }
+.m3-ad-card, .m3-ad-cat-card { transition: border-color 0.25s; }
+.m3-ad-card:hover, .m3-ad-cat-card:hover { transform: none; box-shadow: none; border-color: var(--plum); }
+.m3-ad-card .m3-ad-media img, .m3-ad-cat-card .m3-ad-media img { transition: transform .5s var(--hero-ease); }
+.m3-ad-card:hover .m3-ad-media img, .m3-ad-cat-card:hover .m3-ad-media img { transform: scale(1.07); }
+.m3-ad-card:hover .m3-ad-name, .m3-ad-cat-card:hover b { color: var(--plum); }
+.m3-ad-card, .m3-ad-cat-card { border: 1px solid var(--line); }
+.m3-ad-section .m3-ad-card, .m3-ad-section .m3-ad-cat-card { border: 3.5px solid var(--ink); }
+.m3-ad-cat-card { aspect-ratio: 1 / 1; }
+.m3-ad-cat-card .m3-ad-media { flex: 1 1 0%; aspect-ratio: auto; min-height: 0px; padding: 18px 18px 4px; }
+.m3-ad-cat-card .m3-ad-cat-foot { padding: 0px 16px 16px; }
+.m3-ad-cat-card .m3-ad-cat-foot small { display: none; }
+.m3-ad-cat-card .m3-ad-cat-foot b { font-size: 18px; }
+.m3-ad-cat-card .m3-ad-media { flex: 1 1 0px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.m3-ad-cat-card .m3-ad-media img { width: 100%; height: 100%; max-height: 100%; object-fit: contain; }
+.m3-ad-cat-card .m3-ad-cat-foot { flex: 0 0 auto; }
+@media (min-width: 921px) {.m3-ad-grid--cats { grid-template-columns: repeat(5, minmax(0px, 200px)); justify-content: center; gap: 48px; }}
+@media (min-width: 921px) {.m3-ad-grid--cats > :nth-child(5) { display: flex; }}
+.m3-ad-grid--cats .m3-ad-cat-foot b { font-size: 16px; }
+.m3-ad-grid--cats .m3-ad-media { padding: 14px 14px 2px; }
+@media (min-width: 921px) {.m3-ad-grid--cats { grid-template-columns: repeat(5, minmax(0px, 1fr)); justify-content: stretch; gap: clamp(24px, 2.4vw, 44px); }}
+.m3-ad-grid--cats .m3-ad-cat-foot b { font-size: 18px; }
+.m3-ad-grid--cats .m3-ad-media { padding: 20px 20px 4px; }
+.m3-rs-ad .m3-ad-title { margin-bottom: 20px; }
+.m3-rs-ad .m3-ad-card { min-width: 0px; }
+.m3-ad-badge, .m3-why-stamp { background: var(--blue); color: rgb(255, 255, 255); }
+.m3-ad-cat { color: var(--blue-ink); }
+.m3-ad-cat:hover { color: var(--ink); }
+ .m3-ad-price b { color: var(--ink); }
+.m3-ad-card:hover, .m3-ad-cat-card:hover, .m3-rs-ad .m3-rs-photo:hover { border-color: var(--ink); }
+.m3-ad-deco--s { --deco-c: var(--lime); }
+.m3-ad-deco--right { --deco-c: var(--sky); }
+.m3-ad-deco--arrow { --deco-c: var(--pink); }
+.m3-ad-deco--slash { --deco-c: var(--lilac); }
+.m3-h-section, .m3-ad-title { font-size: var(--h2-section); }
+@media (max-width: 860px) {.m3-h-section, .m3-ad-title { font-size: var(--h2-section); }}
+.m3-foot-old { flex-basis: 100%; color: var(--muted); font-size: 14px; }
+.m3-ad-drawer { width: min(480px, 100vw); }
+.m3-ad-form { display: flex; flex-direction: column; flex: 1 1 0%; min-height: 0px; }
+.m3-ad-drawer [data-for][hidden] { display: none; }
+.m3-ad-toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 95; margin: 0px; padding: 12px 20px; border-radius: 999px; background: var(--ink); color: rgb(255, 255, 255); font-size: 15px; font-weight: 700; box-shadow: rgba(36, 24, 32, 0.18) 0px 8px 24px; }
+.m3-ad-toast[hidden] { display: none; }
 /* Len úvodná stránka: hero, prečo Moje, rituály, akciová ponuka, značka mesiaca,
    blog. Spoločné pravidlá sú v src/v3-karty-proto.css. */
 .m3-h-section { font-size: clamp(26px, 3vw, 36px); }

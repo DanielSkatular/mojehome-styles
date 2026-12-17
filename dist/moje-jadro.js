@@ -1458,7 +1458,12 @@ window.M3home = window.M3home || function (cb) {
     var tel = (box && box.querySelector('a[href^="tel:"]')) || f.querySelector('a[href^="tel:"]');
     var socials = [['instagram', pick('[data-testid=contactboxInstagram]') || pick('a[href*="instagram.com"]'), 'Instagram'],
       ['facebook', pick('[data-testid=contactboxFacebook]') || pick('a[href*="facebook.com"]'), 'Facebook'],
-      ['youtube', pick('[data-testid=contactboxYoutube]') || pick('a[href*="youtube.com"]'), 'YouTube']].filter(function (s) { return s[1]; });
+      ['youtube', pick('[data-testid=contactboxYoutube]') || pick('a[href*="youtube.com"]'), 'YouTube']].map(function (s) {
+      // v košíku a pokladni Shoptet kontaktný box neposiela
+      var DEF = { instagram: 'https://www.instagram.com/mojehome.sk/', facebook: 'https://www.facebook.com/mojehome.sk', youtube: 'https://www.youtube.com/@mojehome' };
+      if (!s[1] && f.classList.contains('m3-footer-own')) s[1] = DEF[s[0]];
+      return s;
+    }).filter(function (s) { return s[1]; });
     var cats = [].map.call(document.querySelectorAll('#navigation .menu-level-1 > li:not(.ext) > a'), function (a) {
       return [txt(a), a.getAttribute('href')];
     }).filter(function (c) { return c[0] && !/akci|zľav|výpredaj/i.test(c[0]); });
