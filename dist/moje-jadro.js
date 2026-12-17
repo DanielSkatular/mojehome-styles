@@ -2197,7 +2197,16 @@ window.M3home = window.M3home || function (cb) {
     $$('.search-results-group').forEach(function (sk) {
       var a = $(':scope > .display-results-group', sk), ul = $('ul', sk);
       if (!a || !ul) return;
-      var li = el('li', 'm3-sr-all'); li.appendChild(a); ul.appendChild(li);
+      // pôvodný odkaz necháme na mieste (Shoptet ho hľadá vedľa zoznamu), len skrytý;
+      // naša pilulka naň preklikne
+      a.classList.add('m3-sr-all-orig');
+      var li = el('li', 'm3-sr-all'), b = el('button', 'display-results-group', txt(a));
+      b.type = 'button';
+      b.addEventListener('click', function () {
+        a.click();
+        setTimeout(function () { if (!$('li.no-display', ul)) li.remove(); }, 150);
+      });
+      li.appendChild(b); ul.appendChild(li);
     });
 
     // prázdny výsledok

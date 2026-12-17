@@ -468,7 +468,9 @@
       list.forEach(function (p) {
         if (p.cat) return;
         detail(p.url).then(function (d) {
-          if (!d || !d.cat) return;
+          if (!d) return;
+          // produkt zaradený len v Kompletnej ponuke – nech karta nie je bez riadku kategórie
+          if (!d.cat) d = { cat: 'Kompletn\u00e1 ponuka', catUrl: '/e-shop/' };
           p.cat = d.cat; p.catUrl = d.catUrl;
           $$('.m3-ad-card', grid).forEach(function (c) {
             var a = $('.m3-ad-name', c), k = $('.m3-ad-cat', c);
