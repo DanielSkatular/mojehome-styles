@@ -112,6 +112,7 @@
      Dočasný oznam (termín doručenia do Vianoc) sa po svojom čase prestane
      zobrazovať sám a text so značkou {od:} sa naopak objaví až po ňom – aby na
      webe neostala neplatná informácia. Čas bez zóny berieme ako SEČ (+01:00). */
+  var ODKAZ = /\{\s*odkaz\s*:\s*([^}\s]+)\s*\}/i;
   var ZNACKA = /\{\s*(od|do)\s*:\s*(\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2})?)\s*\}/gi;
   function cas(s) {
     var d = new Date(String(s).replace(' ', 'T') + (/[ T]\d{2}:\d{2}/.test(s) ? ':00+01:00' : 'T00:00:00+01:00'));
@@ -140,11 +141,14 @@
       if (!bar || bar.getAttribute('data-m3t') === podpis) return;
       bar.setAttribute('data-m3t', podpis);
       bar.innerHTML = t.map(function (x) {
-        var cisty = x.replace(/[&<>]/g, '').replace(/^[\s\u2000-\u3300\uD83C-\uDBFF\uDC00-\uDFFF\u2700-\u27bf\ufe0f]+/, '').trim();
+        var m = x.match(ODKAZ);                       // {odkaz: /blog/…} prebije predvolený odkaz ikony
+        var vlastny = m ? m[1] : '';
+        var cisty = x.replace(ODKAZ, '').replace(/[&<>]/g, '').replace(/^[\s\u2000-\u3300\uD83C-\uDBFF\uDC00-\uDFFF\u2700-\u27bf\ufe0f]+/, '').replace(/\s+/g, ' ').trim();
         var ik = ikona(cisty);
         var svg = ik ? '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + ik[1] + '"/></svg>' : '';
         var vnutro = svg + '<span>' + cisty + '</span>';
-        return ik && ik[2] ? '<a href="' + ik[2] + '">' + vnutro + '</a>' : '<span class="m3-tb-item">' + vnutro + '</span>';
+        var kam = vlastny || (ik ? ik[2] : '');
+        return kam ? '<a href="' + kam.replace(/"/g, '') + '">' + vnutro + '</a>' : '<span class="m3-tb-item">' + vnutro + '</span>';
       }).join('');
     };
     uprav();
