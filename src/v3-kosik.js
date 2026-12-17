@@ -441,7 +441,18 @@
     });
   }
 
+  /* odstup bočného panelu zhora: 104 px pod hlavičkou, ale keď je panel vyšší ako
+     okno, posunieme ho vyššie, aby bolo tlačidlo dole vždy vidieť */
+  function bokTop() {
+    var s = $('.sidebar-in-cart, #checkoutSidebar'); if (!s) return;
+    var v = Math.min(104, window.innerHeight - s.offsetHeight - 16);
+    var h = document.documentElement, nove = v + 'px';
+    if (h.style.getPropertyValue('--m3-side-top') !== nove) h.style.setProperty('--m3-side-top', nove);
+  }
+  window.addEventListener('resize', function () { bokTop(); });
+
   function start() {
+    bokTop();
     panel();
     popupFree();
     if (document.body.classList.contains('ordering-process') && !$('#cart-wrapper')) { steps(); checkout(); return; }

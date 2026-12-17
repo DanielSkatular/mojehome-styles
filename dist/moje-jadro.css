@@ -4410,3 +4410,16 @@ html body.m3-cart .m3-spolu .m3-ad-name { color: var(--ink) !important; font-wei
 html body.m3-cart .m3-cart-free { padding: 16px 20px 18px !important; }
 html body.m3-cart .m3-cart-free .price-range,
 html body.m3-cart .m3-cart-free .m3-free-bar { margin-top: 12px !important; background: #fff !important; }
+
+/* Bočný panel košíka a pokladne (17. 12.): Shoptet ho sám posúva skriptom cez
+   inline position:relative + top – ten nemá hranicu, takže panel zišiel až cez
+   pätičku. Sticky ostáva v rámci .cart-row, teda končí nad pätičkou. Odstup zhora
+   dopočítava v3-kosik.js (--m3-side-top), aby sa zmestil aj vyšší panel. */
+@media (min-width: 992px) {
+  html body:is(.m3-cart, .m3-co) :is(.sidebar-in-cart, #checkoutSidebar) {
+    position: sticky !important; top: var(--m3-side-top, 104px) !important; align-self: start;
+  }
+}
+@media (max-width: 991px) {
+  html body:is(.m3-cart, .m3-co) :is(.sidebar-in-cart, #checkoutSidebar) { position: static !important; top: auto !important; }
+}
