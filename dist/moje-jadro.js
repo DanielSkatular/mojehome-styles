@@ -2821,6 +2821,20 @@
 /* odkrytie stránky, keď majú ostatné moduly v3 hotovo */
 (function () {
   'use strict';
+  /* Prázdna šablóna Shoptetu: nepozná vlastné CSS, takže neplatí ani .sr-only.
+     Zisťujeme to meraním, nie podľa názvov súborov – sonda sa vloží, zmeria
+     a hneď odstráni. Pravidlá pre tento režim sú v src/v3-blank.css. */
+  (function () {
+    try {
+      var sonda = document.createElement('span');
+      sonda.className = 'sr-only';
+      sonda.textContent = 'x';
+      (document.body || document.documentElement).appendChild(sonda);
+      var siroka = sonda.getBoundingClientRect().width > 3;
+      sonda.parentNode.removeChild(sonda);
+      if (siroka) document.documentElement.classList.add('m3-blank');
+    } catch (e) {}
+  })();
   var hotovo = false;
   function odkry() {
     if (hotovo) return;

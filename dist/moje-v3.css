@@ -3404,6 +3404,41 @@ html body:not(.m3-pd) :is(#cart-widget, .cart-table, .add-to-cart, .quantity-for
 html body :is(#cart-widget, .cart-table, .add-to-cart, .quantity-form) .quantity :is(.increase, .decrease):hover {
   background: #e9e3e6 !important; color: var(--ink) !important;
 }
+/* =====================================================================
+   v3 – prázdna šablóna Shoptetu
+   Keď je v administrácii zapnutá prázdna šablóna, Shoptet neposiela vlastné
+   CSS. Zmizne tým aj starý vzhľad, ktorý nám preblikával – ale prestanú
+   platiť jeho základné pravidlá a na stránku sa vysype inventár, ktorý
+   dovtedy skrýval: texty pre čítačky, prihlasovacie okno, pasce na roboty.
+   Tieto pravidlá to nahrádzajú. Triedu m3-blank nastavuje v3-ready.js
+   podľa toho, či .sr-only naozaj skrýva – nie podľa názvov súborov.
+   Na šablóne Classic sa teda nič z toho neuplatní.
+   ===================================================================== */
+
+/* text len pre čítačky obrazovky (Shoptetov .sr-only) */
+html.m3-blank .sr-only:not(:focus):not(:active) {
+  position: absolute !important; width: 1px !important; height: 1px !important;
+  padding: 0 !important; margin: -1px !important; overflow: hidden !important;
+  clip-path: inset(50%) !important; white-space: nowrap !important; border: 0 !important;
+}
+
+/* pasce na roboty v Shoptetových formulároch (honeypot) */
+html.m3-blank input[name="surname"],
+html.m3-blank .hp-field,
+html.m3-blank [class*="honeypot"] { position: absolute !important; left: -9999px !important; }
+
+/* rozbaľovacie okná Shoptetu (prihlásenie, vyhľadávanie, menu).
+   Vysúvací košík #cart-widget si riadi vlastné CSS, preto je z pravidla von. */
+html.m3-blank .popup-widget:not(#cart-widget) { display: none !important; }
+html.m3-blank .popup-widget:not(#cart-widget).visible,
+html.m3-blank .popup-widget:not(#cart-widget).active,
+html.m3-blank .popup-widget:not(#cart-widget)[aria-hidden="false"] { display: block !important; }
+
+/* odkaz „Prejsť na obsah“ sa má ukázať len pri prechode tabulátorom */
+html.m3-blank .skip-link:not(:focus) {
+  position: absolute !important; width: 1px !important; height: 1px !important;
+  overflow: hidden !important; clip-path: inset(50%) !important;
+}
 /* Len úvodná stránka: hero, prečo Moje, rituály, akciová ponuka, značka mesiaca,
    blog. Spoločné pravidlá sú v src/v3-karty-proto.css. */
 .m3-h-section { font-size: clamp(26px, 3vw, 36px); }
