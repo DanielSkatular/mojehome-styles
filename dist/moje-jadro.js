@@ -2473,7 +2473,7 @@
 (function () {
   'use strict';
   // trieda in-index sa číta až v build(): Záhlavie Shoptetu beží skôr, než má <body> svoje triedy
-  var A = 'https://cdn.jsdelivr.net/gh/DanielSkatular/mojehome-styles@d72928c3e554eec04ec31f0d1c3074993377ecb5/assets/p-';
+  var A = 'https://cdn.jsdelivr.net/gh/DanielSkatular/mojehome-styles@dcf70584cbbf9e2b418f2a16d21a2102be414f66/assets/p-';
   // fotky dlaždíc kategórií pribudli neskôr, preto vlastný pripnutý odkaz
   var AK = 'https://cdn.jsdelivr.net/gh/DanielSkatular/mojehome-styles@b45b4f3918f3a30aca5865961974f6303fbcdd96/assets/';
   var $ = function (s, r) { return (r || document).querySelector(s); };
