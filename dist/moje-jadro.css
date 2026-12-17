@@ -4118,6 +4118,9 @@ html body .products-block .product.m3-product > .m3-card { flex: 1; min-width: 0
 .m3-card .m3-add svg { width: 21px; height: 21px; }
 .m3-product .m3-add { color: #fff !important; }
 
+.m3-card .m3-stock[data-out] { color: var(--muted); }
+.m3-card .m3-stock[data-out]::before { background: var(--muted); }
+
 /* Vysúvací košík v hlavičke – je na každej stránke (presunuté 17. 12. z vrstvy košíka). */
 
 
