@@ -27,11 +27,23 @@
     var bar = document.querySelector('.top-info-bar');
     if (!bar || bar.getAttribute('data-m3')) return;
     bar.setAttribute('data-m3', '1');
+    /* Dočasný oznam (napr. termín doručenia do Vianoc) sa po svojom termíne sám
+       vráti na pôvodný text – aby na webe neostala neplatná informácia.
+       V Záhlaví: <span data-m3-do="2026-12-21T12:00" data-m3-potom="…">…</span>
+       Čas bez zóny berieme ako stredoeurópsky zimný (+01:00). */
+    [].slice.call(bar.querySelectorAll('[data-m3-do]')).forEach(function (el) {
+      var kedy = el.getAttribute('data-m3-do'), potom = el.getAttribute('data-m3-potom');
+      if (!kedy || !potom) return;
+      if (!/[+-]\d\d:?\d\d$|Z$/.test(kedy)) kedy += (/:\d\d:\d\d$/.test(kedy) ? '' : ':00') + '+01:00';
+      var t = new Date(kedy);
+      if (isNaN(t.getTime())) return;
+      if (Date.now() > t.getTime()) el.textContent = potom;
+    });
     var items = [].slice.call(bar.children);
     items.forEach(function (el) {
       var text = el.textContent.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{1F1E6}-\u{1F1FF}️‍]/gu, '').replace(/\s+/g, ' ').trim();
       if (!text) return;
-      var ico = /doprav/i.test(text) ? SVG.truck : /vráten|vraten|vrátenie/i.test(text) ? SVG.back : /európ|europ|\bEU\b/i.test(text) ? SVG.eu : SVG.check;
+      var ico = /doprav|doruč|packet|vianoc/i.test(text) ? SVG.truck : /vráten|vraten|vrátenie/i.test(text) ? SVG.back : /európ|europ|\bEU\b/i.test(text) ? SVG.eu : SVG.check;
       var href = el.tagName === 'A' ? el.getAttribute('href')
         : /doprav/i.test(text) ? findHref(/doprava/i)
         : /vráten/i.test(text) ? findHref(/vrátenie|vrátenie tovaru/i) : null;
