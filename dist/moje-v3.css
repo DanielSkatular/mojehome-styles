@@ -4488,6 +4488,14 @@ html body.m3-pd .m3-buybox .quantity :is(.increase, .decrease) {
   font: 700 20px/1 var(--font) !important; color: var(--ink) !important; display: grid !important; place-items: center; position: static !important;
 }
 html body.m3-pd .m3-buybox .quantity :is(.increase, .decrease):hover { background: var(--hover-grey) !important; }
+/* Shoptetove znamienka + a − ukazujeme priamo (v2 vrstva ich pseudo-prvok vypína
+   a naše pravidlo pre košík zase skrýva pôvodný span – na detaile produktu tak
+   ostala pilulka prázdna). */
+html body.m3-pd .m3-buybox .quantity :is(.increase__sign, .decrease__sign) {
+  position: static !important; width: auto !important; height: auto !important;
+  clip-path: none !important; overflow: visible !important;
+  font: 700 20px/1 var(--font) !important; color: var(--ink) !important;
+}
 html body.m3-pd .m3-buybox .quantity input.amount {
   flex: none !important; min-width: 0 !important; width: 42px !important; height: 100% !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; text-align: center;
   font: 700 16px/1 var(--font) !important; color: var(--ink) !important; -moz-appearance: textfield;
