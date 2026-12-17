@@ -1,10 +1,18 @@
 /* ---------- 1b. Fonty ----------
    Doko Sans = písmo prototypu (texty aj nadpisy). Neulis = značkové písmo z brand manuálu.
-   Doko Sans ide z jsDelivr (cesty relatívne k dist/moje-v3.css), Neulis z domény
-   e-shopu – /user/documents/upload/Fonts/ – kvôli licencii; vkladá sa cez <link> v Záhlaví. */
-@font-face { font-family: "DokoSans"; src: url(../fonts/DokoSans-Regular.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "DokoSans"; src: url(../fonts/DokoSans-Bold.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
-@font-face { font-family: "DokoSans"; src: url(../fonts/DokoSans-Black.woff2) format("woff2"); font-weight: 900; font-style: normal; font-display: swap; }
+   17. 12.: Doko Sans ide z domény e-shopu, nie z jsDelivr. Adresa jsDelivr obsahuje hash
+   commitu, takže pri každom nasadení si prehliadač sťahoval písma znova – a rovnaké súbory
+   už aj tak ťahal m2-fonts z /user/documents/upload/Fonts/. Meranie 17. 12.: 268 kB navyše.
+   Light (300) a Medium (500) sme zrušili, nepoužíval ich takmer žiadny prvok. */
+@font-face { font-family: "DokoSans"; src: url(/user/documents/upload/Fonts/DokoSans/DokoSans-Regular.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "DokoSans"; src: url(/user/documents/upload/Fonts/DokoSans/DokoSans-Bold.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "DokoSans"; src: url(/user/documents/upload/Fonts/DokoSans/DokoSans-Black.woff2) format("woff2"); font-weight: 900; font-style: normal; font-display: swap; }
+
+/* Ubuntu je písmo šablóny Shoptetu. Používa ho pár prvkov (košík v hlavičke, doplnok
+   Instagram, skryté nadpisy pre čítačky), ale sťahovali sa kvôli tomu dva súbory, 204 kB.
+   Prepísaním rodiny na už stiahnutý Doko Sans sa Ubuntu nestiahne vôbec. */
+@font-face { font-family: "Ubuntu"; src: url(/user/documents/upload/Fonts/DokoSans/DokoSans-Regular.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Ubuntu"; src: url(/user/documents/upload/Fonts/DokoSans/DokoSans-Bold.woff2) format("woff2"); font-weight: 500 900; font-style: normal; font-display: swap; }
 
 /* ---------- 2. Tokeny ----------
    v3: hodnoty z prototypu (fintula/mojehome-web, migracia/style-cisty.css, :root).

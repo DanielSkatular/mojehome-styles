@@ -23,8 +23,9 @@
     };
     var st = document.createElement('style');
     st.id = 'm2-fonts';
-    st.textContent = ff(300, 'DokoSans-Light') + ff(400, 'DokoSans-Regular') + ff(500, 'DokoSans-Medium') +
-      ff('600 900', 'DokoSans-Bold') +
+    /* 17. 12.: Light a Medium preč – nepoužíval ich žiadny prvok, 136 kB navyše.
+       Váhu 900 (Black) deklaruje v3-tokeny.css, preto je tu Bold len 600–700. */
+    st.textContent = ff(400, 'DokoSans-Regular') + ff('600 700', 'DokoSans-Bold') +
       '@font-face{font-family:"DokoSans Fallback";src:local("Arial"),local("ArialMT");font-weight:100 500;size-adjust:91.7%;ascent-override:104.7%;descent-override:26.2%;line-gap-override:0%}' +
       '@font-face{font-family:"DokoSans Fallback";src:local("Arial Bold"),local("Arial-BoldMT");font-weight:600 900;size-adjust:88.5%;ascent-override:109.6%;descent-override:26%;line-gap-override:0%}';
     head.appendChild(st);
