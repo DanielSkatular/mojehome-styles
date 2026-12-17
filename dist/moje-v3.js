@@ -145,35 +145,6 @@
     { file: 'cmaranica-zelena-10.svg', side: 'right' },
     { file: 'cmaranica-bordova-13.svg', side: 'left' }
   ];
-  function homepage() {
-    if (!document.body.classList.contains('type-index')) return;
-    var titles = document.querySelectorAll('.homepage-group-title');
-    var bands = [];
-    Array.prototype.forEach.call(titles, function (t, i) {
-      var list = t.nextElementSibling;
-      if (!list || !list.classList.contains('products-block') || t.closest('.m-band')) return;
-      var band = el('section', 'm-band ' + (i % 2 === 0 ? 'm-band--cream' : 'm-band--white'));
-      t.parentNode.insertBefore(band, t);
-      band.appendChild(t);
-      band.appendChild(list);
-      var d = DECO[i % DECO.length];
-      band.insertAdjacentHTML('afterbegin', '<img class="m-band__deco m-band__deco--' + d.side + '" src="' + ASSETS + d.file + '" alt="" aria-hidden="true">');
-      bands.push(band);
-    });
-    if (bands[0] && !document.querySelector('.m-brands')) {
-      var brands = el('section', 'm-brands',
-        '<div class="m-brands__lead"><img src="' + ASSETS + 'logo-bordova.svg" alt="Moje"><span>je oficiálny predajca značiek:</span></div>' +
-        '<div class="m-brands__logos">' +
-          '<a href="/amuse/"><img src="' + BRANDS + 'logo-amuse-eps-black.png" alt="Amuse"></a>' +
-          '<a href="/tupperware/"><img src="' + BRANDS + 'tupperware-logo.png" alt="Tupperware"></a>' +
-          '<a href="/koziol/"><img src="' + BRANDS + 'koziol-logo.png" alt="Koziol"></a>' +
-          '<a href="/dopper/"><img src="' + BRANDS + 'dopper-logo.png" alt="Dopper"></a>' +
-          '<a href="/barebones/"><img src="' + BRANDS + 'barebones_logo_web.png" alt="Barebones"></a>' +
-          '<a href="/day-to-day/"><img src="' + BRANDS + 'day-to-day-logo.png" alt="Day to Day"></a>' +
-        '</div>');
-      bands[0].parentNode.insertBefore(brands, bands[0].nextSibling);
-    }
-  }
 
   /* ---------- v0.3: homepage hero, kategórie, príbeh, značka, blog ---------- */
   var SHOP = 'https://cdn.myshoptet.com/usr/www.mojehome.sk/user/';
@@ -185,92 +156,9 @@
     ['Značky', '/znacky/', ASSETS + 'logo-bordova.svg']
   ];
   function txt(node) { return node ? node.textContent.replace(/\s+/g, ' ').trim() : ''; }
-  function heroCard(item, main) {
-    var a = item.querySelector('a[href]');
-    var img = item.querySelector('img');
-    if (!img) return '';
-    var src = img.getAttribute('data-src') || img.currentSrc || img.src;
-    var open = a ? '<a class="m-hero__card' + (main ? ' m-hero__card--main' : '') + '" href="' + a.getAttribute('href') + '">' :
-      '<div class="m-hero__card' + (main ? ' m-hero__card--main' : '') + '">';
-    return open + '<img src="' + src + '" alt="' + (img.alt || '').replace(/"/g, '&quot;') + '">' +
-      (a ? '<span class="m-hero__arrow" aria-hidden="true"></span></a>' : '</div>');
-  }
-  function hero() {
-    var car = document.querySelector('#carousel');
-    if (!car || document.querySelector('.m-hero-band')) return;
-    var host = document.querySelector('.before-carousel');
-    var row = car.closest('.banners-row') || car;
-    var items = car.querySelectorAll('.item');
-    if (!items.length) return;
-    var linked = Array.prototype.filter.call(items, function (i) { return i.querySelector('a[href]'); });
-    var pick = (linked.length >= 3 ? linked : Array.prototype.slice.call(items)).slice(0, 3);
-    var html = '<div class="m-hero">' + heroCard(pick[0], true) +
-      (pick.length > 1 ? '<div class="m-hero__side">' + pick.slice(1).map(function (i) { return heroCard(i, false); }).join('') + '</div>' : '') +
-      '</div>';
-    var pillBox = document.querySelector('.welcome .pills') || document.querySelector('.jj-brand .pills');
-    var pills = pillBox ? pillBox.querySelectorAll('.pill') : [];
-    if (pills.length) html += '<div class="m-values">' + Array.prototype.map.call(pills, function (p) { return '<span>' + txt(p) + '</span>'; }).join('') + '</div>';
-    var band = el('div', 'm-hero-band', html);
-    if (host) host.appendChild(band);
-    else row.parentNode.insertBefore(band, row);
-    row.classList.add('m-hide');
-  }
-  function cats(after) {
-    if (!after || document.querySelector('.m-cats')) return;
-    var html = '<h2 class="m-cats__title">Vyhľadajte podľa kategórie</h2><div class="m-cats__grid">' +
-      CATS.map(function (c) {
-        return '<a class="m-cat" href="' + c[1] + '"><span class="m-cat__img"><img src="' + c[2] + '" alt="" loading="lazy"></span>' +
-          '<span class="m-cat__foot"><span class="m-cat__name">' + c[0] + '</span><span class="m-cat__arrow" aria-hidden="true"></span></span></a>';
-      }).join('') + '</div>';
-    after.parentNode.insertBefore(el('section', 'm-cats', html), after.nextSibling);
-  }
-  function story(after) {
-    var w = document.querySelector('.welcome-wrapper .welcome');
-    if (!after || !w || document.querySelector('.m-story')) return;
-    var title = txt(w.querySelector('h1, h2'));
-    var lead = txt(w.querySelector('.lead, p'));
-    if (!title && !lead) return;
-    var html = '<img class="m-story__deco" src="' + ASSETS + 'cmaranica-bordova-09.svg" alt="" aria-hidden="true">' +
-      '<div class="m-story__in"><img class="m-story__logo" src="' + ASSETS + 'logo-bordova.svg" alt="Moje">' +
-      '<div class="m-story__copy"><p class="m-story__title">' + title + '</p><p class="m-story__text">' + lead + '</p></div>' +
-      '<a class="m-btn-pill" href="/kontakty/">Objavte viac</a></div>';
-    after.parentNode.insertBefore(el('section', 'm-story', html), after.nextSibling);
-  }
-  function brandSpot(band) {
-    if (!band || band.querySelector('.m-spot')) return;
-    var t = band.querySelector('.homepage-group-title');
-    var name = txt(t);
-    if (!/barebones/i.test(name)) return;
-    var slide = document.querySelector('#carousel .item a[href*="barebones"] img');
-    band.classList.add('m-band--brand');
-    var spot = el('div', 'm-spot',
-      '<img class="m-spot__logo" src="' + SHOP + 'categories/orig/barebones_logo_web.png" alt="Barebones">' +
-      '<p class="m-spot__text">Odolné vybavenie na záhradu, kemping a varenie pod holým nebom. Navrhnuté tak, aby vydržalo roky a vyzeralo dobre aj po nich.</p>' +
-      '<a class="m-spot__link" href="/znacka/barebones/">Pozrieť celú značku</a>' +
-      (slide ? '<img class="m-spot__img" src="' + (slide.getAttribute('data-src') || slide.src) + '" alt="" loading="lazy">' : ''));
-    band.insertBefore(spot, t ? t.nextSibling : band.firstChild);
-  }
-  function blog() {
-    var w = document.querySelector('.type-index .middle-banners-wrapper');
-    if (!w || w.querySelector('.m-blog-title')) return;
-    var c = w.querySelector('.banners-content') || w.firstElementChild;
-    if (c) c.parentNode.insertBefore(el('h2', 'm-blog-title', 'Tipy, príbehy a inšpirácie'), c);
-    /* blog až za posledný produktový pás (Shoptet ho dáva medzi obsahové bloky) */
-    var bands = document.querySelectorAll('.m-band');
-    var last = bands[bands.length - 1];
-    var top = last;
-    while (top && top.parentNode && top.parentNode !== w.parentNode) top = top.parentNode;
-    if (top && top.parentNode === w.parentNode && top !== w) w.parentNode.insertBefore(w, top.nextSibling);
-  }
-  function homepage2() {
-    if (!document.body.classList.contains('type-index')) return;
-    hero();
-    var bands = document.querySelectorAll('.m-band');
-    cats(document.querySelector('.m-brands') || bands[0]);
-    story(bands[1]);
-    brandSpot(bands[2]);
-    blog();
-  }
+  /* 17. 12. 2026: stavače starej úvodnej stránky (hero z karuselu, kategórie,
+     príbeh, pás značky Barebones, nadpis blogu) zmazané – vrstva v3 má vlastnú
+     úvodnú stránku a tieto bloky boli na webe neviditeľné. */
 
   /* ---------- v0.3: kategória ---------- */
   function category() {

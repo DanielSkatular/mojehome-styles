@@ -370,7 +370,7 @@ h1, .h1 {
 .products-block.products .product .btn-cart:hover { background-color: var(--m-wine-dark) !important; }
 
 /* ---------- 7. Béžové sekcie ---------- */
-.m-section-cream { background: var(--m-cream); }
+
 
 /* ---------- 8. Pätička ---------- */
 #footer,
@@ -460,33 +460,24 @@ html.m2 body { overflow-x: clip; }
 .benefitBanner .benefitBanner__data { font: 400 14px/20px var(--m-font) !important; color: var(--ink) !important; }
 
 /* Pásy sekcií cez celú šírku (vytvára moje-v2.js) */
-.m-band {
-  position: relative; isolation: isolate;
-  margin-left: calc(50% - 50vw) !important; margin-right: calc(50% - 50vw) !important;
-  padding: 80px max(16px, calc(50vw - 744px)) !important;
-}
-@media (min-width: 992px) { .m-band { padding-left: max(56px, calc(50vw - 744px)) !important; padding-right: max(56px, calc(50vw - 744px)) !important; } }
-.m-band--cream { background: var(--m-cream); }
-.m-band--white { background: #fff; }
-.m-band .homepage-group-title { margin-top: 0 !important; position: relative; z-index: 1; }
-.m-band .products-block { position: relative; z-index: 1; }
-.m-band__deco { position: absolute; z-index: 0; pointer-events: none; width: auto !important; max-width: none !important; }
-.m-band__deco--left { left: -120px; top: 20px; height: 760px; transform: rotate(-8deg); }
-.m-band__deco--right { right: -80px; top: 60px; height: 560px; transform: rotate(10deg); }
+
+
+
+
+
+
+
+
+
 
 /* Pás „oficiálny predajca značiek“ */
-.m-brands {
-  margin-left: calc(50% - 50vw) !important; margin-right: calc(50% - 50vw) !important;
-  background: var(--m-lime);
-  padding: 56px 16px;
-  display: flex; align-items: center; justify-content: center; gap: 40px; flex-wrap: wrap;
-}
-.m-brands__lead { display: flex; align-items: center; gap: 16px; font: 500 22px/28px var(--m-font); color: var(--m-wine); }
-.m-brands__lead img { width: 72px; height: auto; }
-.m-brands__logos { display: flex; align-items: center; gap: 48px; flex-wrap: wrap; justify-content: center; }
-.m-brands__logos a { display: inline-flex; }
-.m-brands__logos img { height: 72px; width: auto; mix-blend-mode: multiply; transition: transform .15s; }
-.m-brands__logos a:hover img { transform: scale(1.05); }
+
+
+
+
+
+
+
 
 /* Newsletter box nad pätičkou */
 .m-newsletter-wrap { padding: 80px 16px; background: #fff; }
@@ -531,14 +522,14 @@ html.m2 body { overflow-x: clip; }
 @media (max-width: 991px) {
   .benefitBanner.position--benefitHomepage { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; padding: 32px 0 !important; }
   .benefitBanner .benefitBanner__title { font-size: 17px !important; line-height: 22px !important; }
-  .m-band { padding-top: 48px !important; padding-bottom: 48px !important; }
-  .m-band__deco { opacity: .5; }
-  .m-band__deco--left { height: 360px; left: -90px; }
-  .m-band__deco--right { height: 260px; right: -60px; }
-  .m-brands { gap: 24px; padding: 32px 16px; }
-  .m-brands__lead { font-size: 17px; }
-  .m-brands__logos { gap: 24px; }
-  .m-brands__logos img { height: 48px; }
+  
+  
+  
+  
+  
+  
+  
+  
   .m-newsletter { border-radius: 32px; padding: 32px 24px; }
   .m-newsletter__title { font-size: 26px !important; line-height: 32px !important; }
   .m-newsletter form { width: 100%; min-width: 0; }
@@ -547,104 +538,65 @@ html.m2 body { overflow-x: clip; }
 /* =====================================================================
    11. HOMEPAGE – hero, hodnoty, kategórie, príbeh, značka, blog (v0.3)
    ===================================================================== */
-.m-hero-band {
-  background: var(--m-lime);
-  margin-left: calc(50% - 50vw) !important; margin-right: calc(50% - 50vw) !important;
-  padding: 24px max(16px, calc(50vw - 800px)) 40px;
-}
-.type-index .before-carousel .banners-row,
-.type-index .before-carousel #carousel,
-.type-index .before-carousel .next-to-carousel-banners { display: none !important; }
-.type-index .before-carousel { padding: 0 !important; margin: 0 !important; background: transparent !important; }
-.m-hero { display: grid; grid-template-columns: 920fr 600fr; gap: 24px; height: 368px; max-width: 1544px; margin: 0 auto; }
-.m-hero__side { display: grid; grid-template-rows: 1fr 1fr; gap: 24px; min-height: 0; }
-.m-hero__card {
-  display: block; position: relative; overflow: hidden; min-height: 0;
-  background: #fff; border: var(--m-border); border-radius: var(--m-radius);
-  transition: transform .15s ease;
-}
-.m-hero__card:hover { transform: translateY(-3px); }
-.m-hero__card img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.m-hero__arrow {
-  position: absolute; right: 20px; bottom: 20px; width: 46px; height: 46px; border-radius: 50%;
-  background: var(--m-wine) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center/24px no-repeat;
-}
-.m-values { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 32px; margin: 24px auto 0; max-width: 1544px; }
-.m-values span { display: inline-flex; align-items: center; gap: 8px; font: 500 15px/20px var(--m-font); color: var(--ink); text-transform: capitalize; }
-.m-values span::before {
-  content: ""; width: 18px; height: 18px; border-radius: 50%;
-  background: var(--m-wine) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/12px no-repeat;
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* Vyhľadajte podľa kategórie */
-.m-cats { padding: 80px 0; position: relative; }
-.m-cats__title { font: 700 48px/56px var(--m-font-head) !important; text-align: center; margin: 0 0 48px !important; color: var(--ink); }
-.m-cats__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 40px; position: relative; z-index: 1; }
-.m-cat {
-  display: flex; flex-direction: column; background: #fff; border: var(--m-border); border-radius: var(--m-radius);
-  overflow: hidden; text-decoration: none !important; transition: transform .15s ease;
-}
-.m-cat:hover { transform: translateY(-3px); }
-.m-cat__img { height: 160px; display: flex; align-items: center; justify-content: center; padding: 16px; }
-.m-cat__img img { max-height: 100%; max-width: 100%; object-fit: contain; }
-.m-cat__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 16px 16px; }
-.m-cat__name { font: 700 20px/24px var(--m-font); color: var(--m-ink); }
-.m-cat__arrow {
-  flex: none; width: 36px; height: 36px; border-radius: 50%;
-  background: var(--m-wine) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center/20px no-repeat;
-}
+
+
+
+
+
+
+
+
+
+
 
 /* Príbeh – limetkový pás (obsah z uvítacieho textu Shoptetu) */
-.type-index .welcome-wrapper.homepage-box { display: none !important; }
-.m-story {
-  position: relative; overflow: hidden;
-  margin-left: calc(50% - 50vw) !important; margin-right: calc(50% - 50vw) !important;
-  background: var(--m-lime); padding: 64px max(16px, calc(50vw - 744px));
-}
-.m-story__in { display: flex; align-items: center; justify-content: space-between; gap: 40px; position: relative; z-index: 1; }
-.m-story__logo { width: 120px; flex: none; }
-.m-story__copy { flex: 1; max-width: 760px; }
-.m-story__title { font: 700 36px/42px var(--m-font-head) !important; color: var(--m-wine) !important; margin: 0 0 12px !important; }
-.m-story__text { font: 500 17px/26px var(--m-font) !important; color: var(--ink) !important; margin: 0 !important; }
-.m-btn-pill {
-  display: inline-flex; align-items: center; gap: 16px; flex: none;
-  background: #fff; border: var(--m-border); border-radius: 999px; padding: 8px 8px 8px 24px;
-  font: 700 16px/20px var(--m-font); color: var(--ink) !important; text-decoration: none !important;
-}
-.m-btn-pill::after {
-  content: ""; width: 36px; height: 36px; border-radius: 50%;
-  background: var(--m-wine) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center/20px no-repeat;
-}
-.m-story__deco { position: absolute; right: -40px; top: -60px; height: 140%; opacity: .55; z-index: 0; pointer-events: none; }
+
+
+
+
+
+
+
+
+
+
 
 /* Značka v centre pozornosti (tretí produktový pás) */
-.m-band--brand { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
-.m-band--brand .homepage-group-title { display: none !important; }
-.m-spot { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 24px; }
-.m-spot__logo { max-width: 260px; max-height: 64px; object-fit: contain; object-position: left; }
-.m-spot__text { font: 400 16px/26px var(--m-font) !important; color: var(--ink) !important; margin: 0 !important; }
-.m-spot__link { font: 700 16px/20px var(--m-font); color: var(--ink) !important; text-decoration: none !important; display: inline-flex; align-items: center; gap: 8px; }
-.m-spot__link::after { content: "›"; color: var(--m-wine); font-size: 24px; }
-.m-spot__img { width: 100%; aspect-ratio: 692 / 600; object-fit: cover; border: var(--m-border); border-radius: var(--m-radius); }
-@media (min-width: 992px) {
-  .m-band--brand .products-block.products:not(.products-list-mode) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-  .m-band--brand .products-block .product:nth-child(n+5) { display: none !important; }
-}
+
+
+
+
+
+
+
+
+
 
 /* Blog – Tipy, príbehy a inšpirácie (stredné bannery Shoptetu) */
-.type-index .middle-banners-wrapper { background: #fff !important; padding: 80px 0 !important; }
-.m-blog-title { font: 700 48px/56px var(--m-font-head) !important; text-align: center; margin: 0 0 48px !important; color: var(--ink); }
-.type-index .middle-banners-wrapper .banners-content { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; margin: 0 !important; }
-.type-index .middle-banners-wrapper .banners-content > div { width: auto !important; max-width: none !important; padding: 0 !important; float: none !important; }
-.type-index .middle-banners-wrapper .banner-wrapper a { display: flex !important; flex-direction: column; gap: 16px; text-decoration: none !important; }
-.type-index .middle-banners-wrapper .banner-wrapper img {
-  width: 100% !important; height: auto !important; aspect-ratio: 1 / 1; object-fit: cover;
-  border: var(--m-border); border-radius: var(--m-radius);
-}
-.type-index .middle-banners-wrapper .extended-banner-texts { position: static !important; background: none !important; padding: 0 !important; transform: none !important; display: block !important; opacity: 1 !important; }
-.type-index .middle-banners-wrapper .extended-banner-title { display: block; font: 700 22px/26px var(--m-font-head) !important; color: var(--ink) !important; margin-bottom: 8px; }
-.type-index .middle-banners-wrapper .extended-banner-text { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; font: 400 14px/20px var(--m-font) !important; color: #333 !important; }
-.type-index .middle-banners-wrapper .banner-wrapper a::after { content: "Čítajte viac ›"; font: 700 14px/20px var(--m-font); color: var(--ink); }
+
+
+
+
+
+
+
+
+
+
 
 /* =====================================================================
    12. KATEGÓRIA – filtre, podkategórie, triedenie (v0.3)
@@ -834,21 +786,21 @@ html.m2 body { overflow-x: clip; }
 .type-detail .browse-p { margin: 24px 0 !important; }
 
 @media (max-width: 991px) {
-  .m-hero { grid-template-columns: 1fr; height: auto; }
-  .m-hero__card--main { aspect-ratio: 2060 / 790; }
-  .m-hero__side { grid-template-rows: none; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .m-hero__side .m-hero__card { aspect-ratio: 2060 / 790; }
-  .m-hero__arrow { width: 36px; height: 36px; right: 12px; bottom: 12px; background-size: 18px; }
-  .m-values { gap: 8px 16px; }
-  .m-cats { padding: 48px 0; }
+  
+  
+  
+  
+  
+  
+  
   .m-cats__title, .m-blog-title, .type-detail .products-related-header { font-size: 30px !important; line-height: 36px !important; margin-bottom: 24px !important; }
-  .m-cats__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .m-cat__img { height: 110px; }
-  .m-cat__name { font-size: 16px; }
-  .m-story__in { flex-direction: column; align-items: flex-start; gap: 20px; }
-  .m-story__title { font-size: 26px !important; line-height: 32px !important; }
-  .m-band--brand { grid-template-columns: 1fr; }
-  .type-index .middle-banners-wrapper .banners-content { grid-template-columns: 1fr 1fr; gap: 16px; }
+  
+  
+  
+  
+  
+  
+  
   .type-category h1.category-title { font-size: 32px !important; line-height: 38px !important; }
   .type-category .category-header { border-radius: 20px; }
   .m-pdp-head h1 { font-size: 26px !important; line-height: 32px !important; }
@@ -859,18 +811,13 @@ html.m2 body { overflow-x: clip; }
 }
 
 /* v0.3.1 – opravy po kontrole */
-.m-cats { margin-left: calc(50% - 50vw) !important; margin-right: calc(50% - 50vw) !important; padding: 80px max(56px, calc(50vw - 744px)); }
-.m-story { padding: 64px max(56px, calc(50vw - 744px)); }
-.m-band--brand .m-band__deco { display: none !important; }
-.m-spot__img { aspect-ratio: 2060 / 790; }
-.type-index .middle-banners-wrapper .banners-content { grid-template-columns: repeat(auto-fit, minmax(240px, 330px)) !important; justify-content: center; }
-.type-index .middle-banners-wrapper .extended-banner-title,
-.type-index .middle-banners-wrapper .extended-banner-text { position: static !important; background: none !important; padding: 0 !important; width: auto !important; transform: none !important; }
-@media (max-width: 991px) {
-  .m-cats { padding: 48px 16px; }
-  .m-story { padding: 40px 16px; }
-  .type-index .middle-banners-wrapper .banners-content { grid-template-columns: 1fr 1fr !important; }
-}
+
+
+
+
+
+
+
 .type-category .sidebar-left .sidebar-inner { padding: 0 !important; margin: 0 !important; width: auto !important; }
 .type-category #filters .filter-label { display: block !important; }
 .type-category #filters .filter-count { margin-left: 4px; }
@@ -892,14 +839,12 @@ html.m2 body { overflow-x: clip; }
 }
 
 /* v0.3.2 */
-.m-hide { display: none !important; }
-.type-index .middle-banners-wrapper .banners-content::before,
-.type-index .middle-banners-wrapper .banners-content::after { display: none !important; }
-.type-index .middle-banners-wrapper .extended-banner-title,
-.type-index .middle-banners-wrapper .extended-banner-text { box-shadow: none !important; }
+
+
+
 
 /* v0.3.3 – mobilná hlavička, pretečenie do šírky, súvisiace produkty */
-.m-band { overflow-x: clip; }
+
 .overall-wrapper { overflow-x: clip; }
 @media (max-width: 991px) {
   .top-navigation-bar { display: block !important; background: var(--m-lime) !important; border: 0 !important; }
@@ -1245,7 +1190,7 @@ body.ordering-process, .ordering-process .overall-wrapper, .ordering-process .co
 .flags .flag.flag-action::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M21.41 11.58l-9-9A2 2 0 0 0 11 2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 .59 1.42l9 9a2 2 0 0 0 2.82 0l7-7a2 2 0 0 0 0-2.84zM6.5 8A1.5 1.5 0 1 1 8 6.5 1.5 1.5 0 0 1 6.5 8z'/%3E%3C/svg%3E"); }
 .flags .flag.flag-new::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z'/%3E%3C/svg%3E"); }
 /* v0.5.5 – čmáranica z produktového pásu neprekrýva pás značiek */
-.m-brands { position: relative; z-index: 2; }
+
 
 /* =====================================================================
    v0.6 – KATEGÓRIA 1:1 podľa Figmy (All categories 8:1574):
@@ -1596,7 +1541,7 @@ body.ordering-process, .ordering-process .overall-wrapper, .ordering-process .co
 .type-detail .p-thumbnails-inner .p-thumbnail:hover::before { opacity: 1 !important; background-color: var(--m-wine) !important; }
 
 /* v0.8.2 – logá značiek jednotne čierne (prah cez grayscale + contrast, biele pozadie zmizne cez multiply); fotky v produktových kartách priblížené o 20 % */
-.m-brands__logos img, .m-spot__logo { filter: grayscale(1) contrast(8) !important; mix-blend-mode: multiply !important; }
+
 .products-block.products .product .p .image { overflow: hidden !important; }
 .products-block.products .product .p .image img { transform: scale(1.2); transform-origin: center; }
 
@@ -1962,12 +1907,12 @@ a { transition: color .2s ease, background-color .2s ease, border-color .2s ease
 .products-block.products .product .btn-cart { transition: background-color .2s ease, transform .2s ease !important; }
 .products-block.products .product .btn-cart:hover { transform: scale(1.08); }
 /* dlaždice, hero, blog */
-.m-cat, .m-hero__card { transition: transform .2s ease, border-color .2s ease !important; }
-.m-cat:hover, .m-hero__card:hover { border-color: var(--m-wine) !important; }
-.m-cat:hover .m-cat__img img { transform: scale(1.05); }
-.m-cat__img img { transition: transform .3s ease; }
-.m-hero__card img { transition: transform .4s ease; }
-.m-hero__card:hover img { transform: scale(1.03); }
+
+
+
+
+
+
 .type-category .subcategories.with-image > li > a { transition: transform .2s ease, border-color .2s ease, color .2s ease !important; }
 .type-category .subcategories.with-image > li > a:hover { transform: translateY(-3px); border-color: var(--m-wine) !important; color: var(--m-wine) !important; }
 .news-wrapper .news-item, .blog-wrapper .news-item { transition: transform .2s ease; }
@@ -1975,7 +1920,7 @@ a { transition: color .2s ease, background-color .2s ease, border-color .2s ease
 .news-item .title, .news-item h2 a { transition: color .2s ease; }
 .news-item:hover .title, .news-item:hover h2 a { color: var(--m-wine) !important; }
 /* logá značiek, pätička, filtre, drobčeky */
-.m-brands__logos a:hover img, .m-brands__logos img:hover { transform: scale(1.06); }
+
 #footer a:hover { color: var(--m-wine) !important; }
 .type-category #filters label { transition: color .2s ease; }
 .type-category #filters label:hover { color: var(--m-wine) !important; }
