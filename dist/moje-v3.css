@@ -4476,6 +4476,9 @@ html body.m3-pd .m3-buybox .add-to-cart { display: flex !important; gap: 10px; m
 html body.m3-pd .m3-buybox .quantity {
   display: flex !important; align-items: center; height: 56px !important; width: 130px !important; flex: none; margin: 0 !important; padding: 0 !important;
   background: #fff !important; border: 1px solid var(--line) !important; border-radius: 999px !important; overflow: hidden;
+  /* v2 vrstva dáva `.type-detail .add-to-cart .quantity { gap: 8px !important }`;
+     44 + 42 + 44 presne vypĺňa 130 px, takže akákoľvek medzera vytlačí +/− von z pilulky */
+  gap: 0 !important;
 }
 html body.m3-pd .m3-buybox .quantity label { margin: 0 !important; order: 2; }
 html body.m3-pd .m3-buybox .quantity .decrease { order: 1; }
