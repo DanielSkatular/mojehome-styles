@@ -31,6 +31,17 @@
 
   function footer() {
     var f = document.getElementById('footer');
+    /* Košík a pokladňa: Shoptet v procese objednávky pätičku vôbec neposiela.
+       Postavíme prázdnu kostru s rovnakými triedami a naplníme ju tým istým kódom. */
+    if (!f && document.body.classList.contains('ordering-process')) {
+      var ow = document.querySelector('.overall-wrapper');
+      if (ow) {
+        f = document.createElement('footer');
+        f.id = 'footer'; f.className = 'footer m3-footer-own';
+        f.innerHTML = '<div class="container footer-rows"></div>';
+        ow.appendChild(f);
+      }
+    }
     var rows = f && f.querySelector('.footer-rows');
     if (!rows || rows.querySelector('.m3-fgrid')) return;
     var box = f.querySelector('.contact-box');
@@ -43,6 +54,8 @@
     var cats = [].map.call(document.querySelectorAll('#navigation .menu-level-1 > li:not(.ext) > a'), function (a) {
       return [txt(a), a.getAttribute('href')];
     }).filter(function (c) { return c[0] && !/akci|zľav|výpredaj/i.test(c[0]); });
+    if (!mail) { mail = document.createElement('a'); mail.href = 'mailto:ahoj@mojehome.sk'; }
+    if (!tel) { tel = document.createElement('a'); tel.href = 'tel:+421911449187'; tel.textContent = '+421 911 449 187'; }
 
     var h = '<div class="m3-fgrid"><div><p class="m3-about">Veríme, že k dobrému životu netreba veľa. Stačí pár vecí, ktoré sú kvalitné, krásne a vydržia roky.</p>' +
       (socials.length ? '<div class="m3-socials">' + socials.map(function (s) {

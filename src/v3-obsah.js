@@ -1,3 +1,14 @@
+/* M3home(cb): zavolá cb(MojeHome), keď sú k dispozícii pomocníci z v3-uvod.js
+   (detail, adCard, listing, carousels). v3-uvod.js je vo vrstve stránky, ktorá
+   sa môže načítať až po spustení modulov z jadra – preto čakáme (najviac ~8 s). */
+window.M3home = window.M3home || function (cb) {
+  var n = 0;
+  (function skus() {
+    var M = window.MojeHome;
+    if (M && M.detail && M.adCard) { cb(M); return; }
+    if (n++ < 80) setTimeout(skus, 100);
+  })();
+};
 
 /* =====================================================================
    v3.42 – obsah úvodnej stránky z administrácie

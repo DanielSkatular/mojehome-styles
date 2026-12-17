@@ -381,3 +381,23 @@ html body.m3-cart .cart-table .p-discount :is(.show-tooltip, .acronym, [data-tes
   content: none !important; display: none !important;
 }
 html body.m3-cart .cart-table .p-discount :is(.tooltip, .tooltip-trigger, .question, .help) { display: none !important; }
+/* vysúvací košík – prázdny stav namiesto večného loadera (17. 12.) */
+#cart-widget.m3-cart-nic .loader-overlay,
+#cart-widget.m3-cart-nic .cart-widget-button { display: none !important; }
+#cart-widget .m3-cart-empty { display: grid; justify-items: center; align-content: center; gap: 10px; min-height: 60vh; padding: 32px 24px; text-align: center; }
+#cart-widget .m3-cart-empty .m3-sh-empty-ico { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--ink); color: var(--ink); margin-bottom: 6px; }
+#cart-widget .m3-cart-empty b { font: 700 22px/1.25 var(--font); color: var(--ink); }
+#cart-widget .m3-cart-empty > span:not(.m3-sh-empty-ico) { max-width: 300px; font: 400 15px/1.55 var(--font); color: var(--muted); }
+#cart-widget .m3-cart-empty .m3-sh-empty-btn {
+  display: inline-flex; align-items: center; gap: 10px; height: 52px; margin-top: 10px; padding: 0 26px; border-radius: 999px;
+  background: var(--plum); color: #fff !important; font: 700 16px/1 var(--font); text-decoration: none !important;
+}
+#cart-widget .m3-cart-empty .m3-sh-empty-btn:hover { background: var(--plum-dark); }
+
+/* košík: bez bloku doplnku Obľúbené, „Často kupované spolu“ pod košíkom (17. 12.) */
+html body .m3-bez-obl { display: none !important; }
+html body.m3-cart .m3-spolu { margin: 56px calc(50% - 50vw) 0; padding: 56px 0 64px; background: var(--cream); }
+html body.m3-cart .m3-spolu .m3-ad-title { text-align: center; }
+html body.m3-cart .m3-cart-free { padding: 16px 20px 18px !important; }
+html body.m3-cart .m3-cart-free .price-range,
+html body.m3-cart .m3-cart-free .m3-free-bar { margin-top: 12px !important; background: #fff !important; }

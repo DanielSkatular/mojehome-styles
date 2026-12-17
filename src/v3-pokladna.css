@@ -231,7 +231,7 @@ html body.m3-cart .cart-header .step.completed :is(a, strong)::before {
 html body.m3-cart .cart-header .step.completed :is(a, strong) { color: var(--ink) !important; }
 
 /* pás dopravy zdarma s ukazovateľom */
-html body.m3-co .m3-co-bar { height: 8px; margin-top: 8px; border-radius: 999px; background: #fff; overflow: hidden; }
+html body.m3-co .m3-co-bar { height: 8px; margin-top: 12px; border-radius: 999px; background: #fff; overflow: hidden; }
 html body.m3-co .m3-co-bar i { display: block; height: 100%; border-radius: 999px; background: var(--blue); transition: width .4s; }
 
 /* v pravom stĺpci je len súhrn a istoty */
@@ -451,3 +451,5 @@ html body.m3-co .radio-wrapper.m3-nedostupne :is(img, svg, .m3-pay-logo, .m3-shi
 html body.m3-co .radio-wrapper.m3-nedostupne .not-possible-info {
   font-style: normal !important; color: var(--muted) !important; font-weight: 400 !important;
 }
+html body.m3-co .m3-co-free b { font-weight: 700 !important; }
+html body.m3-co .m3-co-free { padding: 16px 20px 18px !important; }

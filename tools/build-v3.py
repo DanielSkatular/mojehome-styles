@@ -66,7 +66,8 @@ BALIKY_CSS = {
     "kategoria": ["src/v3-kategoria.css"],
     "produkt": ["src/v3-produkt.css", "src/v3-poukazka.css"],
     "kosik": ["src/v3-pokladna.css", "src/v3-dakujeme.css"],
-    "ostatne": ["src/v3-kategoria.css", "src/v3-stranka.css", "src/v3-blog.css", "src/v3-znacky.css",
+    # v3-dakujeme.css aj tu: krokovník .m3-ty-next používa aj klientske centrum (17. 12.)
+    "ostatne": ["src/v3-kategoria.css", "src/v3-dakujeme.css", "src/v3-stranka.css", "src/v3-blog.css", "src/v3-znacky.css",
                 "src/v3-onas.css", "src/v3-kontakt.css", "src/v3-katalogy.css", "src/v3-404.css",
                 "src/v3-ucet.css", "src/v3-klient.css"],
 }
@@ -81,9 +82,13 @@ BALIKY_JS = {
     # na každej stránke.
     "uvod": ["src/v3-uvod.js"],
     "kategoria": ["src/v3-kategoria.js"],
-    "produkt": ["src/v3-produkt.js", "src/v3-poukazka.js"],
-    "kosik": ["src/v3-pokladna.js", "src/v3-dakujeme.js"],
-    "ostatne": ["src/v3-kategoria.js", "src/v3-stranka.js", "src/v3-blog.js", "src/v3-znacky.js", "src/v3-onas.js",
+    # 17. 12. večer: v3-uvod.js aj do produkt/kosik/ostatne – definuje MojeHome.detail,
+    # adCard, listing a carousels. Bez neho sa na detaile ukazoval pôvodný Súvisiaci
+    # tovar, stránka Obľúbené ostala v podobe doplnku a košík nemá z čoho stavať
+    # „Často kupované spolu“. Na úvodnej stránke je vo vrstve uvod.
+    "produkt": ["src/v3-uvod.js", "src/v3-produkt.js", "src/v3-poukazka.js"],
+    "kosik": ["src/v3-uvod.js", "src/v3-pokladna.js", "src/v3-dakujeme.js"],
+    "ostatne": ["src/v3-uvod.js", "src/v3-kategoria.js", "src/v3-stranka.js", "src/v3-blog.js", "src/v3-znacky.js", "src/v3-onas.js",
                 "src/v3-kontakt.js", "src/v3-katalogy.js", "src/v3-404.js", "src/v3-ucet.js",
                 "src/v3-klient.js"],
 }

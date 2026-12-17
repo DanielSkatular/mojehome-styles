@@ -16,34 +16,17 @@
     try { var n = performance.getEntriesByType('navigation')[0]; return !!n && n.responseStatus === 404; } catch (e) { return false; }
   }
 
-  // fotka z prvého produktu v kategórii (rovnaká pamäť ako mega menu)
-  function photo(href, img) {
-    var k = 'm2sc:' + href, c = '';
-    try { c = (localStorage.getItem(k) || '').trim(); } catch (e) {}
-    if (c) { img.src = c; img.classList.remove('m3-nf-ph'); return; }
-    fetch(href, { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) {
-      var m = h.match(/class="[^"]*\bproducts\b[\s\S]*?<img[^>]+(?:data-src|src)="([^"]+)"/);
-      if (!m) return;
-      try { localStorage.setItem(k, m[1]); } catch (e) {}
-      img.src = m[1]; img.classList.remove('m3-nf-ph');
-    }).catch(function () {});
-  }
-
+  // Pevné cesty s vlastnými fotkami (17. 12.): predtým sa brala malá fotka prvého
+  // produktu kategórie, ktorá bola po roztiahnutí rozmazaná a dve kategórie mali
+  // rovnaký prvý produkt.
+  var F = 'https://cdn.jsdelivr.net/gh/DanielSkatular/mojehome-styles@5705923c7f7dc27783333f510f7027c46a535d62/assets/';
   function dests() {
-    var out = [{ name: 'Domovská stránka', sub: 'Novinky, akcie a inšpirácia', href: '/', cat: false }];
-    $$('#navigation .menu-level-1 > li > a, .navigation-in > ul > li > a').forEach(function (a) {
-      if (out.length >= 4) return;
-      var href = a.getAttribute('href') || '', name = a.textContent.replace(/\s+/g, ' ').trim();
-      if (!href || /^https?:/.test(href) && href.indexOf(location.host) < 0) return;
-      if (/klient|logout|login|znack|kosik|objednavk/i.test(href)) return;
-      if (out.some(function (d) { return d.href === href; })) return;
-      out.push({
-        name: name,
-        sub: /akci|zľav|zlav/i.test(name) ? 'Produkty so zľavou' : /kompletn|ponuka|e-shop/i.test(name) ? 'Všetky produkty na jednom mieste' : '',
-        href: href, cat: true
-      });
-    });
-    return out;
+    return [
+      { name: 'Domovská stránka', sub: 'Novinky, akcie a inšpirácia', href: '/', img: F + 'p-hero-foto-dopper.webp', pos: '50% 30%' },
+      { name: 'Kompletná ponuka', sub: 'Všetky produkty na jednom mieste', href: '/e-shop/', img: F + 'p-hero-foto-vypredaj-tupperware.jpg' },
+      { name: 'Pečenie', sub: 'Misy, formy a pomocníci', href: '/pomocnici-na-pecenie/', img: F + 'p-hero-foto-pecenie.webp', pos: '50% 25%' },
+      { name: 'Na cesty', sub: 'Fľaše, hrnčeky a obedáre', href: '/na-cesty/', img: F + 'p-hero-foto-vylet.webp', pos: '50% 60%' }
+    ];
   }
 
   function start() {
@@ -70,11 +53,10 @@
     nav.setAttribute('aria-label', 'Kam ďalej');
     dests().forEach(function (d) {
       var a = el('a', 'm3-nf-card',
-        '<span class="m3-nf-media"><img class="m3-nf-ph" alt="" loading="lazy"></span>' +
+        '<span class="m3-nf-media"><img src="' + d.img + '" alt="" loading="lazy" width="400" height="300"' + (d.pos ? ' style="object-position:' + d.pos + '"' : '') + '></span>' +
         '<span class="m3-nf-foot"><span><b>' + esc(d.name) + '</b>' + (d.sub ? '<small>' + esc(d.sub) + '</small>' : '') + '</span><span class="m3-nf-go">' + GO + '</span></span>');
       a.href = d.href;
       nav.appendChild(a);
-      photo(d.href, $('img', a));
     });
     inner.appendChild(nav);
 

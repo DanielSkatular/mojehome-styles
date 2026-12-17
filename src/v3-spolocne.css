@@ -114,3 +114,12 @@ html body:not(.m3-pd) :is(#cart-widget, .cart-table, .add-to-cart, .quantity-for
 html body :is(#cart-widget, .cart-table, .add-to-cart, .quantity-form) .quantity :is(.increase, .decrease):hover {
   background: #e9e3e6 !important; color: var(--ink) !important;
 }
+
+/* pás dopravy zdarma: Shoptet mu dáva pevnú výšku, ukazovateľ preto sedel na
+   spodnom okraji boxu. Výška podľa obsahu, ukazovateľ s odstupom (17. 12.) */
+html body #cart-widget .cart-free-shipping,
+html body .m3-cart-free, html body .m3-co-free {
+  height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible !important;
+}
+html body #cart-widget .cart-free-shipping { padding: 16px 18px 18px !important; }
+html body #cart-widget .cart-free-shipping .m3-free-bar { margin-top: 12px !important; }

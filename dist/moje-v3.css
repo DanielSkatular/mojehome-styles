@@ -3404,6 +3404,15 @@ html body:not(.m3-pd) :is(#cart-widget, .cart-table, .add-to-cart, .quantity-for
 html body :is(#cart-widget, .cart-table, .add-to-cart, .quantity-form) .quantity :is(.increase, .decrease):hover {
   background: #e9e3e6 !important; color: var(--ink) !important;
 }
+
+/* pás dopravy zdarma: Shoptet mu dáva pevnú výšku, ukazovateľ preto sedel na
+   spodnom okraji boxu. Výška podľa obsahu, ukazovateľ s odstupom (17. 12.) */
+html body #cart-widget .cart-free-shipping,
+html body .m3-cart-free, html body .m3-co-free {
+  height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible !important;
+}
+html body #cart-widget .cart-free-shipping { padding: 16px 18px 18px !important; }
+html body #cart-widget .cart-free-shipping .m3-free-bar { margin-top: 12px !important; }
 /* =====================================================================
    v3 – prázdna šablóna Shoptetu
    Keď je v administrácii zapnutá prázdna šablóna, Shoptet neposiela vlastné
@@ -4393,6 +4402,17 @@ html body.m3-bd #content-wrapper #filters .filter-section-manufacturer { display
    (2 id + 5 tried) prebíjalo naše 18 px; tu je o dve triedy silnejšie */
 html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .filter-sections > .filter-section-boolean.filter-section-boolean.filter-section-boolean.filter-section-boolean {
   padding: 18px !important; margin-top: 0 !important;
+}
+
+/* „Načítať ďalšie“: v2 pravidlo .btn.btn-secondary (čierny 3px obrys, limetka pri
+   hoveri) malo vyššiu špecificitu – prebíjame ho (17. 12.) */
+html body:is(.m3-cat, .m3-sr) .loadMore__button.btn.btn-secondary {
+  height: 52px !important; min-height: 0 !important; padding: 0 26px !important;
+  border: 1.5px solid #d9cfd4 !important; background: #fff !important; color: var(--ink) !important; transform: none !important;
+  font: 700 16px/1 var(--font) !important;
+}
+html body:is(.m3-cat, .m3-sr) .loadMore__button.btn.btn-secondary:is(:hover, :focus-visible) {
+  background: var(--hover-grey) !important; border-color: var(--ink) !important; transform: none !important;
 }
 
 /* =====================================================================
@@ -5490,6 +5510,27 @@ html body.m3-cart .cart-table .p-discount :is(.show-tooltip, .acronym, [data-tes
   content: none !important; display: none !important;
 }
 html body.m3-cart .cart-table .p-discount :is(.tooltip, .tooltip-trigger, .question, .help) { display: none !important; }
+/* vysúvací košík – prázdny stav namiesto večného loadera (17. 12.) */
+#cart-widget.m3-cart-nic .loader-overlay,
+#cart-widget.m3-cart-nic .cart-widget-button { display: none !important; }
+#cart-widget .m3-cart-empty { display: grid; justify-items: center; align-content: center; gap: 10px; min-height: 60vh; padding: 32px 24px; text-align: center; }
+#cart-widget .m3-cart-empty .m3-sh-empty-ico { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--ink); color: var(--ink); margin-bottom: 6px; }
+#cart-widget .m3-cart-empty b { font: 700 22px/1.25 var(--font); color: var(--ink); }
+#cart-widget .m3-cart-empty > span:not(.m3-sh-empty-ico) { max-width: 300px; font: 400 15px/1.55 var(--font); color: var(--muted); }
+#cart-widget .m3-cart-empty .m3-sh-empty-btn {
+  display: inline-flex; align-items: center; gap: 10px; height: 52px; margin-top: 10px; padding: 0 26px; border-radius: 999px;
+  background: var(--plum); color: #fff !important; font: 700 16px/1 var(--font); text-decoration: none !important;
+}
+#cart-widget .m3-cart-empty .m3-sh-empty-btn:hover { background: var(--plum-dark); }
+
+/* košík: bez bloku doplnku Obľúbené, „Často kupované spolu“ pod košíkom (17. 12.) */
+html body .m3-bez-obl { display: none !important; }
+html body.m3-cart .m3-spolu { margin: 56px calc(50% - 50vw) 0; padding: 56px 0 64px; background: var(--cream); }
+html body.m3-cart .m3-spolu .m3-ad-title { text-align: center; }
+html body.m3-cart .m3-cart-free { padding: 16px 20px 18px !important; }
+html body.m3-cart .m3-cart-free .price-range,
+html body.m3-cart .m3-cart-free .m3-free-bar { margin-top: 12px !important; background: #fff !important; }
+
 /* =====================================================================
    v3.9 – pokladňa podľa prototypu (pokladna.html), kroky Doprava a platba / Údaje o vás
    Spôsoby dopravy a platby Shoptetu dostávajú vzhľad kariet s prepínačom,
@@ -5722,7 +5763,7 @@ html body.m3-cart .cart-header .step.completed :is(a, strong)::before {
 html body.m3-cart .cart-header .step.completed :is(a, strong) { color: var(--ink) !important; }
 
 /* pás dopravy zdarma s ukazovateľom */
-html body.m3-co .m3-co-bar { height: 8px; margin-top: 8px; border-radius: 999px; background: #fff; overflow: hidden; }
+html body.m3-co .m3-co-bar { height: 8px; margin-top: 12px; border-radius: 999px; background: #fff; overflow: hidden; }
 html body.m3-co .m3-co-bar i { display: block; height: 100%; border-radius: 999px; background: var(--blue); transition: width .4s; }
 
 /* v pravom stĺpci je len súhrn a istoty */
@@ -5942,6 +5983,8 @@ html body.m3-co .radio-wrapper.m3-nedostupne :is(img, svg, .m3-pay-logo, .m3-shi
 html body.m3-co .radio-wrapper.m3-nedostupne .not-possible-info {
   font-style: normal !important; color: var(--muted) !important; font-weight: 400 !important;
 }
+html body.m3-co .m3-co-free b { font-weight: 700 !important; }
+html body.m3-co .m3-co-free { padding: 16px 20px 18px !important; }
 
 /* =====================================================================
    v3.10 – prihlásenie, zabudnuté heslo a registrácia podľa prototypu
@@ -6646,6 +6689,19 @@ html body.m3-ty .m3-ty-hero h1 { font-family: var(--font-display) !important; fo
     grid-column: 2 !important; grid-row: 3 !important; justify-self: start !important; font-size: 17px !important;
   }
 }
+
+/* Platba a doručenie – vlastný zoznam z párov Shoptetu (17. 12.) */
+html body.m3-ty .m3-ty-pay { display: grid; gap: 10px; margin: 0 !important; }
+html body.m3-ty .m3-ty-pay > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+html body.m3-ty .m3-ty-pay dt { flex: 0 1 auto; margin: 0; font: 400 14px/1.5 var(--font); color: var(--muted); }
+html body.m3-ty .m3-ty-pay dd { flex: 0 1 60%; margin: 0; text-align: right; overflow-wrap: anywhere; font: 700 14px/1.5 var(--font); color: var(--ink); }
+html body.m3-ty .m3-ty-pay dd :is(strong, b) { font-weight: 700; }
+html body.m3-ty .m3-ty-pay .m3-ty-bank:first-of-type { margin-top: 0; }
+html body.m3-ty .m3-ty-pay > div:not(.m3-ty-bank) + .m3-ty-bank { margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--line); }
+html body.m3-ty .m3-ty-qr { display: grid; justify-items: center; gap: 8px; margin: 18px 0 0; padding: 18px 0 0; border-top: 1px solid var(--line); text-align: center; }
+html body.m3-ty .m3-ty-qr img { width: 160px !important; height: 160px !important; max-width: 100%; margin: 0 !important; border: 0 !important; }
+html body.m3-ty .m3-ty-qr small { font: 400 13px/1.4 var(--font); color: var(--muted); }
+html body.m3-ty .m3-sum .m3-disc :is(dt, dd) { color: var(--blue-ink) !important; font-weight: 700 !important; }
 /* =====================================================================
    v3.14 – blog a článok podľa prototypu (blog.html, clanok.html)
    ===================================================================== */
@@ -6871,6 +6927,17 @@ html body.m3-ar .news-item-detail .next-prev a.btn.m3-np-next::after {
 @media (max-width: 480px) {
   html body.m3-ar .news-item-detail .next-prev a.btn { width: 100%; justify-content: center; }
 }
+
+/* bežný článok (formát ako „Darčeky do Vianoc?“, 17. 12.): zoznamy, video, odkazy, popisky */
+html body.m3-ar:not(.m3-ar-own) .news-item-detail :is(ul, ol) { margin: 0 0 20px !important; padding-left: 22px !important; }
+html body.m3-ar:not(.m3-ar-own) .news-item-detail li { margin: 0 0 8px !important; font: 400 17px/1.65 var(--font) !important; color: var(--ink) !important; }
+html body.m3-ar:not(.m3-ar-own) .news-item-detail li::marker { color: var(--plum); }
+html body.m3-ar:not(.m3-ar-own) .news-item-detail a:not(.btn) { color: var(--plum) !important; text-decoration: underline; text-underline-offset: 3px; }
+html body.m3-ar:not(.m3-ar-own) .news-item-detail iframe { display: block; width: 100% !important; height: auto !important; aspect-ratio: 16 / 9; border: 0; border-radius: var(--r-lg); margin: 8px 0; }
+html body.m3-ar:not(.m3-ar-own) .news-item-detail p > em:only-child { display: block; margin-top: -6px; font-style: normal; font-size: 14px; color: var(--muted); text-align: center; }
+html body.m3-ar:not(.m3-ar-own) .news-item-detail h3 + p { margin-top: 0 !important; }
+/* staré články s vlastnou šablónou: nadpis je <p class="moje-blog-h1"> */
+html body.m3-ar .moje-blog-wrap .moje-blog-h1 { margin: 0 !important; font: 800 clamp(34px, 4.4vw, 54px)/1.08 var(--font-display, var(--font)) !important; color: var(--ink) !important; letter-spacing: -.01em; }
 /* =====================================================================
    v3.15 – obsahové stránky (type-page) podľa prototypu
    ===================================================================== */
@@ -7203,6 +7270,16 @@ html body.m3-sr .m3-sr-none li { margin: 0 0 6px !important; font: 400 16px/1.6 
   .m3-sr-go { width: 100%; }
 }
 @media (max-width: 640px) { html body.m3-sr main#content { padding: 0 16px !important; } }
+
+/* návrhy: „Zobraziť všetko (n)“ ako posledná pilulka v riadku, odstupy medzi skupinami (17. 12.) */
+html body.m3-sr .m3-sr-also { gap: 22px !important; margin-bottom: 32px !important; }
+html body.m3-sr .search-results-group .m3-sr-all a.display-results-group {
+  display: inline-flex !important; align-items: center; height: 36px; margin: 0 !important; padding: 0 12px !important;
+  border: 0 !important; background: none !important; box-shadow: none !important;
+  font: 700 14px/1 var(--font) !important; color: var(--plum) !important; text-decoration: underline !important; text-underline-offset: 3px;
+}
+html body.m3-sr .search-results-group .m3-sr-all a.display-results-group:hover { color: var(--plum-dark) !important; }
+html body.m3-sr .search-results-group > .display-results-group { display: inline-block; margin: 10px 0 0 !important; }
 /* =====================================================================
    v3.17 – stránka 404 podľa prototypu (404.html)
    ===================================================================== */

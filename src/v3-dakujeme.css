@@ -120,3 +120,16 @@ html body.m3-ty .m3-ty-hero h1 { font-family: var(--font-display) !important; fo
     grid-column: 2 !important; grid-row: 3 !important; justify-self: start !important; font-size: 17px !important;
   }
 }
+
+/* Platba a doručenie – vlastný zoznam z párov Shoptetu (17. 12.) */
+html body.m3-ty .m3-ty-pay { display: grid; gap: 10px; margin: 0 !important; }
+html body.m3-ty .m3-ty-pay > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+html body.m3-ty .m3-ty-pay dt { flex: 0 1 auto; margin: 0; font: 400 14px/1.5 var(--font); color: var(--muted); }
+html body.m3-ty .m3-ty-pay dd { flex: 0 1 60%; margin: 0; text-align: right; overflow-wrap: anywhere; font: 700 14px/1.5 var(--font); color: var(--ink); }
+html body.m3-ty .m3-ty-pay dd :is(strong, b) { font-weight: 700; }
+html body.m3-ty .m3-ty-pay .m3-ty-bank:first-of-type { margin-top: 0; }
+html body.m3-ty .m3-ty-pay > div:not(.m3-ty-bank) + .m3-ty-bank { margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--line); }
+html body.m3-ty .m3-ty-qr { display: grid; justify-items: center; gap: 8px; margin: 18px 0 0; padding: 18px 0 0; border-top: 1px solid var(--line); text-align: center; }
+html body.m3-ty .m3-ty-qr img { width: 160px !important; height: 160px !important; max-width: 100%; margin: 0 !important; border: 0 !important; }
+html body.m3-ty .m3-ty-qr small { font: 400 13px/1.4 var(--font); color: var(--muted); }
+html body.m3-ty .m3-sum .m3-disc :is(dt, dd) { color: var(--blue-ink) !important; font-weight: 700 !important; }

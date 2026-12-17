@@ -37,9 +37,24 @@
     main.insertBefore(head, main.firstChild);
     main.insertBefore(form, main.firstChild);
 
+    // „Načítať 24 ďalších“ → rovnaké znenie ako v kategórii; Shoptet text po každom načítaní prepíše
+    var premenuj = function () {
+      var b = $('.loadMore__button');
+      if (b && txt(b) !== 'Zobrazi\u0165 \u010fal\u0161ie produkty') b.textContent = 'Zobrazi\u0165 \u010fal\u0161ie produkty';
+    };
+    premenuj();
+    var lc = $('.listingControls') || main;
+    new MutationObserver(function () { premenuj(); }).observe(lc, { childList: true, subtree: true, characterData: true });
+
     // návrhy (kategórie, značky, články)
     var g = $('.search-results-groups');
     if (g && $('.search-results-group', g)) g.classList.add('m3-sr-also');
+    // „Zobraziť všetko (15)“ bolo nalepené pod pilulkami – dáme ho ako poslednú pilulku do riadku
+    $$('.search-results-group').forEach(function (sk) {
+      var a = $(':scope > .display-results-group', sk), ul = $('ul', sk);
+      if (!a || !ul) return;
+      var li = el('li', 'm3-sr-all'); li.appendChild(a); ul.appendChild(li);
+    });
 
     // prázdny výsledok
     if (!n) {

@@ -172,12 +172,15 @@
   }
   // do košíka cez Shoptet
   document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('.m3-main [data-add], .m3-main [data-href]');
+    // 17. 12.: aj karty mimo úvodu (súvisiace na detaile, obľúbené, košík)
+    var b = e.target.closest && e.target.closest(':is(.m3-main, .m3-ad-section, .m3-fav-grid) .m3-ad-card :is([data-add], [data-href]), .m3-main [data-add], .m3-main [data-href]');
     if (!b) return;
     e.preventDefault();
     if (b.hasAttribute('data-href')) { location.href = b.getAttribute('data-href'); return; }
     if (window.shoptet && shoptet.cartShared && shoptet.cartShared.addToCart) {
       shoptet.cartShared.addToCart({ priceId: b.getAttribute('data-add'), amount: 1 });
+      // v košíku musí Shoptet prepočítať tabuľku aj zhrnutie – najistejšie je načítať stránku znova
+      if (document.getElementById('cart-wrapper')) { b.disabled = true; setTimeout(function () { location.reload(); }, 1400); }
       var add = b.classList.contains('m3-add') ? b : b.parentNode.querySelector('.m3-add');
     }
   });
@@ -455,6 +458,24 @@
       var r = $('#m3-odporucame .m3-ad-grid', main); r.innerHTML = rec.slice(0, 10).map(label).map(function (p) { return adCard(p); }).join(''); old(r, rec.slice(0, 10));
       var n = $('#m3-novinky .m3-ad-grid', main); n.innerHTML = nov.slice(0, 10).map(label).map(function (p) { return adCard(p, 'new'); }).join(''); old(n, nov.slice(0, 10));
       carousels(main);
+      doplnKategorie(r, rec.slice(0, 10)); doplnKategorie(n, nov.slice(0, 10));
+    };
+    /* Kategóriu poznáme len pri produktoch z 1. strany hlavných kategórií, ostatné
+       karty ju nemali (17. 12.). Chýbajúcu doplníme z omrviniek detailu produktu –
+       detail() je v sessionStorage, takže sa každý produkt sťahuje najviac raz. */
+    var doplnKategorie = function (grid, list) {
+      if (!grid) return;
+      list.forEach(function (p) {
+        if (p.cat) return;
+        detail(p.url).then(function (d) {
+          if (!d || !d.cat) return;
+          p.cat = d.cat; p.catUrl = d.catUrl;
+          $$('.m3-ad-card', grid).forEach(function (c) {
+            var a = $('.m3-ad-name', c), k = $('.m3-ad-cat', c);
+            if (a && k && a.getAttribute('href') === p.url && !txt(k)) { k.textContent = d.cat; if (d.catUrl) k.setAttribute('href', d.catUrl); }
+          });
+        });
+      });
     };
     fill();
     // kategórie produktov kariet a obrázky dlaždíc kategórií (1. strana zoznamu každej kategórie)

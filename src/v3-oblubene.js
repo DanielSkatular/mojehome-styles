@@ -83,7 +83,8 @@
 
   function prestav() {
     var wrap = $('#dkLabFavPageWrapper'); if (!wrap || wrap.getAttribute('data-m3')) return;
-    var M = window.MojeHome; if (!M || !M.detail) return;
+    var M = window.MojeHome;
+    if (!M || !M.detail) { if (!wrap.m3cakam) { wrap.m3cakam = 1; window.M3home(function () { wrap.m3cakam = 0; prestav(); }); } return; }
     var it = polozky();
     wrap.setAttribute('data-m3', '1');
     document.body.classList.add('m3-fav-page');

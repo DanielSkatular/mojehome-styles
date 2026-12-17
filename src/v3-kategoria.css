@@ -445,3 +445,14 @@ html body.m3-bd #content-wrapper #filters .filter-section-manufacturer { display
 html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .filter-sections > .filter-section-boolean.filter-section-boolean.filter-section-boolean.filter-section-boolean {
   padding: 18px !important; margin-top: 0 !important;
 }
+
+/* „Načítať ďalšie“: v2 pravidlo .btn.btn-secondary (čierny 3px obrys, limetka pri
+   hoveri) malo vyššiu špecificitu – prebíjame ho (17. 12.) */
+html body:is(.m3-cat, .m3-sr) .loadMore__button.btn.btn-secondary {
+  height: 52px !important; min-height: 0 !important; padding: 0 26px !important;
+  border: 1.5px solid #d9cfd4 !important; background: #fff !important; color: var(--ink) !important; transform: none !important;
+  font: 700 16px/1 var(--font) !important;
+}
+html body:is(.m3-cat, .m3-sr) .loadMore__button.btn.btn-secondary:is(:hover, :focus-visible) {
+  background: var(--hover-grey) !important; border-color: var(--ink) !important; transform: none !important;
+}

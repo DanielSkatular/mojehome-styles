@@ -12,7 +12,8 @@
   var txt = function (n) { return n ? n.textContent.replace(/\s+/g, ' ').trim() : ''; };
 
   function products(host) {
-    var M = window.MojeHome; if (!M) return;
+    var M = window.MojeHome;
+    if (!M || !M.detail) { if (!host.m3cakam) { host.m3cakam = 1; window.M3home(function () { products(host); }); } return; }
     var links = $$('a[href]', host).filter(function (a) { return /^\//.test(a.getAttribute('href') || ''); });
     if (!links.length) return;
     var refs = links.map(function (a) { return [a.getAttribute('href'), txt(a)]; });

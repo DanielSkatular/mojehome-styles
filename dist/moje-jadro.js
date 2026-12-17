@@ -715,6 +715,17 @@
     document.documentElement.classList.add('m2-ready');
   });
 })();
+/* M3home(cb): zavolá cb(MojeHome), keď sú k dispozícii pomocníci z v3-uvod.js
+   (detail, adCard, listing, carousels). v3-uvod.js je vo vrstve stránky, ktorá
+   sa môže načítať až po spustení modulov z jadra – preto čakáme (najviac ~8 s). */
+window.M3home = window.M3home || function (cb) {
+  var n = 0;
+  (function skus() {
+    var M = window.MojeHome;
+    if (M && M.detail && M.adCard) { cb(M); return; }
+    if (n++ < 80) setTimeout(skus, 100);
+  })();
+};
 
 /* =====================================================================
    v3.42 – obsah úvodnej stránky z administrácie
@@ -1428,6 +1439,17 @@
 
   function footer() {
     var f = document.getElementById('footer');
+    /* Košík a pokladňa: Shoptet v procese objednávky pätičku vôbec neposiela.
+       Postavíme prázdnu kostru s rovnakými triedami a naplníme ju tým istým kódom. */
+    if (!f && document.body.classList.contains('ordering-process')) {
+      var ow = document.querySelector('.overall-wrapper');
+      if (ow) {
+        f = document.createElement('footer');
+        f.id = 'footer'; f.className = 'footer m3-footer-own';
+        f.innerHTML = '<div class="container footer-rows"></div>';
+        ow.appendChild(f);
+      }
+    }
     var rows = f && f.querySelector('.footer-rows');
     if (!rows || rows.querySelector('.m3-fgrid')) return;
     var box = f.querySelector('.contact-box');
@@ -1440,6 +1462,8 @@
     var cats = [].map.call(document.querySelectorAll('#navigation .menu-level-1 > li:not(.ext) > a'), function (a) {
       return [txt(a), a.getAttribute('href')];
     }).filter(function (c) { return c[0] && !/akci|zľav|výpredaj/i.test(c[0]); });
+    if (!mail) { mail = document.createElement('a'); mail.href = 'mailto:ahoj@mojehome.sk'; }
+    if (!tel) { tel = document.createElement('a'); tel.href = 'tel:+421911449187'; tel.textContent = '+421 911 449 187'; }
 
     var h = '<div class="m3-fgrid"><div><p class="m3-about">Veríme, že k dobrému životu netreba veľa. Stačí pár vecí, ktoré sú kvalitné, krásne a vydržia roky.</p>' +
       (socials.length ? '<div class="m3-socials">' + socials.map(function (s) {
@@ -2152,9 +2176,24 @@
     main.insertBefore(head, main.firstChild);
     main.insertBefore(form, main.firstChild);
 
+    // „Načítať 24 ďalších“ → rovnaké znenie ako v kategórii; Shoptet text po každom načítaní prepíše
+    var premenuj = function () {
+      var b = $('.loadMore__button');
+      if (b && txt(b) !== 'Zobrazi\u0165 \u010fal\u0161ie produkty') b.textContent = 'Zobrazi\u0165 \u010fal\u0161ie produkty';
+    };
+    premenuj();
+    var lc = $('.listingControls') || main;
+    new MutationObserver(function () { premenuj(); }).observe(lc, { childList: true, subtree: true, characterData: true });
+
     // návrhy (kategórie, značky, články)
     var g = $('.search-results-groups');
     if (g && $('.search-results-group', g)) g.classList.add('m3-sr-also');
+    // „Zobraziť všetko (15)“ bolo nalepené pod pilulkami – dáme ho ako poslednú pilulku do riadku
+    $$('.search-results-group').forEach(function (sk) {
+      var a = $(':scope > .display-results-group', sk), ul = $('ul', sk);
+      if (!a || !ul) return;
+      var li = el('li', 'm3-sr-all'); li.appendChild(a); ul.appendChild(li);
+    });
 
     // prázdny výsledok
     if (!n) {
@@ -2256,7 +2295,8 @@
 
   function prestav() {
     var wrap = $('#dkLabFavPageWrapper'); if (!wrap || wrap.getAttribute('data-m3')) return;
-    var M = window.MojeHome; if (!M || !M.detail) return;
+    var M = window.MojeHome;
+    if (!M || !M.detail) { if (!wrap.m3cakam) { wrap.m3cakam = 1; window.M3home(function () { wrap.m3cakam = 0; prestav(); }); } return; }
     var it = polozky();
     wrap.setAttribute('data-m3', '1');
     document.body.classList.add('m3-fav-page');
@@ -2327,7 +2367,8 @@
   var txt = function (n) { return n ? n.textContent.replace(/\s+/g, ' ').trim() : ''; };
 
   function products(host) {
-    var M = window.MojeHome; if (!M) return;
+    var M = window.MojeHome;
+    if (!M || !M.detail) { if (!host.m3cakam) { host.m3cakam = 1; window.M3home(function () { products(host); }); } return; }
     var links = $$('a[href]', host).filter(function (a) { return /^\//.test(a.getAttribute('href') || ''); });
     if (!links.length) return;
     var refs = links.map(function (a) { return [a.getAttribute('href'), txt(a)]; });
@@ -2468,7 +2509,10 @@
     var m = txt(sp).match(/([\d\s.,]+)\s*\u20ac/);
     sp.innerHTML = m ? 'Do dopravy zdarma v\u00e1m ch\u00fdba <b>' + m[1].trim() + ' \u20ac</b>' : 'M\u00e1te dopravu zdarma \uD83C\uDF89';
     if (bar) sp.appendChild(bar);
-    var nas = ex.querySelector('.m3-free-bar'); if (nas) nas.remove();
+    var nas = ex.querySelector('.m3-free-bar');
+    if (bar) { if (nas) nas.remove(); }
+    // doprava zdarma už platí: Shoptet ukazovateľ nepošle, ukážeme plný ako v prototype
+    else if (!m && !nas) ex.appendChild(el('div', 'm3-free-bar', '<i style="width:100%"></i>'));
   }
 
   // ukazovateľ do dopravy zdarma ako v prototype
@@ -2600,11 +2644,17 @@
       }
       if (jedn && sucet) { pred += jedn * n; po += sucet; }
     });
+    /* kupón s pevnou sumou (napr. 30 €) Shoptet neodpočíta z riadkov, ale až
+       z celkovej sumy – aj ten patrí do riadku so zľavou */
+    var celkom = num(total);
+    if (pred > 0 && po - celkom > 0.005) po = celkom;
     var zlava = Math.round((pred - po) * 100) / 100;
     var kod = '';
     var kupon = $('.applied-coupon strong');
     if (kupon) { var mk = txt(kupon).match(/\u010d\u00edslo\s+(\S+)/i); kod = mk ? mk[1] : ''; }
-    var free = /zadarmo|zdarma/i.test(txt($('.m3-cart-free')));
+    // pozor: aj „Do dopravy zdarma vám chýba …“ obsahuje slovo zdarma
+    var tf = txt($('.m3-cart-free'));
+    var free = /zadarmo|zdarma/i.test(tf) && !/ch\u00fdba/i.test(tf);
     var dl = el('dl', 'm3-sum');
     var row = function (dt, dd, cls) {
       var d = el('div', cls || '');
@@ -2618,7 +2668,7 @@
     try {
       sessionStorage.setItem('m3-free', txt($('.m3-cart-free')));
       var pb = $('.m3-cart-free .price-range > div');
-      sessionStorage.setItem('m3-free-pct', pb ? (pb.style.width || '') : '');
+      sessionStorage.setItem('m3-free-pct', pb ? (pb.style.width || '') : (free ? '100%' : ''));
       sessionStorage.setItem('m3-saved', saved > 0 ? eur(saved) : '');
       /* zľavu z riadkov (kupón, množstevná, vernostná) si odovzdáme do pokladne –
          Shoptet ju tam nevypisuje vôbec */
@@ -2736,6 +2786,20 @@
     if (doprava && vnutro.firstElementChild !== doprava) vnutro.insertBefore(doprava, vnutro.firstChild);
     if (doprava) panelFree(doprava);
 
+    /* Prázdny košík: Shoptet obsah panelu pri prázdnom košíku nenačíta vôbec
+       a ostane v ňom iba točiaci sa loader. Ukážeme prázdny stav ako na /kosik/. */
+    var prazdny = /pr\u00e1zdn/i.test(txt($('.cart-price'))) && !$('.cart-widget-product', w);
+    w.classList.toggle('m3-cart-nic', prazdny);
+    if (vnutro) {
+      var pr = $('.m3-cart-empty', vnutro);
+      if (prazdny && !pr) {
+        vnutro.appendChild(el('div', 'm3-cart-empty',
+          '<span class="m3-sh-empty-ico">' + CART_ICO + '</span><b>Ko\u0161\u00edk je zatia\u013e pr\u00e1zdny</b>' +
+          '<span>Vyberte si nie\u010do pekn\u00e9 do kuchyne, na cesty alebo pre deti.</span>' +
+          '<a class="m3-sh-empty-btn" href="' + shopHref() + '">Pozrie\u0165 produkty ' + ARROW + '</a>'));
+      } else if (!prazdny && pr) pr.remove();
+    }
+
     var box = $('.cart-widget-button', w); if (!box) return;
     var cena = txt($('.cart-price')) || '';
     var sum = $('.m3-cart-sum', box);
@@ -2773,6 +2837,61 @@
     freeText(ex);
   }
 
+  /* „Často kupované spolu“ pod košíkom (upsell, 17. 12.): súvisiace a podobné
+     produkty z detailov položiek v košíku, bez toho, čo už v košíku je.
+     Keď nič nenájdeme, ponúkneme produkty z akciovej ponuky. */
+  function spolu() {
+    if ($('#m3-spolu') || !$('.cart-table tbody tr.removeable')) return;
+    var row = $('.cart-row') || $('#cart-wrapper'); if (!row) return;
+    var sec = el('section', 'm3-ad-section m3-spolu');
+    sec.id = 'm3-spolu';
+    sec.innerHTML = '<div class="m3-wrap"><h2 class="m3-ad-title">\u010casto kupovan\u00e9 spolu</h2><div class="m3-ad-grid" data-carousel></div></div>';
+    sec.hidden = true;
+    var host = $('#cart-wrapper') || row.parentNode;
+    host.parentNode.insertBefore(sec, host.nextSibling);
+    var cesta = function (h) { try { return new URL(h, location.origin).pathname.replace(/\/+$/, '/'); } catch (e) { return h || ''; } };
+    var vKosiku = {};
+    var urls = $$('.cart-table tbody tr.removeable .p-name a[href]').map(function (a) { var u = cesta(a.getAttribute('href')); vKosiku[u] = 1; return u; });
+    window.M3home(function (M) {
+      Promise.all(urls.slice(0, 6).map(function (u) { return M.listing(u, '').catch(function () { return []; }); })).then(function (zoz) {
+        var videl = {}, out = [];
+        // striedavo z každej položky, aby nebol upsell len k jednému produktu
+        for (var i = 0; out.length < 10 && i < 12; i++) {
+          zoz.forEach(function (l) {
+            var p = l[i]; if (!p || out.length >= 10) return;
+            var u = cesta(p.url);
+            if (vKosiku[u] || videl[u]) return;
+            videl[u] = 1; out.push(p);
+          });
+        }
+        if (out.length >= 3) return out;
+        return M.listing('/akciova-ponuka/', 'Akcia').then(function (l) {
+          (l || []).forEach(function (p) { var u = cesta(p.url); if (!vKosiku[u] && !videl[u] && out.length < 10) { videl[u] = 1; p.catUrl = '/akciova-ponuka/'; out.push(p); } });
+          return out;
+        });
+      }).then(function (out) {
+        if (!out || !out.length) { sec.remove(); return; }
+        $('.m3-ad-grid', sec).innerHTML = out.map(function (p) { return M.adCard(p); }).join('');
+        sec.hidden = false;
+        if (M.carousels) M.carousels(sec);
+      }).catch(function () { sec.remove(); });
+    });
+  }
+
+  /* doplnok Obľúbené (dkLab) pridáva do košíka „Nezabudli ste obľúbený produkt?“ –
+     v košíku to tam nechceme (17. 12.) */
+  function bezObl() {
+    $$('#cart-wrapper ~ *, #cart-wrapper *, .content-inner > *').forEach(function (n) {
+      if (n.m3obl || n.children.length > 40) return;
+      var h = n.firstElementChild;
+      if (/^\s*Nezabudli ste/i.test(txt(h)) || (/^(H\d|P|DIV|SPAN)$/.test(n.tagName) && /^Nezabudli ste ob\u013e\u00faben/i.test(txt(n)) && n.children.length < 3)) {
+        var box = /^Nezabudli/i.test(txt(n)) && n.parentNode && n.parentNode !== document.body ? n.parentNode : n;
+        if (box.id === 'cart-wrapper' || box.querySelector('.cart-table')) box = n;
+        box.m3obl = 1; box.classList.add('m3-bez-obl');
+      }
+    });
+  }
+
   function start() {
     panel();
     popupFree();
@@ -2780,7 +2899,7 @@
     if (!$('#cart-wrapper')) return;
     document.body.classList.add('m3-cart');
     emptyState();
-    rows(); head(); under(); summary(); sums(); trust(); steps(); stepsTop(); minus();
+    rows(); head(); under(); summary(); sums(); trust(); steps(); stepsTop(); minus(); bezObl(); spolu();
   }
   var t;
   function boot() {

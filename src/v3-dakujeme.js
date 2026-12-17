@@ -13,6 +13,40 @@
   var eur = function (n) { return n.toFixed(2).replace('.', ',') + ' €'; };
   var CHECK = '<svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 
+  /* Platba a doručenie: Shoptet má údaje rozhádzané vo vnorených stĺpcoch
+     (pri prevode z účtu ešte druhý stĺpec s IBAN a QR), ktoré v úzkom bočnom
+     paneli pretekali von. Páry popiska–hodnota pozbierame v poradí, v akom sú,
+     a vypíšeme ako jeden zoznam pod sebou; QR kód ide pod neho. Originál ostáva
+     v stránke skrytý. */
+  function payRows(box) {
+    if ($('.m3-ty-pay', box)) return;
+    var BLOK = 'div,p,tr,td,th,dt,dd,li,table,ul,ol,dl,section,img';
+    var leaf = function (n) { return !n.querySelector(BLOK) && txt(n); };
+    var pary = [];
+    $$('*', box).forEach(function (n) {
+      if (n.tagName === 'H4' || n.closest('h4')) return;
+      var deti = [].filter.call(n.children, function (c) { return !/^(BR|SCRIPT|STYLE)$/.test(c.tagName) && txt(c); });
+      if (deti.length !== 2 || !leaf(deti[0]) || !leaf(deti[1])) return;
+      if (pary.some(function (p) { return p.n.contains(n) || n.contains(p.n); })) return;
+      pary.push({ n: n, dt: txt(deti[0]).replace(/:\s*$/, ''), dd: deti[1].innerHTML });
+    });
+    if (pary.length < 2) return;
+    var dl = el('dl', 'm3-ty-pay');
+    pary.forEach(function (p) {
+      var d = el('div', /iban|účet|ucet|symbol|swift|bic/i.test(p.dt) ? 'm3-ty-bank' : '');
+      d.appendChild(el('dt', '', p.dt)); d.appendChild(el('dd', '', p.dd)); dl.appendChild(d);
+    });
+    var qr = $('img.qrcode, .qrcode img, img[src*="qr"]', box);
+    var h = $('h4', box);
+    [].forEach.call(box.children, function (c) { if (c !== h) c.classList.add('m3-hid3'); });
+    box.appendChild(dl);
+    if (qr) {
+      var q = el('div', 'm3-ty-qr', '<small>Zaplaťte QR kódom v aplikácii banky</small>');
+      var img = qr.cloneNode(true); img.removeAttribute('style'); img.removeAttribute('width'); img.removeAttribute('height');
+      q.insertBefore(img, q.firstChild); box.appendChild(q);
+    }
+  }
+
   function start() {
     if (!/\/objednavka\/dakujeme/.test(location.pathname)) return;
     var inner = $('.content-inner'); if (!inner || $('.m3-ty-hero')) return;
@@ -62,14 +96,17 @@
       var dl = el('dl', 'm3-sum');
       var row = function (dt, dd, cls) { var d = el('div', cls || ''); d.appendChild(el('dt', '', dt)); d.appendChild(el('dd', '', dd)); dl.appendChild(d); };
       if (n) row('Medzisúčet (' + n + ' ' + ks(n) + ')', eur(sub));
-      if (t && Math.abs(t - sub) > 0.004) row('Doprava a platba', eur(t - sub));
+      // rozdiel môže byť doprava (+) alebo zľavový kupón (−); kupón ukážeme modrou ako v košíku
+      var kod = ''; try { kod = sessionStorage.getItem('m3-zlava-kod') || ''; } catch (e) {}
+      if (t && t - sub > 0.004) row('Doprava a platba', eur(t - sub));
+      else if (t && sub - t > 0.004) row(kod ? 'Zľavový kód ' + kod : 'Zľava', '−' + eur(sub - t), 'm3-disc');
       if (total) row('Spolu s DPH', total, 'm3-total');
       var side = el('aside', 'm3-ty-side');
       var box = el('div', 'm3-ty-box', '<h2>Súhrn platby</h2>');
       box.appendChild(dl);
       side.appendChild(box);
       grid.appendChild(side);
-      if (payBox) side.appendChild(payBox);
+      if (payBox) { side.appendChild(payBox); payRows(payBox); }
     }
 
     // spodok podľa prototypu (potvrdenie.html): kontakt, hlavné tlačidlo a pod ním

@@ -223,3 +223,14 @@ html body.m3-ar .news-item-detail .next-prev a.btn.m3-np-next::after {
 @media (max-width: 480px) {
   html body.m3-ar .news-item-detail .next-prev a.btn { width: 100%; justify-content: center; }
 }
+
+/* bežný článok (formát ako „Darčeky do Vianoc?“, 17. 12.): zoznamy, video, odkazy, popisky */
+html body.m3-ar:not(.m3-ar-own) .news-item-detail :is(ul, ol) { margin: 0 0 20px !important; padding-left: 22px !important; }
+html body.m3-ar:not(.m3-ar-own) .news-item-detail li { margin: 0 0 8px !important; font: 400 17px/1.65 var(--font) !important; color: var(--ink) !important; }
+html body.m3-ar:not(.m3-ar-own) .news-item-detail li::marker { color: var(--plum); }
+html body.m3-ar:not(.m3-ar-own) .news-item-detail a:not(.btn) { color: var(--plum) !important; text-decoration: underline; text-underline-offset: 3px; }
+html body.m3-ar:not(.m3-ar-own) .news-item-detail iframe { display: block; width: 100% !important; height: auto !important; aspect-ratio: 16 / 9; border: 0; border-radius: var(--r-lg); margin: 8px 0; }
+html body.m3-ar:not(.m3-ar-own) .news-item-detail p > em:only-child { display: block; margin-top: -6px; font-style: normal; font-size: 14px; color: var(--muted); text-align: center; }
+html body.m3-ar:not(.m3-ar-own) .news-item-detail h3 + p { margin-top: 0 !important; }
+/* staré články s vlastnou šablónou: nadpis je <p class="moje-blog-h1"> */
+html body.m3-ar .moje-blog-wrap .moje-blog-h1 { margin: 0 !important; font: 800 clamp(34px, 4.4vw, 54px)/1.08 var(--font-display, var(--font)) !important; color: var(--ink) !important; letter-spacing: -.01em; }

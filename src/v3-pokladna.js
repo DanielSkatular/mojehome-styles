@@ -140,7 +140,9 @@
     if (!t2) return;
     var pct = ''; try { pct = sessionStorage.getItem('m3-free-pct') || ''; } catch (e) {}
     var bar = pct ? '<div class="m3-co-bar"><i style="width:' + pct + '"></i></div>' : '';
-    h.parentNode.insertBefore(el('div', 'm3-co-free', '<strong>' + t2 + '</strong>' + bar), h.nextSibling);
+    var mm = t2.match(/([\d\s.,]+)\s*\u20ac/);
+    var tx = mm && /ch\u00fdba/i.test(t2) ? 'Do dopravy zdarma v\u00e1m ch\u00fdba <b>' + mm[1].trim() + ' \u20ac</b>' : '<b>' + t2 + '</b>';
+    h.parentNode.insertBefore(el('div', 'm3-co-free', '<span>' + tx + '</span>' + bar), h.nextSibling);
   }
 
   // súhrn: medzisúčet, doprava a platba, spolu s DPH
@@ -178,16 +180,32 @@
     var cisto = function (x) { return parseFloat(String(x || '').replace(/[^\d,.-]/g, '').replace(/\.(?=\d{3}\b)/g, '').replace(',', '.')) || 0; };
     var sedi = zl > 0.005 && zlPred > 0 && Math.abs(cisto(goods) - (zlPred - zl)) < 0.02;
     var ciastka = function (n) { return n.toFixed(2).replace('.', ',') + ' \u20ac'; };
-    if (goods) row('Medzisúčet (' + qty + ' ' + ks(qty) + ')', sedi ? ciastka(zlPred) : goods);
-    if (sedi) row(zlKod ? 'Z\u013eavov\u00fd k\u00f3d ' + zlKod : 'Z\u013eava', '\u2212' + ciastka(zl), 'm3-disc');
-    // riadky dopravy a platby, ktoré Shoptet pridá po výbere
+    /* Kupón s pevnou sumou (napr. „Zľavový kupón číslo 123 – Zľava 30 €“) dáva
+       Shoptet ako samostatný riadok rekapitulácie a odpočíta ho už v medzisúčte.
+       Riadky dopravy, platby a kupónu si preto najprv pozbierame. */
+    var KUP = /z\u013eav|kup[\u00f3o]n|pouk[\u00e1a][\u017ez]/i;
+    var single = [], kupSuma = 0, kupKod = '';
     $$('.recapitulation-single').forEach(function (r) {
       var info = $('.recapitulation-shipping-billing-info', r) || $('strong', r); if (!info) return;
       var pr = $('[data-testid="recapItemPrice"]', info), dd = txt(pr);
       var name = txt(info); if (pr) name = name.replace(dd, '').trim();
+      if (!name || !dd) return;
+      r.classList.add('m3-hid');
+      if (KUP.test(name)) {
+        kupSuma += Math.abs(cisto(dd));
+        var mk = name.match(/\u010d\u00edslo\s+(\S+)/i); if (mk && !kupKod) kupKod = mk[1];
+        return;
+      }
       var zero = !parseFloat(dd.replace(/[^\d,.]/g, '').replace(',', '.'));
-      if (name && dd) { row(name, (/zadarmo|zdarma/i.test(dd) || zero) ? 'zdarma' : dd); r.classList.add('m3-hid'); }
+      single.push([name, (/zadarmo|zdarma/i.test(dd) || zero) ? 'zdarma' : dd]);
     });
+    if (goods) {
+      if (sedi) row('Medzisúčet (' + qty + ' ' + ks(qty) + ')', ciastka(zlPred));
+      else row('Medzisúčet (' + qty + ' ' + ks(qty) + ')', kupSuma > 0.005 ? ciastka(cisto(goods) + kupSuma) : goods);
+    }
+    if (sedi) row(zlKod ? 'Z\u013eavov\u00fd k\u00f3d ' + zlKod : 'Z\u013eava', '\u2212' + ciastka(zl), 'm3-disc');
+    else if (kupSuma > 0.005) row(kupKod ? 'Z\u013eavov\u00fd k\u00f3d ' + kupKod : 'Z\u013eavov\u00fd k\u00f3d', '\u2212' + ciastka(kupSuma), 'm3-disc');
+    single.forEach(function (x) { row(x[0], x[1]); });
     var rec = $('.order-recapitulation'); if (rec) rec.classList.add('m3-hid');
     $$('.order-summary-item', box).forEach(function (r) {
       if (r.classList.contains('price') || r.classList.contains('helper')) return;
