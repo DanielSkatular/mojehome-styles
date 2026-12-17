@@ -99,7 +99,7 @@
 
   // texty hornej lišty z nastavení (Lišta 1 – Lišta 3), s ikonami ako v prototype
   var IKONY = [
-    [/doprav/i, 'M3 7h11v9H3zM14 10h4l3 3v3h-7M7.5 18a1.6 1.6 0 1 0 0-.1M17.5 18a1.6 1.6 0 1 0 0-.1', '/doprava-a-platba/'],
+    [/doprav|doru\u010d|packet|z\u00e1silkov|vianoc/i, 'M3 7h11v9H3zM14 10h4l3 3v3h-7M7.5 18a1.6 1.6 0 1 0 0-.1M17.5 18a1.6 1.6 0 1 0 0-.1', '/doprava-a-platba/'],
     [/vr\u00e1ten|vr\u00e1ti|reklam/i, 'M4 10a8 8 0 1 1 1.5 6M4 5v5h5', '/vratenie-tovaru/'],
     [/eur\u00f3p|dizajn|v\u00fdrob/i, 'M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.2l5.9-.9z', ''],
     [/kvalit|trv\u00e1c|udr\u017eate/i, 'M20 7l-9 9-5-5', '']
