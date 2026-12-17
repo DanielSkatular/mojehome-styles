@@ -3785,20 +3785,6 @@ window.M3home = window.M3home || function (cb) {
     });
   }
 
-  /* doplnok Obľúbené (dkLab) pridáva do košíka „Nezabudli ste obľúbený produkt?“ –
-     v košíku to tam nechceme (17. 12.) */
-  function bezObl() {
-    $$('#cart-wrapper ~ *, #cart-wrapper *, .content-inner > *').forEach(function (n) {
-      if (n.m3obl || n.children.length > 40) return;
-      var h = n.firstElementChild;
-      if (/^\s*Nezabudli ste/i.test(txt(h)) || (/^(H\d|P|DIV|SPAN)$/.test(n.tagName) && /^Nezabudli ste ob\u013e\u00faben/i.test(txt(n)) && n.children.length < 3)) {
-        var box = /^Nezabudli/i.test(txt(n)) && n.parentNode && n.parentNode !== document.body ? n.parentNode : n;
-        if (box.id === 'cart-wrapper' || box.querySelector('.cart-table')) box = n;
-        box.m3obl = 1; box.classList.add('m3-bez-obl');
-      }
-    });
-  }
-
   function start() {
     panel();
     popupFree();
@@ -3806,7 +3792,7 @@ window.M3home = window.M3home || function (cb) {
     if (!$('#cart-wrapper')) return;
     document.body.classList.add('m3-cart');
     emptyState();
-    rows(); head(); under(); summary(); sums(); trust(); steps(); stepsTop(); minus(); bezObl(); spolu();
+    rows(); head(); under(); summary(); sums(); trust(); steps(); stepsTop(); minus(); spolu();
   }
   var t;
   function boot() {
@@ -4983,7 +4969,8 @@ window.M3home = window.M3home || function (cb) {
       if (pary.some(function (p) { return p.n.contains(n) || n.contains(p.n); })) return;
       pary.push({ n: n, dt: txt(deti[0]).replace(/:\s*$/, ''), dd: deti[1].innerHTML });
     });
-    if (pary.length < 2) return;
+    // len keď sme naozaj našli údaje o doprave a platbe – inak nechávame Shoptetov box tak
+    if (pary.length < 2 || !pary.some(function (p) { return /doprav|platb|\u00fa\u010det|iban|\u010diastk/i.test(p.dt); })) return;
     var dl = el('dl', 'm3-ty-pay');
     pary.forEach(function (p) {
       var d = el('div', /iban|účet|ucet|symbol|swift|bic/i.test(p.dt) ? 'm3-ty-bank' : '');

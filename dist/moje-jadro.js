@@ -2883,20 +2883,6 @@ window.M3home = window.M3home || function (cb) {
     });
   }
 
-  /* doplnok Obľúbené (dkLab) pridáva do košíka „Nezabudli ste obľúbený produkt?“ –
-     v košíku to tam nechceme (17. 12.) */
-  function bezObl() {
-    $$('#cart-wrapper ~ *, #cart-wrapper *, .content-inner > *').forEach(function (n) {
-      if (n.m3obl || n.children.length > 40) return;
-      var h = n.firstElementChild;
-      if (/^\s*Nezabudli ste/i.test(txt(h)) || (/^(H\d|P|DIV|SPAN)$/.test(n.tagName) && /^Nezabudli ste ob\u013e\u00faben/i.test(txt(n)) && n.children.length < 3)) {
-        var box = /^Nezabudli/i.test(txt(n)) && n.parentNode && n.parentNode !== document.body ? n.parentNode : n;
-        if (box.id === 'cart-wrapper' || box.querySelector('.cart-table')) box = n;
-        box.m3obl = 1; box.classList.add('m3-bez-obl');
-      }
-    });
-  }
-
   function start() {
     panel();
     popupFree();
@@ -2904,7 +2890,7 @@ window.M3home = window.M3home || function (cb) {
     if (!$('#cart-wrapper')) return;
     document.body.classList.add('m3-cart');
     emptyState();
-    rows(); head(); under(); summary(); sums(); trust(); steps(); stepsTop(); minus(); bezObl(); spolu();
+    rows(); head(); under(); summary(); sums(); trust(); steps(); stepsTop(); minus(); spolu();
   }
   var t;
   function boot() {

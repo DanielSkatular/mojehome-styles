@@ -30,7 +30,8 @@
       if (pary.some(function (p) { return p.n.contains(n) || n.contains(p.n); })) return;
       pary.push({ n: n, dt: txt(deti[0]).replace(/:\s*$/, ''), dd: deti[1].innerHTML });
     });
-    if (pary.length < 2) return;
+    // len keď sme naozaj našli údaje o doprave a platbe – inak nechávame Shoptetov box tak
+    if (pary.length < 2 || !pary.some(function (p) { return /doprav|platb|\u00fa\u010det|iban|\u010diastk/i.test(p.dt); })) return;
     var dl = el('dl', 'm3-ty-pay');
     pary.forEach(function (p) {
       var d = el('div', /iban|účet|ucet|symbol|swift|bic/i.test(p.dt) ? 'm3-ty-bank' : '');
