@@ -48,6 +48,13 @@ window.m3Kontrola = async function (hash) {
   if (cely.length < 1000 || jadro.length < 1000) return 'CHYBA: jsDelivr ešte nemá hotové .min súbory – počkať a spustiť znova.';
   var selCely = selektory(cely), vrstvy = {};
   for (var v of ['uvod', 'kategoria', 'produkt', 'kosik', 'ostatne']) vrstvy[v] = selektory(jadro + (await stiahni('moje-' + v + '.min.css')));
+  /* Selektor, ktorý je aj v inej vrstve, tu chýbať má – patrí inému typu stránky.
+     Bez tejto podmienky hlási kontrola všeobecné selektory (p, div, svg, td…),
+     ktoré sa vyskytujú vo viacerých vrstvách naraz. */
+  function inde(sel, okremVrstvy) {
+    for (var k in vrstvy) if (k !== okremVrstvy && vrstvy[k].has(sel)) return true;
+    return false;
+  }
   var problemy = [], tabulka = [];
   for (var [meno, url, vrstva] of STRANKY) {
     var r = await new Promise(function (res) {
@@ -62,12 +69,17 @@ window.m3Kontrola = async function (hash) {
           var subory = [].slice.call(d.querySelectorAll('link[rel=stylesheet],script[src]'))
             .map(function (e) { return (e.href || e.src || ''); }).filter(function (u) { return /jsdelivr/.test(u); })
             .map(function (u) { return u.split('/').pop(); });
+          /* len naše obrázky – meracie pixely tretích strán majú adresu e-shopu
+             v parametroch, preto sa pozeráme na doménu, nie na celú adresu */
           var chybne = [].slice.call(d.querySelectorAll('img')).filter(function (i) {
-            return i.complete && i.naturalWidth === 0 && /jsdelivr|mojehome/.test(i.currentSrc || i.src || '');
-          }).map(function (i) { return (i.currentSrc || i.src).split('/').pop(); });
+            var u = i.currentSrc || i.src || '';
+            if (!i.complete || i.naturalWidth !== 0 || !u) return false;
+            try { var h = new URL(u, location.href).hostname; } catch (e) { return false; }
+            return h === 'cdn.jsdelivr.net' || h === 'www.mojehome.sk' || h === 'cdn.myshoptet.com';
+          }).map(function (i) { return (i.currentSrc || i.src).split('/').pop().slice(0, 50); });
           var chybaju = 0, prve = [];
           selCely.forEach(function (s) {
-            if (vrstvy[vrstva].has(s)) return;
+            if (vrstvy[vrstva].has(s) || inde(s, vrstva)) return;
             try { if (d.querySelector(s)) { chybaju++; if (prve.length < 5) prve.push(s); } } catch (e) {}
           });
           var ready = d.documentElement.classList.contains('m3-ready');
