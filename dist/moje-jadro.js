@@ -798,8 +798,12 @@
   ready(function () {
     document.documentElement.classList.add('m2');
     headerLogo();
-    homepage();
-    homepage2();
+    /* 17. 12. 2026: homepage() a homepage2() stavali na úvodnej stránke celú starú
+       podobu webu (pásy .m-band, .m-brands, .m-cats, .m-story, .m-spot, hero
+       z karuselu, nadpis blogu). Vrstva v3 má vlastnú úvodnú stránku a pôvodný
+       obsah Shoptetu je skrytý, takže sa to celé stavalo zbytočne – overené na
+       živom webe: .m-band ×3, .m-cats, .m-story, .m-brands mali nulovú veľkosť.
+       Funkcie zatiaľ ostávajú v súbore, maže sa až po kontrole. */
     category();
     filtersBtn();
     filtersFigma();
