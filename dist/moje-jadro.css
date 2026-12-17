@@ -3867,9 +3867,12 @@ html.m3-blank .skip-link:not(:focus) {
    vlajok a jeho CSS z nich ukazuje len vybranú. Bez neho sa vysypali všetky
    aj s názvami krajín. Samotnú predvoľbu si vyberá zákazník v rozbaľovacom
    poli vedľa (select.js-phone-code), takže vlajky skrývame celé. */
-html.m3-blank .phone-combined-input .country-flags,
+html.m3-blank body .phone-combined-input .country-flags,
+html.m3-blank body.m3-co .phone-combined-input .country-flags,
 html.m3-blank .country-flag .shp-flag-label { display: none !important; }
-html.m3-blank .phone-combined-input select.js-phone-code { display: block !important; }
+html.m3-blank body .phone-combined-input select.js-phone-code {
+  display: block !important; border-radius: 12px !important; border-left: 1.5px solid #d9cfd4 !important;
+}
 
 /* =====================================================================
    v3.8 – košík podľa prototypu (kosik.html)
