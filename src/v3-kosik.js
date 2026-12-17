@@ -345,7 +345,8 @@
     var sum = $('.m3-cart-sum', box);
     if (cena) {
       if (!sum) { sum = el('div', 'm3-cart-sum'); box.insertBefore(sum, box.firstChild); }
-      sum.innerHTML = '<span>Spolu</span><b>' + cena + '</b>';
+      // len pri zmene – inak pozorovateľ košíka spúšťa panel() dookola každých ~60 ms
+      if (sum.getAttribute('data-t') !== cena) { sum.innerHTML = '<span>Spolu</span><b>' + cena + '</b>'; sum.setAttribute('data-t', cena); }
     } else if (sum) { sum.remove(); }
     if (!$('.m3-cart-all', box)) {
       var a = el('a', 'm3-cart-all', 'Zobrazi\u0165 ko\u0161\u00edk');
