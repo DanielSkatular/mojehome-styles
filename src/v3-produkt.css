@@ -389,12 +389,6 @@ html body.m3-pd .jj-media img,
 html body.m3-pd .p-detail-tabs-wrapper img,
 html body.m3-pd #description img { border: 0 !important; box-shadow: none !important; }
 
-/* zväčšená fotka (colorbox) bez čierneho rámu */
-#colorbox:has(.cboxPhoto) #cboxContent,
-#colorbox:has(img.cboxPhoto) #cboxLoadedContent {
-  border: 0 !important; box-shadow: none !important; background: #fff !important;
-}
-#colorbox .cboxPhoto { border: 0 !important; box-shadow: none !important; }
 
 /* medzera medzi množstvom a tlačidlom */
 html body.m3-pd .m3-buybox .add-to-cart { gap: 12px !important; }
@@ -590,7 +584,6 @@ html body.m3-pd .m3-blog-more { display: inline-flex; align-items: center; gap: 
 html body.m3-pd .m3-blog-post:hover h3 { color: var(--plum) !important; }
 
 /* Shoptet po kliknutí na záložku zaostrí jej nadpis (tabindex="-1") – rámček okolo neho preč */
-html body [tabindex="-1"]:focus, html body .m3-tab-h2:focus { outline: none !important; box-shadow: none !important; }
 
 
 /* 15. 12.: prepojenie variantov (Objem, Farba) – vzhľad podľa prototypu.

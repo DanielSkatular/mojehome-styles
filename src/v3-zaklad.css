@@ -123,3 +123,13 @@ html body #content-wrapper main:is(.content, #content) { padding-left: 0 !import
 
 /* čiara pod hlavičkou (na úvode a v kategóriách hlavička sedí na farebnom páse) */
 html body #header { border-bottom-color: var(--line) !important; }
+
+/* Všeobecné pravidlá presunuté 17. 12. z vrstiev úvodu a produktu do jadra –
+   platia na každej stránke (napr. v pokladni), nielen tam, odkiaľ pochádzali. */
+:where(.m3-main) :where(p, ul) { margin-top: 0; }
+html body [tabindex="-1"]:focus, html body .m3-tab-h2:focus { outline: none !important; box-shadow: none !important; }
+#colorbox:has(.cboxPhoto) #cboxContent,
+#colorbox:has(img.cboxPhoto) #cboxLoadedContent {
+  border: 0 !important; box-shadow: none !important; background: #fff !important;
+}
+#colorbox .cboxPhoto { border: 0 !important; box-shadow: none !important; }

@@ -108,7 +108,6 @@ body.m3-home .m3-main > section { margin: 0; }
 body.m3-home .m3-main > section + section { margin-top: var(--gap-section); }
 body.m3-home .m3-main > section.m3-ad-section:last-child { margin-bottom: 0; }
 .m3-main { display: block; overflow-x: clip; }
-:where(.m3-main) :where(p, ul) { margin-top: 0; }
 
 /* pôvodný obsah úvodu Shoptetu skryť (dáta sa z neho čítajú) */
 body.m3-home .overall-wrapper > .content-wrapper { display: none !important; }
