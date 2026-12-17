@@ -3697,7 +3697,7 @@ window.M3home = window.M3home || function (cb) {
 
     /* Prázdny košík: Shoptet obsah panelu pri prázdnom košíku nenačíta vôbec
        a ostane v ňom iba točiaci sa loader. Ukážeme prázdny stav ako na /kosik/. */
-    var prazdny = /pr\u00e1zdn/i.test(txt($('.cart-price'))) && !$('.cart-widget-product', w);
+    var prazdny = /pr\u00e1zdn/i.test(txt($('.cart-price')));
     w.classList.toggle('m3-cart-nic', prazdny);
     if (vnutro) {
       var pr = $('.m3-cart-empty', vnutro);

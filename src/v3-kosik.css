@@ -383,6 +383,7 @@ html body.m3-cart .cart-table .p-discount :is(.show-tooltip, .acronym, [data-tes
 html body.m3-cart .cart-table .p-discount :is(.tooltip, .tooltip-trigger, .question, .help) { display: none !important; }
 /* vysúvací košík – prázdny stav namiesto večného loadera (17. 12.) */
 #cart-widget.m3-cart-nic .loader-overlay,
+#cart-widget.m3-cart-nic .cart-widget-products,
 #cart-widget.m3-cart-nic .cart-widget-button { display: none !important; }
 #cart-widget .m3-cart-empty { display: grid; justify-items: center; align-content: center; gap: 10px; min-height: 60vh; padding: 32px 24px; text-align: center; }
 #cart-widget .m3-cart-empty .m3-sh-empty-ico { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--ink); color: var(--ink); margin-bottom: 6px; }
