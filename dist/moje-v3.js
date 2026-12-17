@@ -2806,7 +2806,9 @@
       var opts = $$('.listSorting__control', ul).map(function (b) {
         return '<option value="' + esc(b.getAttribute('data-sort')) + '"' + (b.classList.contains('listSorting__control--current') ? ' selected' : '') + '>' + esc(txt(b)) + '</option>';
       }).join('');
-      if (sel.innerHTML !== opts) sel.innerHTML = opts;
+      // porovnávať s vlastným podpisom, nie s innerHTML: prehliadač vráti selected="", takže
+      // porovnanie nikdy nesedelo a select sa prepisoval každých 50 ms dookola
+      if (sel.getAttribute('data-m3sig') !== opts) { sel.innerHTML = opts; sel.setAttribute('data-m3sig', opts); }
     }
     var tot = $('.listItemsTotal', head), n = tot && parseInt(txt($('strong', tot)), 10);
     if (tot && !isNaN(n)) { var s = n + ' ' + word(n); if (txt(tot) !== s) tot.textContent = s; }
@@ -6452,7 +6454,7 @@
     var spolu = parseInt((($('.pagination__link--last', nav) || {}).textContent || '').replace(/\D/g, ''), 10) || (m ? parseInt(m[1], 10) : teraz);
     if (spolu < teraz) spolu = teraz;
     var podpis = teraz + '/' + spolu;
-    if (nav.getAttribute('data-m3') === podpis) return;
+    if (nav.getAttribute('data-m3') === podpis && $('.m3-pages', nav) && zoz.classList.contains('m3-hid-list')) return;
     nav.setAttribute('data-m3', podpis);
 
     var box = $('.m3-pages', nav);
@@ -6478,7 +6480,8 @@
   var t;
   function boot() {
     start();
-    new MutationObserver(function () { clearTimeout(t); t = setTimeout(start, 120); }).observe(document.body, { childList: true, subtree: true });
+    // nie debounce: pri neustálych zmenách DOM by sa start nespustil nikdy
+    new MutationObserver(function () { if (t) return; t = setTimeout(function () { t = null; start(); }, 120); }).observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 0); }); else setTimeout(boot, 0);
 })();

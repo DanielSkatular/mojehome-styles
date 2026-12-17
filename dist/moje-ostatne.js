@@ -298,7 +298,9 @@
       var opts = $$('.listSorting__control', ul).map(function (b) {
         return '<option value="' + esc(b.getAttribute('data-sort')) + '"' + (b.classList.contains('listSorting__control--current') ? ' selected' : '') + '>' + esc(txt(b)) + '</option>';
       }).join('');
-      if (sel.innerHTML !== opts) sel.innerHTML = opts;
+      // porovnávať s vlastným podpisom, nie s innerHTML: prehliadač vráti selected="", takže
+      // porovnanie nikdy nesedelo a select sa prepisoval každých 50 ms dookola
+      if (sel.getAttribute('data-m3sig') !== opts) { sel.innerHTML = opts; sel.setAttribute('data-m3sig', opts); }
     }
     var tot = $('.listItemsTotal', head), n = tot && parseInt(txt($('strong', tot)), 10);
     if (tot && !isNaN(n)) { var s = n + ' ' + word(n); if (txt(tot) !== s) tot.textContent = s; }

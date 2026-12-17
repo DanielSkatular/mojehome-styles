@@ -36,7 +36,7 @@
     var spolu = parseInt((($('.pagination__link--last', nav) || {}).textContent || '').replace(/\D/g, ''), 10) || (m ? parseInt(m[1], 10) : teraz);
     if (spolu < teraz) spolu = teraz;
     var podpis = teraz + '/' + spolu;
-    if (nav.getAttribute('data-m3') === podpis) return;
+    if (nav.getAttribute('data-m3') === podpis && $('.m3-pages', nav) && zoz.classList.contains('m3-hid-list')) return;
     nav.setAttribute('data-m3', podpis);
 
     var box = $('.m3-pages', nav);
@@ -62,7 +62,8 @@
   var t;
   function boot() {
     start();
-    new MutationObserver(function () { clearTimeout(t); t = setTimeout(start, 120); }).observe(document.body, { childList: true, subtree: true });
+    // nie debounce: pri neustálych zmenách DOM by sa start nespustil nikdy
+    new MutationObserver(function () { if (t) return; t = setTimeout(function () { t = null; start(); }, 120); }).observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 0); }); else setTimeout(boot, 0);
 })();

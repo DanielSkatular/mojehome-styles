@@ -50,6 +50,10 @@ print(len(out), "znakov CSS,", len(js), "znakov JS")
 # celý moje-v3, aby sa nikdy nestalo, že stránka ostane bez štýlov.
 # Malé vrstvy, ktoré môžu zasahovať do viacerých stránok (okná, cookies,
 # vyhľadávanie, obľúbené, rituály), sú zámerne v jadre.
+# 17. 12.: v jadre je aj v3-uvod.js (definuje MojeHome.detail/adCard/carousels, ktoré
+# používa detail produktu, obľúbené a pridanie do košíka) a v3-kosik.js/.css
+# (vysúvací košík na klik beží na každej stránke). Bez nich sa na detaile
+# vrátili pôvodné súvisiace produkty a košík na hover.
 # v3-kategoria.js je aj v "ostatne": beží aj na type-manufacturer-detail a
 # stavia .m3-cat-band, z ktorého vychádza v3-znacky.js (stránky značiek).
 # ---------------------------------------------------------------------
@@ -57,11 +61,11 @@ BALIKY_CSS = {
     "jadro": ["src/v3-ready.css", "src/v3-zaklad-hlavicka.css", "src/v3-hlavicka.css", "src/v3-mega.css",
               "src/v3-menu.css", "src/v3-mobil.css", "src/v3-paticka.css", "src/v3-okna.css",
               "src/v3-cookies.css", "src/v3-hladanie.css", "src/v3-oblubene.css", "src/v3-ritual.css",
-              "src/v3-uvod-proto.css", "src/v3-spolocne.css"],
+              "src/v3-uvod-proto.css", "src/v3-spolocne.css", "src/v3-kosik.css"],
     "uvod": ["src/v3-uvod-proto2.css", "src/v3-uvod.css"],
     "kategoria": ["src/v3-kategoria.css"],
     "produkt": ["src/v3-produkt.css", "src/v3-poukazka.css"],
-    "kosik": ["src/v3-kosik.css", "src/v3-pokladna.css", "src/v3-dakujeme.css"],
+    "kosik": ["src/v3-pokladna.css", "src/v3-dakujeme.css"],
     "ostatne": ["src/v3-kategoria.css", "src/v3-stranka.css", "src/v3-blog.css", "src/v3-znacky.css",
                 "src/v3-onas.css", "src/v3-kontakt.css", "src/v3-katalogy.css", "src/v3-404.css",
                 "src/v3-ucet.css", "src/v3-klient.css"],
@@ -70,11 +74,11 @@ BALIKY_JS = {
     "jadro": ["src/v3-obsah.js", "src/v3-hlavicka.js", "src/v3-mega.js", "src/v3-menu.js", "src/v3-mobil.js",
               "src/v3-paticka.js", "src/v3-karty.js", "src/v3-pridanie.js", "src/v3-bannery.js",
               "src/v3-stranky.js", "src/v3-cookies.js", "src/v3-hladanie.js", "src/v3-oblubene.js",
-              "src/v3-ritual.js", "src/v3-ready.js"],
-    "uvod": ["src/v3-uvod.js"],
+              "src/v3-ritual.js", "src/v3-uvod.js", "src/v3-kosik.js", "src/v3-ready.js"],
+    "uvod": [],
     "kategoria": ["src/v3-kategoria.js"],
     "produkt": ["src/v3-produkt.js", "src/v3-poukazka.js"],
-    "kosik": ["src/v3-kosik.js", "src/v3-pokladna.js", "src/v3-dakujeme.js"],
+    "kosik": ["src/v3-pokladna.js", "src/v3-dakujeme.js"],
     "ostatne": ["src/v3-kategoria.js", "src/v3-stranka.js", "src/v3-blog.js", "src/v3-znacky.js", "src/v3-onas.js",
                 "src/v3-kontakt.js", "src/v3-katalogy.js", "src/v3-404.js", "src/v3-ucet.js",
                 "src/v3-klient.js"],

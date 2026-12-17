@@ -439,7 +439,13 @@ html body .m3-cat-faq .m3-faq-item > div a { color: var(--plum) !important; text
 }
 
 /* na stránke značky je filter Značka zbytočný */
-html body.m3-bd #content-wrapper #filters .filter-section-manufacturer { display: none !important; }/* =====================================================================
+html body.m3-bd #content-wrapper #filters .filter-section-manufacturer { display: none !important; }
+/* 17. 12.: karta Dostupnosť mala hore len 8 px – v2 pravidlo s #price-filter-form
+   (2 id + 5 tried) prebíjalo naše 18 px; tu je o dve triedy silnejšie */
+html body:is(.m3-cat, .m3-bd) #content-wrapper #filters .filter-sections > .filter-section-boolean.filter-section-boolean.filter-section-boolean.filter-section-boolean {
+  padding: 18px !important; margin-top: 0 !important;
+}
+/* =====================================================================
    v3.15 – obsahové stránky (type-page) podľa prototypu
    ===================================================================== */
 html body.m3-pg .content-inner { max-width: var(--wrap) !important; margin: 0 auto !important; }
