@@ -105,8 +105,11 @@
   }
 
   // marketingové písmo Neulis Alt Bold (data URI CSS v Správcovi súborov, nie vo verejnom repozitári – licencia)
+  // 17. 12.: Záhlavie už načítava /Fonts/Neulis/moje-neulis-alt.css, takže sme ten istý
+  // súbor sťahovali dvakrát (2× 23 kB na každej stránke). Dopĺňame ho len vtedy, keď chýba.
   (function () {
     if (document.getElementById('m3-neulis-alt')) return;
+    if (document.querySelector('link[href*="neulis-alt" i]')) return;
     var l = document.createElement('link');
     l.id = 'm3-neulis-alt'; l.rel = 'stylesheet'; l.href = '/user/documents/upload/Fonts/moje-neulis-alt.css';
     (document.head || document.documentElement).appendChild(l);
