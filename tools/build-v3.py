@@ -74,8 +74,12 @@ BALIKY_JS = {
     "jadro": ["src/v3-obsah.js", "src/v3-hlavicka.js", "src/v3-mega.js", "src/v3-menu.js", "src/v3-mobil.js",
               "src/v3-paticka.js", "src/v3-karty.js", "src/v3-pridanie.js", "src/v3-bannery.js",
               "src/v3-stranky.js", "src/v3-cookies.js", "src/v3-hladanie.js", "src/v3-oblubene.js",
-              "src/v3-ritual.js", "src/v3-uvod.js", "src/v3-kosik.js", "src/v3-ready.js"],
-    "uvod": [],
+              "src/v3-ritual.js", "src/v3-kosik.js", "src/v3-ready.js"],
+    # v3-uvod.js patrí len úvodnej stránke (59 kB JS). Nič iné ho nepotrebuje –
+    # zverejňuje len window.MojeHome, ktoré plní aj v3-hlavicka.js, a M3K si berie
+    # z v3-karty.js, ktoré je v jadre. 17. 12.: vrátené z jadra, aby sa neparsovalo
+    # na každej stránke.
+    "uvod": ["src/v3-uvod.js"],
     "kategoria": ["src/v3-kategoria.js"],
     "produkt": ["src/v3-produkt.js", "src/v3-poukazka.js"],
     "kosik": ["src/v3-pokladna.js", "src/v3-dakujeme.js"],
