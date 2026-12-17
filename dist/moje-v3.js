@@ -1929,7 +1929,7 @@
       cta: 'Pozrieť produkt', product: { tall: true, brand: 'Dopper', img: 'hero-dopper-thermo-silver.webp', p: ['/dopper-termo-flasa-580-ml-2/', 'Dopper termofľaša 580 ml strieborná'] }, scale: 1.12, tilt: -3 },
     { img: 'hero-foto-vylet.jpg', photo: true, pos: 'center 92%', alt: 'Darčekový set na výlet: termofľaša s pútkom, obedár a smaltovaný hrnček', bg: '#f8cfae', loop: '#a3c3f5', loopRot: -10,
       chip: 'Darčekové sety', title: 'Darček pre toho, kto rád chodí von', text: 'Fľaša s pútkom, obedár a hrnček na kávu pod holým nebom. Zostavili sme sety, ktoré potešia na výlete aj pod stromčekom.',
-      cta: 'Pozrieť ponuku', href: '/e-shop/', tag: ['Tip', 'na darček'], scale: 1.12, tilt: -3 },
+      cta: 'Pozrieť ponuku', href: '/tipy-na-vianocne-darceky/', tag: ['Tip', 'na darček'], scale: 1.12, tilt: -3 },
     { off: true, brand: 'Koziol', img: 'hero-eggs.webp', alt: 'Koziol EGGS TO GO box na vajíčka', bg: '#f6b6d3', loop: '#a3c3f5', loopRot: 24,
       chip: 'Koziol · Made in Germany', title: 'Raňajky, ktoré prežijú cestu', text: 'Box na vajíčka EGGS TO GO. Žiadne rozbité škrupiny v batohu.',
       cta: 'Pozrieť produkt', p: ['/koziol-box-na-vajicka/', 'Koziol EGGS TO GO box na vajíčka'], tagT: 'len teraz', scale: .95, tilt: -8 },
