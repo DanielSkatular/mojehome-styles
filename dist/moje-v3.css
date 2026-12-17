@@ -3789,7 +3789,7 @@ html body :is(#cart-widget, .cart-table, .add-to-cart, .quantity-form) .quantity
 }
 
 /* znamienko kreslí náš pseudo-prvok, pôvodný span Shoptetu ostáva skrytý */
-html body :is(#cart-widget, .cart-table, .add-to-cart, .quantity-form) .quantity :is(.increase__sign, .decrease__sign) {
+html body:not(.m3-pd) :is(#cart-widget, .cart-table, .add-to-cart, .quantity-form) .quantity :is(.increase__sign, .decrease__sign) {
   position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important;
 }
 html body :is(#cart-widget, .cart-table, .add-to-cart, .quantity-form) .quantity :is(.increase, .decrease):hover {
