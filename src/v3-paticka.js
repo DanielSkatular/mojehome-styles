@@ -108,13 +108,37 @@
     for (var i = 0; i < IKONY.length; i++) if (IKONY[i][0].test(text)) return IKONY[i];
     return null;
   }
+  /* V texte lišty môže byť značka {do: 2026-12-21 12:00} alebo {od: …}.
+     Dočasný oznam (termín doručenia do Vianoc) sa po svojom čase prestane
+     zobrazovať sám a text so značkou {od:} sa naopak objaví až po ňom – aby na
+     webe neostala neplatná informácia. Čas bez zóny berieme ako SEČ (+01:00). */
+  var ZNACKA = /\{\s*(od|do)\s*:\s*(\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2})?)\s*\}/gi;
+  function cas(s) {
+    var d = new Date(String(s).replace(' ', 'T') + (/[ T]\d{2}:\d{2}/.test(s) ? ':00+01:00' : 'T00:00:00+01:00'));
+    return isNaN(d.getTime()) ? null : d.getTime();
+  }
+  function platne(x) {
+    var teraz = Date.now(), ok = true;
+    String(x).replace(ZNACKA, function (_, typ, kedy) {
+      var t = cas(kedy);
+      if (t === null) return '';
+      if (typ.toLowerCase() === 'do' && teraz > t) ok = false;
+      if (typ.toLowerCase() === 'od' && teraz < t) ok = false;
+      return '';
+    });
+    return ok;
+  }
   function lista(v) {
-    var t = [v['lista 1'], v['lista 2'], v['lista 3']].filter(function (x) { return x && x.trim(); });
+    var t = [v['lista 1'], v['lista 2'], v['lista 3']]
+      .filter(function (x) { return x && x.trim() && platne(x); })
+      .map(function (x) { return x.replace(ZNACKA, '').replace(/\s+/g, ' ').trim(); })
+      .filter(Boolean);
     if (!t.length) return;
+    var podpis = t.length + ':' + t.join('|');
     var uprav = function () {
       var bar = document.querySelector('.top-info-bar, .m3-topbar');
-      if (!bar || bar.getAttribute('data-m3t') === String(t.length)) return;
-      bar.setAttribute('data-m3t', String(t.length));
+      if (!bar || bar.getAttribute('data-m3t') === podpis) return;
+      bar.setAttribute('data-m3t', podpis);
       bar.innerHTML = t.map(function (x) {
         var cisty = x.replace(/[&<>]/g, '').replace(/^[\s\u2000-\u3300\uD83C-\uDBFF\uDC00-\uDFFF\u2700-\u27bf\ufe0f]+/, '').trim();
         var ik = ikona(cisty);
