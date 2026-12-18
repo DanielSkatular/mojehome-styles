@@ -4038,6 +4038,10 @@ html.m3-blank :is(.content-inner, .text, .news-item-detail) ul:not([class*="m3-"
 html.m3-blank :is(.content-inner, .text, .news-item-detail) ol:not([class*="m3-"]) { list-style: decimal; }
 /* druhotné odkazy Shoptetu v menu (Prihlásenie, Registrácia) – máme ikonu účtu */
 html.m3-blank .navigation-in .navigationActions { display: none !important; }
+/* pomocné triedy Shoptetu, ktoré na prázdnej šablóne nemá kto definovať */
+html.m3-blank :is(.no-display, .hidden, .js-hidden, .invisible) { display: none !important; }
+html.m3-blank .text-center { text-align: center; }
+html.m3-blank .clearfix::after { content: ""; display: table; clear: both; }
 /* =====================================================================
    Karty „reklamky“ (.m3-ad-card), kolotoč a sekcia .m3-ad-section mimo úvodnej
    stránky – súvisiace na detaile, Obľúbené, „Často kupované spolu“ v košíku.
