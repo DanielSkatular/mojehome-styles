@@ -47,5 +47,12 @@
     });
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  // trieda m3-blank pribúda až v v3-ready.js, ktorý beží po nás – počkáme na ňu
+  function cakaj() {
+    if (blank()) { start(); return; }
+    var mo = new MutationObserver(function () { if (blank()) { mo.disconnect(); start(); } });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    setTimeout(function () { try { mo.disconnect(); } catch (e) {} if (blank()) start(); }, 3000);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', cakaj); else setTimeout(cakaj, 0);
 })();
