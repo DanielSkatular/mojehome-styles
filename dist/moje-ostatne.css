@@ -456,6 +456,25 @@ html body:is(.m3-cat, .m3-sr) .loadMore__button.btn.btn-secondary {
 html body:is(.m3-cat, .m3-sr) .loadMore__button.btn.btn-secondary:is(:hover, :focus-visible) {
   background: var(--hover-grey) !important; border-color: var(--ink) !important; transform: none !important;
 }
+
+/* posuvník ceny na prázdnej šablóne (Shoptet tam svoj nevykreslí) */
+html.m3-blank .m3-range2 { position: relative; height: 24px; margin: 6px 0 8px; cursor: pointer; }
+html.m3-blank .m3-range2::before { content: ""; position: absolute; left: 11px; right: 11px; top: 10px; height: 4px; border-radius: 4px; background: var(--line); }
+html.m3-blank .m3-range2-fill { position: absolute; top: 10px; height: 4px; border-radius: 4px; background: var(--ink); }
+html.m3-blank .m3-range2 .m3-range {
+  position: absolute; inset: 0; width: 100%; height: 24px; margin: 0; padding: 0;
+  background: none; pointer-events: none; z-index: 2; -webkit-appearance: none; appearance: none;
+}
+html.m3-blank .m3-range2 .m3-range::-webkit-slider-runnable-track { background: none; height: 24px; }
+html.m3-blank .m3-range2 .m3-range::-moz-range-track { background: none; }
+html.m3-blank .m3-range2 .m3-range::-webkit-slider-thumb {
+  -webkit-appearance: none; pointer-events: auto; position: relative; z-index: 3;
+  width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 2px solid var(--ink); cursor: pointer;
+}
+html.m3-blank .m3-range2 .m3-range::-moz-range-thumb {
+  pointer-events: auto; width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 2px solid var(--ink); cursor: pointer;
+}
+html.m3-blank .slider-wrapper .slider-header { display: flex; justify-content: space-between; font: 700 14px/1.4 var(--font); color: var(--ink); }
 /* =====================================================================
    v3.13 – ďakovacia stránka podľa prototypu (potvrdenie.html)
    ===================================================================== */
