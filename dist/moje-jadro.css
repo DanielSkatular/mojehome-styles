@@ -3268,6 +3268,11 @@ html.m3-win-open, html.m3-win-open body { overflow: hidden !important; }
 /* kontrola povinných polí na prázdnej šablóne */
 html.m3-blank .m3-zle :is(input, select, textarea) { border-color: #c0392b !important; }
 html.m3-blank .m3-chyba { margin: 6px 0 0 !important; font: 400 13px/1.45 var(--font) !important; color: #8d2018 !important; }
+
+/* zväčšený obrázok produktu (prázdna šablóna) */
+.m3-win-box--foto { width: auto; max-width: min(1100px, 94vw); padding: 0 !important; background: none !important; box-shadow: none !important; }
+.m3-win-box--foto img { display: block; max-width: 100%; max-height: calc(100vh - 80px); width: auto; height: auto; border-radius: var(--r-lg, 24px); background: #fff; }
+.m3-win--foto .m3-win-x { top: -14px; right: -14px; background: #fff; }
 /* cookies lišta: karta vľavo dole ako v prototype */
 html body .siteCookies.siteCookies--bottom {
   position: fixed !important; left: 0 !important; right: 0 !important; bottom: 20px !important; top: auto !important;
