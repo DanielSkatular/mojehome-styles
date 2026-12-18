@@ -79,7 +79,7 @@
           if (ok) {
             box.innerHTML = '<div class="m3-win-ok"><span class="m3-win-ok-i">\u2713</span>' +
               '<b>' + (text || 'Hotovo, d\u00e1me v\u00e1m vedie\u0165.') + '</b>' +
-              '<p>Ak ste zadali e-mail, napí\u0161eme v\u00e1m hne\u010f, ako bude \u010do nov\u00e9.</p></div>';
+              '<p>' + (mail && mail.value.trim() ? 'Nap\u00ed\u0161eme na ' + mail.value.trim() + '.' : 'Ozveme sa v\u00e1m e-mailom.') + '</p></div>';
           } else {
             if (tl) { tl.disabled = false; tl.classList.remove('is-busy'); }
             sprava(box, text || 'Nepodarilo sa to odosla\u0165, sk\u00faste to pros\u00edm znova.', false);

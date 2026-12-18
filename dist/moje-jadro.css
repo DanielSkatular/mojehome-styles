@@ -3264,6 +3264,10 @@ html.m3-win-open, html.m3-win-open body { overflow: hidden !important; }
 .m3-win-ok b { font: 800 20px/1.25 var(--font); color: var(--ink); }
 .m3-win-ok p { margin: 0 !important; font: 400 15px/1.55 var(--font) !important; color: var(--muted) !important; }
 @media (max-width: 560px) { .m3-win-box { padding: 26px 20px 28px; } }
+
+/* kontrola povinných polí na prázdnej šablóne */
+html.m3-blank .m3-zle :is(input, select, textarea) { border-color: #c0392b !important; }
+html.m3-blank .m3-chyba { margin: 6px 0 0 !important; font: 400 13px/1.45 var(--font) !important; color: #8d2018 !important; }
 /* cookies lišta: karta vľavo dole ako v prototype */
 html body .siteCookies.siteCookies--bottom {
   position: fixed !important; left: 0 !important; right: 0 !important; bottom: 20px !important; top: auto !important;

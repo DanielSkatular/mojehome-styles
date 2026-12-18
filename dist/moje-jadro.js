@@ -2329,7 +2329,7 @@ window.M3home = window.M3home || function (cb) {
           if (ok) {
             box.innerHTML = '<div class="m3-win-ok"><span class="m3-win-ok-i">\u2713</span>' +
               '<b>' + (text || 'Hotovo, d\u00e1me v\u00e1m vedie\u0165.') + '</b>' +
-              '<p>Ak ste zadali e-mail, napí\u0161eme v\u00e1m hne\u010f, ako bude \u010do nov\u00e9.</p></div>';
+              '<p>' + (mail && mail.value.trim() ? 'Nap\u00ed\u0161eme na ' + mail.value.trim() + '.' : 'Ozveme sa v\u00e1m e-mailom.') + '</p></div>';
           } else {
             if (tl) { tl.disabled = false; tl.classList.remove('is-busy'); }
             sprava(box, text || 'Nepodarilo sa to odosla\u0165, sk\u00faste to pros\u00edm znova.', false);
@@ -2362,6 +2362,88 @@ window.M3home = window.M3home || function (cb) {
     if (!/:[^/]+\/?$/.test(u.pathname)) return;
     e.preventDefault();
     nacitaj(u.pathname + u.search);
+  });
+})();
+/* =====================================================================
+   Kontrola formulárov na prázdnej šablóne
+   Shoptet na prázdnej šablóne neposiela svoj overovač, takže formuláre
+   (registrácia, kontakt, otázka, odber noviniek) by sa odoslali prázdne
+   a zákazník by dostal až odpoveď zo servera. Skontrolujeme povinné polia
+   rovnako, ako to robíme v pokladni.
+   ===================================================================== */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+
+  function blank() { return document.documentElement.classList.contains('m3-blank'); }
+
+  // pokladňu a košík si strážime vlastným kódom
+  function naseVlastne(f) {
+    return !!(f.closest('#checkout') || document.body.classList.contains('m3-co') || f.id === 'formCart');
+  }
+
+  function polia(f) {
+    return $$('input, select, textarea', f).filter(function (i) {
+      if (i.type === 'hidden' || i.disabled || i.closest('.sr-only') || i.closest('[inert]')) return false;
+      return i.required || i.classList.contains('js-validate-required') ||
+        (i.type === 'checkbox' && /consent|suhlas|terms/i.test(i.name || ''));
+    });
+  }
+
+  function hlaska(i) {
+    var v = (i.value || '').trim();
+    if (i.type === 'checkbox') return i.checked ? '' : 'Bez tohto s\u00fahlasu to bohu\u017eia\u013e nejde.';
+    if (!v) return 'Toto pole je povinn\u00e9.';
+    if (i.type === 'email' && !/^[^@\s]+@[^@\s.]+\.[^@\s]{2,}$/.test(v)) return 'Zadajte e-mail v tvare meno@domena.sk.';
+    if (i.type === 'tel' && v.replace(/\D+/g, '').length < 9) return 'Zadajte telefónne číslo aj s predvoľbou.';
+    if (i.minLength > 0 && v.length < i.minLength) return 'Zadajte aspo\u0148 ' + i.minLength + ' znakov.';
+    return '';
+  }
+
+  function oznac(i, text) {
+    var box = i.closest('.form-group') || i.closest('label') || i.parentNode;
+    var stara = $('.m3-chyba', box);
+    if (stara) stara.remove();
+    box.classList.toggle('m3-zle', !!text);
+    if (text) {
+      var p = document.createElement('p');
+      p.className = 'm3-chyba';
+      p.textContent = text;
+      box.appendChild(p);
+    }
+  }
+
+  function skontroluj(f) {
+    var zle = null;
+    polia(f).forEach(function (i) {
+      var t = hlaska(i);
+      oznac(i, t);
+      if (t && !zle) zle = i;
+    });
+    return zle;
+  }
+
+  document.addEventListener('submit', function (e) {
+    if (!blank()) return;
+    var f = e.target;
+    if (!f || f.tagName !== 'FORM' || naseVlastne(f)) return;
+    if (!polia(f).length) return;
+    var zle = skontroluj(f);
+    if (!zle) return;
+    e.preventDefault();
+    try { zle.focus({ preventScroll: true }); } catch (err) { zle.focus(); }
+    var y = zle.getBoundingClientRect().top + window.pageYOffset - 140;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  }, true);
+
+  // po oprave poľa chybu zrušíme
+  document.addEventListener('input', function (e) {
+    if (!blank()) return;
+    var i = e.target;
+    if (!i || !i.closest) return;
+    var box = i.closest('.m3-zle');
+    if (box && !hlaska(i)) oznac(i, '');
   });
 })();
 /* =====================================================================
