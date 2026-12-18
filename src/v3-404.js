@@ -69,6 +69,25 @@
     }
     sec.appendChild(inner);
     main.insertBefore(sec, main.firstChild);
+    odporucame(sec);
+  }
+
+  /* "Možno hľadáte práve toto" – akciová ponuka, ako v prototype */
+  function odporucame(sec) {
+    if ($('.m3-nf-ad')) return;
+    var ad = el('section', 'm3-ad-section m3-nf-ad');
+    ad.innerHTML = '<div class="m3-wrap"><h2 class="m3-ad-title">Mo\u017eno h\u013ead\u00e1te pr\u00e1ve toto</h2><div class="m3-ad-grid" data-carousel></div></div>';
+    ad.hidden = true;
+    sec.parentNode.insertBefore(ad, sec.nextSibling);
+    window.M3home(function (M) {
+      M.listing('/akciova-ponuka/', 'Akcia').then(function (l) {
+        var out = (l || []).slice(0, 10);
+        if (!out.length) { ad.remove(); return; }
+        $('.m3-ad-grid', ad).innerHTML = out.map(function (p) { return M.adCard(p); }).join('');
+        ad.hidden = false;
+        if (M.carousels) M.carousels(ad);
+      }).catch(function () { ad.remove(); });
+    });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(start, 0); }); else setTimeout(start, 0);
 })();

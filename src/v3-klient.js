@@ -456,6 +456,15 @@
       tiles.appendChild(tile);
     });
     tab.parentNode.insertBefore(tiles, tab);
+    // doplnok Obľúbené dopĺňa počet až po načítaní – popis dlaždice dorovnáme
+    [400, 1200, 2500].forEach(function (ms) {
+      setTimeout(function () {
+        var tile = $('.m3-ac-tile[href="/oblubene/"] small', tiles);
+        if (!tile) return;
+        var n = pocetOblubenych();
+        tile.textContent = n ? kusy(n, 'produkt', 'produkty', 'produktov') : 'Zatia\u013e pr\u00e1zdne';
+      }, ms);
+    });
 
     // posledné objednávky
     var list = el('section', 'm3-ac-box',
