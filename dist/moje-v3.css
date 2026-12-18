@@ -3423,7 +3423,8 @@ html body .m3-flag {
   border-radius: 999px !important; font-family: var(--font) !important; font-weight: 700 !important; border: 0 !important;
   text-transform: none !important; letter-spacing: 0 !important; box-shadow: none !important;
 }
-html body .m3-flag svg { width: 1.15em; height: 1.15em; flex: none; display: block; }
+html body .m3-flag { justify-content: center; text-align: center; line-height: 1 !important; }
+html body .m3-flag svg { width: 1.15em; height: 1.15em; flex: none; display: block; margin-top: -1px; }
 html body .m3-flag b { font-weight: 900 !important; }
 html body .m3-flag--new { background: #f2eefd !important; color: #4b2a9a !important; }
 html body .m3-flag--tip { background: #fdf0f6 !important; color: #81003b !important; }
@@ -5294,6 +5295,21 @@ html body.m3-pd .jj-eyebrow {
   background: none !important; border: 0 !important; padding: 0 !important; border-radius: 0 !important;
   color: var(--plum) !important; font: 700 12px/1.4 var(--font) !important; letter-spacing: .1em !important; text-transform: uppercase !important;
 }
+
+/* Príznaky na detaile produktu – rovnaký dizajn ako na kartách (18. 12.). Pravidlo
+   html body.m3-pd .p-image .flag (modrá, biela) má vyššiu špecificitu ako spoločné
+   .m3-flag--*, preto farby opakujeme s .p-image. */
+html body.m3-pd .p-image .flag.m3-flag {
+  height: 32px !important; padding: 0 14px !important; gap: 6px; justify-content: center; text-align: center;
+  font: 700 14px/1 var(--font) !important;
+}
+html body.m3-pd .p-image .flag.m3-flag--new { background: #f2eefd !important; color: #4b2a9a !important; }
+html body.m3-pd .p-image .flag.m3-flag--tip { background: #fdf0f6 !important; color: #81003b !important; }
+html body.m3-pd .p-image .flag:is(.m3-flag--sale, .m3-flag--action) { background: #78aaff !important; color: #fff !important; }
+html body.m3-pd .p-image .flag.m3-flag--bf { background: #241820 !important; color: #fff !important; }
+html body.m3-pd .p-image .flag.m3-flag--gift { background: #d8f46b !important; color: #3d4a00 !important; }
+html body.m3-pd .p-image .flag:is(.m3-flag--last, .m3-flag--other) { background: #efe8d8 !important; color: #241820 !important; }
+html body.m3-pd .p-image .flag.m3-flag::before { content: none !important; display: none !important; }
 
 /* =====================================================================
    v3.8 – košík podľa prototypu (kosik.html)
