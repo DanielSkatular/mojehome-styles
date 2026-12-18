@@ -1135,6 +1135,7 @@ html body.m3-ar .m3-ad-lead { margin: 6px 0 0 !important; font: 400 16px/1.55 va
 
 /* úvodný text výpisu blogu (prototyp blog.html) */
 html body.m3-bl .m3-bl-lead { margin: 8px 0 28px !important; max-width: 700px; font: 400 18px/1.55 var(--font) !important; color: var(--muted) !important; }
+html body.m3-ar .m3-hid2, html body.m3-bl .m3-hid2 { display: none !important; }
 /* =====================================================================
    v3.18 – značky podľa prototypu (znacky.html, znacka.html)
    ===================================================================== */

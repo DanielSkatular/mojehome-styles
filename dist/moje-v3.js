@@ -5338,14 +5338,14 @@ window.M3home = window.M3home || function (cb) {
     if (!h2) return;
     var blok = [], n = h2;
     while (n) { blok.push(n); n = n.nextElementSibling; }
-    var odkaz = '';
+    var odkazy = [];
     blok.forEach(function (x) {
       $$('a[href^="/"]', x).forEach(function (a) {
         var h = a.getAttribute('href') || '';
-        if (!odkaz && !/\/blog\/|\/klient\/|\.(jpg|png|webp)$/i.test(h)) odkaz = h;
+        if (!/\/blog\/|\/klient\/|\.(jpg|png|webp)$/i.test(h) && odkazy.indexOf(h) < 0) odkazy.push(h);
       });
     });
-    if (!odkaz) return;
+    if (!odkazy.length) return;
     var sec = el('section', 'm3-ad-section m3-ar-prod');
     sec.innerHTML = '<div class="m3-wrap"><div class="m3-ad-head"><h2 class="m3-ad-title">Pomocn\u00edci k receptu</h2>' +
       '<p class="m3-ad-lead">S t\u00fdmito vecami sa recept pripravuje naj\u013eah\u0161ie.</p></div>' +
@@ -5353,7 +5353,12 @@ window.M3home = window.M3home || function (cb) {
     sec.hidden = true;
     d.parentNode.insertBefore(sec, d.nextSibling);
     window.M3home(function (M) {
-      M.listing(odkaz, '').then(function (l) {
+      // odkazov býva viac (starý banner, odkaz v texte) – berieme prvý, ktorý naozaj vráti produkty
+      var skus = function (i) {
+        if (i >= odkazy.length) return Promise.resolve([]);
+        return M.listing(odkazy[i], '').then(function (l) { return (l && l.length >= 3) ? l : skus(i + 1); });
+      };
+      skus(0).then(function (l) {
         var out = (l || []).slice(0, 8);
         if (!out.length) { sec.remove(); return; }
         blok.forEach(function (x) { x.classList.add('m3-hid2'); });
