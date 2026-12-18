@@ -175,6 +175,7 @@
     zlava: '<path d="M20.5 12.5 12 21l-8.5-8.5V4h8.5z"/><circle cx="8.5" cy="8.5" r="1.3"/>',
     hviezda: '<path d="m12 4 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4L4.2 9.7l5.4-.8z"/>',
     chat: '<path d="M21 12a7.5 7.5 0 0 1-7.5 7.5c-1.3 0-2.6-.3-3.7-.9L4 20l1.4-4.2A7.5 7.5 0 1 1 21 12Z"/>',
+    srdce: '<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20Z"/>',
     odhlasit: '<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l-4-4 4-4M6 12h10"/>'
   };
   var MAPA = [
@@ -261,10 +262,17 @@
       a.innerHTML = (k ? svg(k) : svg('doklad')) + '<span>' + t + '</span>';
     });
 
-    // poradie: Prehľad, objednávky, adresy, zvyšok, vrátenie, odhlásiť
+    // poradie: Prehľad, objednávky, obľúbené, adresy, zvyšok, vrátenie, odhlásiť
     var obj = $('a[href^="/klient/objednavky/"]', ul), nas = $('a[href^="/klient/nastavenie/"]', ul);
     if (obj) ul.insertBefore(obj.closest('li'), prvy.nextSibling);
-    if (nas) ul.insertBefore(nas.closest('li'), (obj ? obj.closest('li') : prvy).nextSibling);
+    var fav = $('a[href="/oblubene/"]', ul);
+    if (!fav) {
+      var liF = el('li', 'm3-ac-extra', '<a href="/oblubene/">' + svg('srdce') + '<span>Obľúbené produkty</span></a>');
+      ul.insertBefore(liF, (obj ? obj.closest('li') : prvy).nextSibling);
+      if (/^\/oblubene\/?$/.test(location.pathname)) liF.classList.add('active');
+      fav = $('a[href="/oblubene/"]', ul);
+    }
+    if (nas) ul.insertBefore(nas.closest('li'), (fav ? fav.closest('li') : (obj ? obj.closest('li') : prvy)).nextSibling);
 
     // 5 stránok s dokladmi -> jedna položka Moje doklady
     var spolu = 0, prvaLi = null;
@@ -386,11 +394,35 @@
     });
   }
 
+  // počet obľúbených berieme z ikony v hlavičke (doplnok dkLab ju plní)
+  function pocetOblubenych() {
+    var b = document.querySelector('#dkLabFavHeaderIconBtn');
+    var n = b ? parseInt((txt(b) || '').replace(/\D+/g, ''), 10) : 0;
+    return isNaN(n) ? 0 : n;
+  }
+  function kusy(n, j, d, m) { return n === 1 ? n + ' ' + j : n < 5 ? n + ' ' + d : n + ' ' + m; }
+
+  function DLAZDICE() {
+    var obj = 0;
+    $$('.client-center-box a[href*="/klient/objednavky/"]').forEach(function (a) {
+      var m = txt(a).match(/\((\d+)\)/); if (m) obj = parseInt(m[1], 10);
+    });
+    var fav = pocetOblubenych();
+    return [
+      ['/klient/objednavky/', 'Moje objedn\u00e1vky', obj ? kusy(obj, 'objedn\u00e1vka', 'objedn\u00e1vky', 'objedn\u00e1vok') : 'Zobrazi\u0165'],
+      ['/oblubene/', 'Ob\u013e\u00faben\u00e9 produkty', fav ? kusy(fav, 'produkt', 'produkty', 'produktov') : 'Zatia\u013e pr\u00e1zdne'],
+      ['/klient/nastavenie/', 'Adresy a osobn\u00e9 \u00fadaje', 'Zobrazi\u0165'],
+      ['/vratenie-tovaru/', 'Vr\u00e1tenie a reklam\u00e1cie', 'Postup a formul\u00e1r']
+    ];
+  }
+
   // prehľad účtu (/klient/) podľa prototypu: pozdrav, posledná objednávka, dlaždice, zoznam
   function overview() {
     var inner = $('.content-inner'); if (!inner || $('.m3-ac-tiles')) return;
     if (!/^\/klient\/?$/.test(location.pathname)) return;
     var tab = $('table.table', inner); if (!tab || !$('a[href*="code="]', tab)) return;
+    var h1 = $('h1', inner);
+    if (h1 && !$('.m3-ac-lead')) h1.insertAdjacentElement('afterend', el('p', 'm3-ac-lead', 'Tu n\u00e1jdete svoje objedn\u00e1vky, adresy a ob\u013e\u00faben\u00e9 produkty.'));
 
     var rows = $$('tbody tr', tab).map(function (tr) {
       var a = $('a[href*="code="]', tr), tds = $$('td', tr);
@@ -416,18 +448,14 @@
       tab.parentNode.insertBefore(box, tab);
     }
 
-    // dlaždice z bočného menu
+    // dlaždice ako v prototype: objednávky, obľúbené, adresy, vrátenie a reklamácie
     var tiles = el('div', 'm3-ac-tiles');
-    $$('.client-center-box li').forEach(function (li) {
-      if (tiles.children.length >= 4) return;
-      if (li.classList.contains('logout') || li.classList.contains('m3-ac-prehlad') || li.classList.contains('m3-ac-extra') || $('strong', li)) return;
-      var a = $('a', li); if (!a) return;
-      var t = txt(a), m = t.match(/^(.*?)\s*\((\d+)\)\s*$/);
-      var tile = el('a', 'm3-ac-tile', '<b>' + (m ? m[1] : t) + '</b><small>' + (m ? m[2] + ' ks' : 'Zobrazi\u0165') + '</small><span class="m3-ac-go">' + GO + '</span>');
-      tile.href = a.getAttribute('href');
+    DLAZDICE().forEach(function (d) {
+      var tile = el('a', 'm3-ac-tile', '<b>' + d[1] + '</b><small>' + d[2] + '</small><span class="m3-ac-go">' + GO + '</span>');
+      tile.href = d[0];
       tiles.appendChild(tile);
     });
-    if (tiles.children.length) tab.parentNode.insertBefore(tiles, tab);
+    tab.parentNode.insertBefore(tiles, tab);
 
     // posledné objednávky
     var list = el('section', 'm3-ac-box',

@@ -4384,7 +4384,64 @@ window.M3home = window.M3home || function (cb) {
   var txt = function (n) { return n ? n.textContent.replace(/\s+/g, ' ').trim() : ''; };
   var el = function (tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   // výhody účtu: zatiaľ z prototypu, len body, ktoré e-shop vie splniť (obsah sa potvrdí neskôr)
-  var PERKS = ['prehľad objednávok a ich stavu na jednom mieste', 'rýchlejší nákup bez vypĺňania adresy', 'tipy, recepty a akcie, ak o ne stojíte'];
+  var PERKS = ['prehľad objednávok a ich stavu na jednom mieste', 'rýchlejší nákup bez vypĺňania adresy',
+    'obľúbené produkty na každom zariadení', 'tipy, recepty a akcie, ak o ne stojíte'];
+  // úvodný text podľa toho, ktorý formulár Shoptet vykreslil (prihlasenie.html)
+  var LEAD = {
+    login: 'Vitajte späť. Prihláste sa a majte prehľad o objednávkach a obľúbených produktoch.',
+    forgot: 'Zadajte e-mail, ktorý používate v Moje. Pošleme vám odkaz na nastavenie nového hesla.',
+    reset: 'Zvoľte si nové heslo. Po uložení sa ním rovno prihlásite.'
+  };
+
+  // zobraziť / skryť heslo – v prototype tlačidlo vedľa poľa
+  function oko(box) {
+    $$('input[type=password]', box).forEach(function (i) {
+      if (i.getAttribute('data-m3-oko')) return;
+      i.setAttribute('data-m3-oko', '1');
+      if (i.parentNode) i.parentNode.classList.add('m3-au-pass');
+      var b = el('button', 'm3-au-eye', 'Zobraziť');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Zobraziť heslo');
+      b.addEventListener('click', function () {
+        var skryte = i.type === 'password';
+        i.type = skryte ? 'text' : 'password';
+        b.textContent = skryte ? 'Skryť' : 'Zobraziť';
+        b.setAttribute('aria-label', (skryte ? 'Skryť' : 'Zobraziť') + ' heslo');
+      });
+      i.parentNode.insertBefore(b, i.nextSibling);
+    });
+  }
+
+  // odkazy pod formulárom rozdelíme ako v prototype: zabudnuté heslo nad tlačidlo,
+  // registrácia / návrat na prihlásenie ako veta pod tlačidlom
+  function odkazy(box) {
+    var p = $('.alternative-links', box); if (!p) return;
+    var sub = $('.submit-wrapper', box);
+    var vsetky = $$('a', p);
+    var kam = function (a) { return (a.getAttribute('href') || '') + ' ' + txt(a); };
+    var zab = vsetky.filter(function (a) { return /zabudnut|forgotten/i.test(kam(a)); })[0];
+    var reg = vsetky.filter(function (a) { return /registrac|register/i.test(kam(a)); })[0];
+    var pri = vsetky.filter(function (a) { return /(^|\/)(login|prihlasenie)|prihlás/i.test(kam(a)); })[0];
+    if (zab && sub) {
+      var row = el('div', 'm3-au-row');
+      zab.textContent = 'Zabudli ste heslo?';
+      row.appendChild(zab);
+      sub.parentNode.insertBefore(row, sub);
+    }
+    if (reg) {
+      var s1 = el('p', 'm3-au-switch', 'Ešte nemáte účet? ');
+      reg.textContent = 'Zaregistrujte sa';
+      s1.appendChild(reg);
+      box.appendChild(s1);
+    }
+    if (pri) {
+      var s2 = el('p', 'm3-au-switch');
+      pri.textContent = '← Späť na prihlásenie';
+      s2.appendChild(pri);
+      box.appendChild(s2);
+    }
+    if (!$('a', p)) p.remove();
+  }
 
   function card() {
     var inner = $('.content-inner'); if (!inner || $('.m3-au-card')) return false;
@@ -4396,11 +4453,16 @@ window.M3home = window.M3home || function (cb) {
     inner.insertBefore(grid, inner.firstChild);
     grid.appendChild(box);
     var h1 = $('h1', inner); if (h1) box.appendChild(h1);
+    var druh = form.matches('#formLogin, form.login-form') ? 'login'
+      : form.matches('#formForgottenPassword, form.forgotten-password-form, form.password-recovery-form') ? 'forgot' : 'reset';
+    box.appendChild(el('p', 'm3-au-lead', LEAD[druh]));
     box.appendChild(form);
     $$('.alternative-links, .login-info', inner).forEach(function (n) { if (!box.contains(n)) box.appendChild(n); });
-    // odkazy pod formulárom na jeden riadok (šablóna ich robí blokovými)
-    $$('.alternative-links a', box).forEach(function (a) { a.style.setProperty('display', 'inline', 'important'); });
-    grid.appendChild(side());
+    oko(box);
+    odkazy(box);
+    // panel s výhodami je v prototype len pri prihlásení a registrácii
+    if (druh === 'login') grid.appendChild(side());
+    else document.body.classList.add('m3-au-sam');
     return true;
   }
 
@@ -4424,6 +4486,7 @@ window.M3home = window.M3home || function (cb) {
     box.appendChild(el('p', 'm3-au-lead', 'Účet si založíte za minútu. Nabudúce nakúpite rýchlejšie a uvidíte všetky svoje objednávky.'));
     box.appendChild(form);
     box.appendChild(el('p', 'm3-au-switch', 'Už máte účet? <a href="/login/">Prihláste sa</a>'));
+    oko(box);
     // Shoptet za názov typu zákazníka dopisuje rovnaký názov skupiny v zátvorke
     $$('#register-form .form-group > label.whole-width', box).forEach(function (l) {
       var st = l.querySelector('strong'); if (!st) return;
@@ -4619,6 +4682,7 @@ window.M3home = window.M3home || function (cb) {
     zlava: '<path d="M20.5 12.5 12 21l-8.5-8.5V4h8.5z"/><circle cx="8.5" cy="8.5" r="1.3"/>',
     hviezda: '<path d="m12 4 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4L4.2 9.7l5.4-.8z"/>',
     chat: '<path d="M21 12a7.5 7.5 0 0 1-7.5 7.5c-1.3 0-2.6-.3-3.7-.9L4 20l1.4-4.2A7.5 7.5 0 1 1 21 12Z"/>',
+    srdce: '<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20Z"/>',
     odhlasit: '<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l-4-4 4-4M6 12h10"/>'
   };
   var MAPA = [
@@ -4705,10 +4769,17 @@ window.M3home = window.M3home || function (cb) {
       a.innerHTML = (k ? svg(k) : svg('doklad')) + '<span>' + t + '</span>';
     });
 
-    // poradie: Prehľad, objednávky, adresy, zvyšok, vrátenie, odhlásiť
+    // poradie: Prehľad, objednávky, obľúbené, adresy, zvyšok, vrátenie, odhlásiť
     var obj = $('a[href^="/klient/objednavky/"]', ul), nas = $('a[href^="/klient/nastavenie/"]', ul);
     if (obj) ul.insertBefore(obj.closest('li'), prvy.nextSibling);
-    if (nas) ul.insertBefore(nas.closest('li'), (obj ? obj.closest('li') : prvy).nextSibling);
+    var fav = $('a[href="/oblubene/"]', ul);
+    if (!fav) {
+      var liF = el('li', 'm3-ac-extra', '<a href="/oblubene/">' + svg('srdce') + '<span>Obľúbené produkty</span></a>');
+      ul.insertBefore(liF, (obj ? obj.closest('li') : prvy).nextSibling);
+      if (/^\/oblubene\/?$/.test(location.pathname)) liF.classList.add('active');
+      fav = $('a[href="/oblubene/"]', ul);
+    }
+    if (nas) ul.insertBefore(nas.closest('li'), (fav ? fav.closest('li') : (obj ? obj.closest('li') : prvy)).nextSibling);
 
     // 5 stránok s dokladmi -> jedna položka Moje doklady
     var spolu = 0, prvaLi = null;
@@ -4830,11 +4901,35 @@ window.M3home = window.M3home || function (cb) {
     });
   }
 
+  // počet obľúbených berieme z ikony v hlavičke (doplnok dkLab ju plní)
+  function pocetOblubenych() {
+    var b = document.querySelector('#dkLabFavHeaderIconBtn');
+    var n = b ? parseInt((txt(b) || '').replace(/\D+/g, ''), 10) : 0;
+    return isNaN(n) ? 0 : n;
+  }
+  function kusy(n, j, d, m) { return n === 1 ? n + ' ' + j : n < 5 ? n + ' ' + d : n + ' ' + m; }
+
+  function DLAZDICE() {
+    var obj = 0;
+    $$('.client-center-box a[href*="/klient/objednavky/"]').forEach(function (a) {
+      var m = txt(a).match(/\((\d+)\)/); if (m) obj = parseInt(m[1], 10);
+    });
+    var fav = pocetOblubenych();
+    return [
+      ['/klient/objednavky/', 'Moje objedn\u00e1vky', obj ? kusy(obj, 'objedn\u00e1vka', 'objedn\u00e1vky', 'objedn\u00e1vok') : 'Zobrazi\u0165'],
+      ['/oblubene/', 'Ob\u013e\u00faben\u00e9 produkty', fav ? kusy(fav, 'produkt', 'produkty', 'produktov') : 'Zatia\u013e pr\u00e1zdne'],
+      ['/klient/nastavenie/', 'Adresy a osobn\u00e9 \u00fadaje', 'Zobrazi\u0165'],
+      ['/vratenie-tovaru/', 'Vr\u00e1tenie a reklam\u00e1cie', 'Postup a formul\u00e1r']
+    ];
+  }
+
   // prehľad účtu (/klient/) podľa prototypu: pozdrav, posledná objednávka, dlaždice, zoznam
   function overview() {
     var inner = $('.content-inner'); if (!inner || $('.m3-ac-tiles')) return;
     if (!/^\/klient\/?$/.test(location.pathname)) return;
     var tab = $('table.table', inner); if (!tab || !$('a[href*="code="]', tab)) return;
+    var h1 = $('h1', inner);
+    if (h1 && !$('.m3-ac-lead')) h1.insertAdjacentElement('afterend', el('p', 'm3-ac-lead', 'Tu n\u00e1jdete svoje objedn\u00e1vky, adresy a ob\u013e\u00faben\u00e9 produkty.'));
 
     var rows = $$('tbody tr', tab).map(function (tr) {
       var a = $('a[href*="code="]', tr), tds = $$('td', tr);
@@ -4860,18 +4955,14 @@ window.M3home = window.M3home || function (cb) {
       tab.parentNode.insertBefore(box, tab);
     }
 
-    // dlaždice z bočného menu
+    // dlaždice ako v prototype: objednávky, obľúbené, adresy, vrátenie a reklamácie
     var tiles = el('div', 'm3-ac-tiles');
-    $$('.client-center-box li').forEach(function (li) {
-      if (tiles.children.length >= 4) return;
-      if (li.classList.contains('logout') || li.classList.contains('m3-ac-prehlad') || li.classList.contains('m3-ac-extra') || $('strong', li)) return;
-      var a = $('a', li); if (!a) return;
-      var t = txt(a), m = t.match(/^(.*?)\s*\((\d+)\)\s*$/);
-      var tile = el('a', 'm3-ac-tile', '<b>' + (m ? m[1] : t) + '</b><small>' + (m ? m[2] + ' ks' : 'Zobrazi\u0165') + '</small><span class="m3-ac-go">' + GO + '</span>');
-      tile.href = a.getAttribute('href');
+    DLAZDICE().forEach(function (d) {
+      var tile = el('a', 'm3-ac-tile', '<b>' + d[1] + '</b><small>' + d[2] + '</small><span class="m3-ac-go">' + GO + '</span>');
+      tile.href = d[0];
       tiles.appendChild(tile);
     });
-    if (tiles.children.length) tab.parentNode.insertBefore(tiles, tab);
+    tab.parentNode.insertBefore(tiles, tab);
 
     // posledné objednávky
     var list = el('section', 'm3-ac-box',

@@ -1687,6 +1687,28 @@ html body.m3-reg .m3-au-switch a:hover { color: var(--plum) !important; }
   html body.m3-au #content-wrapper, html body.m3-au .breadcrumbs-wrapper { padding-left: 16px !important; padding-right: 16px !important; }
   .m3-au-card { padding: 24px; border-radius: var(--r); }
 }
+
+/* prihlásenie 1:1 s prototypom: text pod nadpisom, oko pri hesle, riadok so zabudnutým heslom */
+html body.m3-au .m3-au-card h1 { margin: 0 0 6px !important; }
+html body.m3-au .m3-au-card .m3-au-lead { margin: 0 0 26px !important; font: 400 16px/1.55 var(--font) !important; color: var(--muted) !important; }
+html body.m3-au .m3-au-pass { position: relative !important; }
+html body.m3-au .m3-au-pass .form-control { padding-right: 86px !important; }
+html body.m3-au .m3-au-eye {
+  position: absolute !important; right: 12px; top: 50%; transform: translateY(-50%);
+  margin: 0 !important; padding: 4px 6px !important; min-height: 0 !important; height: auto !important;
+  background: none !important; border: 0 !important; box-shadow: none !important;
+  font: 700 13px/1.2 var(--font) !important; color: var(--muted) !important; cursor: pointer;
+  text-decoration: underline !important; text-underline-offset: 3px;
+}
+html body.m3-au .m3-au-eye:hover { color: var(--plum) !important; }
+html body.m3-au .m3-au-row { display: flex !important; justify-content: flex-end !important; margin: -4px 0 0 !important; }
+html body.m3-au .m3-au-row a { font: 400 14px/1.5 var(--font) !important; color: var(--muted) !important; text-decoration: underline !important; text-underline-offset: 3px; }
+html body.m3-au .m3-au-row a:hover { color: var(--plum) !important; }
+html body.m3-au .m3-au-switch { margin: 18px 0 0 !important; font: 400 15px/1.55 var(--font) !important; color: var(--muted) !important; text-align: center !important; }
+html body.m3-au .m3-au-switch a { font-weight: 700 !important; color: var(--ink) !important; text-decoration: underline !important; text-underline-offset: 3px; }
+html body.m3-au .m3-au-switch a:hover { color: var(--plum) !important; }
+/* bez bočného panela (zabudnuté / nové heslo) je karta na stred */
+html body.m3-au-sam .m3-au-grid { grid-template-columns: minmax(0, 560px) !important; justify-content: center !important; }
 /* =====================================================================
    v3.12 – klientske centrum podľa prototypu (ucet.html, objednavky.html,
    objednavka.html, adresy.html). Obsah aj odkazy ostávajú Shoptetu,
@@ -1720,7 +1742,7 @@ html body.m3-ac .client-center-box li.logout a {
 html body.m3-ac .client-center-box li.logout a:hover { background: var(--ink) !important; color: #fff !important; }
 
 /* nadpisy */
-html body.m3-ac .content-inner > h1 { margin: 0 0 24px !important; font: 800 clamp(32px, 4vw, 46px)/1.1 var(--font) !important; color: var(--ink) !important; letter-spacing: -.01em; }
+html body.m3-ac .content-inner > h1 { margin: 0 0 6px !important; font: 800 clamp(32px, 4vw, 46px)/1.1 var(--font) !important; color: var(--ink) !important; letter-spacing: -.01em; }
 html body.m3-ac .content-inner h2 { margin: 32px 0 14px !important; font: 700 22px/1.25 var(--font) !important; color: var(--ink) !important; text-transform: none !important; }
 html body.m3-ac .content-inner h4 { margin: 0 0 8px !important; font: 700 16px/1.3 var(--font) !important; color: var(--ink) !important; }
 html body.m3-ac .m3-lead { margin: -16px 0 24px !important; font: 400 17px/1.6 var(--font) !important; color: var(--muted) !important; }
@@ -2137,3 +2159,6 @@ html body.m3-ac .client-center-box li.m3-ac-extra { margin-top: 0 !important; pa
   html body.m3-ac .m3-ac-navwrap--scroll::after { right: 10px; width: 26px; }
   html body.m3-ac .m3-ac-navwrap--scroll ul { padding-right: 6px !important; }
 }
+
+/* úvodný text pod pozdravom (prototyp ucet.html) */
+html body.m3-ac .m3-ac-lead { margin: 6px 0 26px !important; font: 400 17px/1.55 var(--font) !important; color: var(--muted) !important; }
