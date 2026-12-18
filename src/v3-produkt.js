@@ -57,6 +57,53 @@
     del.appendChild(el('div', 'm3-free-ship-line', TRUCK + '<span>Doprava zadarmo pri nákupe nad 50 € · <a href="/doprava-a-platba/">Doprava a platba</a></span>'));
     box.appendChild(del);
     var tbl = $('.detail-parameters', info); if (tbl && !txt(tbl).replace(/Môžeme doručiť do:|\d|\.|\s/g, '')) tbl.classList.add('m3-moved');
+    nedostupne(box, info);
+  }
+
+  /* nedostupný produkt: v prototype je priamo pod cenou formulár
+     „Dajte mi vedieť, keď bude skladom" (prihlásenie na Strážneho psa) */
+  function nedostupne(box, info) {
+    if ($('.m3-pd-out', box)) return;
+    var kup = $('.add-to-cart button[type=submit], .add-to-cart .btn-cart, .add-to-cart .add-to-cart-button', info);
+    var nedost = !kup || kup.disabled || /nedostup|vypred|nie je skladom/i.test(txt($('.availability-value', info)) || '');
+    if (!nedost) return;
+    var pid = $('input[name=productId]'), prid = $('input[name=priceId]');
+    if (!pid) return;
+    var out = el('div', 'm3-pd-out',
+      '<form class="m3-pd-watch" novalidate>' +
+      '<label for="m3-watch-mail"><b>Dajte mi vedie\u0165, ke\u010f bude skladom</b>' +
+      '<small>Po\u0161leme v\u00e1m jeden e-mail, hne\u010f ako produkt naskladn\u00edme. Ni\u010d in\u00e9.</small></label>' +
+      '<div class="m3-pd-watch-row"><input id="m3-watch-mail" type="email" autocomplete="email" placeholder="V\u00e1\u0161 e-mail" required>' +
+      '<button class="m3-btn m3-btn--p" type="submit">Upozorni\u0165 ma</button></div></form>');
+    var cart = $('.add-to-cart', info);
+    box.insertBefore(out, cart && cart.parentNode === box ? cart.nextSibling : null);
+    $('form', out).addEventListener('submit', function (e) {
+      e.preventDefault();
+      var i = $('input[type=email]', out), v = (i.value || '').trim();
+      if (!/^[^@\s]+@[^@\s.]+\.[^@\s]{2,}$/.test(v)) {
+        var st = $('.m3-pd-watch-err', out) || out.appendChild(el('p', 'm3-pd-watch-err'));
+        st.textContent = 'Zadajte e-mail v tvare meno@domena.sk.';
+        i.focus(); return;
+      }
+      var fd = new FormData();
+      fd.append('productId', pid.value);
+      if (prid) fd.append('priceId', prid.value);
+      fd.append('onStock', '1');
+      fd.append('email', v);
+      if (window.shoptet && shoptet.csrf && shoptet.csrf.token) fd.append('__csrf__', shoptet.csrf.token);
+      var tl = $('button[type=submit]', out); tl.disabled = true;
+      fetch('/action/ProductDetail/watchdogSetup', { method: 'POST', body: fd, credentials: 'same-origin', headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+        .then(function (r) { return r.text(); })
+        .then(function () {
+          out.innerHTML = '<p class="m3-pd-watch-ok"><span aria-hidden="true">\u2713</span><span><b>Hotovo, d\u00e1me v\u00e1m vedie\u0165.</b>' +
+            '<small>Ke\u010f bude produkt skladom, po\u0161leme e-mail na ' + esc(v) + '.</small></span></p>';
+        })
+        .catch(function () {
+          tl.disabled = false;
+          var st2 = $('.m3-pd-watch-err', out) || out.appendChild(el('p', 'm3-pd-watch-err'));
+          st2.textContent = 'Nepodarilo sa to odosla\u0165, sk\u00faste to pros\u00edm znova.';
+        });
+    });
   }
 
   // farebné varianty = súvisiace produkty s rovnakým názvom pred lomkou
