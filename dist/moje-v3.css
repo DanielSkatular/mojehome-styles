@@ -5306,7 +5306,7 @@ html body.m3-pd .m3-pd-watch-ok small { display: block; margin-top: 2px; font: 4
 /* Popis produktu (.jj-*) – 18. 12.: štítky bez limetky. Vlastnosti ako béžové pilulky
    s čiernym textom, nadradený riadok (značka | rad) ako bordový nadpis bez pilulky. */
 html body.m3-pd .jj-tag {
-  background: var(--cream) !important; color: var(--ink) !important; border: 1px solid #e6dccf !important;
+  background: var(--cream) !important; color: var(--ink) !important; border: 0 !important;
   border-radius: 999px !important; padding: 7px 14px !important; font: 700 13px/1.2 var(--font) !important; letter-spacing: 0 !important;
 }
 html body.m3-pd .jj-eyebrow {
