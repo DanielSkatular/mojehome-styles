@@ -5284,6 +5284,17 @@ html body.m3-pd .m3-pd-acts .m3-pd-fav svg {
 }
 html body.m3-pd .m3-pd-acts .m3-pd-fav :is(br, hr) { display: none !important; }
 
+/* Popis produktu (.jj-*) – 18. 12.: štítky bez limetky. Vlastnosti ako béžové pilulky
+   s čiernym textom, nadradený riadok (značka | rad) ako bordový nadpis bez pilulky. */
+html body.m3-pd .jj-tag {
+  background: var(--cream) !important; color: var(--ink) !important; border: 1px solid #e6dccf !important;
+  border-radius: 999px !important; padding: 7px 14px !important; font: 700 13px/1.2 var(--font) !important; letter-spacing: 0 !important;
+}
+html body.m3-pd .jj-eyebrow {
+  background: none !important; border: 0 !important; padding: 0 !important; border-radius: 0 !important;
+  color: var(--plum) !important; font: 700 12px/1.4 var(--font) !important; letter-spacing: .1em !important; text-transform: uppercase !important;
+}
+
 /* =====================================================================
    v3.8 – košík podľa prototypu (kosik.html)
    Kroky nákupu, zoznam položiek ako karty a zhrnutie vpravo.
