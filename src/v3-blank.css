@@ -94,3 +94,5 @@ html.m3-blank :is(#header, #footer, footer, nav, .popup-widget, .user-action, .b
 html.m3-blank :is(.content-inner, .text, .news-item-detail) :is(ul, ol):not([class*="m3-"]) { margin: 0 0 1em; padding-left: 22px; }
 html.m3-blank :is(.content-inner, .text, .news-item-detail) ul:not([class*="m3-"]) { list-style: disc; }
 html.m3-blank :is(.content-inner, .text, .news-item-detail) ol:not([class*="m3-"]) { list-style: decimal; }
+/* druhotné odkazy Shoptetu v menu (Prihlásenie, Registrácia) – máme ikonu účtu */
+html.m3-blank .navigation-in .navigationActions { display: none !important; }
