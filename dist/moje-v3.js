@@ -7556,6 +7556,19 @@ window.M3home = window.M3home || function (cb) {
     return u.pathname + u.search;
   }
 
+  /* zoradenie: Shoptet ho robí skriptom, na prázdnej šablóne stačí adresa ?order= */
+  document.addEventListener('click', function (e) {
+    if (!blank()) return;
+    var s = e.target.closest && e.target.closest('.listSorting__control[data-sort]');
+    if (!s) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var u = new URL(location.href);
+    u.pathname = u.pathname.replace(/strana-\d+\/?$/, '');
+    u.searchParams.set('order', s.getAttribute('data-sort'));
+    location.href = u.pathname + u.search;
+  }, true);
+
   document.addEventListener('click', function (e) {
     if (!blank()) return;
     var b = e.target.closest && e.target.closest('.loadMore__button, .js-loadMore__button');
