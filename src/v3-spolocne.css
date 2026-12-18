@@ -153,7 +153,13 @@ html body .m3-stock[data-av], html body .m3-card .m3-stock[data-av] { color: var
 html body .m3-stock[data-av]::before { background: var(--av-dot) !important; box-shadow: none; }
 html body .m3-stock:is([data-av="sold"], [data-av="na"])::before { background: transparent !important; box-shadow: inset 0 0 0 2px var(--av-dot); }
 html body .m3-stock[data-av] :is(.availability-label, .availability-label span, .acronym) { color: var(--av) !important; }
-html body.m3-pd .availability-label[data-av] { color: var(--av) !important; }
+/* samostatný štítok dostupnosti na detaile (vypredané, nedostupné): pilulka ako v návrhu */
+html body.m3-pd .availability-label[data-av] {
+  display: inline-flex !important; align-items: center; gap: 8px; height: 40px; padding: 0 16px !important; border-radius: 999px !important;
+  background: var(--cream) !important; color: var(--av) !important; font: 700 15px/1 var(--font) !important; border: 0 !important;
+}
+html body.m3-pd .availability-label[data-av]::before { content: "" !important; display: block !important; width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--av-dot); }
+html body.m3-pd .availability-label:is([data-av="sold"], [data-av="na"])::before { background: transparent; box-shadow: inset 0 0 0 2px var(--av-dot); }
 
 /* stavy objednávok */
 html body.m3-ac :is(.status, .m3-st)[data-st] { gap: 7px; }
