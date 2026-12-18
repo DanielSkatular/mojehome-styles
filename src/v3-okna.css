@@ -153,3 +153,46 @@ html body.m3-adding #cboxLoadingOverlay,
 html body.m3-adding #cboxLoadingGraphic {
   opacity: 0 !important; visibility: hidden !important; pointer-events: none !important;
 }
+
+/* ---- vlastné okno pre prázdnu šablónu (Shoptet tam neposiela colorbox) ---- */
+html.m3-win-open, html.m3-win-open body { overflow: hidden !important; }
+.m3-win {
+  position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center;
+  padding: 20px; background: rgba(36, 24, 32, .45);
+}
+.m3-win-box {
+  position: relative; width: min(520px, 100%); max-height: calc(100vh - 40px); overflow: auto;
+  background: #fff; border-radius: var(--r-lg, 24px); box-shadow: 0 24px 60px rgba(36, 24, 32, .22);
+  padding: 32px 36px 36px;
+}
+.m3-win-x {
+  position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; display: grid; place-items: center;
+  padding: 0; background: #fff; border: 1px solid var(--line); border-radius: 50%; color: var(--ink); cursor: pointer;
+}
+.m3-win-x:hover { background: var(--cream); border-color: var(--ink); }
+.m3-win-in :is(h1, h2) { margin: 0 0 8px !important; padding-right: 44px; font: 800 24px/1.2 var(--font) !important; color: var(--ink) !important; letter-spacing: -.01em; text-align: left !important; }
+.m3-win-in .form-legend { margin: 0 0 16px !important; font: 400 13px/1.5 var(--font) !important; color: var(--muted) !important; }
+.m3-win-in .form-group { margin: 0 0 14px !important; }
+.m3-win-in label { display: block; margin: 0 0 6px; font: 400 14px/1.4 var(--font); color: var(--muted); }
+.m3-win-in :is(input[type=text], input[type=email], input[type=tel], textarea, select) {
+  width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px;
+  background: #fff; font: 400 16px/1.4 var(--font); color: var(--ink);
+}
+.m3-win-in :is(input, textarea):focus { border-color: var(--ink); outline: 0; }
+.m3-win-in input[type=checkbox] { width: 18px; height: 18px; margin-right: 8px; accent-color: var(--plum); }
+.m3-win-in button[type=submit] {
+  margin-top: 6px; padding: 14px 26px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--plum); color: #fff; font: 700 15px/1 var(--font);
+}
+.m3-win-in button[type=submit]:hover { background: var(--plum-dark); }
+.m3-win-in button[type=submit]:disabled { opacity: .6; cursor: default; }
+.m3-win-in .btn-plain, .m3-win-in .hide { display: none !important; }
+.m3-win-msg { margin: 0 0 14px !important; padding: 12px 14px; border-radius: 12px; font: 400 15px/1.5 var(--font) !important; }
+.m3-win-msg.is-err { background: #fdeceb; color: #8d2018; }
+.m3-win-msg.is-ok { background: var(--cream); color: var(--ink); }
+.m3-win-load { margin: 0 !important; padding: 24px 0; text-align: center; color: var(--muted); font: 400 16px/1.5 var(--font) !important; }
+.m3-win-ok { display: grid; justify-items: center; gap: 10px; text-align: center; padding: 10px 0 4px; }
+.m3-win-ok-i { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: var(--cream); color: var(--plum); font-size: 24px; }
+.m3-win-ok b { font: 800 20px/1.25 var(--font); color: var(--ink); }
+.m3-win-ok p { margin: 0 !important; font: 400 15px/1.55 var(--font) !important; color: var(--muted) !important; }
+@media (max-width: 560px) { .m3-win-box { padding: 26px 20px 28px; } }
