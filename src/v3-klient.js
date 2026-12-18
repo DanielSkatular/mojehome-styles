@@ -535,6 +535,7 @@
     if (!$('.client-center-box a[href*="logout"]') && !$('table.customer-orders') && !$('.table-order-details')) return;
     document.body.classList.add('m3-ac');
     nadpis(); bok(); doklady(); orders(); detail(); overview(); udaje();
+    if (window.M3F) $$('.status, .m3-st').forEach(M3F.ozdobStav);
   }
   var t2;
   function boot() {

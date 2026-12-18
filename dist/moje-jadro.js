@@ -715,6 +715,109 @@
     document.documentElement.classList.add('m2-ready');
   });
 })();
+/* M3F – príznaky, dostupnosť a stavy objednávok podľa návrhu z 18. 12. 2026
+   (plátno „Moje – príznaky, dostupnosť a stavy objednávok“).
+   Príznaky Shoptetu prichádzajú ako .flag.flag-<kód>: new, tip, action, custom1 (Výpredaj),
+   black-friday, discount (percento), poslednych-10-kusov; Darček spoznáme podľa kódu aj názvu. */
+window.M3F = window.M3F || (function () {
+  var svg = function (d) { return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; };
+  var I = {
+    star: svg('<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/>'),
+    bulb: svg('<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>'),
+    tag: svg('<path d="M3 12V4.5A1.5 1.5 0 0 1 4.5 3H12l9 9-8.5 8.5z"/><circle cx="8" cy="8" r="1.5"/>'),
+    pct: svg('<path d="M19 5L5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>'),
+    bolt: svg('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'),
+    gift: svg('<path d="M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7S10.5 3 8 3.5 7.5 7 12 7zm0 0s1.5-4 4-3.5S16.5 7 12 7z"/>'),
+    box: svg('<path d="M21 8l-9-5-9 5 9 5zM3 8v8l9 5 9-5V8M12 13v8"/>'),
+    clock: svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+    card: svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>'),
+    check: svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
+    x: svg('<path d="M6 6l12 12M18 6L6 18"/>')
+  };
+  var DRUH = { bf: ['Black Friday', 'bolt'], sale: ['V\u00fdpredaj', 'tag'], action: ['Akcia', 'pct'], 'new': ['Novinka', 'star'], gift: ['Dar\u010dek', 'gift'], tip: ['Tip', 'bulb'], last: ['', 'box'], other: ['', 'tag'] };
+  var PORADIE = ['bf', 'sale', 'action', 'new', 'gift', 'tip', 'last', 'other'];
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var t = function (n) { return n ? n.textContent.replace(/\s+/g, ' ').trim() : ''; };
+
+  function druh(f) {
+    var c = ' ' + (f.className || '') + ' ', s = t(f);
+    if (/ flag-discount /.test(c)) return 'disc';
+    if (/ flag-freeshipping /.test(c)) return null;
+    if (/ flag-black-friday /.test(c) || /black\s*friday/i.test(s)) return 'bf';
+    if (/ flag-custom1 /.test(c) || /v\u00fdpredaj/i.test(s)) return 'sale';
+    if (/ flag-action /.test(c)) return 'action';
+    if (/ flag-new /.test(c)) return 'new';
+    if (/ flag-[^ ]*darc/i.test(c) || /dar\u010dek/i.test(s)) return 'gift';
+    if (/ flag-tip /.test(c)) return 'tip';
+    if (/ flag-poslednych/.test(c)) return 'last';
+    return 'other';
+  }
+  // z kontajnera (karta zoznamu, obrázok detailu) -> { k: [druhy], pct, txt: {druh: text} }
+  function read(root) {
+    var out = { k: [], pct: 0, txt: {} };
+    if (!root) return out;
+    [].forEach.call(root.querySelectorAll('.flag'), function (f) {
+      var d = druh(f); if (!d) return;
+      if (d === 'disc') { var m = t(f).match(/(\d+(?:[.,]\d+)?)\s*%/); if (m) out.pct = Math.round(parseFloat(m[1].replace(',', '.'))); return; }
+      if (out.k.indexOf(d) < 0) { out.k.push(d); out.txt[d] = t(f); }
+    });
+    return out;
+  }
+  function pill(d, pct, cls, text) {
+    var D = DRUH[d] || DRUH.other, label = D[0] || text || '';
+    if (!label) return '';
+    var p = pct && (d === 'sale' || d === 'action') ? ' <b>\u2212' + pct + ' %</b>' : '';
+    return '<span class="' + (cls ? cls + ' ' : '') + 'm3-flag m3-flag--' + d + '">' + I[D[1]] + esc(label) + p + '</span>';
+  }
+  /* p = dáta karty (p.fl z read(), p.isNew, p.isAction, p.old/p.price, p.pct), o = { max, cls, prednost } */
+  function html(p, o) {
+    o = o || {};
+    var fl = p.fl || { k: [], pct: 0, txt: {} }, k = fl.k.slice();
+    if (!p.fl) { if (p.isNew) k.push('new'); if (p.isAction) k.push('action'); }
+    var pct = p.old && p.price ? Math.round((1 - p.price / p.old) * 100) : (fl.pct || p.pct || 0);
+    if (pct && k.indexOf('sale') < 0 && k.indexOf('action') < 0) k.push('action');
+    k.sort(function (a, b) {
+      if (o.prednost && a === o.prednost) return -1; if (o.prednost && b === o.prednost) return 1;
+      return PORADIE.indexOf(a) - PORADIE.indexOf(b);
+    });
+    return k.slice(0, o.max || 2).map(function (d) { return pill(d, pct, o.cls, fl.txt[d]); }).join('');
+  }
+  // príznak Shoptetu na mieste (detail produktu): trieda a ikona
+  function ozdob(f) {
+    if (f.getAttribute('data-m3f')) return;
+    var d = druh(f); f.setAttribute('data-m3f', d || '-');
+    if (!d || d === 'disc') return;
+    f.classList.add('m3-flag', 'm3-flag--' + d);
+    f.insertAdjacentHTML('afterbegin', I[(DRUH[d] || DRUH.other)[1]]);
+  }
+  // dostupnosť podľa textu: in | supplier | sold | na
+  function av(s) {
+    s = String(s || '');
+    if (/dod\u00e1vate/i.test(s)) return 'supplier';
+    if (/vypredan/i.test(s)) return 'sold';
+    if (/nedostupn|na dotaz/i.test(s)) return 'na';
+    if (/skladom|na sklade|objednan/i.test(s)) return 'in';
+    return 'other';
+  }
+  // stav objednávky podľa textu
+  var STAV = { wait: 'clock', paid: 'card', proc: 'box', done: 'check', cancel: 'x' };
+  function st(s) {
+    s = String(s || '');
+    if (/storno/i.test(s)) return 'cancel';
+    if (/nevybaven/i.test(s)) return 'wait';
+    if (/vybavuje/i.test(s)) return 'proc';
+    if (/zaplaten/i.test(s)) return 'paid';
+    if (/vybaven|odoslan|doru\u010den/i.test(s)) return 'done';
+    return 'wait';
+  }
+  function ozdobStav(n) {
+    if (!n || n.getAttribute('data-st')) return;
+    var k = st(t(n)); n.setAttribute('data-st', k);
+    n.insertAdjacentHTML('afterbegin', I[STAV[k]]);
+  }
+  return { read: read, html: html, pill: pill, ozdob: ozdob, av: av, st: st, ozdobStav: ozdobStav, I: I };
+})();
+
 /* M3home(cb): zavolá cb(MojeHome), keď sú k dispozícii pomocníci z v3-uvod.js
    (detail, adCard, listing, carousels). v3-uvod.js je vo vrstve stránky, ktorá
    sa môže načítať až po spustení modulov z jadra – preto čakáme (najviac ~8 s). */
@@ -1680,7 +1783,7 @@ window.M3home = window.M3home || function (cb) {
     return {
       url: a.getAttribute('href'), name: name, variant: variant,
       img: img ? (img.getAttribute('data-src') || img.getAttribute('src') || '').trim() : '',
-      price: price, old: old, isNew: !!$('.flag-new', p), isAction: !!$('.flag-action, .flag-discount', p),
+      price: price, old: old, isNew: !!$('.flag-new', p), isAction: !!$('.flag-action, .flag-discount', p), fl: window.M3F ? M3F.read(p) : null,
       stock: txt(av), stockColor: av && av.style ? av.style.color : '', priceId: pid ? pid.value : null
     };
   }
@@ -1698,13 +1801,14 @@ window.M3home = window.M3home || function (cb) {
     return (p.old ? '<s class="m3-foot-old">' + eur(p.old) + '</s>' + saleTag(p) : '<div><span class="m3-price">' + eur(p.price) + '</span></div>') + addBtn(p);
   };
   var badges = function (p) {
+    if (window.M3F) return M3F.html(p, { max: 2, cls: 'm3-badge' });
     return (p.old ? '<span class="m3-badge m3-badge--sale">−' + disc(p) + ' %</span>' : '') + (p.isNew ? '<span class="m3-badge m3-badge--new">Novinka</span>' : '');
   };
   function card(p) {
     return '<article class="m3-card"' + (p.isAction && !p.old ? ' data-m3old="' + esc(p.url) + '"' : '') + '><a href="' + esc(p.url) + '" class="m3-card-media"><div class="m3-badges">' + badges(p) +
       '</div><img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy"></a><div class="m3-card-body">' +
       '<a href="' + esc(p.url) + '" class="m3-card-name">' + esc(nb(p.name)) + '</a>' + (p.variant ? '<span class="m3-card-var">' + esc(p.variant) + '</span>' : '') +
-      (p.stock ? '<span class="m3-stock"' + (/skladom|na sklade/i.test(p.stock) ? '' : ' data-out') + '>' + esc(p.stock) + '</span>' : '') +
+      (p.stock ? '<span class="m3-stock" data-av="' + (window.M3F ? M3F.av(p.stock) : 'in') + '"' + (/skladom|na sklade/i.test(p.stock) ? '' : ' data-out') + '>' + esc(p.stock) + '</span>' : '') +
       '<div class="m3-card-foot">' + foot(p) + '</div></div></article>';
   }
 
@@ -1730,7 +1834,9 @@ window.M3home = window.M3home || function (cb) {
       d.old = old;
       var f = $('.m3-card-foot, .m3-ad-foot', c); if (f) f.innerHTML = foot(d);
       var b = $('.m3-badges', c); if (b) b.innerHTML = badges(d);
-      var ab = $('.m3-ad-badge', c); if (ab && !d.isNew) ab.innerHTML = 'Výpredaj <b>−' + disc(d) + ' %</b>';
+      var ab = $('.m3-ad-badge', c);
+      if (ab && window.M3F) { var nb2 = M3F.html(d, { max: 1, cls: 'm3-ad-badge', prednost: d.isNew && !d.fl ? 'new' : null }); if (nb2) ab.outerHTML = nb2; }
+      else if (ab && !d.isNew) ab.innerHTML = 'Výpredaj <b>−' + disc(d) + ' %</b>';
     });
   }
   function watchOld(root, data) {

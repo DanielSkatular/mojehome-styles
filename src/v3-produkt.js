@@ -433,6 +433,11 @@
       $$('.flag', g).forEach(function (f) { host.appendChild(f); });
       g.remove();
     });
+    if (window.M3F) $$('.flag', host).forEach(M3F.ozdob);
+    // dostupnosť: farba a bodka podľa návrhu
+    if (window.M3F) $$('.availability-label, .m3-delivery .availability-value > span').forEach(function (a) {
+      if (!a.getAttribute('data-av')) a.setAttribute('data-av', M3F.av(a.textContent));
+    });
   }
 
 

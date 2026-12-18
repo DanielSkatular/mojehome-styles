@@ -3846,6 +3846,50 @@ html body .m3-cart-free, html body .m3-co-free {
 }
 html body #cart-widget .cart-free-shipping { padding: 16px 18px 18px !important; }
 html body #cart-widget .cart-free-shipping .m3-free-bar { margin-top: 12px !important; }
+
+/* =====================================================================
+   Príznaky, dostupnosť a stavy objednávok – návrh z 18. 12. 2026
+   Pilulka s ikonou; akcia a výpredaj modré (#78AAFF) ako doteraz.
+   ===================================================================== */
+html body .m3-flag {
+  display: inline-flex !important; align-items: center; gap: 5px; white-space: nowrap;
+  border-radius: 999px !important; font-family: var(--font) !important; font-weight: 700 !important; border: 0 !important;
+  text-transform: none !important; letter-spacing: 0 !important; box-shadow: none !important;
+}
+html body .m3-flag svg { width: 1.15em; height: 1.15em; flex: none; display: block; }
+html body .m3-flag b { font-weight: 900 !important; }
+html body .m3-flag--new { background: #f2eefd !important; color: #4b2a9a !important; }
+html body .m3-flag--tip { background: #fdf0f6 !important; color: #81003b !important; }
+html body :is(.m3-flag--sale, .m3-flag--action) { background: #78aaff !important; color: #fff !important; }
+html body .m3-flag--bf { background: #241820 !important; color: #fff !important; }
+html body .m3-flag--gift { background: #d8f46b !important; color: #3d4a00 !important; }
+html body :is(.m3-flag--last, .m3-flag--other) { background: #efe8d8 !important; color: #241820 !important; }
+/* príznak Shoptetu na detaile produktu má výšku a odsadenie zo šablóny */
+html body.m3-pd .p-image .m3-badges .flag.m3-flag { height: 32px !important; padding: 0 14px !important; font-size: 14px !important; line-height: 1 !important; }
+
+/* dostupnosť: plná bodka = dá sa kúpiť, obrys = nedá */
+html body [data-av] { --av: #3f7a1f; --av-dot: #74c043; }
+html body [data-av="supplier"] { --av: #8a5300; --av-dot: #e8a33d; }
+html body [data-av="sold"] { --av: #6e6168; --av-dot: #9b8e95; }
+html body [data-av="na"] { --av: #b3261e; --av-dot: #d9534a; }
+html body .m3-stock[data-av], html body .m3-card .m3-stock[data-av] { color: var(--av) !important; }
+html body .m3-stock[data-av]::before { background: var(--av-dot) !important; box-shadow: none; }
+html body .m3-stock:is([data-av="sold"], [data-av="na"])::before { background: transparent !important; box-shadow: inset 0 0 0 2px var(--av-dot); }
+html body.m3-pd :is(.availability-label, .availability > span)[data-av] { color: var(--av) !important; display: inline-flex !important; align-items: center; gap: 6px; }
+html body.m3-pd :is(.availability-label, .availability > span)[data-av]::before {
+  content: "" !important; display: block !important; width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--av-dot);
+}
+html body.m3-pd :is(.availability-label, .availability > span):is([data-av="sold"], [data-av="na"])::before { background: transparent; box-shadow: inset 0 0 0 2px var(--av-dot); }
+html body.m3-pd :is(.availability-label, .availability > span)[data-av] :is(span, .acronym) { color: inherit !important; }
+
+/* stavy objednávok */
+html body.m3-ac :is(.status, .m3-st)[data-st] { gap: 7px; }
+html body.m3-ac :is(.status, .m3-st)[data-st] svg { width: 15px; height: 15px; flex: none; }
+html body.m3-ac :is(.status, .m3-st)[data-st="wait"] { background: #f3eef1 !important; color: #241820 !important; }
+html body.m3-ac :is(.status, .m3-st)[data-st="paid"] { background: #edf3fe !important; color: #2f66c9 !important; }
+html body.m3-ac :is(.status, .m3-st)[data-st="proc"] { background: #f2eefd !important; color: #4b2a9a !important; }
+html body.m3-ac :is(.status, .m3-st)[data-st="done"] { background: #eef5e8 !important; color: #3f7a1f !important; }
+html body.m3-ac :is(.status, .m3-st)[data-st="cancel"] { background: #fbeaea !important; color: #b3261e !important; }
 /* =====================================================================
    v3 – prázdna šablóna Shoptetu
    Keď je v administrácii zapnutá prázdna šablóna, Shoptet neposiela vlastné

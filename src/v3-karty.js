@@ -30,7 +30,7 @@
     return {
       url: a.getAttribute('href'), name: name, variant: variant,
       img: img ? (img.getAttribute('data-src') || img.getAttribute('src') || '').trim() : '',
-      price: price, old: old, isNew: !!$('.flag-new', p), isAction: !!$('.flag-action, .flag-discount', p),
+      price: price, old: old, isNew: !!$('.flag-new', p), isAction: !!$('.flag-action, .flag-discount', p), fl: window.M3F ? M3F.read(p) : null,
       stock: txt(av), stockColor: av && av.style ? av.style.color : '', priceId: pid ? pid.value : null
     };
   }
@@ -48,13 +48,14 @@
     return (p.old ? '<s class="m3-foot-old">' + eur(p.old) + '</s>' + saleTag(p) : '<div><span class="m3-price">' + eur(p.price) + '</span></div>') + addBtn(p);
   };
   var badges = function (p) {
+    if (window.M3F) return M3F.html(p, { max: 2, cls: 'm3-badge' });
     return (p.old ? '<span class="m3-badge m3-badge--sale">−' + disc(p) + ' %</span>' : '') + (p.isNew ? '<span class="m3-badge m3-badge--new">Novinka</span>' : '');
   };
   function card(p) {
     return '<article class="m3-card"' + (p.isAction && !p.old ? ' data-m3old="' + esc(p.url) + '"' : '') + '><a href="' + esc(p.url) + '" class="m3-card-media"><div class="m3-badges">' + badges(p) +
       '</div><img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy"></a><div class="m3-card-body">' +
       '<a href="' + esc(p.url) + '" class="m3-card-name">' + esc(nb(p.name)) + '</a>' + (p.variant ? '<span class="m3-card-var">' + esc(p.variant) + '</span>' : '') +
-      (p.stock ? '<span class="m3-stock"' + (/skladom|na sklade/i.test(p.stock) ? '' : ' data-out') + '>' + esc(p.stock) + '</span>' : '') +
+      (p.stock ? '<span class="m3-stock" data-av="' + (window.M3F ? M3F.av(p.stock) : 'in') + '"' + (/skladom|na sklade/i.test(p.stock) ? '' : ' data-out') + '>' + esc(p.stock) + '</span>' : '') +
       '<div class="m3-card-foot">' + foot(p) + '</div></div></article>';
   }
 
@@ -80,7 +81,9 @@
       d.old = old;
       var f = $('.m3-card-foot, .m3-ad-foot', c); if (f) f.innerHTML = foot(d);
       var b = $('.m3-badges', c); if (b) b.innerHTML = badges(d);
-      var ab = $('.m3-ad-badge', c); if (ab && !d.isNew) ab.innerHTML = 'Výpredaj <b>−' + disc(d) + ' %</b>';
+      var ab = $('.m3-ad-badge', c);
+      if (ab && window.M3F) { var nb2 = M3F.html(d, { max: 1, cls: 'm3-ad-badge', prednost: d.isNew && !d.fl ? 'new' : null }); if (nb2) ab.outerHTML = nb2; }
+      else if (ab && !d.isNew) ab.innerHTML = 'Výpredaj <b>−' + disc(d) + ' %</b>';
     });
   }
   function watchOld(root, data) {

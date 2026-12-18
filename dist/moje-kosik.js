@@ -58,7 +58,7 @@
     return {
       url: a.getAttribute('href'), name: name, variant: variant,
       img: img ? (img.getAttribute('data-src') || img.getAttribute('src') || '').trim() : '',
-      price: price, old: old, pct: pct, isNew: !!$('.flag-new', p), isAction: !!$('.flag-action', p) || !!$('.flag-discount', p),
+      price: price, old: old, pct: pct, isNew: !!$('.flag-new', p), isAction: !!$('.flag-action', p) || !!$('.flag-discount', p), fl: window.M3F ? M3F.read(p) : null,
       stock: txt($('.availability', p)), priceId: pid ? pid.value : null, cat: cat || null
     };
   }
@@ -127,7 +127,7 @@
         url: d.querySelector('link[rel=canonical]') ? new URL(d.querySelector('link[rel=canonical]').href).pathname : path,
         name: nameT, variant: variant, img: img ? img.getAttribute('src') : '', price: price,
         old: old && price && old > price ? old : null, isNew: !!$('.p-detail .flag-new, .p-image-wrapper .flag-new', d),
-        isAction: !!$('.p-image-wrapper .flag-action', d), stock: txt($('.availability-label, .availability-value', d)),
+        isAction: !!$('.p-image-wrapper .flag-action', d), fl: window.M3F ? M3F.read($('.p-image-wrapper', d)) : null, stock: txt($('.availability-label, .availability-value', d)),
         priceId: pid ? pid.value : null, cat: cc ? txt(cc) : null, catUrl: cc ? cc.getAttribute('href') : null
       };
     };
@@ -151,9 +151,9 @@
   };
   // karta podľa návrhu reklamky (Odporúčame, Novinky, Rituály)
   function adCard(p, mode) {
-    var badge = p.isNew && (mode === 'new' || !p.old) ? '<span class="m3-ad-badge">' + I.star + ' Novinka</span>'
-      : p.old ? '<span class="m3-ad-badge">Výpredaj <b>−' + disc(p) + ' %</b></span>'
-      : p.isAction ? '<span class="m3-ad-badge">' + I.tag + ' Akcia</span>' : '';
+    // príznak podľa návrhu z 18. 12.: jeden na karte, v sekcii Novinky má prednosť Novinka
+    var badge = window.M3F ? M3F.html(p, { max: 1, cls: 'm3-ad-badge', prednost: mode === 'new' ? 'new' : null })
+      : p.old ? '<span class="m3-ad-badge">Výpredaj <b>−' + disc(p) + ' %</b></span>' : '';
     return '<article class="m3-ad-card"' + (p.isAction && !p.old ? ' data-m3old="' + esc(p.url) + '"' : '') + '><a href="' + esc(p.url) + '" class="m3-ad-media">' + badge + '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy"></a>' +
       '<div class="m3-ad-body"><a class="m3-ad-cat" href="' + esc(p.catUrl || '#') + '">' + esc(p.cat || '') + '</a>' +
       '<a href="' + esc(p.url) + '" class="m3-ad-name">' + esc(nb(p.name)) + (p.variant ? ' ' + esc(p.variant) : '') + '</a>' +
@@ -163,10 +163,10 @@
   // bežná karta (Akciová ponuka, Dopper)
   function card(p) {
     return '<article class="m3-card"' + (p.isAction && !p.old ? ' data-m3old="' + esc(p.url) + '"' : '') + '><a href="' + esc(p.url) + '" class="m3-card-media"><div class="m3-badges">' +
-      (p.old ? '<span class="m3-badge m3-badge--sale">−' + disc(p) + ' %</span>' : p.pct ? '<span class="m3-badge m3-badge--sale">−' + p.pct + ' %</span>' : '') + (p.isNew ? '<span class="m3-badge m3-badge--new">Novinka</span>' : '') +
+      (window.M3F ? M3F.html(p, { max: 2, cls: 'm3-badge' }) : '') +
       '</div>' + (p.img ? '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy">' : '') + '</a><div class="m3-card-body">' +
       '<a href="' + esc(p.url) + '" class="m3-card-name">' + esc(nb(p.name)) + '</a>' + (p.variant ? '<span class="m3-card-var">' + esc(p.variant) + '</span>' : '') +
-      (p.stock ? '<span class="m3-stock">' + esc(p.stock) + '</span>' : '') +
+      (p.stock ? '<span class="m3-stock" data-av="' + (window.M3F ? M3F.av(p.stock) : 'in') + '">' + esc(p.stock) + '</span>' : '') +
       '<div class="m3-card-foot">' + (p.old ? '<s class="m3-foot-old">' + eur(p.old) + '</s>' + saleTag(p) : '<div><span class="m3-price">' + eur(p.price) + '</span></div>') +
       addBtn(p, 'm3-add') + '</div></div></article>';
   }
