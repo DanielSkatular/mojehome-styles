@@ -237,6 +237,16 @@
     f.parentNode.insertBefore(wrap, f);
   }
 
-  function run() { newsletter(); footer(); envelope(); signature(); nastavenia(); }
+  /* Vodoznak loga v rohu pätičky. Doteraz ho staval starý skript v2; aby sa
+     dal v2 vypnúť, stavia ho teraz vrstva v3. */
+  function znacka() {
+    var f = document.getElementById('footer');
+    if (!f || f.querySelector('.m-footer-mark')) return;
+    var m = el('div', 'm-footer-mark',
+      '<img src="' + ASSETS + 'logo-bordova.svg" alt="" onerror="this.parentNode.remove()">');
+    f.appendChild(m);
+  }
+
+  function run() { newsletter(); footer(); envelope(); signature(); nastavenia(); znacka(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(run, 0); }); else setTimeout(run, 0);
 })();

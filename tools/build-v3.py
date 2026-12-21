@@ -10,6 +10,7 @@ Spustenie: python3 tools/build-v3.py
 Minifikovanú verziu robí jsDelivr sám: .../dist/moje-v3.min.css
 JS: dist/moje-v3.js = dist/moje-v2.js + src/v3-*.js (VRSTVY_JS)
 """
+import os
 import re
 from pathlib import Path
 
@@ -36,10 +37,12 @@ def build(v2, tokeny, zaklad):
     css = re.sub(r"#(?:e3ddc8|e4e4e4)\b", "var(--line)", css, flags=re.I)
     return HLAVICKA + css + zaklad
 
+# BEZ_V2=1 postaví balíky bez starej vrstvy v2 – na overenie, čo z nej ešte treba
+BEZ_V2 = os.environ.get("BEZ_V2") == "1"
 v2 = (ROOT / "dist/moje-v2.css").read_text(encoding="utf-8")
-out = build(v2, tokeny, zaklad) + "".join((ROOT / f).read_text(encoding="utf-8") for f in VRSTVY_CSS)
+out = (HLAVICKA + tokeny + zaklad if BEZ_V2 else build(v2, tokeny, zaklad)) + "".join((ROOT / f).read_text(encoding="utf-8") for f in VRSTVY_CSS)
 (ROOT / "dist/moje-v3.css").write_text(out, encoding="utf-8")
-js = (ROOT / "dist/moje-v2.js").read_text(encoding="utf-8") + "".join((ROOT / f).read_text(encoding="utf-8") for f in VRSTVY_JS)
+js = ("" if BEZ_V2 else (ROOT / "dist/moje-v2.js").read_text(encoding="utf-8")) + "".join((ROOT / f).read_text(encoding="utf-8") for f in VRSTVY_JS)
 (ROOT / "dist/moje-v3.js").write_text(js, encoding="utf-8")
 print(len(out), "znakov CSS,", len(js), "znakov JS")
 
@@ -101,10 +104,10 @@ chyba_js = [f for f in VRSTVY_JS if f not in vsetky_js]
 if chyba_css or chyba_js:
     raise SystemExit("Chýba v balíkoch: %s %s" % (chyba_css, chyba_js))
 
-jadro_css = HLAVICKA + build(v2, tokeny, zaklad)[len(HLAVICKA):] + "".join(
+jadro_css = (HLAVICKA + tokeny + zaklad if BEZ_V2 else HLAVICKA + build(v2, tokeny, zaklad)[len(HLAVICKA):]) + "".join(
     (ROOT / f).read_text(encoding="utf-8") for f in BALIKY_CSS["jadro"])
 (ROOT / "dist/moje-jadro.css").write_text(jadro_css, encoding="utf-8")
-jadro_js = (ROOT / "dist/moje-v2.js").read_text(encoding="utf-8") + "".join(
+jadro_js = ("" if BEZ_V2 else (ROOT / "dist/moje-v2.js").read_text(encoding="utf-8")) + "".join(
     (ROOT / f).read_text(encoding="utf-8") for f in BALIKY_JS["jadro"])
 (ROOT / "dist/moje-jadro.js").write_text(jadro_js, encoding="utf-8")
 print("jadro: %d kB CSS, %d kB JS" % (len(jadro_css) // 1024, len(jadro_js) // 1024))
