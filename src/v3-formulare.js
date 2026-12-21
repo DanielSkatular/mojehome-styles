@@ -32,8 +32,9 @@
     return $$('input, select, textarea', f).filter(function (i) {
       if (i.type === 'hidden' || i.disabled || i.closest('.sr-only') || i.closest('[inert]')) return false;
       if (!vidno(i)) return false;
-      return i.required || i.classList.contains('js-validate-required') ||
-        (i.type === 'checkbox' && /consent|suhlas|terms/i.test(i.name || ''));
+      /* Zaškrtávadlo kontrolujeme len vtedy, keď je naozaj povinné – názvy ako
+         heurekaConsent alebo doNotSendNewsletter sú dobrovoľné voľby. */
+      return i.required || i.classList.contains('js-validate-required');
     });
   }
 
