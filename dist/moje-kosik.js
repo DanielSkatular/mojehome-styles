@@ -945,6 +945,41 @@
     if (pw) { pw.innerHTML = ''; pw.appendChild(dl); } else { price.innerHTML = ''; price.appendChild(dl); }
   }
 
+  /* Na prázdnej šablóne Shoptet do zhrnutia nedopĺňa riadky zvolenej dopravy
+     a platby (robí to jeho skript). Doplníme ich z označených možností. */
+  function blankSumar() {
+    if (!document.documentElement.classList.contains('m3-blank')) return;
+    var dl = $('.m3-sum'); if (!dl) return;
+    var total = $('.m3-total', dl);
+    var mame = {};
+    $$('dt', dl).forEach(function (d) { mame[txt(d).toLowerCase()] = 1; });
+
+    var info = function (name) {
+      var inp = $('input[name=' + name + ']:checked'); if (!inp) return null;
+      var w = inp.closest('.radio-wrapper'); if (!w) return null;
+      var cena = txt($('[data-testid=billingMethodPrice], .price', w));
+      var nazov = txt($('label', w));
+      if (cena) nazov = nazov.replace(cena, '');
+      nazov = nazov.replace(/\s*\?\s*/g, ' ').replace(/\s+/g, ' ').trim();
+      if (!nazov) return null;
+      return { nazov: nazov.slice(0, 70), cena: (!cena || /zdarma|zadarmo/i.test(cena) || !parseFloat(cena.replace(/[^\d,.]/g, '').replace(',', '.'))) ? 'zdarma' : cena };
+    };
+
+    [['shippingId', 'm3-bl-ship'], ['billingId', 'm3-bl-pay']].forEach(function (par) {
+      var d = info(par[0]); if (!d) return;
+      var r = $('.' + par[1], dl);
+      if (!r) {
+        if (mame[d.nazov.toLowerCase()]) return;
+        r = el('div', par[1]);
+        r.appendChild(el('dt'));
+        r.appendChild(el('dd'));
+        if (total) dl.insertBefore(r, total); else dl.appendChild(r);
+      }
+      r.children[0].textContent = d.nazov;
+      r.children[1].textContent = d.cena;
+    });
+  }
+
   // pod tlačidlom: ubezpečenie podľa zvolenej platby (iba to, čo e-shop vie zaručiť)
   function payNote() {
     var box = $('#checkoutSidebar, .order-summary') || $('#summary-box'); if (!box) return;
@@ -1224,6 +1259,13 @@
      Shoptet pri nej odkryje poznámku .not-possible-info, ale možnosť vyzerá
      rovnako ako ostatné. Zašedíme ju. */
   function nedostupne() {
+    /* Na prázdnej šablóne Shoptet poznámku neskrýva – je vypísaná pri každej
+       možnosti, takže by sme zašedili všetko. Dostupnosť kombinácie si overí
+       server pri prechode na ďalší krok. */
+    if (document.documentElement.classList.contains('m3-blank')) {
+      $$('.radio-wrapper').forEach(function (w) { w.classList.remove('m3-nedostupne'); });
+      return;
+    }
     $$('.radio-wrapper').forEach(function (w) {
       var nota = w.querySelector('.not-possible-info');
       var inp = w.querySelector('input');
@@ -1237,7 +1279,7 @@
     if (!document.body.classList.contains('ordering-process')) return;
     if ($('#cart-wrapper')) return;
     hlavicka();
-    heads(); logos(); pairs(); company(); hints(); freeBar(); recap(); ctaInBox(); zeroText(); payNote(); trust(); nedostupne();
+    heads(); logos(); pairs(); company(); hints(); freeBar(); recap(); ctaInBox(); zeroText(); payNote(); trust(); nedostupne(); blankSumar();
   }
   var t, t2;
   function boot() {
@@ -1247,7 +1289,7 @@
        to je zmena atribútu, ktorú pozorovateľ vyššie nezachytí */
     new MutationObserver(function () { clearTimeout(t2); t2 = setTimeout(nedostupne, 60); })
       .observe(document.body, { attributes: true, attributeFilter: ['style', 'class', 'disabled'], subtree: true });
-    document.addEventListener('change', function () { setTimeout(nedostupne, 120); setTimeout(nedostupne, 900); }, true);
+    document.addEventListener('change', function () { setTimeout(nedostupne, 120); setTimeout(nedostupne, 900); setTimeout(blankSumar, 60); }, true);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 0); }); else setTimeout(boot, 0);
 })();
