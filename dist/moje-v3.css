@@ -3066,6 +3066,11 @@ html body #footer .m-footer-mark { position: absolute; right: -28px !important; 
 /* v3.69 – rad platieb bez ikony dobierky (logo v rohu pätičky ostáva) */
 html body #footer .m3-cookies { padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; text-align: left; }
 html body #footer .m3-cookies:hover { color: var(--plum) !important; }
+
+/* Keď newsletter staviame sami nad pätičku (prázdna šablóna), nepridávame
+   k nemu ešte odstup pätičky – inak medzi nimi ostane prázdny pruh. */
+html body .m-newsletter-wrap + #footer { margin-top: 0 !important; }
+html body .m-newsletter-wrap { padding-bottom: 0 !important; }
 /* Spoločná časť pôvodného v3-uvod-proto.css: karty produktov a prvky,
    ktoré sú na každej stránke. Delené skriptom tools/rozdel-uvod-proto.py. */
 /* =====================================================================
@@ -3539,23 +3544,25 @@ html.m3-blank body {
   background: var(--bg, #fff);
   -webkit-font-smoothing: antialiased;
 }
-html.m3-blank img { max-width: 100%; height: auto; }
-html.m3-blank a { color: inherit; text-decoration: none; }
-html.m3-blank button { font: inherit; color: inherit; cursor: pointer; }
-html.m3-blank :is(input, select, textarea) { font: inherit; }
+/* Pozor na váhu: základ píšeme cez :where(), aby mal nulovú silu a neprebil
+   naše vlastné pravidlá (inak napr. height: auto zväčší logo značky). */
+:where(html.m3-blank) img { max-width: 100%; height: auto; }
+:where(html.m3-blank) a { color: inherit; text-decoration: none; }
+:where(html.m3-blank) button { font: inherit; color: inherit; cursor: pointer; }
+:where(html.m3-blank) :where(input, select, textarea) { font: inherit; }
 html.m3-blank :focus-visible { outline: 3px solid var(--plum); outline-offset: 2px; border-radius: 6px; }
-html.m3-blank table { border-collapse: collapse; }
-html.m3-blank :is(h1, h2, h3, h4, h5, h6) { margin: 0; font-weight: 700; line-height: 1.15; letter-spacing: -.01em; }
-html.m3-blank p { margin: 0 0 1em; }
+:where(html.m3-blank) table { border-collapse: collapse; }
+:where(html.m3-blank) :where(h1, h2, h3, h4, h5, h6) { margin: 0; font-weight: 700; line-height: 1.15; letter-spacing: -.01em; }
+:where(html.m3-blank) p { margin: 0 0 1em; }
 /* zoznamy bez odrážok tam, kde sú rozhraním (hlavička, pätička, menu, okná,
    naše vlastné prvky) – v texte článkov a stránok odrážky ostávajú */
-html.m3-blank :is(#header, #footer, footer, nav, .popup-widget, .user-action, .breadcrumbs, [class*="m3-"]) :is(ul, ol) {
+:where(html.m3-blank) :where(#header, #footer, footer, nav, .popup-widget, .user-action, .breadcrumbs, [class*="m3-"]) :where(ul, ol) {
   margin: 0; padding: 0; list-style: none;
 }
 /* obsah stránok: predvolené odsadenie zoznamov */
-html.m3-blank :is(.content-inner, .text, .news-item-detail) :is(ul, ol):not([class*="m3-"]) { margin: 0 0 1em; padding-left: 22px; }
-html.m3-blank :is(.content-inner, .text, .news-item-detail) ul:not([class*="m3-"]) { list-style: disc; }
-html.m3-blank :is(.content-inner, .text, .news-item-detail) ol:not([class*="m3-"]) { list-style: decimal; }
+:where(html.m3-blank) :where(.content-inner, .text, .news-item-detail) :where(ul, ol):not([class*="m3-"]) { margin: 0 0 1em; padding-left: 22px; }
+:where(html.m3-blank) :where(.content-inner, .text, .news-item-detail) ul:not([class*="m3-"]) { list-style: disc; }
+:where(html.m3-blank) :where(.content-inner, .text, .news-item-detail) ol:not([class*="m3-"]) { list-style: decimal; }
 /* druhotné odkazy Shoptetu v menu (Prihlásenie, Registrácia) – máme ikonu účtu */
 html.m3-blank .navigation-in .navigationActions { display: none !important; }
 /* pomocné triedy Shoptetu, ktoré na prázdnej šablóne nemá kto definovať */
