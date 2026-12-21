@@ -12,14 +12,26 @@
 
   function blank() { return document.documentElement.classList.contains('m3-blank'); }
 
-  // pokladňu a košík si strážime vlastným kódom
+  /* Na bežnej šablóne stráži pokladňu overovač Shoptetu; na prázdnej žiadny
+     nie je, takže tam povinné polia kontrolujeme aj v objednávke. */
   function naseVlastne(f) {
+    if (blank()) return f.id === 'formCart';
     return !!(f.closest('#checkout') || document.body.classList.contains('m3-co') || f.id === 'formCart');
+  }
+
+  // skryté polia (napr. firemné údaje pri vypnutom prepínači) nekontrolujeme
+  function vidno(i) {
+    if (i.type === 'checkbox' || i.type === 'radio') {
+      var l = i.closest('.form-group, label, .checkbox, .consents') || i.parentNode;
+      return !!(l && l.getClientRects().length);
+    }
+    return i.getClientRects().length > 0;
   }
 
   function polia(f) {
     return $$('input, select, textarea', f).filter(function (i) {
       if (i.type === 'hidden' || i.disabled || i.closest('.sr-only') || i.closest('[inert]')) return false;
+      if (!vidno(i)) return false;
       return i.required || i.classList.contains('js-validate-required') ||
         (i.type === 'checkbox' && /consent|suhlas|terms/i.test(i.name || ''));
     });
