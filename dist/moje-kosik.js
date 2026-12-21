@@ -958,7 +958,11 @@
       var inp = $('input[name=' + name + ']:checked'); if (!inp) return null;
       var w = inp.closest('.radio-wrapper'); if (!w) return null;
       var cena = txt($('[data-testid=billingMethodPrice], .price', w));
-      var nazov = txt($('label', w));
+      var lab = $('label', w); if (!lab) return null;
+      // bez poznámok a cien, ktoré sú v popiske skryté
+      var kop = lab.cloneNode(true);
+      $$('.not-possible-info, .price, [data-testid=billingMethodPrice], .shipping-individual-description, script', kop).forEach(function (x) { x.remove(); });
+      var nazov = txt(kop);
       if (cena) nazov = nazov.replace(cena, '');
       nazov = nazov.replace(/\s*\?\s*/g, ' ').replace(/\s+/g, ' ').trim();
       if (!nazov) return null;
