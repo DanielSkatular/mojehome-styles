@@ -2878,6 +2878,8 @@ html.m3-blank .m3-range2-lab {
   position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap;
   font: 700 14px/1.4 var(--font); color: var(--ink); pointer-events: none;
 }
+html.m3-blank body #content-wrapper #filters .slider-header.m3-range2-off,
+html.m3-blank body #filters .slider-header.m3-range2-off,
 html.m3-blank .slider-header.m3-range2-off { display: none !important; }
 
 /* =====================================================================
