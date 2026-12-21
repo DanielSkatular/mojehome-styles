@@ -2,29 +2,31 @@
    Odložené obrázky na prázdnej šablóne
    Shoptet posiela obrázky s prázdnym SVG v src a skutočnou adresou
    v data-src; dopĺňa ich vlastný skript, ktorý prázdna šablóna neposiela.
-   Robíme to teda sami – pri priblížení k oknu (IntersectionObserver),
-   aj pre obsah, ktorý dorazí neskôr.
+   Robíme to teda sami: adresu doplníme a odloženie necháme na prehliadač
+   (loading="lazy"). Platí to aj pre obsah, ktorý dorazí neskôr.
    ===================================================================== */
 (function () {
   'use strict';
   function blank() { return document.documentElement.classList.contains('m3-blank'); }
 
+  /* Adresu doplníme hneď a odloženie necháme na prehliadač (loading="lazy").
+     Pôvodne to riešil IntersectionObserver, ten ale v niektorých prehliadačoch
+     a v skrytých oknách nespustí spätné volanie a obrázky ostali prázdne. */
   function nacitaj(e) {
     var s = e.getAttribute('data-src'), ss = e.getAttribute('data-srcset');
     if (ss) { e.setAttribute('srcset', ss); e.removeAttribute('data-srcset'); }
-    if (s) { e.setAttribute('src', s); e.removeAttribute('data-src'); }
+    if (s) {
+      if (e.tagName === 'IMG' && !e.getAttribute('loading') && e.getAttribute('fetchpriority') !== 'high') {
+        e.setAttribute('loading', 'lazy');
+      }
+      e.setAttribute('src', s);
+      e.removeAttribute('data-src');
+    }
   }
-
-  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (z) {
-    z.forEach(function (x) { if (x.isIntersecting) { io.unobserve(x.target); nacitaj(x.target); } });
-  }, { rootMargin: '800px 0px' }) : null;
 
   function prejdi(root) {
     if (!blank()) return;
-    var uzly = [].slice.call((root || document).querySelectorAll('img[data-src], img[data-srcset], source[data-srcset]'));
-    uzly.forEach(function (e) {
-      if (io && e.tagName === 'IMG') io.observe(e); else nacitaj(e);
-    });
+    [].slice.call((root || document).querySelectorAll('img[data-src], img[data-srcset], source[data-srcset]')).forEach(nacitaj);
   }
 
   function start() {
@@ -35,9 +37,8 @@
       zmeny.forEach(function (z) {
         [].slice.call(z.addedNodes).forEach(function (n) {
           if (n.nodeType !== 1) return;
-          if (n.matches && n.matches('img[data-src], img[data-srcset], source[data-srcset]')) {
-            if (io && n.tagName === 'IMG') io.observe(n); else nacitaj(n);
-          } else if (n.querySelectorAll) prejdi(n);
+          if (n.matches && n.matches('img[data-src], img[data-srcset], source[data-srcset]')) nacitaj(n);
+          else if (n.querySelectorAll) prejdi(n);
         });
       });
     }).observe(document.documentElement, { childList: true, subtree: true });
