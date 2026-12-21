@@ -225,6 +225,319 @@ html.m3-ready body .overall-wrapper > *,
 html.m3-ready body > #footer,
 html.m3-ready body > .m-newsletter-wrap { transition: opacity .14s linear; }
 /* =====================================================================
+   Prevzaté z vrstvy v2 – štýly prvkov, ktoré ešte stavia v3-prevzate.js
+   (počty a zbaľovanie filtrov, tlačidlo filtrov na mobile, guľôčky farieb,
+   menu značiek, dlaždice podkategórií, pôvodná cena v kartách, hlavička
+   tabuľky košíka). Zostavené z dist/moje-v2.css, aby sa dala v2 vypnúť.
+   ===================================================================== */
+
+/* veľké logo v rohu pätičky (vkladá moje-v2.js ako .m-footer-mark) */
+#footer .m-footer-mark {
+  position: absolute; right: -32px; bottom: -40px;
+  width: 295px; height: 295px; pointer-events: none; z-index: 0;
+}
+#footer .m-footer-mark img { width: 100%; height: 100%; }
+
+/* ---------- 9. Mobil ---------- */
+@media (max-width: 991px) {
+  #header, #header .header-top, #header .navigation-wrapper { background: var(--m-lime) !important; }
+  .products-block.products .product .p .name { text-align: left !important; }
+  .homepage-group-title,
+  .homepage-group-title.h4 { font-size: 30px !important; line-height: 36px !important; margin: 48px 0 24px !important; }
+  .products-block.products:not(.products-list-mode) {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .products-block.products > .product { width: auto !important; max-width: none !important; padding: 0 !important; }
+  .products-block.products .product .p { border-width: 2px !important; border-radius: 16px !important; }
+  .products-block.products .product .p .image { height: 180px; padding: 32px 8px 8px !important; }
+  .products-block.products .product .p .name { font-size: 16px !important; line-height: 20px !important; }
+  .products-block.products .product .price-final,
+  .products-block.products .product .price-final strong,
+  .products-block.products .product .price-standard,
+  .products-block.products .product .price-standard span { font-size: 17px !important; line-height: 20px !important; }
+  .products-block.products .product .btn-cart { width: 40px !important; height: 40px !important; min-width: 40px; background-size: 22px !important; }
+  .flags .flag { font-size: 12px !important; line-height: 16px !important; }
+  .top-info-bar { font-size: 14px !important; gap: 16px; }
+  #footer .m-footer-mark { width: 180px; height: 180px; right: -24px; bottom: -24px; }
+}
+
+/* Pásy sekcií cez celú šírku (vytvára moje-v2.js) */
+
+
+
+
+
+
+
+
+
+
+/* Pás „oficiálny predajca značiek“ */
+
+
+
+
+
+
+
+
+/* Newsletter box nad pätičkou */
+.m-newsletter-wrap { padding: 80px 16px; background: #fff; }
+.m-newsletter {
+  max-width: 1488px; margin: 0 auto; position: relative;
+  background: var(--m-blue); border: var(--m-border); border-radius: 999px;
+  padding: 40px 56px; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap;
+}
+.m-newsletter__title { font: 700 36px/44px var(--m-font-head) !important; color: #fff !important; margin: 0 0 6px !important; }
+.m-newsletter__text { font: 500 14px/20px var(--m-font) !important; color: #fff !important; margin: 0 !important; }
+.m-newsletter__text a { color: #fff !important; text-decoration: underline; }
+.m-newsletter form { margin: 0 !important; min-width: 360px; }
+.m-newsletter form > fieldset { display: block !important; border: 0 !important; background: none !important; padding: 0 !important; margin: 0 !important; }
+.m-newsletter .smart-label-wrapper > label,
+.m-newsletter .consents,
+.m-newsletter fieldset.box h2 { display: none !important; }
+.m-newsletter .form-group { margin: 0 !important; padding: 0 !important; }
+.m-newsletter .m-newsletter__field {
+  display: flex !important; align-items: center; gap: 8px;
+  background: #fff; border: var(--m-border); border-radius: 999px; padding: 6px 6px 6px 20px;
+}
+.m-newsletter input[type=email] {
+  flex: 1; border: 0 !important; box-shadow: none !important; background: transparent !important;
+  font: 400 15px/20px var(--m-font) !important; padding: 8px 0 !important; height: auto !important; min-width: 0; outline: 0;
+}
+.m-newsletter .m-newsletter__field button[type=submit],
+.m-newsletter .m-newsletter__field button.btn.btn-primary {
+  width: 40px !important; height: 40px !important; min-width: 40px; padding: 0 !important; border-radius: 50% !important; border: 0 !important;
+  background: var(--m-wine) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/20px no-repeat !important;
+  font-size: 0 !important; color: transparent !important; box-shadow: none !important;
+}
+/* captcha sa ukáže až po kliknutí do poľa */
+.m-newsletter fieldset.box { display: none !important; }
+.m-newsletter.is-active fieldset.box {
+  display: flex !important; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin: 12px 0 0 !important; padding: 10px 16px !important;
+  background: #fff !important; border: var(--m-border) !important; border-radius: 20px !important;
+}
+.m-newsletter fieldset.box .captcha-image img { display: block; border-radius: 8px; }
+.m-newsletter fieldset.box input { height: 40px !important; border: 2px solid #000 !important; border-radius: 999px !important; padding: 0 14px !important; font: 400 14px var(--m-font) !important; max-width: 160px; }
+
+@media (max-width: 991px) {
+  .benefitBanner.position--benefitHomepage { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; padding: 32px 0 !important; }
+  .benefitBanner .benefitBanner__title { font-size: 17px !important; line-height: 22px !important; }
+  
+  
+  
+  
+  
+  
+  
+  
+  .m-newsletter { border-radius: 32px; padding: 32px 24px; }
+  .m-newsletter__title { font-size: 26px !important; line-height: 32px !important; }
+  .m-newsletter form { width: 100%; min-width: 0; }
+}
+
+@media (min-width: 992px) {
+  .type-category .sidebar-left {
+    background: var(--m-cream); padding: 40px 24px !important; border-radius: 0 24px 24px 0;
+    position: relative; overflow: hidden;
+  }
+  .type-category .sidebar-left::after {
+    content: ""; position: absolute; left: -100px; bottom: -60px; width: 420px; height: 560px; pointer-events: none;
+    background: var(--m-deco-sidebar, none) center/contain no-repeat; opacity: .95;
+  }
+}
+.m-pdp-head { display: flex; flex-direction: column; gap: 8px; margin: 0 0 32px; }
+.m-pdp-head h1 { font: 700 40px/48px var(--m-font) !important; letter-spacing: -.4px; color: var(--m-ink) !important; margin: 0 !important; }
+.m-pdp-head .product-appendix { font-weight: 400; }
+
+@media (max-width: 991px) {
+  
+  
+  
+  
+  
+  
+  
+  .m-cats__title, .m-blog-title, .type-detail .products-related-header { font-size: 30px !important; line-height: 36px !important; margin-bottom: 24px !important; }
+  
+  
+  
+  
+  
+  
+  
+  .type-category h1.category-title { font-size: 32px !important; line-height: 38px !important; }
+  .type-category .category-header { border-radius: 20px; }
+  .m-pdp-head h1 { font-size: 26px !important; line-height: 32px !important; }
+  .benefitBanner.position--benefitProduct { grid-template-columns: 1fr 1fr; }
+  .type-detail .products-related.products-block:not(.products-list-mode) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .type-detail .shp-tabs { overflow-x: auto; }
+  .type-detail .add-to-cart .add-to-cart-button { font-size: 17px !important; padding: 0 16px !important; }
+}
+.type-detail .p-detail-inner .m-pdp-head h1 { font: 700 40px/48px var(--m-font) !important; }
+@media (max-width: 991px) { .type-detail .p-detail-inner .m-pdp-head h1 { font-size: 26px !important; line-height: 32px !important; } }
+
+/* v0.3.4 – kategória na mobile: tlačidlo filtrov, podkategórie ako zoznam */
+.m-filter-btn { display: none; }
+@media (max-width: 991px) {
+  body.type-category:not(.m-filters-open) .filters-wrapper { display: none !important; }
+  .m-filter-btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin: 0 0 24px;
+    background: #fff; border: var(--m-border); border-radius: 999px; padding: 12px 20px;
+    font: 700 16px/20px var(--m-font); color: #000; cursor: pointer;
+  }
+  .m-filter-btn::before {
+    content: ""; width: 20px; height: 20px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M4 6h16M7 12h10M10 18h4'/%3E%3C/svg%3E") center/20px no-repeat;
+  }
+  .m-filter-btn span { background: var(--m-wine); color: #fff; border-radius: 999px; min-width: 22px; height: 22px; font-size: 13px; line-height: 22px; padding: 0 6px; }
+  .m-filters-open .m-filter-btn { background: var(--m-lime); }
+  .type-category .subcategories.with-image li { flex: 1 1 100% !important; }
+  .type-category .subcategories.with-image li a { flex-direction: row !important; justify-content: flex-start; align-items: center; text-align: left; padding: 12px 14px !important; font-size: 14px !important; line-height: 18px !important; }
+  .type-category .subcategories .image { display: none !important; }
+  .type-category #filters .filter-sections { padding: 0 !important; }
+  .type-category #filters .slider-wrapper { border-bottom: var(--m-border) !important; border-radius: 16px !important; margin-bottom: 16px !important; padding-bottom: 24px !important; }
+  .type-category #filters .slider-wrapper + #price-filter-form + .filter-sections > .filter-section-boolean.filter-section-boolean,
+  .type-category #filters .filter-sections > .filter-section-boolean.filter-section-boolean { border-top: var(--m-border) !important; border-radius: 16px !important; padding-top: 16px !important; }
+}
+/* značka nad názvom a odkazy v parametroch */
+.m-pdp-brand { font: 700 13px/18px var(--m-font) !important; letter-spacing: .8px; text-transform: uppercase; color: var(--m-wine) !important; text-decoration: none !important; }
+.m-pdp-brand:hover { text-decoration: underline !important; }
+
+/* príznak a zľava v jednom štítku */
+.flags .flag .m-save { font-weight: 700; margin-left: 4px; }
+.products-block.products .product .flags-extra.m-empty { display: none !important; }
+.type-category #filters h4 .m-count { color: #000; letter-spacing: 0; }
+.type-category #filters .m-ftoggle {
+  margin-left: auto; width: 24px; height: 24px; border: 0; border-radius: 500px; padding: 0; cursor: pointer;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 15 6-6 6 6'/%3E%3C/svg%3E") center/16px no-repeat;
+  transition: transform .15s;
+}
+.type-category #filters .m-closed .m-ftoggle { transform: rotate(180deg); }
+.type-category #filters .m-closed h4 { margin-bottom: 0 !important; }
+.type-category #filters .m-closed form, .type-category #filters .m-closed fieldset { display: none !important; }
+/* zobraziť viac */
+.type-category #filters .m-short fieldset > div:not(.advanced-filters-wrapper):nth-of-type(n+7):not(:has(input:checked)) { display: none !important; }
+.type-category #filters .m-more { align-self: center; background: none; border: 0; padding: 4px 0 0; font: 400 16px/20px var(--m-font); color: #000; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+/* v0.7 – záložka Starostlivosť */
+.type-detail .m-care-inner { display: block !important; max-width: 860px; }
+.type-detail .m-care-inner .jj-section { margin-top: 0 !important; }
+.type-detail .m-care-inner .jj-section > h2:first-child, .type-detail .m-care-inner .jj-section > h3:first-child, .type-detail .m-care-inner > div > h2:first-child, .type-detail .m-care-inner > div > h3:first-child { display: none !important; }
+.type-detail .p-image-wrapper .flags.m-img-flags {
+  display: flex !important; flex-wrap: wrap; gap: 8px; position: absolute; top: 20px; left: 20px; right: auto; z-index: 3; pointer-events: none;
+}
+.type-detail .m-img-flags .flag { padding: 4px 12px !important; font-size: 15px !important; }
+
+/* triedenie: aktuálne radenie ako bordová pilulka, ostatné v bielom paneli pod ňou (JS sortDrop) */
+.listSorting__controls.m-sort { height: 32px !important; gap: 0 !important; z-index: 30; }
+.listSorting__controls.m-sort > li { display: none !important; }
+.listSorting__controls.m-sort > li:has(.listSorting__control--current), .listSorting__controls.m-sort.m-open > li { display: block !important; }
+.listSorting__controls.m-sort > li:has(.listSorting__control--current) { margin-bottom: 6px !important; }
+.listSorting__controls.m-sort .listSorting__control--current { height: 32px !important; min-width: 210px !important; font-size: 15px !important; }
+.listSorting__controls.m-sort > li:not(:has(.listSorting__control--current)) .listSorting__control {
+  height: 40px !important; min-width: 210px !important; padding: 0 18px !important; border: 0 !important; border-left: 2px solid #000 !important; border-right: 2px solid #000 !important;
+  border-radius: 0 !important; background: #fff !important; font: 500 15px/20px var(--m-font) !important; color: #111 !important;
+}
+.listSorting__controls.m-sort > li.m-first .listSorting__control { border-top: 2px solid #000 !important; border-radius: 16px 16px 0 0 !important; height: 44px !important; padding-top: 4px !important; }
+.listSorting__controls.m-sort > li.m-last .listSorting__control { border-bottom: 2px solid #000 !important; border-radius: 0 0 16px 16px !important; height: 44px !important; padding-bottom: 4px !important; }
+.listSorting__controls.m-sort > li.m-first.m-last .listSorting__control { border-radius: 16px !important; }
+.listSorting__controls.m-sort > li:not(:has(.listSorting__control--current)) .listSorting__control:hover { background: var(--m-lime) !important; }
+.listSorting__controls.m-sort > li { padding: 0 !important; margin: 0 !important; line-height: 0 !important; border: 0 !important; }
+.listSorting__controls.m-sort > li:has(.listSorting__control--current) { margin-bottom: 6px !important; }
+.listSorting__controls.m-sort > li:not(.m-last):not(:has(.listSorting__control--current)) { margin-bottom: -1px !important; position: relative; }
+
+/* v0.9.5 – menu Značky: dlaždice s čiernymi logami (82 Book bez loga – názov v Neulis) */
+#header .m-bm-logo { display: none; }
+@media (min-width: 992px) {
+  #header .menu-level-1 > li.exp > .menu-level-2.m-brand-menu { display: grid !important; columns: auto !important; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px !important; }
+  #header .m-brand-menu > li { display: block !important; margin: 0 !important; }
+  #header .menu-level-1 .menu-level-2.m-brand-menu > li > a:not(.menu-image) {
+    display: flex !important; flex-direction: column; align-items: center; gap: 10px; padding: 16px 12px 14px !important; margin: 0 !important;
+    border: 3px solid #000 !important; border-radius: 20px; background: #fff; text-align: center; font: 700 15px/20px var(--m-font) !important; color: #111 !important; transition: transform .15s;
+  }
+  #header .menu-level-1 .menu-level-2.m-brand-menu > li > a:not(.menu-image):hover { border-color: var(--m-wine) !important; transform: translateY(-2px); color: var(--m-wine) !important; }
+  #header .m-bm-logo { display: flex; align-items: center; justify-content: center; height: 56px; width: 100%; }
+  #header .m-bm-logo img { max-height: 56px; max-width: 130px; width: auto; height: auto; object-fit: contain; filter: grayscale(1) contrast(8); mix-blend-mode: multiply; }
+  #header .m-bm-logo--text { font: 700 24px/28px "Neulis", var(--m-font); color: var(--m-wine); }
+}
+/* posuvník: čierna linka 2 px, úchyty 24 px (ľavý biely, pravý bordový) s ryskami, ceny nad úchytmi (JS sliderLabels) */
+.type-category #filters .slider-wrapper.m-slider { padding-bottom: 16px !important; }
+.type-category #filters .slider-wrapper.m-slider .slider-header { display: none !important; }
+.type-category #filters .slider-wrapper.m-slider h4 { margin-bottom: 8px !important; }
+.type-category #filters .m-slider .slider-content { padding: 28px 12px 4px !important; margin: 0 !important; background: transparent !important; border: 0 !important; box-shadow: none !important; }
+.type-category #filters .m-slider #slider { height: 2px !important; background: #000 !important; border: 0 !important; border-radius: 0 !important; margin: 0 !important; }
+.type-category #filters .m-slider .ui-slider-range { background: #000 !important; height: 2px !important; top: 0 !important; border: 0 !important; }
+.type-category #filters .m-slider .ui-slider-handle {
+  width: 24px !important; height: 24px !important; top: -11px !important; margin-left: -12px !important; border: 0 !important; border-radius: 50% !important; outline: none;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='12' viewBox='0 0 10 12' fill='%23e4e4e4'%3E%3Crect width='2' height='12' rx='1'/%3E%3Crect x='4' width='2' height='12' rx='1'/%3E%3Crect x='8' width='2' height='12' rx='1'/%3E%3C/svg%3E") center/10px 12px no-repeat !important;
+  box-shadow: 0 0 3px rgba(0, 0, 0, .25) !important; cursor: grab;
+}
+.type-category #filters .m-slider .ui-slider-handle:last-of-type { background-color: var(--m-wine) !important; }
+.type-category #filters .m-slider .ui-slider-handle::before, .type-category #filters .m-slider .ui-slider-handle::after { display: none !important; }
+.type-category #filters .m-slider .ui-slider-handle .from, .type-category #filters .m-slider .ui-slider-handle .to {
+  position: absolute; bottom: calc(100% + 4px); width: max-content !important; white-space: nowrap; pointer-events: none;
+  font: 700 16px/20px var(--m-font) !important; color: #111 !important;
+}
+.type-category #filters .m-slider .ui-slider-handle .from { left: 0; }
+.type-category #filters .m-slider .ui-slider-handle .to { right: 0; }
+.type-category #filters .m-slider .ui-slider-handle .from span, .type-category #filters .m-slider .ui-slider-handle .to span { font: inherit !important; }
+.type-category .subcategories .m-sc-count { display: block; margin-top: -6px; min-height: 16px; font: 400 13px/16px var(--m-font); color: #6f6f6f; }
+
+/* v0.9.9 – kým JS neprestavia stránku (html.m2-ready), obsah je skrytý → bez posunu obsahu (CLS); poistka: zobrazí sa najneskôr po 3 s */
+html:not(.m2-ready) body:is(.type-index, .type-category, .type-detail) .overall-wrapper > .content-wrapper { visibility: hidden; animation: m2show 0s 3s forwards; }
+.products-block.products .product .m-price-old { order: -1; font: 500 15px/18px var(--m-font); color: #6f6f6f; text-decoration: line-through; }
+@media (max-width: 767px) { .products-block.products .product .m-price-old { font-size: 13px; line-height: 16px; } }
+
+/* farby ako guľôčky (JS colorDots dáva sekcii .m-colors a každej farbe --c) */
+.type-category #filters .m-colors fieldset { display: flex !important; flex-direction: row !important; flex-wrap: wrap !important; gap: 10px !important; padding: 4px 2px !important; }
+.type-category #filters .m-colors.m-colors.m-short fieldset > div:not(.advanced-filters-wrapper):nth-of-type(n),
+.type-category #filters .m-colors.m-colors fieldset > div:not(.advanced-filters-wrapper):nth-of-type(n) { display: block !important; flex: none !important; width: auto !important; min-height: 0; margin: 0 !important; background: none !important; }
+.type-category #filters .m-colors .advanced-filters-wrapper:empty, .type-category #filters .m-colors .m-more { display: none !important; }
+.type-category #filters .m-colors .filter-label {
+  display: block !important; width: 30px !important; height: 30px; padding: 0 !important; font-size: 0 !important; line-height: 0 !important; color: transparent !important;
+}
+.type-category #filters .m-colors .filter-count { display: none !important; }
+.type-category #filters .m-colors .filter-label::before,
+.type-category #filters .m-colors input[type=checkbox] + label.filter-label::before {
+  left: 0 !important; top: 0 !important; transform: none !important; width: 30px !important; height: 30px !important; border-radius: 50% !important;
+  border: 1px solid rgba(0, 0, 0, .25) !important; background: var(--c, #ddd) !important; box-sizing: border-box;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.type-category #filters .m-colors .filter-label:hover::before { transform: scale(1.1) !important; }
+.type-category #filters .m-colors input[type=checkbox]:checked + label.filter-label::before {
+  background: var(--c, #ddd) !important; border-color: rgba(0, 0, 0, .25) !important; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--m-wine);
+}
+.type-category #filters .m-colors input:focus-visible + label.filter-label::before { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #000; }
+.type-category #filters .m-colors .filter-label.disabled::before { opacity: .3; }
+/* v1.0.4 – farebné guľôčky o 20 % menšie (24 px) a vlastný tooltip s názvom farby */
+.type-category #filters .m-colors fieldset { gap: 8px !important; }
+.type-category #filters .m-colors .filter-label { width: 24px !important; height: 24px; position: relative !important; }
+.type-category #filters .m-colors .filter-label::before,
+.type-category #filters .m-colors input[type=checkbox] + label.filter-label::before { width: 24px !important; height: 24px !important; }
+.type-category #filters .m-colors input[type=checkbox] + label.filter-label[data-tip]::after {
+  content: attr(data-tip) !important; display: block !important; position: absolute; left: 50%; bottom: calc(100% + 8px); top: auto;
+  transform: translate(-50%, 4px); padding: 4px 10px; border-radius: 8px; background: #111; color: #fff;
+  font: 500 13px/18px var(--m-font); white-space: nowrap; pointer-events: none; z-index: 5;
+  opacity: 0; visibility: hidden; transition: opacity .15s ease, transform .15s ease, visibility .15s;
+  width: auto; height: auto; border: 0; box-shadow: none;
+}
+.type-category #filters .m-colors input[type=checkbox] + label.filter-label[data-tip]:hover::after,
+.type-category #filters .m-colors input:focus-visible + label.filter-label[data-tip]::after { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.type-category #filters .m-colors, .type-category #filters .m-colors form, .type-category #filters .m-colors fieldset { overflow: visible !important; }
+/* v1.1 – košík: názvy stĺpcov nad tabuľkou (vkladá JS cartHead), na mobile skryté – tam sú popisky v bunkách */
+.cart-table thead.m-cart-head th {
+  font: 600 12px/16px var(--m-font) !important; letter-spacing: .6px; text-transform: uppercase; color: #6f6f6f !important;
+  padding: 12px 5px 10px !important; border: 0 !important; border-bottom: 1px solid #e3ddc8 !important; background: none !important;
+  text-align: center; white-space: nowrap; vertical-align: bottom;
+}
+.cart-table thead.m-cart-head .m-ch-name { text-align: left; }
+.cart-table thead.m-cart-head .m-ch-total { text-align: right; padding-right: 39px !important; }
+@media (max-width: 767px) { .cart-table thead.m-cart-head { display: none !important; } }
+/* v1.1.1 – v nadpisoch filtrov bez súčtu v zátvorke (ostáva len napr. OBJEM) */
+.type-category #filters h4 .m-count, #filters h4 .m-count { display: none !important; }/* =====================================================================
    Základ hlavičky a hornej lišty – prenesené z vrstvy v2 pri jej vyhadzovaní.
    Ostatné (karty, kategória, detail, košík…) už plne rieši vrstva v3.
    ===================================================================== */
