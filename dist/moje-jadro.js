@@ -2863,21 +2863,36 @@ window.M3home = window.M3home || function (cb) {
 
   /* ---- odoslanie „Do košíka“ ---------------------------------------- */
 
+  // krátka hláška pri hornom okraji (napr. obmedzený počet kusov)
+  function hlaska(text, zle) {
+    if (!text) return;
+    var t = $('.m3-cw-toast');
+    if (!t) { t = document.createElement('div'); t.className = 'm3-cw-toast'; document.body.appendChild(t); }
+    t.textContent = text;
+    t.classList.toggle('m3-cw-toast--zle', !!zle);
+    t.classList.add('m3-cw-toast--vidno');
+    clearTimeout(t.m3cas);
+    t.m3cas = setTimeout(function () { t.classList.remove('m3-cw-toast--vidno'); }, 6000);
+  }
+
   function posli(f, btn) {
     var akcia = f.getAttribute('action') || CESTA.pridat;
     var fd = new FormData(f);
     if (btn && btn.name) fd.set(btn.name, btn.value || '');
     if (btn) { btn.classList.add('m3-cw-cakaj'); btn.disabled = true; }
+    var koniec = function () { if (btn) { btn.classList.remove('m3-cw-cakaj'); btn.disabled = false; } };
     fetch(akcia, { method: 'POST', body: fd, credentials: 'same-origin', headers: { 'X-Requested-With': 'XMLHttpRequest' } })
       .then(function (r) { return r.json(); })
       .then(function (j) {
+        koniec();
         var p = (j && j.payload) || {};
-        if (j && j.code && j.code >= 400) throw new Error(j.message || '');
+        // obchodná hláška Shoptetu (obmedzený počet kusov, vypredané) – stránku neprenačítavame
+        var ch = j && j.messages && j.messages.errors && j.messages.errors[0];
+        if ((j && j.code >= 400) || ch) { hlaska(ch || j.message || 'Produkt sa nepodarilo prida\u0165 do ko\u0161\u00edka.', true); return; }
         hlavicka(p.count, p.price);
         if (kosikStranka()) { location.reload(); return; }
         obnov(true);
-      })['catch'](function () { f.submit(); })
-      .then(function () { if (btn) { btn.classList.remove('m3-cw-cakaj'); btn.disabled = false; } });
+      })['catch'](function () { koniec(); f.submit(); });
   }
 
   function pridavanie() {

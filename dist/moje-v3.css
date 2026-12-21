@@ -4061,6 +4061,11 @@ html body.m3-cart .m3-cart-free .m3-free-bar { margin-top: 12px !important; back
 .m3-spravy .msg-error { background: #fdf0f4; border-color: #f0cedb; color: var(--plum-dark); }
 .m3-spravy .msg-success { background: #eef7f0; border-color: #cce4d4; color: #1f6b3a; }
 
+/* krátka hláška pri pridávaní do košíka */
+.m3-cw-toast { position: fixed; left: 50%; top: 18px; transform: translate(-50%, -14px); z-index: 12000; max-width: min(520px, calc(100vw - 32px)); padding: 13px 18px; border-radius: 12px; font-family: var(--font); font-size: 14.5px; line-height: 1.4; background: var(--ink); color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.18); opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease; }
+.m3-cw-toast--vidno { opacity: 1; transform: translate(-50%, 0); }
+.m3-cw-toast--zle { background: var(--plum); }
+
 /* =====================================================================
    v3.9 – pokladňa podľa prototypu (pokladna.html), kroky Doprava a platba / Údaje o vás
    Spôsoby dopravy a platby Shoptetu dostávajú vzhľad kariet s prepínačom,
