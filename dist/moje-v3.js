@@ -7754,8 +7754,6 @@ window.M3home = window.M3home || function (cb) {
 
   var POCET = 6, cas = null, beziace = null, posledny = '';
 
-  function slovo(n) { return n === 1 ? 'výsledok' : (n >= 2 && n <= 4 ? 'výsledky' : 'výsledkov'); }
-
   function panel(form) {
     var p = $('.m3-nav', form);
     if (!p) {
@@ -7786,7 +7784,7 @@ window.M3home = window.M3home || function (cb) {
     }).join('');
     p.innerHTML = riadky +
       '<a class="m3-nav-all" href="/vyhladavanie/?string=' + encodeURIComponent(q) + '">' +
-      'Zobrazi\u0165 v\u0161etky v\u00fdsledky' + (data.pocet ? ' (' + data.pocet + ')' : '') + ' \u2192</a>';
+      'Zobrazi\u0165 v\u0161etky v\u00fdsledky \u2192</a>';
     p.classList.add('is-open');
   }
 
@@ -7811,9 +7809,7 @@ window.M3home = window.M3home || function (cb) {
           cena: c ? c.textContent.replace(/\s+/g, ' ').trim() : ''
         };
       }).filter(function (x) { return x.nazov; });
-      var tot = $('.listItemsTotal strong', d);
-      var pocet = tot ? parseInt(tot.textContent.replace(/\D+/g, ''), 10) : polozky.length;
-      vykresli(form, q, { polozky: polozky, pocet: isNaN(pocet) ? null : pocet });
+      vykresli(form, q, { polozky: polozky });
     }).catch(function () {});
   }
 

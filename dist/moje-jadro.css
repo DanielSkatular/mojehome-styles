@@ -3423,7 +3423,8 @@ html body.m3-sr .search-results-group > .display-results-group.m3-sr-all-orig { 
 /* ---- priebežné výsledky vyhľadávania (prázdna šablóna) ---- */
 html.m3-blank form.m3-nav-host { position: relative; }
 html.m3-blank .m3-nav {
-  display: none; position: absolute; left: 0; right: 0; top: calc(100% + 10px); z-index: 1200;
+  display: none; position: absolute; left: auto; right: 0; top: calc(100% + 10px); z-index: 1200;
+  width: min(420px, calc(100vw - 32px));
   background: #fff; border-radius: var(--r, 18px); box-shadow: 0 18px 44px rgba(36, 24, 32, .16);
   padding: 8px; max-height: min(70vh, 520px); overflow: auto;
 }
@@ -3444,6 +3445,10 @@ html.m3-blank .m3-nav-all {
   font: 700 14px/1.2 var(--font); color: var(--ink) !important; text-align: center; text-decoration: none !important;
 }
 html.m3-blank .m3-nav-all:hover { color: var(--plum) !important; }
+/* v mobilnom paneli hľadania je pole cez celú šírku */
+@media (max-width: 991px) {
+  html.m3-blank .m3-nav { left: 0; right: 0; width: auto; }
+}
 html.m3-blank .m3-nav-nic { margin: 0 !important; padding: 18px 10px; text-align: center; color: var(--muted); font: 400 15px/1.5 var(--font) !important; }
 /* Stránka Obľúbené – rozloženie podľa prototypu */
 html body.m3-fav-page #dkLabFavPageWrapper { display: none !important; }
