@@ -2307,6 +2307,14 @@ html.m3-blank .navigation-in .navigationActions { display: none !important; }
 html.m3-blank :is(.no-display, .hidden, .js-hidden, .invisible) { display: none !important; }
 html.m3-blank .text-center { text-align: center; }
 html.m3-blank .clearfix::after { content: ""; display: table; clear: both; }
+
+/* Plus a mínus pri množstve: v našom dizajne znamienko kreslí pseudo-prvok,
+   ktorého obsah dodáva CSS Shoptetu. Prázdna šablóna ho neposiela, takže
+   tam necháme viditeľný pôvodný span s „+“ a „−“. */
+html.m3-blank body:not(.m3-pd) :is(#cart-widget, .cart-table, .add-to-cart, .quantity-form) .quantity :is(.increase__sign, .decrease__sign) {
+  position: static !important; width: auto !important; height: auto !important;
+  overflow: visible !important; clip-path: none !important; font: inherit !important;
+}
 /* =====================================================================
    Karty „reklamky“ (.m3-ad-card), kolotoč a sekcia .m3-ad-section mimo úvodnej
    stránky – súvisiace na detaile, Obľúbené, „Často kupované spolu“ v košíku.
