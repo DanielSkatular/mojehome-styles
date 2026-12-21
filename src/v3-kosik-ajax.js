@@ -38,7 +38,14 @@
       (/^data:|^$/.test(src) ? '' : '<img src="' + src + '" alt="" loading="lazy">') + '</a>' +
       '<div class="m3-cw-txt"><a href="' + (a ? a.getAttribute('href') : '#') + '">' + (a ? txt(a) : '') + '</a>' +
       '<span>' + ks + ' \u00d7 ' + (jedn || '') + '</span></div>' +
-      '<b class="m3-cw-sum">' + (spolu || '') + '</b>';
+      '<b class="m3-cw-sum">' + (spolu || '') + '</b>' +
+      '<button type="button" class="m3-cw-x" aria-label="Odstr\u00e1ni\u0165 z ko\u0161\u00edka"></button>';
+    var del = $('form[action*=deleteCartItem]', tr);
+    if (del) {
+      var udaje = {};
+      $$('input', del).forEach(function (i) { if (i.name) udaje[i.name] = i.value; });
+      e.m3del = { akcia: del.getAttribute('action'), udaje: udaje };
+    }
     return e;
   }
 
@@ -133,6 +140,74 @@
       })['catch'](function () { koniec(); f.submit(); });
   }
 
+  // karty v kategórii a na úvode: naše tlačidlo volá shoptet.cartShared, ktorý
+  // na prázdnej šablóne neexistuje – pridáme teda sami podľa priceId
+  function karty() {
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-add]');
+      if (!b) return;
+      var pid = b.getAttribute('data-add');
+      if (!pid) return;
+      e.preventDefault();
+      e.stopPropagation();
+      var karta = b.closest('.product, .m3-ad-card, .m3-card, article');
+      var f = karta && $('form[action*=addCartItem]', karta);
+      if (f) { posli(f, null); return; }
+      var fd = new FormData();
+      fd.set('priceId', pid);
+      fd.set('amount', b.getAttribute('data-amount') || '1');
+      fd.set('language', cfg('language', 'sk'));
+      posliUdaje(CESTA.pridat, fd, b);
+    }, true);
+  }
+
+  // odstránenie položky priamo z vysúvacieho košíka
+  function mazanie() {
+    document.addEventListener('click', function (e) {
+      var x = e.target.closest && e.target.closest('.m3-cw-x');
+      if (!x) return;
+      e.preventDefault();
+      var riadok = x.closest('.m3-cw-row');
+      var d = riadok && riadok.m3del;
+      if (!d) return;
+      riadok.classList.add('m3-cw-cakaj');
+      var fd = new FormData();
+      Object.keys(d.udaje).forEach(function (k) { fd.set(k, d.udaje[k]); });
+      fetch(d.akcia, { method: 'POST', body: fd, credentials: 'same-origin', headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          var p = (j && j.payload) || {};
+          if (kosikStranka()) { location.reload(); return; }
+          hlavicka(p.count, p.price);
+          obnov(false);
+          if (p.count === 0) prazdnyPanel();
+        })['catch'](function () { riadok.classList.remove('m3-cw-cakaj'); });
+    }, true);
+  }
+
+  function prazdnyPanel() {
+    var w = document.getElementById('cart-widget'); if (!w) return;
+    var vnutro = $('.cart-widget-inner', w); if (!vnutro) return;
+    var zoz = $('.m3-cw-list', vnutro); if (zoz) zoz.remove();
+    w.classList.add('m3-cart-nic');
+    $$('.cart-price').forEach(function (e) { e.textContent = '0 \u20ac'; });
+  }
+
+  function posliUdaje(akcia, fd, btn) {
+    if (btn) btn.classList.add('m3-cw-cakaj');
+    fetch(akcia, { method: 'POST', body: fd, credentials: 'same-origin', headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (btn) btn.classList.remove('m3-cw-cakaj');
+        var p = (j && j.payload) || {};
+        var ch = j && j.messages && j.messages.errors && j.messages.errors[0];
+        if ((j && j.code >= 400) || ch) { hlaska(ch || j.message || 'Produkt sa nepodarilo prida\u0165 do ko\u0161\u00edka.', true); return; }
+        hlavicka(p.count, p.price);
+        if (kosikStranka()) { location.reload(); return; }
+        obnov(true);
+      })['catch'](function () { if (btn) btn.classList.remove('m3-cw-cakaj'); });
+  }
+
   function pridavanie() {
     document.addEventListener('submit', function (e) {
       var f = e.target;
@@ -168,6 +243,8 @@
   function start() {
     if (!blank()) return;
     pridavanie();
+    karty();
+    mazanie();
     spravy();
     var w = document.getElementById('cart-widget');
     var prazdny = /pr\u00e1zdn/i.test(txt($('.cart-price'))) ||

@@ -28,13 +28,18 @@
 
     var box = document.createElement('div');
     box.className = 'm3-range2';
-    box.innerHTML = '<span class="m3-range2-fill"></span>' +
+    box.innerHTML = '<span class="m3-range2-lab m3-range2-lab--od"></span><span class="m3-range2-lab m3-range2-lab--do"></span>' +
+      '<span class="m3-range2-fill"></span>' +
       '<input class="m3-range m3-range--od" type="range" min="' + min + '" max="' + max + '" step="1" value="' + od + '" aria-label="Najnižšia cena">' +
       '<input class="m3-range m3-range--do" type="range" min="' + min + '" max="' + max + '" step="1" value="' + dod + '" aria-label="Najvyššia cena">';
     slider.appendChild(box);
 
     var a = $('.m3-range--od', box), b = $('.m3-range--do', box), fill = $('.m3-range2-fill', box);
     var popisOd = $('#min', wrap), popisDo = $('#max', wrap);
+    var labOd = $('.m3-range2-lab--od', box), labDo = $('.m3-range2-lab--do', box);
+    // ako na ostrom webe: hodnoty sú nad bodmi a idú s nimi, nie pod posuvníkom
+    var hlavicka = $('.slider-header', wrap);
+    if (hlavicka) hlavicka.classList.add('m3-range2-off');
 
     function kresli() {
       var x = Math.min(+a.value, +b.value), y = Math.max(+a.value, +b.value);
@@ -43,6 +48,8 @@
       fill.style.width = (p(y) - p(x)) + '%';
       if (popisOd) popisOd.textContent = x;
       if (popisDo) popisDo.textContent = y;
+      if (labOd) { labOd.textContent = x + ' \u20ac'; labOd.style.left = 'calc(11px + ' + p(x) + '% - ' + (p(x) * 0.22) + 'px)'; }
+      if (labDo) { labDo.textContent = y + ' \u20ac'; labDo.style.left = 'calc(11px + ' + p(y) + '% - ' + (p(y) * 0.22) + 'px)'; }
     }
     function posli() {
       var x = Math.min(+a.value, +b.value), y = Math.max(+a.value, +b.value);
