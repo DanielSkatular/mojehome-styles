@@ -143,8 +143,17 @@
     document.body.classList.add('m3-bd');
     var h1 = $('h1', hero), name = txt(h1);
     var key = name.toLowerCase();
-    var lg = logos(), src = lg[location.pathname];
-    if (src) hero.insertBefore(el('span', 'm3-bd-logo', '<img src="' + esc(src) + '" alt="' + esc(name) + '" decoding="async">'), h1);
+    // logá berieme z menu značiek, ktoré sa môže doplniť až po nás – skúsime viackrát
+    var vlozLogo = function () {
+      if ($('.m3-bd-logo', hero)) return true;
+      var src = logos()[location.pathname];
+      if (!src) return false;
+      hero.insertBefore(el('span', 'm3-bd-logo', '<img src="' + esc(src) + '" alt="' + esc(name) + '" decoding="async">'), h1);
+      return true;
+    };
+    if (!vlozLogo()) {
+      [400, 1200, 2600].forEach(function (ms) { setTimeout(vlozLogo, ms); });
+    }
     if (!$('.category-perex', hero) && POPISY[key]) hero.appendChild(el('p', 'm3-bd-text', POPISY[key]));
     farbaPas(key);
     setTimeout(function () { farbaPas(key); }, 900);
