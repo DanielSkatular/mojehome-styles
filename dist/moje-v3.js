@@ -7087,6 +7087,10 @@ window.M3home = window.M3home || function (cb) {
         });
       });
     }).observe(document.documentElement, { childList: true, subtree: true });
+    // niektoré obrázky prestavuje naša vrstva (náhľady galérie, pásy výhod),
+    // takže po nej ešte raz prejdeme stránku
+    [1200, 3000, 6000].forEach(function (ms) { setTimeout(function () { prejdi(document); }, ms); });
+    addEventListener('load', function () { prejdi(document); });
     // istota pri tlači – vtedy chceme všetky obrázky načítané
     addEventListener('beforeprint', function () {
       [].slice.call(document.querySelectorAll('img[data-src], img[data-srcset], source[data-srcset]')).forEach(nacitaj);
