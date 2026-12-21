@@ -7624,6 +7624,32 @@ html body.m3-sr .search-results-group .m3-sr-all .display-results-group {
 }
 html body.m3-sr .search-results-group .m3-sr-all .display-results-group:hover { color: var(--plum-dark) !important; }
 html body.m3-sr .search-results-group > .display-results-group.m3-sr-all-orig { display: none !important; }
+
+/* ---- priebežné výsledky vyhľadávania (prázdna šablóna) ---- */
+html.m3-blank form.m3-nav-host { position: relative; }
+html.m3-blank .m3-nav {
+  display: none; position: absolute; left: 0; right: 0; top: calc(100% + 10px); z-index: 1200;
+  background: #fff; border-radius: var(--r, 18px); box-shadow: 0 18px 44px rgba(36, 24, 32, .16);
+  padding: 8px; max-height: min(70vh, 520px); overflow: auto;
+}
+html.m3-blank .m3-nav.is-open { display: block; }
+html.m3-blank .m3-nav-row {
+  display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; align-items: center;
+  padding: 8px; border-radius: 12px; color: var(--ink) !important; text-decoration: none !important;
+}
+html.m3-blank .m3-nav-row:hover { background: var(--cream); }
+html.m3-blank .m3-nav-row img, html.m3-blank .m3-nav-noimg {
+  width: 52px; height: 52px; object-fit: contain; border-radius: 10px; background: var(--cream);
+}
+html.m3-blank .m3-nav-txt { display: grid; gap: 2px; min-width: 0; }
+html.m3-blank .m3-nav-txt b { font: 500 15px/1.35 var(--font); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.m3-blank .m3-nav-txt small { font: 700 14px/1.2 var(--font); color: var(--plum); }
+html.m3-blank .m3-nav-all {
+  display: block; margin-top: 4px; padding: 12px 8px; border-top: 1px solid var(--line);
+  font: 700 14px/1.2 var(--font); color: var(--ink) !important; text-align: center; text-decoration: none !important;
+}
+html.m3-blank .m3-nav-all:hover { color: var(--plum) !important; }
+html.m3-blank .m3-nav-nic { margin: 0 !important; padding: 18px 10px; text-align: center; color: var(--muted); font: 400 15px/1.5 var(--font) !important; }
 /* =====================================================================
    v3.17 – stránka 404 podľa prototypu (404.html)
    ===================================================================== */
