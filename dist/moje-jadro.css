@@ -2824,3 +2824,23 @@ html body.m3-cart .m3-cart-free .m3-free-bar { margin-top: 12px !important; back
 @media (max-width: 991px) {
   html body:is(.m3-cart, .m3-co) :is(.sidebar-in-cart, #checkoutSidebar) { position: static !important; top: auto !important; }
 }
+
+/* ---- vysúvací košík na prázdnej šablóne: zoznam položiek ------------- */
+.m3-cw-list { display: flex; flex-direction: column; gap: 2px; padding: 4px 0 10px; }
+.m3-cw-row { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.m3-cw-row:last-child { border-bottom: 0; }
+.m3-cw-img { display: block; width: 56px; height: 56px; border-radius: 10px; overflow: hidden; background: var(--cream); flex: none; }
+.m3-cw-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.m3-cw-txt { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.m3-cw-txt a { font-family: var(--font); font-size: 14px; line-height: 1.3; color: var(--ink); text-decoration: none; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.m3-cw-txt a:hover { color: var(--plum); }
+.m3-cw-txt span { font-size: 12.5px; color: var(--muted); }
+.m3-cw-sum { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.m3-cw-cakaj { opacity: .6; pointer-events: none; }
+.m3-cw-pocet { display: none; }
+
+/* hlášky Shoptetu (kupón, dostupnosť) presunuté nad obsah */
+.m3-spravy { margin: 0 0 20px; display: flex; flex-direction: column; gap: 8px; }
+.m3-spravy .msg { font-family: var(--font); font-size: 14.5px; line-height: 1.45; padding: 13px 16px; border-radius: 12px; background: var(--cream); color: var(--ink); border: 1px solid var(--line); margin: 0; }
+.m3-spravy .msg-error { background: #fdf0f4; border-color: #f0cedb; color: var(--plum-dark); }
+.m3-spravy .msg-success { background: #eef7f0; border-color: #cce4d4; color: #1f6b3a; }
