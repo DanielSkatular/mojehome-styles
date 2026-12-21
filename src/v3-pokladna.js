@@ -257,6 +257,25 @@
       r.children[0].textContent = d.nazov;
       r.children[1].textContent = d.cena;
     });
+
+    /* Shoptet prepočíta sumu až pri prechode na ďalší krok, takže kým si
+       zákazník prepína dopravu a platbu, dopočítame ju z riadkov sami. */
+    if (!total) return;
+    var suma = 0, viem = true;
+    $$(':scope > div', dl).forEach(function (r) {
+      if (r === total || r.classList.contains('m3-save')) return;
+      var dd = txt(r.children[1]);
+      if (/zdarma|zadarmo/i.test(dd)) return;
+      var n = parseFloat(dd.replace(/\s|\u00a0/g, '').replace(/[^\d,.\-\u2212]/g, '').replace('\u2212', '-').replace(/\.(?=\d{3}\b)/g, '').replace(',', '.'));
+      if (isNaN(n)) { viem = false; return; }
+      suma += n;
+    });
+    if (viem && suma > 0) {
+      var nova = suma.toFixed(2).replace('.', ',') + ' \u20ac';
+      if (txt(total.children[1]) !== nova) total.children[1].textContent = nova;
+      var btn = $('.m3-co-sum'); // suma v tlačidle objednávky
+      if (btn) btn.textContent = nova;
+    }
   }
 
   // pod tlačidlom: ubezpečenie podľa zvolenej platby (iba to, čo e-shop vie zaručiť)
